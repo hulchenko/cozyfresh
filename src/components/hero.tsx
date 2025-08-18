@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import NavButton from "./NavButton";
+import NavLink from "./NavLink";
 import { useRef } from "react";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 
@@ -18,12 +20,12 @@ export function Hero() {
           </h1>
           <p className="mt-4 text-lg text-gray-700 max-w-prose">Calgary’s friendly, ladies-run cleaning service. We treat your place like our own.</p>
           <div className="mt-6 flex gap-3">
-            <Link href="/contact" className="btn btn-primary">
+            <NavLink href="/contact" className="btn btn-primary">
               Book a Clean
-            </Link>
-            <button type="button" className="btn btn-ghost" ref={servicesRef} onClick={() => scrollToId("services")}>
+            </NavLink>
+            <NavButton type="button" className="btn btn-ghost" ref={servicesRef} onClick={() => scrollToId("services")}>
               Our Services
-            </button>
+            </NavButton>
           </div>
           <p className="mt-3 text-sm text-gray-600">Fully insured • Supplies included • 100% satisfaction</p>
         </div>
