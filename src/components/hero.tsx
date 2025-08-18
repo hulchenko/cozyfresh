@@ -2,8 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRef } from "react";
+import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 
 export function Hero() {
+  const servicesRef = useRef<HTMLButtonElement>(null);
+  const scrollToId = useSmoothScroll();
   return (
     <section className="section relative overflow-hidden">
       <div aria-hidden className="absolute inset-0 bg-gradient-to-br from-brand-pink/30 via-brand-pinkLight/30 to-transparent" />
@@ -17,14 +21,7 @@ export function Hero() {
             <Link href="/contact" className="btn btn-primary">
               Book a Clean
             </Link>
-            <button
-              type="button"
-              className="btn btn-ghost"
-              onClick={() => {
-                const el = document.getElementById("services");
-                if (el) el.scrollIntoView({ behavior: "smooth" });
-              }}
-            >
+            <button type="button" className="btn btn-ghost" ref={servicesRef} onClick={() => scrollToId("services")}>
               Our Services
             </button>
           </div>

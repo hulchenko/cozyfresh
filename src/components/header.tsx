@@ -2,9 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useRef } from "react";
+import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 
 export function Header() {
   const pathname = usePathname();
+  const servicesBtnRef = useRef<HTMLButtonElement>(null);
+  const galleryBtnRef = useRef<HTMLButtonElement>(null);
+  const testimonialsBtnRef = useRef<HTMLButtonElement>(null);
+  const scrollToId = useSmoothScroll();
+
   const link = (href: string, label: string) => (
     <Link
       href={href}
@@ -27,30 +34,24 @@ export function Header() {
           <button
             type="button"
             className="px-3 py-2 rounded-md text-sm font-medium hover:bg-brand-pinkLight/40 bg-transparent border-0 cursor-pointer"
-            onClick={() => {
-              const el = document.getElementById("services");
-              if (el) el.scrollIntoView({ behavior: "smooth" });
-            }}
+            ref={servicesBtnRef}
+            onClick={() => scrollToId("services")}
           >
             Services
           </button>
           <button
             type="button"
             className="px-3 py-2 rounded-md text-sm font-medium hover:bg-brand-pinkLight/40 bg-transparent border-0 cursor-pointer"
-            onClick={() => {
-              const el = document.getElementById("gallery");
-              if (el) el.scrollIntoView({ behavior: "smooth" });
-            }}
+            ref={galleryBtnRef}
+            onClick={() => scrollToId("gallery")}
           >
             Gallery
           </button>
           <button
             type="button"
             className="px-3 py-2 rounded-md text-sm font-medium hover:bg-brand-pinkLight/40 bg-transparent border-0 cursor-pointer"
-            onClick={() => {
-              const el = document.getElementById("testimonials");
-              if (el) el.scrollIntoView({ behavior: "smooth" });
-            }}
+            ref={testimonialsBtnRef}
+            onClick={() => scrollToId("testimonials")}
           >
             Reviews
           </button>

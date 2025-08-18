@@ -1,8 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useRef } from "react";
+import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 
 export function Footer() {
+  const servicesBtnRef = useRef<HTMLButtonElement>(null);
+  const galleryBtnRef = useRef<HTMLButtonElement>(null);
+  const scrollToId = useSmoothScroll();
   return (
     <footer className="border-t">
       <div className="container py-10 grid gap-6 sm:grid-cols-3">
@@ -32,10 +37,8 @@ export function Footer() {
               <button
                 type="button"
                 className="hover:underline bg-transparent border-0 p-0 m-0 text-inherit cursor-pointer"
-                onClick={() => {
-                  const el = document.getElementById("services");
-                  if (el) el.scrollIntoView({ behavior: "smooth" });
-                }}
+                ref={servicesBtnRef}
+                onClick={() => scrollToId("services")}
               >
                 Services
               </button>
@@ -44,10 +47,8 @@ export function Footer() {
               <button
                 type="button"
                 className="hover:underline bg-transparent border-0 p-0 m-0 text-inherit cursor-pointer"
-                onClick={() => {
-                  const el = document.getElementById("gallery");
-                  if (el) el.scrollIntoView({ behavior: "smooth" });
-                }}
+                ref={galleryBtnRef}
+                onClick={() => scrollToId("gallery")}
               >
                 Gallery
               </button>
