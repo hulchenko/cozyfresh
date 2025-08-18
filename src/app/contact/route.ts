@@ -1,0 +1,31 @@
+import { NextResponse } from "next/server";
+import { Resend } from "resend";
+import { contactSchema } from "@/lib/validation";
+
+const resend = new Resend(process.env.RESEND_API_KEY);
+
+export async function POST(req: Request) {
+  try {
+    const body = await req.json();
+    const parsed = contactSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json({ message: "Invalid input" }, { status: 400 });
+    }
+    const { name, email, phone, message } = parsed.data;
+
+    const to = process.env.CONTACT_TO || "madebycrystalclean@gmail.com";
+
+    await resend.emails.send({
+      from: "Crystal Clean <noreply@crystalcleancalgary.example>",
+      to,
+      reply_to: email,
+      subject: `New inquiry from ${name}`,
+      text: [`Name: ${name}`, `Email: ${email}`, `Phone: ${phone || "—"}`, "", "Message:", message].join("\n"),
+    });
+
+    return NextResponse.json({ ok: true, message: "Sent" }, { status: 200 });
+  } catch (e) {
+    console.error(e);
+    return NextResponse.json({ message: "Email send failed" }, { status: 500 });
+  }
+}
