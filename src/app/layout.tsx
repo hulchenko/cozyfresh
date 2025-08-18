@@ -2,6 +2,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { ActiveSectionProvider } from "@/context/useActiveSection";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.crystalcleancalgary.example"),
@@ -55,9 +56,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }} />
       </head>
       <body>
-        <Header />
-        <main>{children}</main>
-        <Footer />
+        <ActiveSectionProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </ActiveSectionProvider>
       </body>
     </html>
   );
