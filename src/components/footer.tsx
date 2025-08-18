@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 
 export function Footer() {
@@ -27,14 +29,28 @@ export function Footer() {
           <h4 className="font-semibold mb-2">Quick Links</h4>
           <ul className="space-y-1 text-sm">
             <li>
-              <Link href="/#services" className="hover:underline">
+              <button
+                type="button"
+                className="hover:underline bg-transparent border-0 p-0 m-0 text-inherit cursor-pointer"
+                onClick={() => {
+                  const el = document.getElementById("services");
+                  if (el) el.scrollIntoView({ behavior: "smooth" });
+                }}
+              >
                 Services
-              </Link>
+              </button>
             </li>
             <li>
-              <Link href="/#gallery" className="hover:underline">
+              <button
+                type="button"
+                className="hover:underline bg-transparent border-0 p-0 m-0 text-inherit cursor-pointer"
+                onClick={() => {
+                  const el = document.getElementById("gallery");
+                  if (el) el.scrollIntoView({ behavior: "smooth" });
+                }}
+              >
                 Gallery
-              </Link>
+              </button>
             </li>
             <li>
               <Link href="/contact" className="hover:underline">

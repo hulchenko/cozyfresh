@@ -24,15 +24,36 @@ export function Header() {
         </Link>
         <nav className="hidden sm:flex items-center gap-2">
           {link("/", "Home")}
-          <a href="/#services" className="px-3 py-2 rounded-md text-sm font-medium hover:bg-brand-pinkLight/40">
+          <button
+            type="button"
+            className="px-3 py-2 rounded-md text-sm font-medium hover:bg-brand-pinkLight/40 bg-transparent border-0 cursor-pointer"
+            onClick={() => {
+              const el = document.getElementById("services");
+              if (el) el.scrollIntoView({ behavior: "smooth" });
+            }}
+          >
             Services
-          </a>
-          <a href="/#gallery" className="px-3 py-2 rounded-md text-sm font-medium hover:bg-brand-pinkLight/40">
+          </button>
+          <button
+            type="button"
+            className="px-3 py-2 rounded-md text-sm font-medium hover:bg-brand-pinkLight/40 bg-transparent border-0 cursor-pointer"
+            onClick={() => {
+              const el = document.getElementById("gallery");
+              if (el) el.scrollIntoView({ behavior: "smooth" });
+            }}
+          >
             Gallery
-          </a>
-          <a href="/#testimonials" className="px-3 py-2 rounded-md text-sm font-medium hover:bg-brand-pinkLight/40">
+          </button>
+          <button
+            type="button"
+            className="px-3 py-2 rounded-md text-sm font-medium hover:bg-brand-pinkLight/40 bg-transparent border-0 cursor-pointer"
+            onClick={() => {
+              const el = document.getElementById("testimonials");
+              if (el) el.scrollIntoView({ behavior: "smooth" });
+            }}
+          >
             Reviews
-          </a>
+          </button>
         </nav>
         <Link href="/contact" className="btn btn-primary" aria-label="Go to contact page">
           Contact

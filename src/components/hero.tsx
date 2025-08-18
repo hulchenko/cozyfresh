@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -15,9 +17,16 @@ export function Hero() {
             <Link href="/contact" className="btn btn-primary">
               Book a Clean
             </Link>
-            <a href="#services" className="btn btn-ghost">
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={() => {
+                const el = document.getElementById("services");
+                if (el) el.scrollIntoView({ behavior: "smooth" });
+              }}
+            >
               Our Services
-            </a>
+            </button>
           </div>
           <p className="mt-3 text-sm text-gray-600">Fully insured • Supplies included • 100% satisfaction</p>
         </div>
