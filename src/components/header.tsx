@@ -4,6 +4,7 @@ import Link from "next/link";
 import NavLink from "./NavLink";
 import NavButton from "./NavButton";
 import { usePathname } from "next/navigation";
+import { useActiveSection } from "@/context/useActiveSection";
 import { useRef } from "react";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 
@@ -13,8 +14,7 @@ export function Header() {
   const galleryBtnRef = useRef<HTMLButtonElement>(null);
   const testimonialsBtnRef = useRef<HTMLButtonElement>(null);
   const scrollToId = useSmoothScroll();
-
-  // ...existing code...
+  const { activeSection } = useActiveSection();
 
   return (
     <header className="sticky top-0 z-40 bg-brand-ivory/80 backdrop-blur supports-[backdrop-filter]:bg-brand-ivory/60 border-b">
@@ -24,13 +24,13 @@ export function Header() {
         </Link>
         <nav className="hidden sm:flex items-center gap-2">
           <NavLink href="/">Home</NavLink>
-          <NavButton ref={servicesBtnRef} onClick={() => scrollToId("services")}>
+          <NavButton ref={servicesBtnRef} onClick={() => scrollToId("services")} active={activeSection === "services"}>
             Services
           </NavButton>
-          <NavButton ref={galleryBtnRef} onClick={() => scrollToId("gallery")}>
+          <NavButton ref={galleryBtnRef} onClick={() => scrollToId("gallery")} active={activeSection === "gallery"}>
             Gallery
           </NavButton>
-          <NavButton ref={testimonialsBtnRef} onClick={() => scrollToId("testimonials")}>
+          <NavButton ref={testimonialsBtnRef} onClick={() => scrollToId("testimonials")} active={activeSection === "testimonials"}>
             Reviews
           </NavButton>
         </nav>
