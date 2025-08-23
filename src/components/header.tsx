@@ -17,8 +17,8 @@ export function Header() {
   const { activeSection } = useActiveSection();
 
   return (
-    <header className="sticky top-0 z-40 bg-brand-ivory/80 backdrop-blur supports-[backdrop-filter]:bg-brand-ivory/60 border-b">
-      <div className="container flex h-16 items-center justify-between">
+    <header className="sticky top-0 z-40 bg-brand-ivory w-full">
+      <div className="flex h-16 items-center justify-between max-w-screen-2xl mx-auto px-4">
         <Link href="/" className="font-heading text-xl sm:text-2xl">
           Crystal <span className="text-brand-pink">Clean</span>
         </Link>

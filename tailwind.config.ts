@@ -15,7 +15,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        heading: ["'Playfair Display'", "serif"],
+        heading: ["Arial", "Helvetica", "sans-serif"],
         body: ["Inter", "system-ui", "sans-serif"],
       },
       boxShadow: {
