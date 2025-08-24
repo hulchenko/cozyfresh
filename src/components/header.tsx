@@ -1,21 +1,19 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import NavLink from "./NavLink";
-import NavButton from "./NavButton";
-import { usePathname } from "next/navigation";
-import { useActiveSection } from "@/context/useActiveSection";
-import { useRef } from "react";
-import { useSmoothScroll } from "@/hooks/useSmoothScroll";
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About Us" },
+  { href: "/services", label: "Our Services" },
+  { href: "/contact", label: "Contact Us" },
+];
 
 export function Header() {
   const pathname = usePathname();
-  const servicesBtnRef = useRef<HTMLButtonElement>(null);
-  const galleryBtnRef = useRef<HTMLButtonElement>(null);
-  const testimonialsBtnRef = useRef<HTMLButtonElement>(null);
-  const scrollToId = useSmoothScroll();
-  const { activeSection } = useActiveSection();
-
+  const baseNavLinkClass = "px-3 py-2 rounded-md text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold transition-all";
   return (
     <header className="sticky top-0 z-40 bg-brand-ivory w-full">
       <div className="flex h-16 items-center justify-between max-w-screen-2xl mx-auto px-4">
@@ -23,20 +21,18 @@ export function Header() {
           Crystal <span className="text-brand-pink">Clean</span>
         </Link>
         <nav className="hidden sm:flex items-center gap-2">
-          <NavLink href="/">Home</NavLink>
-          <NavButton ref={servicesBtnRef} onClick={() => scrollToId("services")} active={activeSection === "services"}>
-            Services
-          </NavButton>
-          <NavButton ref={galleryBtnRef} onClick={() => scrollToId("gallery")} active={activeSection === "gallery"}>
-            Gallery
-          </NavButton>
-          <NavButton ref={testimonialsBtnRef} onClick={() => scrollToId("testimonials")} active={activeSection === "testimonials"}>
-            Reviews
-          </NavButton>
+          {navLinks.map(({ href, label }) => {
+            const isActive = pathname === href;
+            const underlineClass = isActive ? "underline decoration-brand-pink" : "hover:underline hover:decoration-brand-pink hover:decoration-2";
+            const className = baseNavLinkClass + " " + underlineClass;
+
+            return (
+              <NavLink key={href} href={href} className={className}>
+                {label}
+              </NavLink>
+            );
+          })}
         </nav>
-        <NavLink href="/contact" className="btn btn-primary" aria-label="Go to contact page">
-          Contact
-        </NavLink>
       </div>
     </header>
   );
