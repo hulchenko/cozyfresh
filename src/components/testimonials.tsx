@@ -6,7 +6,7 @@ const TESTIMONIALS = [
 
 export function Testimonials() {
   return (
-    <section id="testimonials" className="section">
+    <section id="testimonials" className="section bg-brand-pinkLighter">
       <div className="container">
         <h2 className="font-heading text-3xl mb-6">Happy Clients</h2>
         <div className="grid gap-6 sm:grid-cols-3">

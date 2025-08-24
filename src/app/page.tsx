@@ -1,17 +1,17 @@
 import { Hero } from "@/components/hero";
-import { Services } from "@/components/services";
-import { Gallery } from "@/components/gallery";
+import { AboutSection } from "@/components/AboutSection";
+import { ServicesSection } from "@/components/ServicesSection";
 import { Testimonials } from "@/components/testimonials";
-import { CTA } from "@/components/cta";
+import { ContactSection } from "@/components/ContactSection";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <Services />
-      <Gallery />
+      <AboutSection />
+      <ServicesSection />
       <Testimonials />
-      <CTA />
+      <ContactSection />
     </>
   );
 }
