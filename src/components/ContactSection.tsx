@@ -19,7 +19,7 @@ export function ContactSection() {
           </div>
         </div>
         <div className="rounded-xl bg-white p-6 shadow-soft">
-          <h2 className="font-semibold mb-4">Contact form</h2>
+          <h2 className="font-semibold mb-8">Contact form</h2>
           <ContactForm />
         </div>
       </div>

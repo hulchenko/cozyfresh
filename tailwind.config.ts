@@ -9,6 +9,7 @@ const config: Config = {
           pink: "#E9A9B5",
           pinkLight: "#F7CCD5",
           pinkLighter: "#FCF1F5",
+          pinkCard: "#FDE7ED",
           gold: "#D9A441",
           goldLight: "#F4D36B",
           ivory: "#FAF9F6",

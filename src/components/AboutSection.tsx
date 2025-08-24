@@ -3,7 +3,7 @@ export function AboutSection() {
     <div className="container mx-auto py-16">
       <div className="grid gap-8 md:grid-cols-2 items-center">
         <div>
-          <h1 className="font-heading text-2xl sm:text-4xl font-normal leading-tight tracking-tight mb-4">
+          <h1 className="font-heading text-2xl sm:text-4xl font-normal leading-tight tracking-tight mb-8">
             <span className="text-brand-pink">About</span> Us
           </h1>
           <img src="/images/img-8.jpeg" alt="Elena and Natalia, Crystal Clean Calgary" className="w-full max-w-xs rounded-xl shadow-soft mb-6 md:mb-0" />
