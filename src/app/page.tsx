@@ -1,16 +1,20 @@
 import { Hero } from "@/components/hero";
 import { AboutSection } from "@/components/AboutSection";
 import { ServicesSection } from "@/components/ServicesSection";
-import { Testimonials } from "@/components/testimonials";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { ContactSection } from "@/components/ContactSection";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <AboutSection />
+      <section className="bg-brand-pinkLighter">
+        <AboutSection />
+      </section>
       <ServicesSection />
-      <Testimonials />
+      <section className="bg-brand-pinkLighter">
+        <TestimonialsSection />
+      </section>
       <ContactSection />
     </>
   );
