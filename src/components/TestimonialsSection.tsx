@@ -9,7 +9,7 @@ export function TestimonialsSection() {
     <section className="py-16">
       <div className="container mx-auto">
         <h2 className="font-heading text-2xl sm:text-4xl font-normal leading-tight tracking-tight mb-6">
-          <span className="text-brand-pink">Happy</span> Clients
+          Happy <span className="text-brand-pink">Clients</span>
         </h2>
       </div>
       <div className="relative overflow-x-hidden -mx-4 sm:-mx-6 lg:-mx-8">
