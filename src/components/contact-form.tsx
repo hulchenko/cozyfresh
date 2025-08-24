@@ -36,28 +36,35 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" aria-describedby="formHelp">
       <div>
-        <label htmlFor="name">Name</label>
+        <label htmlFor="name">
+          Name<span className="text-red-500">*</span>
+        </label>
         <input id="name" autoComplete="name" {...register("name")} />
         {errors.name && <p className="text-sm text-red-600 mt-1">{errors.name.message}</p>}
       </div>
+      <div>
+        <label htmlFor="email">
+          Email<span className="text-red-500">*</span>
+        </label>
+        <input id="email" type="email" autoComplete="email" {...register("email")} />
+        {errors.email && <p className="text-sm text-red-600 mt-1">{errors.email.message}</p>}
+      </div>
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="email">Email</label>
-          <input id="email" type="email" autoComplete="email" {...register("email")} />
-          {errors.email && <p className="text-sm text-red-600 mt-1">{errors.email.message}</p>}
+          <label htmlFor="phone">Phone</label>
+          <input id="phone" type="tel" autoComplete="tel" {...register("phone")} />
         </div>
         <div>
-          <label htmlFor="phone">Phone (optional)</label>
-          <input id="phone" type="tel" autoComplete="tel" {...register("phone")} />
+          <label htmlFor="date">Requested Date</label>
+          <input id="date" type="date" {...register("date")} className="cursor-pointer" />
         </div>
       </div>
       <div>
-        <label htmlFor="message">Message</label>
+        <label htmlFor="message">
+          Message<span className="text-red-500">*</span>
+        </label>
         <textarea id="message" rows={6} {...register("message")} />
         {errors.message && <p className="text-sm text-red-600 mt-1">{errors.message.message}</p>}
-        <small id="formHelp" className="help">
-          We reply within one business day.
-        </small>
       </div>
 
       <button className="btn btn-primary" disabled={status === "loading"}>
