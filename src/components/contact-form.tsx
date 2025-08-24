@@ -1,5 +1,8 @@
 "use client";
 
+import { Controller } from "react-hook-form";
+import { LocalizationProvider, DatePicker } from "@mui/x-date-pickers";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ContactInput, contactSchema } from "@/lib/validation";
@@ -12,6 +15,7 @@ export function ContactForm() {
     handleSubmit,
     formState: { errors },
     reset,
+    control,
   } = useForm<ContactInput>({
     resolver: zodResolver(contactSchema),
   });
@@ -56,7 +60,23 @@ export function ContactForm() {
         </div>
         <div>
           <label htmlFor="date">Requested Date</label>
-          <input id="date" type="date" {...register("date")} className="cursor-pointer" />
+          <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <Controller
+              name="date"
+              control={control}
+              render={({ field }) => (
+                <DatePicker
+                  {...field}
+                  value={field.value ? new Date(field.value) : null}
+                  onChange={(date) => {
+                    field.onChange(date ? date.toISOString().slice(0, 10) : "");
+                  }}
+                  slotProps={{ textField: { fullWidth: true, size: "small", id: "date", className: "cursor-pointer" } }}
+                  format="yyyy-MM-dd"
+                />
+              )}
+            />
+          </LocalizationProvider>
         </div>
       </div>
       <div>
