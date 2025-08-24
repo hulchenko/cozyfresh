@@ -1,23 +1,27 @@
 const TESTIMONIALS = [
-  { name: "Emily R.", text: "They made my condo shine. Lovely team and very detail oriented!" },
-  { name: "Kamal S.", text: "Booked a deep clean—kitchen and bathrooms look brand new." },
-  { name: "Donna P.", text: "Reliable, respectful, and thorough. Highly recommend." },
+  { name: "Jane D.", text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit." },
+  { name: "John D.", text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit." },
+  { name: "Jamie D.", text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit." },
 ];
 
 export function TestimonialsSection() {
   return (
-    <main className="container mx-auto py-16">
-      <h2 className="font-heading text-2xl sm:text-4xl font-normal leading-tight tracking-tight mb-6">
-        <span className="text-brand-pink">Happy</span> Clients
-      </h2>
-      <div className="grid gap-6 sm:grid-cols-3">
-        {TESTIMONIALS.map((t) => (
-          <blockquote key={t.name} className="rounded-xl bg-white p-5 shadow-soft">
-            <p className="text-sm">&ldquo;{t.text}&rdquo;</p>
-            <footer className="mt-3 text-xs text-gray-600">— {t.name}</footer>
-          </blockquote>
-        ))}
+    <section className="py-16">
+      <div className="container mx-auto">
+        <h2 className="font-heading text-2xl sm:text-4xl font-normal leading-tight tracking-tight mb-6">
+          <span className="text-brand-pink">Happy</span> Clients
+        </h2>
       </div>
-    </main>
+      <div className="relative overflow-x-hidden -mx-4 sm:-mx-6 lg:-mx-8">
+        <div className="testimonial-carousel-infinite animate-testimonial-carousel hover:[animation-play-state:paused] px-4 sm:px-6 lg:px-8">
+          {TESTIMONIALS.map((t, i) => (
+            <blockquote key={i + t.name} className="rounded-xl bg-white p-5 shadow-soft w-[320px] flex-shrink-0">
+              <p className="text-sm">&ldquo;{t.text}&rdquo;</p>
+              <footer className="mt-3 text-xs text-gray-600">— {t.name}</footer>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

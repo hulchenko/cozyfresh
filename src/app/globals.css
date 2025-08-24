@@ -41,3 +41,53 @@ label {
 small.help {
   @apply text-xs text-gray-600;
 }
+
+/* Testimonials carousel */
+
+.testimonial-carousel-infinite {
+  display: flex;
+  gap: 1.5rem;
+  position: relative;
+  width: max-content;
+}
+.testimonial-carousel-infinite::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  pointer-events: none;
+  /* Visually repeats the row for infinite effect */
+}
+.testimonial-carousel-row {
+  display: flex;
+  gap: 1.5rem;
+  position: relative;
+  width: max-content;
+}
+.testimonial-carousel-row::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  pointer-events: none;
+}
+.animate-testimonial-carousel {
+  animation: testimonial-carousel 30s linear infinite;
+  will-change: transform;
+}
+@keyframes testimonial-carousel {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
