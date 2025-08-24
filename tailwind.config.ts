@@ -19,6 +19,7 @@ const config: Config = {
       fontFamily: {
         heading: ["Arial", "Helvetica", "sans-serif"],
         body: ["Inter", "system-ui", "sans-serif"],
+        logo: ['"Great Vibes"', "cursive"],
       },
       boxShadow: {
         soft: "0 10px 30px rgba(0,0,0,0.06)",

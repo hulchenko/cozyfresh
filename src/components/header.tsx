@@ -19,8 +19,8 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 bg-brand-pinkLighter w-full">
       <div className="container flex h-16 items-center justify-between mx-auto">
-        <Link href="/" className="font-heading text-xl sm:text-2xl">
-          Crystal <span className="text-brand-pink">Clean</span>
+        <Link href="/" className="font-logo flex items-center gap-1 text-xl sm:text-2xl">
+          <span>Crystal</span> <span className="text-brand-pink">Clean</span>
         </Link>
         {/* Desktop nav */}
         <nav className="hidden sm:flex items-center gap-2">
