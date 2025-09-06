@@ -18,7 +18,7 @@ export function Hero() {
               <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
-              Calgary's Trusted Cleaning Service
+                Calgary&apos;s Trusted Cleaning Service
             </div>
 
             {/* Main Heading */}
@@ -35,7 +35,7 @@ export function Hero() {
                 </span>
               </h1>
               <p className="text-xl text-gray-600 leading-relaxed max-w-lg">
-                We guarantee a spotless environment every time. Calgary's friendly, ladies-run cleaning service. We treat your place like our own.
+                 We guarantee a spotless environment every time. Calgary&apos;s friendly, ladies-run cleaning service. We treat your place like our own.
               </p>
             </div>
 
