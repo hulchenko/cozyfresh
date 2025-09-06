@@ -42,52 +42,144 @@ small.help {
   @apply text-xs text-gray-600;
 }
 
-/* Testimonials carousel */
+/* Modern Testimonials Cards */
+.testimonials-swiper {
+  width: 320px;
+  height: 420px;
+  padding: 20px;
+}
 
-.testimonial-carousel-infinite {
+.testimonials-swiper .swiper-slide {
   display: flex;
-  gap: 1.5rem;
-  position: relative;
-  width: max-content;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
 }
-.testimonial-carousel-infinite::after {
-  content: "";
-  display: block;
+
+.modern-testimonial-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border-radius: 24px;
+  padding: 32px 28px;
+  box-shadow: 
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: all 0.3s ease;
+}
+
+.modern-testimonial-card::before {
+  content: '';
   position: absolute;
   top: 0;
-  left: 100%;
-  width: 100%;
-  height: 100%;
-  background: inherit;
-  pointer-events: none;
-  /* Visually repeats the row for infinite effect */
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #f4a5b4, #e595a4, #f4a5b4);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
 }
-.testimonial-carousel-row {
+
+@keyframes shimmer {
+  0%, 100% { background-position: 200% 0; }
+  50% { background-position: -200% 0; }
+}
+
+.quote-icon {
+  color: #f4a5b4;
+  opacity: 0.3;
+  align-self: flex-start;
+}
+
+.stars {
   display: flex;
-  gap: 1.5rem;
-  position: relative;
-  width: max-content;
+  gap: 4px;
+  color: #fbbf24;
+  margin-bottom: 4px;
 }
-.testimonial-carousel-row::after {
-  content: "";
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 100%;
-  width: 100%;
-  height: 100%;
-  background: inherit;
-  pointer-events: none;
+
+.testimonial-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #374151;
+  font-weight: 400;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  font-style: italic;
 }
-.animate-testimonial-carousel {
-  animation: testimonial-carousel 30s linear infinite;
-  will-change: transform;
+
+.author-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid #f1f5f9;
 }
-@keyframes testimonial-carousel {
-  0% {
-    transform: translateX(100%);
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f4a5b4, #e595a4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  box-shadow: 0 4px 12px rgba(244, 165, 180, 0.3);
+  flex-shrink: 0;
+}
+
+.author-details {
+  flex: 1;
+}
+
+.author-name {
+  font-weight: 600;
+  color: #1f2937;
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+
+.author-role {
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 400;
+}
+
+/* Hover effects for better interactivity */
+.modern-testimonial-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(244, 165, 180, 0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .testimonials-swiper {
+    width: 280px;
+    height: 380px;
+    padding: 16px;
   }
-  100% {
-    transform: translateX(-100%);
+  
+  .modern-testimonial-card {
+    padding: 24px 20px;
+    gap: 16px;
+  }
+  
+  .testimonial-text {
+    font-size: 15px;
   }
 }
+
