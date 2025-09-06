@@ -4,73 +4,158 @@ import NavLink from "./NavLink";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-brand-ivory min-h-screen flex flex-col justify-center items-center text-center">
-      <div className="absolute inset-0 pointer-events-none select-none z-0">
-        <div className="w-full h-full relative">
-          <img
-            src="/images/img-1.jpeg"
-            alt="bg1"
-            width={200}
-            height={200}
-            className="absolute left-[10%] top-[12%] rotate-[-8deg] shadow-lg rounded-xl opacity-80"
-            style={{ zIndex: 1 }}
-          />
-          <img
-            src="/images/img-2.jpeg"
-            alt="bg2"
-            width={200}
-            height={200}
-            className="absolute left-[60%] top-[8%] rotate-[12deg] shadow-md rounded-lg opacity-70"
-            style={{ zIndex: 2 }}
-          />
-          <img
-            src="/images/img-3.jpeg"
-            alt="bg3"
-            width={200}
-            height={200}
-            className="absolute left-[30%] top-[5%] rotate-[-4deg] shadow-lg rounded-xl opacity-75"
-            style={{ zIndex: 3 }}
-          />
-          <img
-            src="/images/img-4.jpeg"
-            alt="bg4"
-            width={200}
-            height={200}
-            className="absolute left-[80%] top-[40%] rotate-[7deg] shadow-md rounded-lg opacity-70"
-            style={{ zIndex: 2 }}
-          />
-          <img
-            src="/images/img-5.jpeg"
-            alt="bg5"
-            width={200}
-            height={200}
-            className="absolute left-[15%] top-[55%] rotate-[-15deg] shadow-lg rounded-xl opacity-80"
-            style={{ zIndex: 1 }}
-          />
-          <img
-            src="/images/img-6.jpeg"
-            alt="bg6"
-            width={200}
-            height={200}
-            className="absolute left-[60%] top-[60%] rotate-[10deg] shadow-md rounded-lg opacity-70"
-            style={{ zIndex: 2 }}
-          />
-        </div>
-      </div>
-      <div className="container relative flex flex-col items-center justify-center flex-1 z-10">
-        {/* Overlay for readability on small screens */}
-        <div className="absolute inset-0 bg-white/80 rounded-xl lg:hidden" aria-hidden />
-        <div className="w-full flex flex-col items-center relative">
-          <h1 className="font-heading text-5xl sm:text-7xl font-bold leading-tight text-gray-900 tracking-tight max-w-3xl">
-            Luxury Cleaning for Your <span className="text-brand-pink">Home</span>
-          </h1>
-          <p className="mt-6 text-sm text-gray-700 max-w-prose">
-            We guarantee a spotless environment every time. Calgary’s friendly, ladies-run cleaning service. We treat your place like our own.
-          </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center w-full">
-            <NavLink href="/contact" className="btn btn-primary text-lg px-8 py-3 shadow-md">
-              Book Now
-            </NavLink>
+    <section className="relative min-h-screen bg-gradient-to-br from-white via-gray-50 to-brand-ivory overflow-hidden">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(244,165,180,0.1),transparent_70%)]"></div>
+      
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-12 items-center min-h-screen pt-4 pb-20">
+          
+          {/* Content Side */}
+          <div className="space-y-8">
+            {/* Badge */}
+            <div className="inline-flex items-center px-4 py-2 bg-brand-pink/10 border border-brand-pink/20 rounded-full text-sm font-medium text-brand-pink">
+              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+              </svg>
+              Calgary's Trusted Cleaning Service
+            </div>
+
+            {/* Main Heading */}
+            <div className="space-y-4">
+              <h1 className="font-heading text-5xl sm:text-6xl lg:text-7xl font-light leading-tight tracking-tight text-gray-900">
+                Luxury Cleaning
+                <br />
+                for Your{" "}
+                <span className="text-brand-pink relative">
+                  Home
+                  <svg className="absolute -bottom-2 left-0 w-full h-3 text-brand-pink/30" viewBox="0 0 200 12" fill="none">
+                    <path d="M2 6C50 2 100 2 198 6" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
+                  </svg>
+                </span>
+              </h1>
+              <p className="text-xl text-gray-600 leading-relaxed max-w-lg">
+                We guarantee a spotless environment every time. Calgary's friendly, ladies-run cleaning service. We treat your place like our own.
+              </p>
+            </div>
+
+            {/* Stats */}
+            <div className="flex items-center space-x-8 py-4">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-gray-900">24hr</div>
+                <div className="text-sm text-gray-600">Response Time</div>
+              </div>
+              <div className="w-px h-12 bg-gray-200"></div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-gray-900">500+</div>
+                <div className="text-sm text-gray-600">Homes Cleaned</div>
+              </div>
+              <div className="w-px h-12 bg-gray-200"></div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-gray-900">4.9★</div>
+                <div className="text-sm text-gray-600">Average Rating</div>
+              </div>
+            </div>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4">
+              <NavLink href="/contact" className="btn btn-primary text-lg px-8 py-4 shadow-lg">
+                Book Your Cleaning
+                <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </NavLink>
+              <a href="tel:+18255611781" className="btn btn-ghost text-lg px-8 py-4">
+                <svg className="mr-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                Call Now
+              </a>
+            </div>
+
+            {/* Trust Indicators */}
+            <div className="flex items-center space-x-6 pt-4">
+              <div className="flex items-center text-sm text-gray-600">
+                <svg className="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Insured & Bonded
+              </div>
+              <div className="flex items-center text-sm text-gray-600">
+                <svg className="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Eco-Friendly Products
+              </div>
+            </div>
+          </div>
+
+          {/* Visual Side - Modern Image Grid */}
+          <div className="relative lg:block hidden">
+            <div className="relative w-full h-[600px]">
+              
+              {/* Main Hero Image */}
+              <div className="absolute top-0 right-0 w-80 h-96 rounded-3xl overflow-hidden shadow-2xl transform rotate-3">
+                <img
+                  src="/images/img-7.jpeg"
+                  alt="Professional cleaning service in Calgary"
+                  className="w-full h-full object-cover"
+                  loading="eager"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+              </div>
+
+              {/* Secondary Images */}
+              <div className="absolute top-20 left-0 w-48 h-64 rounded-2xl overflow-hidden shadow-xl transform -rotate-6">
+                <img
+                  src="/images/img-3.jpeg"
+                  alt="Clean kitchen after professional service"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+
+              <div className="absolute bottom-0 left-20 w-56 h-40 rounded-2xl overflow-hidden shadow-xl transform rotate-2">
+                <img
+                  src="/images/img-5.jpeg"
+                  alt="Spotless bathroom cleaning"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+
+              {/* Floating Elements */}
+              <div className="absolute top-32 right-16 w-16 h-16 bg-brand-pink/20 rounded-full blur-xl animate-pulse"></div>
+              <div className="absolute bottom-32 left-8 w-12 h-12 bg-blue-200/40 rounded-full blur-lg animate-pulse delay-1000"></div>
+              
+              {/* Quality Badge */}
+              <div className="absolute bottom-16 right-8 bg-white rounded-2xl p-4 shadow-lg">
+                <div className="flex items-center space-x-3">
+                  <div className="w-12 h-12 bg-brand-pink rounded-full flex items-center justify-center">
+                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div className="font-semibold text-gray-900">Quality Guaranteed</div>
+                    <div className="text-sm text-gray-600">100% Satisfaction</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile Image */}
+          <div className="lg:hidden">
+            <div className="relative w-full max-w-md mx-auto">
+              <img
+                src="/images/img-7.jpeg"
+                alt="Professional cleaning service in Calgary"
+                className="w-full h-80 object-cover rounded-3xl shadow-xl"
+                loading="eager"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-3xl"></div>
+            </div>
           </div>
         </div>
       </div>
