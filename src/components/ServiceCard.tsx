@@ -2,14 +2,12 @@ import React from "react";
 
 interface ServiceCardProps {
   icon?: string;
-  image?: string;
-  imageAlt?: string;
   title: string;
   description: string;
   index?: number;
 }
 
-export function ServiceCard({ icon, image, imageAlt, title, description, index = 0 }: ServiceCardProps) {
+export function ServiceCard({ icon, title, description, index = 0 }: ServiceCardProps) {
   const iconSrc = icon && icon.startsWith("/icons/") ? icon : undefined;
   
   // Modern gradient colors for each card

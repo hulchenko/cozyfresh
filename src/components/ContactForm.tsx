@@ -32,7 +32,7 @@ export function ContactForm() {
       if (!res.ok) throw new Error(data?.message || "Failed to send");
       setStatus("success");
       reset();
-    } catch (e) {
+    } catch {
       setStatus("error");
     }
   };

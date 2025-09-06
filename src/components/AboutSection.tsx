@@ -18,7 +18,7 @@ export function AboutSection() {
           <div className="space-y-6">
             <div className="prose prose-lg">
               <p className="text-gray-700 leading-relaxed text-lg">
-                Hi, we're Elena and Natalia! After years of helping families keep their homes sparkling clean, we decided to start our own locally owned business right here in Calgary.
+                Hi, we&apos;re Elena and Natalia! After years of helping families keep their homes sparkling clean, we decided to start our own locally owned business right here in Calgary.
               </p>
               <p className="text-gray-700 leading-relaxed">
                 Our clients know us for being reliable, detail-oriented, and always willing to go the extra mile—whether that means tackling stubborn pet hair, making kitchens and bathrooms shine, or leaving every room feeling fresh and welcoming.

@@ -11,7 +11,7 @@ export function ServicesSection() {
             Our <span className="text-brand-pink">Services</span>
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            Professional cleaning services tailored to your needs. From deep cleans to regular maintenance, we've got you covered.
+            Professional cleaning services tailored to your needs. From deep cleans to regular maintenance, we&apos;ve got you covered.
           </p>
         </div>
 
@@ -21,7 +21,6 @@ export function ServicesSection() {
             <ServiceCard
               key={service.title || idx}
               icon={service.icon}
-              image={service.image}
               title={service.title || ""}
               description={service.description || ""}
               index={idx}
