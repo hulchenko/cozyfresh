@@ -1,9 +1,5 @@
 "use client";
 
-import NavButton from "./NavButton";
-import NavLink from "./NavLink";
-import { useRef } from "react";
-import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 
 export function Footer() {
   return (

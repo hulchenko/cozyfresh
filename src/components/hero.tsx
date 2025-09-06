@@ -1,10 +1,6 @@
 "use client";
 
-import Image from "next/image";
-import NavButton from "./NavButton";
 import NavLink from "./NavLink";
-import { useRef } from "react";
-import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 
 export function Hero() {
   return (

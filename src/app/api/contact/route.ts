@@ -18,7 +18,7 @@ export async function POST(req: Request) {
     await resend.emails.send({
       from: "Crystal Clean <noreply@crystalcleancalgary.example>",
       to,
-      reply_to: email,
+      replyTo: email,
       subject: `New inquiry from ${name}`,
       text: [`Name: ${name}`, `Email: ${email}`, `Phone: ${phone || "—"}`, "", "Message:", message].join("\n"),
     });
