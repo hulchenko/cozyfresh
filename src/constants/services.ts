@@ -1,4 +1,6 @@
-export const services = [
+import type { Service } from '@/types';
+
+export const services: Service[] = [
   {
     icon: "/icons/icon-5.svg",
     title: "Deep & Regular Home Cleaning",
@@ -23,8 +25,5 @@ export const services = [
     icon: "/icons/icon-4.svg",
     title: "Extra Care & Finishing Touches",
     description: "Thoughtful details like tidying, organizing, and leaving every room feeling fresh.",
-  },
-  {
-    image: "/images/img-9.jpeg",
   },
 ];

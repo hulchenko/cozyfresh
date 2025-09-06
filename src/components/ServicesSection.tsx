@@ -1,5 +1,5 @@
 import { ServiceCard } from "./ServiceCard";
-import { services } from "@/lib/services";
+import { services } from "@/constants/services";
 
 export function ServicesSection() {
   return (

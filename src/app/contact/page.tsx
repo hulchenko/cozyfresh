@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { ContactForm } from "@/components/contact-form";
+import { ContactSection } from "@/components/ContactSection";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -9,4 +9,3 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return <ContactSection />;
 }
-import { ContactSection } from "@/components/ContactSection";

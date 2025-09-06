@@ -2,7 +2,7 @@
 
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, EffectCards } from 'swiper/modules';
-import { TESTIMONIALS } from '@/lib/testimonials';
+import { TESTIMONIALS } from '@/constants/testimonials';
 
 // required swiper styles
 import 'swiper/css';
@@ -49,7 +49,7 @@ export function TestimonialsSection() {
 
                  {/* Testimonial Text */}
                  <blockquote className="testimonial-text">
-                   "{testimonial.text}"
+                   &ldquo;{testimonial.text}&rdquo;
                  </blockquote>
 
                  {/* Author Info */}
