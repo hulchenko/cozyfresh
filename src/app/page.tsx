@@ -8,13 +8,9 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <section className="bg-brand-pinkLighter">
-        <AboutSection />
-      </section>
+      <AboutSection />
       <ServicesSection />
-      <section className="bg-brand-pinkLighter">
-        <TestimonialsSection />
-      </section>
+      <TestimonialsSection />
       <ContactSection />
     </>
   );

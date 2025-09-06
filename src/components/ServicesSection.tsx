@@ -1,19 +1,25 @@
 import { ServiceCard } from "./ServiceCard";
 import { services } from "@/constants/services";
 
-export function ServicesSection() {
+interface ServicesSectionProps {
+  showHeader?: boolean;
+}
+
+export function ServicesSection({ showHeader = true }: ServicesSectionProps) {
   return (
-    <section className="py-12 bg-gradient-to-br from-gray-50 to-white">
+    <section className={`${showHeader ? 'py-12' : 'pt-24 pb-12'} bg-gradient-to-br from-gray-50 to-white`}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-10">
-          <h2 className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4">
-            Our <span className="text-brand-pink">Services</span>
-          </h2>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            Professional cleaning services tailored to your needs. From deep cleans to regular maintenance, we&apos;ve got you covered.
-          </p>
-        </div>
+        {showHeader && (
+          <div className="text-center mb-10">
+            <h2 className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4">
+              Our <span className="text-brand-pink">Services</span>
+            </h2>
+            <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+              Professional cleaning services tailored to your needs. From deep cleans to regular maintenance, we&apos;ve got you covered.
+            </p>
+          </div>
+        )}
 
         {/* Services Grid - Optimized for 4 services */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">

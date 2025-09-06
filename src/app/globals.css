@@ -11,7 +11,7 @@ body {
   height: 100%;
 }
 body {
-  @apply bg-brand-ivory text-brand-dark font-body antialiased;
+  @apply text-brand-dark font-body antialiased;
 }
 a {
   @apply underline-offset-4 decoration-transparent hover:decoration-brand-pink;
