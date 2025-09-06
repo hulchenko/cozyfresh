@@ -97,10 +97,10 @@ export function Header() {
               className="lg:hidden relative w-10 h-10 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors duration-200 flex items-center justify-center"
               aria-label="Toggle navigation menu"
             >
-              <div className="w-5 h-5 relative">
+              <div className="w-5 h-5 relative flex items-center justify-center">
                 <span 
                   className={`absolute block w-5 h-0.5 bg-current transform transition-all duration-300 ${
-                    isMobileMenuOpen ? "rotate-45 translate-y-0" : "-translate-y-1.5"
+                    isMobileMenuOpen ? "rotate-45" : "-translate-y-1.5"
                   }`} 
                 />
                 <span 
@@ -110,7 +110,7 @@ export function Header() {
                 />
                 <span 
                   className={`absolute block w-5 h-0.5 bg-current transform transition-all duration-300 ${
-                    isMobileMenuOpen ? "-rotate-45 translate-y-0" : "translate-y-1.5"
+                    isMobileMenuOpen ? "-rotate-45" : "translate-y-1.5"
                   }`} 
                 />
               </div>

@@ -9,7 +9,7 @@ export function Hero() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(244,165,180,0.1),transparent_70%)]"></div>
       
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center min-h-screen pt-4 pb-20">
+        <div className="grid lg:grid-cols-2 gap-12 items-center min-h-screen py-20">
           
           {/* Content Side */}
           <div className="space-y-8">
@@ -17,8 +17,8 @@ export function Hero() {
             <div className="inline-flex items-center px-4 py-2 bg-brand-pink/10 border border-brand-pink/20 rounded-full text-sm font-medium text-brand-pink">
               <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-              </svg>
-                Calgary&apos;s Trusted Cleaning Service
+                </svg>
+                 Calgary&apos;s Trusted Cleaning Service
             </div>
 
             {/* Main Heading */}
@@ -35,7 +35,8 @@ export function Hero() {
                 </span>
               </h1>
               <p className="text-xl text-gray-600 leading-relaxed max-w-lg">
-                 We guarantee a spotless environment every time. Calgary&apos;s friendly, ladies-run cleaning service. We treat your place like our own.
+                We guarantee a spotless environment every time. Calgary&apos;s friendly, ladies-run cleaning service. We treat your place like our own.
+treat your place like our own.
               </p>
             </div>
 
