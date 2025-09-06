@@ -6,35 +6,55 @@ interface ServiceCardProps {
   imageAlt?: string;
   title: string;
   description: string;
+  index?: number;
 }
 
-export function ServiceCard({ icon, image, imageAlt, title, description }: ServiceCardProps) {
+export function ServiceCard({ icon, image, imageAlt, title, description, index = 0 }: ServiceCardProps) {
   const iconSrc = icon && icon.startsWith("/icons/") ? icon : undefined;
-  const isImageOnly = !!image && !icon && !title && !description;
-  if (isImageOnly) {
-    return (
-      <div className="bg-brand-pinkCard rounded-xl shadow-soft h-full min-h-[340px] flex items-center justify-center overflow-hidden">
-        <img src={image} alt={imageAlt || "Service image"} className="w-full h-full object-cover rounded-xl" loading="lazy" />
-      </div>
-    );
-  }
+  
+  // Modern gradient colors for each card
+  const gradients = [
+    'from-blue-50 to-indigo-100 border-blue-200',
+    'from-emerald-50 to-green-100 border-emerald-200', 
+    'from-purple-50 to-violet-100 border-purple-200',
+    'from-rose-50 to-pink-100 border-rose-200'
+  ];
+
+  const iconColors = [
+    'bg-blue-500',
+    'bg-emerald-500',
+    'bg-purple-500', 
+    'bg-rose-500'
+  ];
+
+  const currentGradient = gradients[index % gradients.length];
+  const currentIconColor = iconColors[index % iconColors.length];
+
   return (
-    <div className="bg-brand-pinkCard rounded-xl shadow-soft p-6 flex flex-col items-center text-center h-full min-h-[340px]">
-      {/* Icon or image at the top */}
-      {image ? (
-        <img src={image} alt={imageAlt || "Service image"} className="w-16 h-16 mb-4 mx-auto object-contain rounded-xl" loading="lazy" />
-      ) : iconSrc ? (
-        <div className="flex-1 flex flex-col justify-center items-center w-full">
-          <span className="bg-white shadow-soft rounded-full flex items-center justify-center w-24 h-24 mb-4 mx-auto">
-            <img src={iconSrc} alt="" className="w-16 h-16 object-contain" loading="lazy" />
-          </span>
-        </div>
-      ) : null}
-      {/* Title and description at the bottom */}
-      <div className="w-full mt-auto">
-        <h3 className="font-heading text-lg mb-2">{title}</h3>
-        <p className="text-gray-700 text-sm">{description}</p>
+    <div className={`relative bg-gradient-to-br ${currentGradient} border rounded-2xl p-8 overflow-hidden`}>
+      {/* Content */}
+      <div className="relative z-10">
+        {/* Icon */}
+        {iconSrc && (
+          <div className={`inline-flex items-center justify-center w-16 h-16 ${currentIconColor} rounded-2xl mb-6 shadow-lg`}>
+            <img src={iconSrc} alt="" className="w-8 h-8 object-contain filter brightness-0 invert" loading="lazy" />
+          </div>
+        )}
+
+        {/* Title */}
+        <h3 className="font-heading text-2xl font-semibold text-gray-900 mb-4">
+          {title}
+        </h3>
+
+        {/* Description */}
+        <p className="text-gray-600 leading-relaxed">
+          {description}
+        </p>
       </div>
+
+      {/* Decorative elements */}
+      <div className="absolute top-4 right-4 w-20 h-20 bg-white/10 rounded-full blur-xl"></div>
+      <div className="absolute bottom-4 left-4 w-16 h-16 bg-white/5 rounded-full blur-lg"></div>
     </div>
   );
 }
