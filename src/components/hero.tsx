@@ -12,7 +12,7 @@ export function Hero() {
         <div className="grid lg:grid-cols-2 gap-12 items-center min-h-screen py-20">
           
           {/* Content Side */}
-          <div className="space-y-8">
+          <div className="space-y-8 lg:max-w-none max-w-4xl mx-auto lg:mx-0 text-center lg:text-left">
             {/* Badge */}
             <div className="inline-flex items-center px-4 py-2 bg-brand-pink/10 border border-brand-pink/20 rounded-full text-sm font-medium text-brand-pink">
               <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -34,14 +34,13 @@ export function Hero() {
                   </svg>
                 </span>
               </h1>
-              <p className="text-xl text-gray-600 leading-relaxed max-w-lg">
+              <p className="text-xl text-gray-600 leading-relaxed max-w-lg lg:max-w-lg mx-auto lg:mx-0">
                 We guarantee a spotless environment every time. Calgary&apos;s friendly, ladies-run cleaning service. We treat your place like our own.
-treat your place like our own.
               </p>
             </div>
 
             {/* Stats */}
-            <div className="flex items-center space-x-8 py-4">
+            <div className="flex items-center justify-center lg:justify-start space-x-8 py-4">
               <div className="text-center">
                 <div className="text-2xl font-bold text-gray-900">24hr</div>
                 <div className="text-sm text-gray-600">Response Time</div>
@@ -59,7 +58,7 @@ treat your place like our own.
             </div>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <NavLink href="/contact" className="btn btn-primary text-lg px-8 py-4 shadow-lg">
                 Book Your Cleaning
                 <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -75,7 +74,7 @@ treat your place like our own.
             </div>
 
             {/* Trust Indicators */}
-            <div className="flex items-center space-x-6 pt-4">
+            <div className="flex items-center justify-center lg:justify-start space-x-6 pt-4">
               <div className="flex items-center text-sm text-gray-600">
                 <svg className="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -146,8 +145,8 @@ treat your place like our own.
             </div>
           </div>
 
-          {/* Mobile Image */}
-          <div className="lg:hidden">
+          {/* Mobile Image - Hidden as requested */}
+          <div className="hidden">
             <div className="relative w-full max-w-md mx-auto">
               <img
                 src="/images/img-7.jpeg"
