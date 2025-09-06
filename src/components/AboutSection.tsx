@@ -28,15 +28,15 @@ export function AboutSection() {
               </p>
             </div>
 
-            {/* Stats or Values */}
+            {/* Values */}
             <div className="grid grid-cols-2 gap-6 pt-8">
               <div className="text-center">
-                <div className="text-3xl font-bold text-brand-pink mb-2">5+</div>
-                <div className="text-sm text-gray-600">Years Experience</div>
+                <div className="text-3xl font-bold text-brand-pink mb-2">2</div>
+                <div className="text-sm text-gray-600">Dedicated Founders</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-brand-pink mb-2">100%</div>
-                <div className="text-sm text-gray-600">Local Calgary Business</div>
+                <div className="text-sm text-gray-600">Women-Owned</div>
               </div>
             </div>
           </div>
