@@ -97,7 +97,7 @@ export function Hero() {
               {/* Main Hero Image */}
               <div className="absolute top-0 right-0 w-80 h-96 rounded-3xl overflow-hidden shadow-2xl transform rotate-3">
                 <img
-                  src="/images/img-7.jpeg"
+                  src="/images/img-9.jpeg"
                   alt="Professional cleaning service in Calgary"
                   className="w-full h-full object-cover"
                   loading="eager"
@@ -117,7 +117,7 @@ export function Hero() {
 
               <div className="absolute bottom-0 left-20 w-56 h-40 rounded-2xl overflow-hidden shadow-xl transform rotate-2">
                 <img
-                  src="/images/img-5.jpeg"
+                  src="/images/img-6.jpeg"
                   alt="Spotless bathroom cleaning"
                   className="w-full h-full object-cover"
                   loading="lazy"
@@ -142,19 +142,6 @@ export function Hero() {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* Mobile Image - Hidden as requested */}
-          <div className="hidden">
-            <div className="relative w-full max-w-md mx-auto">
-              <img
-                src="/images/img-7.jpeg"
-                alt="Professional cleaning service in Calgary"
-                className="w-full h-80 object-cover rounded-3xl shadow-xl"
-                loading="eager"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-3xl"></div>
             </div>
           </div>
         </div>
