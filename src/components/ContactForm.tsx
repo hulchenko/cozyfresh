@@ -76,7 +76,7 @@ export function ContactForm() {
                       fullWidth: true,
                       size: "small",
                       id: "date",
-                      className: "cursor-pointer bg-gray-50 border border-gray-300 rounded-md focus:ring-2 focus:ring-brand-pink focus:border-brand-pink/70 text-gray-900 placeholder-gray-400",
+                      className: "cursor-pointer bg-white border border-gray-300 rounded-md focus:ring-2 focus:ring-brand-pink focus:border-brand-pink/70 text-gray-900 placeholder-gray-400",
                       InputLabelProps: { shrink: true },
                     },
                   }}

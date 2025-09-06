@@ -2,15 +2,20 @@ import { ContactForm } from "@/components/ContactForm";
 
 export function ContactSection() {
   return (
-    <section className="section">
-      <div className="mx-auto w-full max-w-md px-4 sm:px-6 flex flex-col items-center justify-center">
-        <h1 className="font-heading text-3xl sm:text-4xl font-thin leading-tight tracking-tight text-center mb-6">
-          Contact <span className="text-brand-pink">Form</span>
-        </h1>
-        <p className="text-gray-500 mb-6 text-center text-base max-w-md">
-          Use this form to book a service, ask a question, or send us feedback. We’re happy to help!
-        </p>
-        <div className="w-full">
+    <section className="py-20 bg-gradient-to-br from-gray-50 to-white">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <h2 className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4">
+            Get Your <span className="text-brand-pink">Free Quote</span>
+          </h2>
+          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+            Ready to experience the Crystal Clean difference? Fill out the form below and we&apos;ll get back to you within 24 hours with a personalized quote.
+          </p>
+        </div>
+        
+        {/* Contact Form */}
+        <div className="max-w-2xl mx-auto">
           <ContactForm />
         </div>
       </div>
