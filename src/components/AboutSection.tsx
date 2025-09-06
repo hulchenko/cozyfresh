@@ -1,9 +1,9 @@
 export function AboutSection() {
   return (
-    <section className="py-20 bg-gradient-to-br from-white to-gray-50">
+    <section className="py-12 bg-gradient-to-br from-white to-gray-50">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10">
           <h2 className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4">
             About <span className="text-brand-pink">Us</span>
           </h2>
@@ -13,9 +13,9 @@ export function AboutSection() {
         </div>
 
         {/* Main Content Grid */}
-        <div className="grid lg:grid-cols-2 gap-16 items-center mb-20">
+        <div className="grid lg:grid-cols-2 gap-12 items-center mb-12">
           {/* Story Content */}
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="prose prose-lg">
               <p className="text-gray-700 leading-relaxed text-lg">
                 Hi, we&apos;re Elena and Natalia! After years of helping families keep their homes sparkling clean, we decided to start our own locally owned business right here in Calgary.

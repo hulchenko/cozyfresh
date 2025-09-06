@@ -9,10 +9,10 @@ export function Hero() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(244,165,180,0.1),transparent_70%)]"></div>
       
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center min-h-screen py-20">
+        <div className="grid lg:grid-cols-2 gap-8 items-center min-h-screen py-12">
           
           {/* Content Side */}
-          <div className="space-y-8 lg:max-w-none max-w-4xl mx-auto lg:mx-0 text-center lg:text-left">
+          <div className="space-y-6 lg:max-w-none max-w-4xl mx-auto lg:mx-0 text-center lg:text-left">
             {/* Badge */}
             <div className="inline-flex items-center px-4 py-2 bg-brand-pink/10 border border-brand-pink/20 rounded-full text-sm font-medium text-brand-pink">
               <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -22,7 +22,7 @@ export function Hero() {
             </div>
 
             {/* Main Heading */}
-            <div className="space-y-4">
+            <div className="space-y-3">
               <h1 className="font-heading text-5xl sm:text-6xl lg:text-7xl font-light leading-tight tracking-tight text-gray-900">
                 Luxury Cleaning
                 <br />
@@ -40,7 +40,7 @@ export function Hero() {
             </div>
 
             {/* Stats */}
-            <div className="flex items-center justify-center lg:justify-start space-x-8 py-4">
+            <div className="flex items-center justify-center lg:justify-start space-x-6 py-3">
               <div className="text-center">
                 <div className="text-2xl font-bold text-gray-900">24hr</div>
                 <div className="text-sm text-gray-600">Response Time</div>
@@ -74,7 +74,7 @@ export function Hero() {
             </div>
 
             {/* Trust Indicators */}
-            <div className="flex items-center justify-center lg:justify-start space-x-6 pt-4">
+            <div className="flex items-center justify-center lg:justify-start space-x-4 pt-2">
               <div className="flex items-center text-sm text-gray-600">
                 <svg className="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
