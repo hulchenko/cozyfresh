@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 
 const navItems = [
@@ -58,8 +59,17 @@ export function Header() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 lg:h-18">
             {/* Logo */}
-            <Link href="/" className="flex items-center space-x-2 group">
-              <div className="font-heading text-xl lg:text-2xl font-bold text-gray-900 group-hover:text-brand-pink transition-colors duration-300">
+            <Link href="/" className="flex items-center space-x-3 group">
+              <div className="relative w-10 h-10 lg:w-12 lg:h-12">
+                <Image
+                  src="/icons/dandelion-logo.svg"
+                  alt="COZYFRESH Logo"
+                  fill
+                  className="object-contain"
+                  priority
+                />
+              </div>
+              <div className="font-headline text-xl lg:text-2xl font-bold text-charcoal group-hover:text-fresh-yellow transition-colors duration-300">
                 COZYFRESH
               </div>
             </Link>
@@ -74,13 +84,13 @@ export function Header() {
                     href={item.href}
                     className={`relative px-4 py-2 text-sm font-medium rounded-full transition-all duration-300 group ${
                       isActive
-                        ? "text-brand-pink bg-brand-pink/10"
-                        : "text-gray-700 hover:text-brand-pink hover:bg-gray-50"
+                        ? "text-fresh-yellow bg-fresh-yellow/10"
+                        : "text-charcoal hover:text-fresh-yellow hover:bg-gray-50"
                     }`}
                   >
                     {item.label}
                     {isActive && (
-                      <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-brand-pink rounded-full" />
+                      <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-fresh-yellow rounded-full" />
                     )}
                   </Link>
                 );
@@ -148,8 +158,8 @@ export function Header() {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={`block px-6 py-4 text-base font-medium transition-colors duration-200 ${
                     isActive
-                      ? "text-brand-pink bg-brand-pink/5 border-r-2 border-brand-pink"
-                      : "text-gray-700 hover:text-brand-pink hover:bg-gray-50"
+                      ? "text-fresh-yellow bg-fresh-yellow/5 border-r-2 border-fresh-yellow"
+                      : "text-charcoal hover:text-fresh-yellow hover:bg-gray-50"
                   }`}
                 >
                   {item.label}

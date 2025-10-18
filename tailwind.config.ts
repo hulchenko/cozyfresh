@@ -10,7 +10,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Existing brand colors
+        // COZYFRESH Brand Colors
+        charcoal: "#1A1A1A",
+        "fresh-yellow": "#FFD700",
+        "light-blue": {
+          "50": "#F0F8FF",
+          "100": "#E0F7FF",
+        },
+        success: "#4CAF50",
+        error: "#E53E3E",
+        // Legacy brand colors (keeping for backward compatibility)
         brand: {
           pink: "#E9A9B5",
           pinkLight: "#F7CCD5",
@@ -64,9 +73,11 @@ const config: Config = {
         },
       },
       fontFamily: {
-        heading: ["Arial", "Helvetica", "sans-serif"],
-        body: ["Inter", "system-ui", "sans-serif"],
-        logo: ['"Great Vibes"', "cursive"],
+        headline: ['"Playfair Display"', "serif"],
+        body: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
+        // Legacy font names (keeping for backward compatibility)
+        heading: ['"Playfair Display"', "serif"],
+        logo: ['"Playfair Display"', "serif"],
       },
       boxShadow: {
         soft: "0 10px 30px rgba(0,0,0,0.06)",
