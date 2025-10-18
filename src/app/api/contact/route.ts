@@ -20,7 +20,14 @@ export async function POST(req: Request) {
       to,
       replyTo: email,
       subject: `New inquiry from ${name}`,
-      text: [`Name: ${name}`, `Email: ${email}`, `Phone: ${phone || "—"}`, "", "Message:", message].join("\n"),
+      text: [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Phone: ${phone || "—"}`,
+        "",
+        "Message:",
+        message,
+      ].join("\n"),
     });
 
     return NextResponse.json({ ok: true, message: "Sent" }, { status: 200 });

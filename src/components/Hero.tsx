@@ -7,18 +7,27 @@ export function Hero() {
     <section className="relative min-h-screen bg-gradient-to-br from-white via-gray-50 to-brand-ivory overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(244,165,180,0.1),transparent_70%)]"></div>
-      
+
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid lg:grid-cols-2 gap-8 items-center min-h-screen py-12">
-          
           {/* Content Side */}
           <div className="space-y-6 lg:max-w-none max-w-4xl mx-auto lg:mx-0 text-center lg:text-left">
             {/* Badge */}
             <div className="inline-flex items-center px-4 py-2 bg-brand-pink/10 border border-brand-pink/20 rounded-full text-sm font-medium text-brand-pink">
-              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                </svg>
-                 Calgary&apos;s Trusted Cleaning Service
+              <svg
+                className="w-4 h-4 mr-2"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+              Calgary&apos;s Trusted Cleaning Service
             </div>
 
             {/* Main Heading */}
@@ -29,13 +38,24 @@ export function Hero() {
                 for Your{" "}
                 <span className="text-brand-pink relative">
                   Home
-                  <svg className="absolute -bottom-2 left-0 w-full h-3 text-brand-pink/30" viewBox="0 0 200 12" fill="none">
-                    <path d="M2 6C50 2 100 2 198 6" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
+                  <svg
+                    className="absolute -bottom-2 left-0 w-full h-3 text-brand-pink/30"
+                    viewBox="0 0 200 12"
+                    fill="none"
+                  >
+                    <path
+                      d="M2 6C50 2 100 2 198 6"
+                      stroke="currentColor"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                    />
                   </svg>
                 </span>
               </h1>
               <p className="text-xl text-gray-600 leading-relaxed max-w-lg lg:max-w-lg mx-auto lg:mx-0">
-                We guarantee a spotless environment every time. Calgary&apos;s friendly, ladies-run cleaning service. We treat your place like our own.
+                We guarantee a spotless environment every time. Calgary&apos;s
+                friendly, ladies-run cleaning service. We treat your place like
+                our own.
               </p>
             </div>
 
@@ -59,15 +79,41 @@ export function Hero() {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <NavLink href="/contact" className="btn btn-primary text-lg px-8 py-4 shadow-lg">
+              <NavLink
+                href="/contact"
+                className="btn btn-primary text-lg px-8 py-4 shadow-lg"
+              >
                 Book Your Cleaning
-                <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                <svg
+                  className="ml-2 w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M17 8l4 4m0 0l-4 4m4-4H3"
+                  />
                 </svg>
               </NavLink>
-              <a href="tel:+18255611781" className="btn btn-ghost text-lg px-8 py-4">
-                <svg className="mr-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              <a
+                href="tel:+18255611781"
+                className="btn btn-ghost text-lg px-8 py-4"
+              >
+                <svg
+                  className="mr-2 w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                  />
                 </svg>
                 Call Now
               </a>
@@ -76,14 +122,34 @@ export function Hero() {
             {/* Trust Indicators */}
             <div className="flex items-center justify-center lg:justify-start space-x-4 pt-2">
               <div className="flex items-center text-sm text-gray-600">
-                <svg className="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <svg
+                  className="w-4 h-4 mr-2 text-green-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
                 </svg>
                 Insured & Bonded
               </div>
               <div className="flex items-center text-sm text-gray-600">
-                <svg className="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <svg
+                  className="w-4 h-4 mr-2 text-green-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
                 </svg>
                 Eco-Friendly Products
               </div>
@@ -93,7 +159,6 @@ export function Hero() {
           {/* Visual Side - Modern Image Grid */}
           <div className="relative lg:block hidden">
             <div className="relative w-full h-[600px]">
-              
               {/* Main Hero Image */}
               <div className="absolute top-0 right-0 w-80 h-96 rounded-3xl overflow-hidden shadow-2xl transform rotate-3">
                 <img
@@ -127,18 +192,32 @@ export function Hero() {
               {/* Floating Elements */}
               <div className="absolute top-32 right-16 w-16 h-16 bg-brand-pink/20 rounded-full blur-xl animate-pulse"></div>
               <div className="absolute bottom-32 left-8 w-12 h-12 bg-blue-200/40 rounded-full blur-lg animate-pulse delay-1000"></div>
-              
+
               {/* Quality Badge */}
               <div className="absolute bottom-16 right-8 bg-white rounded-2xl p-4 shadow-lg">
                 <div className="flex items-center space-x-3">
                   <div className="w-12 h-12 bg-brand-pink rounded-full flex items-center justify-center">
-                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    <svg
+                      className="w-6 h-6 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M5 13l4 4L19 7"
+                      />
                     </svg>
                   </div>
                   <div>
-                    <div className="font-semibold text-gray-900">Quality Guaranteed</div>
-                    <div className="text-sm text-gray-600">100% Satisfaction</div>
+                    <div className="font-semibold text-gray-900">
+                      Quality Guaranteed
+                    </div>
+                    <div className="text-sm text-gray-600">
+                      100% Satisfaction
+                    </div>
                   </div>
                 </div>
               </div>

@@ -21,7 +21,7 @@ export function Header() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    
+
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -38,7 +38,7 @@ export function Header() {
     } else {
       document.body.style.overflow = "unset";
     }
-    
+
     return () => {
       document.body.style.overflow = "unset";
     };
@@ -47,21 +47,17 @@ export function Header() {
   return (
     <>
       {/* Main Header */}
-      <header 
+      <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out ${
-          isScrolled 
-            ? "bg-white/90 backdrop-blur-xl border-b border-gray-100/50 shadow-lg shadow-black/5" 
+          isScrolled
+            ? "bg-white/90 backdrop-blur-xl border-b border-gray-100/50 shadow-lg shadow-black/5"
             : "bg-transparent"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 lg:h-18">
-            
             {/* Logo */}
-            <Link 
-              href="/" 
-              className="flex items-center space-x-2 group"
-            >
+            <Link href="/" className="flex items-center space-x-2 group">
               <div className="font-heading text-xl lg:text-2xl font-bold text-gray-900 group-hover:text-brand-pink transition-colors duration-300">
                 Crystal <span className="text-brand-pink">Clean</span>
               </div>
@@ -90,7 +86,6 @@ export function Header() {
               })}
             </nav>
 
-
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -98,20 +93,20 @@ export function Header() {
               aria-label="Toggle navigation menu"
             >
               <div className="w-5 h-5 relative flex items-center justify-center">
-                <span 
+                <span
                   className={`absolute block w-5 h-0.5 bg-current transform transition-all duration-300 ${
                     isMobileMenuOpen ? "rotate-45" : "-translate-y-1.5"
-                  }`} 
+                  }`}
                 />
-                <span 
+                <span
                   className={`absolute block w-5 h-0.5 bg-current transition-all duration-300 ${
                     isMobileMenuOpen ? "opacity-0" : "opacity-100"
-                  }`} 
+                  }`}
                 />
-                <span 
+                <span
                   className={`absolute block w-5 h-0.5 bg-current transform transition-all duration-300 ${
                     isMobileMenuOpen ? "-rotate-45" : "translate-y-1.5"
-                  }`} 
+                  }`}
                 />
               </div>
             </button>
@@ -120,21 +115,23 @@ export function Header() {
       </header>
 
       {/* Mobile Menu Overlay */}
-      <div 
+      <div
         className={`fixed inset-0 z-40 lg:hidden transition-all duration-300 ${
           isMobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible"
         }`}
       >
         {/* Backdrop */}
-        <div 
+        <div
           className="absolute inset-0 bg-black/30 backdrop-blur-sm"
           onClick={() => setIsMobileMenuOpen(false)}
         />
-        
+
         {/* Mobile Menu Panel */}
-        <div 
+        <div
           className={`absolute top-16 left-4 right-4 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden transform transition-all duration-300 ${
-            isMobileMenuOpen ? "opacity-100 translate-y-0 scale-100" : "opacity-0 -translate-y-4 scale-95"
+            isMobileMenuOpen
+              ? "opacity-100 translate-y-0 scale-100"
+              : "opacity-0 -translate-y-4 scale-95"
           }`}
         >
           {/* Navigation Links */}
@@ -157,7 +154,6 @@ export function Header() {
               );
             })}
           </nav>
-
         </div>
       </div>
 

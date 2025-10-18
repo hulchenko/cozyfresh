@@ -4,7 +4,9 @@ interface AboutSectionProps {
 
 export function AboutSection({ showHeader = true }: AboutSectionProps) {
   return (
-    <section className={`${showHeader ? 'py-12' : 'pt-24 pb-12'} bg-gradient-to-br from-white to-gray-50`}>
+    <section
+      className={`${showHeader ? "py-12" : "pt-24 pb-12"} bg-gradient-to-br from-white to-gray-50`}
+    >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         {showHeader && (
@@ -24,13 +26,19 @@ export function AboutSection({ showHeader = true }: AboutSectionProps) {
           <div className="space-y-4">
             <div className="prose prose-lg">
               <p className="text-gray-700 leading-relaxed text-lg">
-                Hi, we&apos;re Elena and Natalia! After years of helping families keep their homes sparkling clean, we decided to start our own locally owned business right here in Calgary.
+                Hi, we&apos;re Elena and Natalia! After years of helping
+                families keep their homes sparkling clean, we decided to start
+                our own locally owned business right here in Calgary.
               </p>
               <p className="text-gray-700 leading-relaxed">
-                Our clients know us for being reliable, detail-oriented, and always willing to go the extra mile—whether that means tackling stubborn pet hair, making kitchens and bathrooms shine, or leaving every room feeling fresh and welcoming.
+                Our clients know us for being reliable, detail-oriented, and
+                always willing to go the extra mile—whether that means tackling
+                stubborn pet hair, making kitchens and bathrooms shine, or
+                leaving every room feeling fresh and welcoming.
               </p>
               <p className="text-gray-700 leading-relaxed">
-                We take pride in being a small Canadian business built on trust, care, and the joy of making your home feel its best.
+                We take pride in being a small Canadian business built on trust,
+                care, and the joy of making your home feel its best.
               </p>
             </div>
 
@@ -41,7 +49,9 @@ export function AboutSection({ showHeader = true }: AboutSectionProps) {
                 <div className="text-sm text-gray-600">Dedicated Founders</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-brand-pink mb-2">100%</div>
+                <div className="text-3xl font-bold text-brand-pink mb-2">
+                  100%
+                </div>
                 <div className="text-sm text-gray-600">Women-Owned</div>
               </div>
             </div>
@@ -50,16 +60,18 @@ export function AboutSection({ showHeader = true }: AboutSectionProps) {
           {/* Team Photo - Large */}
           <div className="relative">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl">
-              <img 
-                src="/images/staff-3.jpg" 
-                alt="Crystal Clean Calgary Team" 
+              <img
+                src="/images/staff-3.jpg"
+                alt="Crystal Clean Calgary Team"
                 className="w-full h-[500px] object-cover"
-                loading="lazy" 
+                loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
               <div className="absolute bottom-6 left-6 text-white">
                 <p className="text-lg font-medium">Our Amazing Team</p>
-                <p className="text-sm opacity-90">Dedicated to making your home sparkle</p>
+                <p className="text-sm opacity-90">
+                  Dedicated to making your home sparkle
+                </p>
               </div>
             </div>
           </div>
@@ -71,23 +83,38 @@ export function AboutSection({ showHeader = true }: AboutSectionProps) {
           <div className="text-center group">
             <div className="relative mb-6 inline-block">
               <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-white">
-                <img 
-                  src="/images/staff-1.jpg" 
-                  alt="Natalia - Co-founder of Crystal Clean Calgary" 
+                <img
+                  src="/images/staff-1.jpg"
+                  alt="Natalia - Co-founder of Crystal Clean Calgary"
                   className="w-full h-full object-cover"
-                  loading="lazy" 
+                  loading="lazy"
                 />
               </div>
               <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-brand-pink rounded-full flex items-center justify-center shadow-lg">
-                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                <svg
+                  className="w-6 h-6 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M5 13l4 4L19 7"
+                  />
                 </svg>
               </div>
             </div>
-            <h3 className="text-2xl font-semibold text-gray-900 mb-2">Natalia</h3>
-            <p className="text-brand-pink font-medium mb-3">Co-Founder & Lead Cleaner</p>
+            <h3 className="text-2xl font-semibold text-gray-900 mb-2">
+              Natalia
+            </h3>
+            <p className="text-brand-pink font-medium mb-3">
+              Co-Founder & Lead Cleaner
+            </p>
             <p className="text-gray-600 text-sm leading-relaxed">
-              Detail-oriented perfectionist who ensures every corner sparkles. Specializes in deep cleaning and organization.
+              Detail-oriented perfectionist who ensures every corner sparkles.
+              Specializes in deep cleaning and organization.
             </p>
           </div>
 
@@ -95,23 +122,36 @@ export function AboutSection({ showHeader = true }: AboutSectionProps) {
           <div className="text-center group">
             <div className="relative mb-6 inline-block">
               <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-white">
-                <img 
-                  src="/images/staff-2.jpg" 
-                  alt="Elena - Co-founder of Crystal Clean Calgary" 
+                <img
+                  src="/images/staff-2.jpg"
+                  alt="Elena - Co-founder of Crystal Clean Calgary"
                   className="w-full h-full object-cover"
-                  loading="lazy" 
+                  loading="lazy"
                 />
               </div>
               <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-brand-pink rounded-full flex items-center justify-center shadow-lg">
-                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                <svg
+                  className="w-6 h-6 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                  />
                 </svg>
               </div>
             </div>
             <h3 className="text-2xl font-semibold text-gray-900 mb-2">Elena</h3>
-            <p className="text-brand-pink font-medium mb-3">Co-Founder & Client Relations</p>
+            <p className="text-brand-pink font-medium mb-3">
+              Co-Founder & Client Relations
+            </p>
             <p className="text-gray-600 text-sm leading-relaxed">
-              Customer service expert who builds lasting relationships. Ensures every client feels valued and satisfied.
+              Customer service expert who builds lasting relationships. Ensures
+              every client feels valued and satisfied.
             </p>
           </div>
         </div>

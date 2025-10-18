@@ -9,13 +9,15 @@ export const metadata: Metadata = {
     default: "Crystal Clean Calgary — Professional Home & Office Cleaning",
     template: "%s | Crystal Clean Calgary",
   },
-  description: "Ladies-run cleaning service in Calgary. Sparkling results, friendly care. Before & after gallery, fair pricing, easy booking.",
+  description:
+    "Ladies-run cleaning service in Calgary. Sparkling results, friendly care. Before & after gallery, fair pricing, easy booking.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     title: "Crystal Clean Calgary",
     siteName: "Crystal Clean Calgary",
-    description: "Ladies-run cleaning service delivering sparkling results across Calgary.",
+    description:
+      "Ladies-run cleaning service delivering sparkling results across Calgary.",
     url: "https://www.crystalcleancalgary.example",
     images: [
       {
@@ -29,12 +31,17 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Crystal Clean Calgary",
-    description: "Ladies-run cleaning service delivering sparkling results across Calgary.",
+    description:
+      "Ladies-run cleaning service delivering sparkling results across Calgary.",
     images: ["/images/og.jpg"],
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const localBusinessJsonLd = {
     "@context": "https://schema.org",
     "@type": "CleaningService",
@@ -51,13 +58,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }} />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessJsonLd),
+          }}
+        />
       </head>
       <body className="text-brand-dark min-h-screen flex flex-col">
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
+        <Header />
+        <main className="flex-1">{children}</main>
+        <Footer />
       </body>
     </html>
   );

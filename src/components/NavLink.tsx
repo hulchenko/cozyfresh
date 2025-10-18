@@ -1,7 +1,6 @@
 import Link, { LinkProps } from "next/link";
 import React from "react";
 
-
 interface NavLinkProps extends LinkProps {
   children: React.ReactNode;
   className?: string;

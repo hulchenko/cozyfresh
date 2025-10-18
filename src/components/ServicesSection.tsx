@@ -7,7 +7,9 @@ interface ServicesSectionProps {
 
 export function ServicesSection({ showHeader = true }: ServicesSectionProps) {
   return (
-    <section className={`${showHeader ? 'py-12' : 'pt-24 pb-12'} bg-gradient-to-br from-gray-50 to-white`}>
+    <section
+      className={`${showHeader ? "py-12" : "pt-24 pb-12"} bg-gradient-to-br from-gray-50 to-white`}
+    >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         {showHeader && (
@@ -16,7 +18,8 @@ export function ServicesSection({ showHeader = true }: ServicesSectionProps) {
               Our <span className="text-brand-pink">Services</span>
             </h2>
             <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-              Professional cleaning services tailored to your needs. From deep cleans to regular maintenance, we&apos;ve got you covered.
+              Professional cleaning services tailored to your needs. From deep
+              cleans to regular maintenance, we&apos;ve got you covered.
             </p>
           </div>
         )}
@@ -36,14 +39,26 @@ export function ServicesSection({ showHeader = true }: ServicesSectionProps) {
 
         {/* CTA Section */}
         <div className="text-center mt-16">
-          <p className="text-gray-600 mb-6">Ready to experience the Crystal Clean difference?</p>
-          <a 
-            href="/contact" 
+          <p className="text-gray-600 mb-6">
+            Ready to experience the Crystal Clean difference?
+          </p>
+          <a
+            href="/contact"
             className="btn btn-primary text-lg px-8 py-3 shadow-md"
           >
             Get Your Free Quote
-            <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            <svg
+              className="ml-2 w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              />
             </svg>
           </a>
         </div>
