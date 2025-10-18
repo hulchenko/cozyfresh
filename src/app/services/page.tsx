@@ -1,4 +1,4 @@
-import { ServicesSection } from "@/components/ServicesSection";
+import { ServicesSection } from "@/components/sections/ServicesSection";
 
 export default function ServicesPage() {
   return <ServicesSection showHeader={false} />;

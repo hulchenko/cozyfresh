@@ -1,5 +1,5 @@
 import { ServiceCard } from "./ServiceCard";
-import { services } from "@/constants/services";
+import { services } from "@/lib/constants";
 
 interface ServicesSectionProps {
   showHeader?: boolean;

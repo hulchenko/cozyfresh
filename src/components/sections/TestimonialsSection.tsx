@@ -2,7 +2,7 @@
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectCards } from "swiper/modules";
-import { TESTIMONIALS } from "@/constants/testimonials";
+import { TESTIMONIALS } from "@/lib/constants";
 
 // required swiper styles
 import "swiper/css";

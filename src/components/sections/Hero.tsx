@@ -1,6 +1,6 @@
 "use client";
 
-import NavLink from "./NavLink";
+import NavLink from "@/components/layout/NavLink";
 
 export function Hero() {
   return (
