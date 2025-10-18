@@ -4,33 +4,33 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.crystalcleancalgary.example"),
+  metadataBase: new URL("https://www.cozyfresh.ca"),
   title: {
-    default: "Crystal Clean Calgary — Professional Home & Office Cleaning",
-    template: "%s | Crystal Clean Calgary",
+    default: "COZYFRESH — Professional Home & Office Cleaning Calgary",
+    template: "%s | COZYFRESH",
   },
   description:
     "Ladies-run cleaning service in Calgary. Sparkling results, friendly care. Before & after gallery, fair pricing, easy booking.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    title: "Crystal Clean Calgary",
-    siteName: "Crystal Clean Calgary",
+    title: "COZYFRESH - Professional Cleaning Services",
+    siteName: "COZYFRESH",
     description:
       "Ladies-run cleaning service delivering sparkling results across Calgary.",
-    url: "https://www.crystalcleancalgary.example",
+    url: "https://www.cozyfresh.ca",
     images: [
       {
         url: "/images/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Crystal Clean Calgary",
+        alt: "COZYFRESH - Professional Cleaning Services",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Crystal Clean Calgary",
+    title: "COZYFRESH - Professional Cleaning Services",
     description:
       "Ladies-run cleaning service delivering sparkling results across Calgary.",
     images: ["/images/og.jpg"],
@@ -45,11 +45,11 @@ export default function RootLayout({
   const localBusinessJsonLd = {
     "@context": "https://schema.org",
     "@type": "CleaningService",
-    name: "Crystal Clean Calgary",
+    name: "COZYFRESH CLEANING CORP.",
     areaServed: "Calgary, AB",
-    email: "madebycrystalclean@gmail.com",
+    email: "cozyfreshcleaningcorp@gmail.com",
     telephone: "+1-825-561-1781",
-    url: "https://www.crystalcleancalgary.example",
+    url: "https://www.cozyfresh.ca",
     image: "/images/og.jpg",
     sameAs: [],
   };

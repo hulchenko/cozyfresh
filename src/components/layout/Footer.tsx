@@ -26,7 +26,7 @@ export function Footer() {
             </a>
 
             <a
-              href="mailto:madebycrystalclean@gmail.com"
+              href="mailto:cozyfreshcleaningcorp@gmail.com"
               className="flex items-center text-gray-500 hover:text-brand-pink transition-colors group text-sm"
             >
               <svg
@@ -42,7 +42,7 @@ export function Footer() {
                   d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
                 />
               </svg>
-              <span>madebycrystalclean@gmail.com</span>
+              <span>cozyfreshcleaningcorp@gmail.com</span>
             </a>
           </div>
         </div>
@@ -50,7 +50,7 @@ export function Footer() {
         {/* Copyright */}
         <div className="border-t border-gray-100 py-3">
           <div className="text-center text-xs text-gray-400">
-            © 2025 Crystal Clean Calgary. All rights reserved.
+            © 2025 COZYFRESH CLEANING CORP. All rights reserved.
           </div>
         </div>
       </div>

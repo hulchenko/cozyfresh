@@ -60,7 +60,7 @@ export function Header() {
             {/* Logo */}
             <Link href="/" className="flex items-center space-x-2 group">
               <div className="font-heading text-xl lg:text-2xl font-bold text-gray-900 group-hover:text-brand-pink transition-colors duration-300">
-                Crystal <span className="text-brand-pink">Clean</span>
+                COZYFRESH
               </div>
             </Link>
 

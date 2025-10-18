@@ -1,6 +1,6 @@
 import type { Service, Testimonial } from "@/types";
 
-// Services offered by Crystal Clean Calgary
+// Services offered by COZYFRESH
 export const services: Service[] = [
   {
     icon: "/icons/icon-1.svg",
@@ -39,7 +39,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     name: "Sarah Johnson",
     role: "Homeowner",
-    text: "Crystal Clean transformed my home! Their attention to detail is incredible and the team is so professional. I couldn't be happier!",
+    text: "They transformed my home! Their attention to detail is incredible and the team is so professional. I couldn't be happier!",
     rating: 5,
     avatar: "SJ",
   },
@@ -53,7 +53,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     name: "Emily Rodriguez",
     role: "Busy Parent",
-    text: "As a working mom, Crystal Clean is a lifesaver! They're flexible with scheduling and my house always sparkles afterwards.",
+    text: "As a working mom, this service is a lifesaver! They're flexible with scheduling and my house always sparkles afterwards.",
     rating: 5,
     avatar: "ER",
   },
@@ -67,7 +67,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     name: "Lisa Park",
     role: "Property Manager",
-    text: "We use Crystal Clean for multiple properties. Consistent, reliable, and professional every single time. Amazing team!",
+    text: "We use them for multiple properties. Consistent, reliable, and professional every single time. Amazing team!",
     rating: 5,
     avatar: "LP",
   },

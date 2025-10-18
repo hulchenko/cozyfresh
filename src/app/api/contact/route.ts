@@ -13,10 +13,10 @@ export async function POST(req: Request) {
     }
     const { name, email, phone, message } = parsed.data;
 
-    const to = process.env.CONTACT_TO || "madebycrystalclean@gmail.com";
+    const to = process.env.CONTACT_TO || "cozyfreshcleaningcorp@gmail.com";
 
     await resend.emails.send({
-      from: "Crystal Clean <noreply@crystalcleancalgary.example>",
+      from: "COZYFRESH <noreply@cozyfresh.ca>",
       to,
       replyTo: email,
       subject: `New inquiry from ${name}`,

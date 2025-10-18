@@ -15,7 +15,7 @@ export function AboutSection({ showHeader = true }: AboutSectionProps) {
               About <span className="text-brand-pink">Us</span>
             </h2>
             <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-              Meet the passionate team behind Crystal Clean Calgary
+              Meet the team behind your sparkling clean spaces
             </p>
           </div>
         )}
@@ -83,7 +83,7 @@ export function AboutSection({ showHeader = true }: AboutSectionProps) {
             <div className="relative rounded-3xl overflow-hidden shadow-2xl">
               <img
                 src="/images/staff-3.jpg"
-                alt="Crystal Clean Calgary Team"
+                alt="COZYFRESH Team - Professional Cleaning Service"
                 className="w-full h-[500px] object-cover"
                 loading="lazy"
               />
@@ -106,7 +106,7 @@ export function AboutSection({ showHeader = true }: AboutSectionProps) {
               <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-white">
                 <img
                   src="/images/staff-1.jpg"
-                  alt="Natalia - Co-founder of Crystal Clean Calgary"
+                  alt="Natalia - Co-founder of COZYFRESH"
                   className="w-full h-full object-cover"
                   loading="lazy"
                 />
@@ -145,7 +145,7 @@ export function AboutSection({ showHeader = true }: AboutSectionProps) {
               <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-white">
                 <img
                   src="/images/staff-2.jpg"
-                  alt="Elena - Co-founder of Crystal Clean Calgary"
+                  alt="Elena - Co-founder of COZYFRESH"
                   className="w-full h-full object-cover"
                   loading="lazy"
                 />

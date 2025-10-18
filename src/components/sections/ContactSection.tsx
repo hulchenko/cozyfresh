@@ -10,9 +10,8 @@ export function ContactSection() {
             Get Your <span className="text-brand-pink">Free Quote</span>
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            Ready to experience the Crystal Clean difference? Fill out the form
-            below and we&apos;ll get back to you within 24 hours with a
-            personalized quote.
+            Fill out the form below and we&apos;ll get back to you within 24
+            hours with a personalized quote.
           </p>
         </div>
 

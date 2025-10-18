@@ -42,7 +42,7 @@ export function ServicesSection({ showHeader = true }: ServicesSectionProps) {
         {/* CTA Section */}
         <div className="text-center mt-16">
           <p className="text-gray-600 mb-6">
-            Ready to experience the Crystal Clean difference?
+            Ready to get started?
           </p>
           <Button size="lg" className="text-lg px-8 shadow-md" asChild>
             <Link href="/contact">

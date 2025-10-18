@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const host = "https://www.crystalcleancalgary.example";
+  const host = "https://www.cozyfresh.ca";
   return {
     rules: { userAgent: "*", allow: "/" },
     sitemap: `${host}/sitemap.xml`,
