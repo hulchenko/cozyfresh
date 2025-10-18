@@ -38,15 +38,15 @@ export function TestimonialsSection() {
                 delay: 4000,
               }),
             ]}
-            className="w-full max-w-5xl"
+            className="w-full max-w-5xl rounded-lg overflow-hidden"
           >
-            <CarouselContent className="-ml-2 md:-ml-4">
+            <CarouselContent className="-ml-4 px-px">
               {TESTIMONIALS.map((testimonial, index) => (
                 <CarouselItem
                   key={index}
-                  className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3"
+                  className="pl-4 basis-full md:basis-1/2 lg:basis-1/3"
                 >
-                  <Card className="h-full bg-gradient-to-br from-white to-gray-50 border-brand-pink/20 shadow-lg hover:shadow-xl transition-shadow">
+                  <Card className="w-full h-[420px] bg-gradient-to-br from-white to-gray-50 border-brand-pink/20">
                     <CardContent className="flex flex-col h-full p-6 space-y-4">
                       {/* Quote Icon */}
                       <div className="text-brand-pink/30">

@@ -82,7 +82,7 @@ export function AboutSection({ showHeader = true }: AboutSectionProps) {
           <div className="relative">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl">
               <img
-                src="/images/staff-3.jpg"
+                src="/images/staff-3.webp"
                 alt="COZYFRESH Team - Professional Cleaning Service"
                 className="w-full h-[500px] object-cover"
                 loading="lazy"
@@ -105,7 +105,7 @@ export function AboutSection({ showHeader = true }: AboutSectionProps) {
             <div className="relative mb-6 inline-block">
               <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-white">
                 <img
-                  src="/images/staff-1.jpg"
+                  src="/images/staff-1.webp"
                   alt="Natalia - Co-founder of COZYFRESH"
                   className="w-full h-full object-cover"
                   loading="lazy"
@@ -144,7 +144,7 @@ export function AboutSection({ showHeader = true }: AboutSectionProps) {
             <div className="relative mb-6 inline-block">
               <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-white">
                 <img
-                  src="/images/staff-2.jpg"
+                  src="/images/staff-2.webp"
                   alt="Elena - Co-founder of COZYFRESH"
                   className="w-full h-full object-cover"
                   loading="lazy"
