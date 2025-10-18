@@ -26,6 +26,12 @@ export const services: Service[] = [
     description:
       "Fast, thorough turnovers between guests. Ensure 5-star reviews with our reliable short-term rental cleaning service.",
   },
+  {
+    icon: "/icons/icon-5.svg",
+    title: "Post-construction cleanup",
+    description:
+      "Thorough cleanup after renovations or construction projects. We remove dust, debris, and construction residue to make your newly renovated space move-in ready.",
+  },
 ];
 
 // Customer testimonials
