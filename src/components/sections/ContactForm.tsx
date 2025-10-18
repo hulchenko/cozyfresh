@@ -1,12 +1,13 @@
 "use client";
 
-import { Controller } from "react-hook-form";
-import { LocalizationProvider, DatePicker } from "@mui/x-date-pickers";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ContactInput, contactSchema } from "@/lib/validation";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 
 export function ContactForm() {
   const [status, setStatus] = useState<
@@ -17,7 +18,6 @@ export function ContactForm() {
     handleSubmit,
     formState: { errors },
     reset,
-    control,
   } = useForm<ContactInput>({
     resolver: zodResolver(contactSchema),
   });
@@ -42,91 +42,71 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="space-y-4"
+      className="space-y-6"
       aria-describedby="formHelp"
     >
-      <div>
-        <label htmlFor="name">
-          Name<span className="text-red-500">*</span>
-        </label>
-        <input id="name" autoComplete="name" {...register("name")} />
+      <div className="space-y-2">
+        <Label htmlFor="name">
+          Name<span className="text-red-500 ml-1">*</span>
+        </Label>
+        <Input id="name" autoComplete="name" {...register("name")} />
         {errors.name && (
-          <p className="text-sm text-red-600 mt-1">{errors.name.message}</p>
+          <p className="text-sm text-destructive">{errors.name.message}</p>
         )}
       </div>
-      <div>
-        <label htmlFor="email">
-          Email<span className="text-red-500">*</span>
-        </label>
-        <input
+
+      <div className="space-y-2">
+        <Label htmlFor="email">
+          Email<span className="text-red-500 ml-1">*</span>
+        </Label>
+        <Input
           id="email"
           type="email"
           autoComplete="email"
           {...register("email")}
         />
         {errors.email && (
-          <p className="text-sm text-red-600 mt-1">{errors.email.message}</p>
+          <p className="text-sm text-destructive">{errors.email.message}</p>
         )}
       </div>
+
       <div className="grid sm:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="phone">Phone</label>
-          <input
+        <div className="space-y-2">
+          <Label htmlFor="phone">Phone</Label>
+          <Input
             id="phone"
             type="tel"
             autoComplete="tel"
             {...register("phone")}
           />
         </div>
-        <div>
-          <label htmlFor="date">Requested Date</label>
-          <LocalizationProvider dateAdapter={AdapterDateFns}>
-            <Controller
-              name="date"
-              control={control}
-              render={({ field }) => (
-                <DatePicker
-                  {...field}
-                  value={field.value ? new Date(field.value) : null}
-                  onChange={(date) => {
-                    field.onChange(date ? date.toISOString().slice(0, 10) : "");
-                  }}
-                  slotProps={{
-                    textField: {
-                      fullWidth: true,
-                      size: "small",
-                      id: "date",
-                      className:
-                        "cursor-pointer bg-white border border-gray-300 rounded-md focus:ring-2 focus:ring-brand-pink focus:border-brand-pink/70 text-gray-900 placeholder-gray-400",
-                      InputLabelProps: { shrink: true },
-                    },
-                  }}
-                  format="yyyy-MM-dd"
-                />
-              )}
-            />
-          </LocalizationProvider>
+        <div className="space-y-2">
+          <Label htmlFor="date">Requested Date</Label>
+          <Input id="date" type="date" {...register("date")} />
         </div>
       </div>
-      <div>
-        <label htmlFor="message">
-          Message<span className="text-red-500">*</span>
-        </label>
-        <textarea id="message" rows={6} {...register("message")} />
+
+      <div className="space-y-2">
+        <Label htmlFor="message">
+          Message<span className="text-red-500 ml-1">*</span>
+        </Label>
+        <Textarea id="message" rows={6} {...register("message")} />
         {errors.message && (
-          <p className="text-sm text-red-600 mt-1">{errors.message.message}</p>
+          <p className="text-sm text-destructive">{errors.message.message}</p>
         )}
       </div>
 
-      <button className="btn btn-primary" disabled={status === "loading"}>
+      <Button type="submit" size="lg" disabled={status === "loading"}>
         {status === "loading" ? "Sending…" : "Send Message"}
-      </button>
+      </Button>
 
       {status === "success" && (
-        <p className="text-green-700">Thanks! Your message was sent.</p>
+        <p className="text-sm text-green-600 font-medium">
+          Thanks! Your message was sent.
+        </p>
       )}
       {status === "error" && (
-        <p className="text-red-700">
+        <p className="text-sm text-destructive font-medium">
           Something went wrong. Please try again or call us.
         </p>
       )}

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 const navItems = [
   { href: "/", label: "Home" },
@@ -87,9 +88,11 @@ export function Header() {
             </nav>
 
             {/* Mobile Menu Button */}
-            <button
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden relative w-10 h-10 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors duration-200 flex items-center justify-center"
+              className="lg:hidden"
               aria-label="Toggle navigation menu"
             >
               <div className="w-5 h-5 relative flex items-center justify-center">
@@ -109,7 +112,7 @@ export function Header() {
                   }`}
                 />
               </div>
-            </button>
+            </Button>
           </div>
         </div>
       </header>

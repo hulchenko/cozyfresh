@@ -1,4 +1,11 @@
 import React from "react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 interface ServiceCardProps {
   icon?: string;
@@ -34,15 +41,14 @@ export function ServiceCard({
   const currentIconColor = iconColors[index % iconColors.length];
 
   return (
-    <div
-      className={`relative bg-gradient-to-br ${currentGradient} border rounded-2xl p-8 overflow-hidden`}
+    <Card
+      className={`relative bg-gradient-to-br ${currentGradient} overflow-hidden transition-all hover:shadow-lg`}
     >
-      {/* Content */}
-      <div className="relative z-10">
+      <CardHeader className="relative z-10 p-8">
         {/* Icon */}
         {iconSrc && (
           <div
-            className={`inline-flex items-center justify-center w-16 h-16 ${currentIconColor} rounded-2xl mb-6 shadow-lg`}
+            className={`inline-flex items-center justify-center w-16 h-16 ${currentIconColor} rounded-2xl mb-4 shadow-lg`}
           >
             <img
               src={iconSrc}
@@ -52,19 +58,19 @@ export function ServiceCard({
             />
           </div>
         )}
-
-        {/* Title */}
-        <h3 className="font-heading text-2xl font-semibold text-gray-900 mb-4">
+        <CardTitle className="font-heading text-2xl text-gray-900">
           {title}
-        </h3>
-
-        {/* Description */}
-        <p className="text-gray-600 leading-relaxed">{description}</p>
-      </div>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="relative z-10 px-8 pb-8 pt-0">
+        <CardDescription className="text-base text-gray-600 leading-relaxed">
+          {description}
+        </CardDescription>
+      </CardContent>
 
       {/* Decorative elements */}
       <div className="absolute top-4 right-4 w-20 h-20 bg-white/10 rounded-full blur-xl"></div>
       <div className="absolute bottom-4 left-4 w-16 h-16 bg-white/5 rounded-full blur-lg"></div>
-    </div>
+    </Card>
   );
 }

@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { ServiceCard } from "./ServiceCard";
 import { services } from "@/lib/constants";
 
@@ -42,25 +44,24 @@ export function ServicesSection({ showHeader = true }: ServicesSectionProps) {
           <p className="text-gray-600 mb-6">
             Ready to experience the Crystal Clean difference?
           </p>
-          <a
-            href="/contact"
-            className="btn btn-primary text-lg px-8 py-3 shadow-md"
-          >
-            Get Your Free Quote
-            <svg
-              className="ml-2 w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M17 8l4 4m0 0l-4 4m4-4H3"
-              />
-            </svg>
-          </a>
+          <Button size="lg" className="text-lg px-8 shadow-md" asChild>
+            <Link href="/contact">
+              Get Your Free Quote
+              <svg
+                className="ml-2 w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </Link>
+          </Button>
         </div>
       </div>
     </section>
