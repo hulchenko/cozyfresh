@@ -22,19 +22,19 @@ export function ServiceCard({
 }: ServiceCardProps) {
   const iconSrc = icon && icon.startsWith("/icons/") ? icon : undefined;
 
-  // Modern gradient colors for each card
+  // Dark theme gradient colors for each card
   const gradients = [
-    "from-blue-50 to-indigo-100 border-blue-200",
-    "from-emerald-50 to-green-100 border-emerald-200",
-    "from-purple-50 to-violet-100 border-purple-200",
-    "from-rose-50 to-pink-100 border-rose-200",
+    "from-dark-elevated to-dark-surface border-neon-mint-400/20",
+    "from-dark-surface to-dark-bg border-neon-mint-400/20",
+    "from-dark-elevated to-dark-surface border-neon-mint-400/20",
+    "from-dark-surface to-dark-bg border-neon-mint-400/20",
   ];
 
   const iconColors = [
-    "bg-blue-500",
-    "bg-emerald-500",
-    "bg-purple-500",
-    "bg-rose-500",
+    "bg-neon-mint-400",
+    "bg-fresh-yellow",
+    "bg-neon-mint-500",
+    "bg-bright-gold",
   ];
 
   const currentGradient = gradients[index % gradients.length];
@@ -53,24 +53,24 @@ export function ServiceCard({
             <img
               src={iconSrc}
               alt=""
-              className="w-8 h-8 object-contain filter brightness-0 invert"
+              className="w-8 h-8 object-contain filter brightness-0 invert opacity-90"
               loading="lazy"
             />
           </div>
         )}
-        <CardTitle className="font-heading text-2xl text-gray-900">
+        <CardTitle className="font-heading text-2xl text-light-text">
           {title}
         </CardTitle>
       </CardHeader>
       <CardContent className="relative z-10 px-8 pb-8 pt-0">
-        <CardDescription className="text-base text-gray-600 leading-relaxed">
+        <CardDescription className="text-base text-light-muted leading-relaxed">
           {description}
         </CardDescription>
       </CardContent>
 
       {/* Decorative elements */}
-      <div className="absolute top-4 right-4 w-20 h-20 bg-white/10 rounded-full blur-xl"></div>
-      <div className="absolute bottom-4 left-4 w-16 h-16 bg-white/5 rounded-full blur-lg"></div>
+      <div className="absolute top-4 right-4 w-20 h-20 bg-neon-mint-400/5 rounded-full blur-xl"></div>
+      <div className="absolute bottom-4 left-4 w-16 h-16 bg-neon-mint-400/10 rounded-full blur-lg"></div>
     </Card>
   );
 }

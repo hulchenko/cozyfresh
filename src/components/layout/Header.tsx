@@ -52,7 +52,7 @@ export function Header() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out ${
           isScrolled
-            ? "bg-white/90 backdrop-blur-xl border-b border-gray-100/50 shadow-lg shadow-black/5"
+            ? "bg-dark-surface/95 backdrop-blur-xl border-b border-dark-border shadow-lg shadow-black/20"
             : "bg-transparent"
         }`}
       >
@@ -69,7 +69,7 @@ export function Header() {
                   priority
                 />
               </div>
-              <div className="font-headline text-xl lg:text-2xl font-bold text-charcoal group-hover:text-fresh-yellow transition-colors duration-300">
+              <div className="font-headline text-xl lg:text-2xl font-bold text-light-text group-hover:text-fresh-yellow transition-colors duration-300">
                 COZYFRESH
               </div>
             </Link>
@@ -85,7 +85,7 @@ export function Header() {
                     className={`relative px-4 py-2 text-sm font-medium rounded-full transition-all duration-300 group ${
                       isActive
                         ? "text-fresh-yellow bg-fresh-yellow/10"
-                        : "text-charcoal hover:text-fresh-yellow hover:bg-gray-50"
+                        : "text-light-text hover:text-fresh-yellow hover:bg-dark-elevated"
                     }`}
                   >
                     {item.label}
@@ -141,7 +141,7 @@ export function Header() {
 
         {/* Mobile Menu Panel */}
         <div
-          className={`absolute top-16 left-4 right-4 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden transform transition-all duration-300 ${
+          className={`absolute top-16 left-4 right-4 bg-dark-elevated rounded-2xl shadow-2xl border border-dark-border overflow-hidden transform transition-all duration-300 ${
             isMobileMenuOpen
               ? "opacity-100 translate-y-0 scale-100"
               : "opacity-0 -translate-y-4 scale-95"
@@ -159,7 +159,7 @@ export function Header() {
                   className={`block px-6 py-4 text-base font-medium transition-colors duration-200 ${
                     isActive
                       ? "text-fresh-yellow bg-fresh-yellow/5 border-r-2 border-fresh-yellow"
-                      : "text-charcoal hover:text-fresh-yellow hover:bg-gray-50"
+                      : "text-light-text hover:text-fresh-yellow hover:bg-dark-surface"
                   }`}
                 >
                   {item.label}

@@ -5,16 +5,16 @@ import { Button } from "@/components/ui/button";
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen bg-gradient-to-br from-white via-gray-50 to-brand-ivory overflow-hidden">
+    <section className="relative min-h-screen bg-gradient-to-br from-dark-bg via-dark-surface to-dark-elevated overflow-hidden">
       {/* Background Pattern */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(244,165,180,0.1),transparent_70%)]"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(74,222,128,0.12),transparent_70%)]"></div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid lg:grid-cols-2 gap-8 items-center min-h-screen py-12">
           {/* Content Side */}
           <div className="space-y-6 lg:max-w-none max-w-4xl mx-auto lg:mx-0 text-center lg:text-left">
             {/* Badge */}
-            <div className="inline-flex items-center px-4 py-2 bg-brand-pink/10 border border-brand-pink/20 rounded-full text-sm font-medium text-brand-pink">
+            <div className="inline-flex items-center px-4 py-2 bg-neon-mint-400/10 border border-neon-mint-400/30 rounded-full text-sm font-medium text-neon-mint-400">
               <svg
                 className="w-4 h-4 mr-2"
                 fill="none"
@@ -33,14 +33,14 @@ export function Hero() {
 
             {/* Main Heading */}
             <div className="space-y-3">
-              <h1 className="font-heading text-5xl sm:text-6xl lg:text-7xl font-light leading-tight tracking-tight text-gray-900">
+              <h1 className="font-headline text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight tracking-tight text-light-text">
                 Luxury Cleaning
                 <br />
                 for Your{" "}
-                <span className="text-brand-pink relative">
+                <span className="text-neon-mint-400 relative">
                   Home
                   <svg
-                    className="absolute -bottom-2 left-0 w-full h-3 text-brand-pink/30"
+                    className="absolute -bottom-2 left-0 w-full h-3 text-neon-mint-400/40"
                     viewBox="0 0 200 12"
                     fill="none"
                   >
@@ -53,7 +53,7 @@ export function Hero() {
                   </svg>
                 </span>
               </h1>
-              <p className="text-xl text-gray-600 leading-relaxed max-w-lg lg:max-w-lg mx-auto lg:mx-0">
+              <p className="text-xl text-light-muted leading-relaxed max-w-lg lg:max-w-lg mx-auto lg:mx-0">
                 We guarantee a spotless environment every time. Calgary&apos;s
                 friendly, ladies-run cleaning service. We treat your place like
                 our own.
@@ -63,18 +63,18 @@ export function Hero() {
             {/* Stats */}
             <div className="flex items-center justify-center lg:justify-start space-x-6 py-3">
               <div className="text-center">
-                <div className="text-2xl font-bold text-gray-900">24hr</div>
-                <div className="text-sm text-gray-600">Response Time</div>
+                <div className="text-2xl font-bold text-light-text">24hr</div>
+                <div className="text-sm text-light-muted">Response Time</div>
               </div>
-              <div className="w-px h-12 bg-gray-200"></div>
+              <div className="w-px h-12 bg-dark-border"></div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-gray-900">500+</div>
-                <div className="text-sm text-gray-600">Homes Cleaned</div>
+                <div className="text-2xl font-bold text-light-text">500+</div>
+                <div className="text-sm text-light-muted">Homes Cleaned</div>
               </div>
-              <div className="w-px h-12 bg-gray-200"></div>
+              <div className="w-px h-12 bg-dark-border"></div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-gray-900">4.9★</div>
-                <div className="text-sm text-gray-600">Average Rating</div>
+                <div className="text-2xl font-bold text-light-text">4.9★</div>
+                <div className="text-sm text-light-muted">Average Rating</div>
               </div>
             </div>
 
@@ -125,9 +125,9 @@ export function Hero() {
 
             {/* Trust Indicators */}
             <div className="flex items-center justify-center lg:justify-start space-x-4 pt-2">
-              <div className="flex items-center text-sm text-gray-600">
+              <div className="flex items-center text-sm text-light-muted">
                 <svg
-                  className="w-4 h-4 mr-2 text-green-500"
+                  className="w-4 h-4 mr-2 text-neon-mint-400"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -141,9 +141,9 @@ export function Hero() {
                 </svg>
                 Insured & Bonded
               </div>
-              <div className="flex items-center text-sm text-gray-600">
+              <div className="flex items-center text-sm text-light-muted">
                 <svg
-                  className="w-4 h-4 mr-2 text-green-500"
+                  className="w-4 h-4 mr-2 text-neon-mint-400"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -194,15 +194,15 @@ export function Hero() {
               </div>
 
               {/* Floating Elements */}
-              <div className="absolute top-32 right-16 w-16 h-16 bg-brand-pink/20 rounded-full blur-xl animate-pulse"></div>
-              <div className="absolute bottom-32 left-8 w-12 h-12 bg-blue-200/40 rounded-full blur-lg animate-pulse delay-1000"></div>
+              <div className="absolute top-32 right-16 w-16 h-16 bg-neon-mint-400/20 rounded-full blur-xl animate-pulse"></div>
+              <div className="absolute bottom-32 left-8 w-12 h-12 bg-bright-sage-300/20 rounded-full blur-lg animate-pulse delay-1000"></div>
 
               {/* Quality Badge */}
-              <div className="absolute bottom-16 right-8 bg-white rounded-2xl p-4 shadow-lg">
+              <div className="absolute bottom-16 right-8 bg-dark-elevated rounded-2xl p-4 shadow-2xl border border-dark-border">
                 <div className="flex items-center space-x-3">
-                  <div className="w-12 h-12 bg-brand-pink rounded-full flex items-center justify-center">
+                  <div className="w-12 h-12 bg-fresh-yellow rounded-full flex items-center justify-center">
                     <svg
-                      className="w-6 h-6 text-white"
+                      className="w-6 h-6 text-dark-bg"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -216,10 +216,10 @@ export function Hero() {
                     </svg>
                   </div>
                   <div>
-                    <div className="font-semibold text-gray-900">
+                    <div className="font-semibold text-light-text">
                       Quality Guaranteed
                     </div>
-                    <div className="text-sm text-gray-600">
+                    <div className="text-sm text-light-muted">
                       100% Satisfaction
                     </div>
                   </div>

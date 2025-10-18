@@ -47,7 +47,7 @@ export function ContactForm() {
     >
       <div className="space-y-2">
         <Label htmlFor="name">
-          Name<span className="text-red-500 ml-1">*</span>
+          Name<span className="text-error ml-1">*</span>
         </Label>
         <Input id="name" autoComplete="name" {...register("name")} />
         {errors.name && (
@@ -57,7 +57,7 @@ export function ContactForm() {
 
       <div className="space-y-2">
         <Label htmlFor="email">
-          Email<span className="text-red-500 ml-1">*</span>
+          Email<span className="text-error ml-1">*</span>
         </Label>
         <Input
           id="email"
@@ -88,7 +88,7 @@ export function ContactForm() {
 
       <div className="space-y-2">
         <Label htmlFor="message">
-          Message<span className="text-red-500 ml-1">*</span>
+          Message<span className="text-error ml-1">*</span>
         </Label>
         <Textarea id="message" rows={6} {...register("message")} />
         {errors.message && (
@@ -101,7 +101,7 @@ export function ContactForm() {
       </Button>
 
       {status === "success" && (
-        <p className="text-sm text-green-600 font-medium">
+        <p className="text-sm text-success font-medium">
           Thanks! Your message was sent.
         </p>
       )}

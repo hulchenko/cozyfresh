@@ -10,16 +10,16 @@ interface ServicesSectionProps {
 export function ServicesSection({ showHeader = true }: ServicesSectionProps) {
   return (
     <section
-      className={`${showHeader ? "py-12" : "pt-24 pb-12"} bg-gradient-to-br from-gray-50 to-white`}
+      className={`${showHeader ? "py-12" : "pt-24 pb-12"}`}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         {showHeader && (
           <div className="text-center mb-10">
             <h2 className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4">
-              Our <span className="text-brand-pink">Services</span>
+              Our <span className="text-neon-mint-400">Services</span>
             </h2>
-            <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+            <p className="text-light-muted text-lg max-w-2xl mx-auto">
               Professional cleaning services tailored to your needs. From deep
               cleans to regular maintenance, we&apos;ve got you covered.
             </p>
@@ -41,7 +41,7 @@ export function ServicesSection({ showHeader = true }: ServicesSectionProps) {
 
         {/* CTA Section */}
         <div className="text-center mt-16">
-          <p className="text-gray-600 mb-6">
+          <p className="text-light-muted mb-6">
             Ready to get started?
           </p>
           <Button size="lg" className="text-lg px-8 shadow-md" asChild>

@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export function Footer() {
   return (
-    <footer className="bg-white border-t border-gray-100 mt-auto">
+    <footer className="bg-dark-surface border-t border-dark-border mt-auto">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Logo and Brand */}
         <div className="py-6 flex flex-col items-center gap-3">
@@ -15,11 +15,11 @@ export function Footer() {
                 className="object-contain"
               />
             </div>
-            <div className="font-headline text-xl font-bold text-charcoal">
+            <div className="font-headline text-xl font-bold text-light-text">
               COZYFRESH
             </div>
           </div>
-          <p className="font-headline text-sm italic text-gray-500 text-center">
+          <p className="font-headline text-sm italic text-light-subtle text-center">
             From Cleanliness Comes Love. From Love Comes Happiness.
           </p>
         </div>
@@ -29,10 +29,10 @@ export function Footer() {
           <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
             <a
               href="tel:+18255611781"
-              className="flex items-center text-gray-500 hover:text-fresh-yellow transition-colors group text-sm"
+              className="flex items-center text-light-subtle hover:text-fresh-yellow transition-colors group text-sm"
             >
               <svg
-                className="w-4 h-4 mr-2 text-gray-400 group-hover:text-fresh-yellow transition-colors"
+                className="w-4 h-4 mr-2 text-light-subtle group-hover:text-fresh-yellow transition-colors"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -49,10 +49,10 @@ export function Footer() {
 
             <a
               href="mailto:cozyfreshcleaningcorp@gmail.com"
-              className="flex items-center text-gray-500 hover:text-fresh-yellow transition-colors group text-sm"
+              className="flex items-center text-light-subtle hover:text-fresh-yellow transition-colors group text-sm"
             >
               <svg
-                className="w-4 h-4 mr-2 text-gray-400 group-hover:text-fresh-yellow transition-colors"
+                className="w-4 h-4 mr-2 text-light-subtle group-hover:text-fresh-yellow transition-colors"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -70,8 +70,8 @@ export function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="border-t border-gray-100 py-3">
-          <div className="text-center text-xs text-gray-400">
+        <div className="border-t border-dark-border py-3">
+          <div className="text-center text-xs text-light-subtle">
             © 2025 COZYFRESH CLEANING CORP. All rights reserved.
           </div>
         </div>
