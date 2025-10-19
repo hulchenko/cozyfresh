@@ -20,7 +20,7 @@ export function AboutSection() {
               <p className="text-light-text leading-relaxed text-xl font-light">
                 Hi, we&apos;re Elena and Natalia. After years of helping Calgary
                 families maintain beautiful homes, we founded our own cleaning
-                service, built on trust.
+                service.
               </p>
             </div>
 

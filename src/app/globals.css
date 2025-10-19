@@ -7,50 +7,50 @@
     /* Dark Backgrounds (Premium Business Card Style) */
     --background: 0 0% 4%; /* Dark BG #0A0A0A */
     --foreground: 0 0% 96%; /* Light Text #F5F5F5 */
-    
+
     /* Cards (Elevated surfaces) */
     --card: 0 0% 7%; /* Dark Surface #121212 */
     --card-foreground: 0 0% 96%; /* Light Text */
-    
+
     /* Popovers */
     --popover: 0 0% 12%; /* Dark Elevated #1E1E1E */
     --popover-foreground: 0 0% 96%; /* Light Text */
-    
+
     /* Primary - Bright Green (WCAG AAA on dark) */
     --primary: 142 71% 62%; /* Neon Mint 400 #4ADE80 */
     --primary-foreground: 0 0% 4%; /* Dark BG */
-    
+
     /* Secondary - Darker Surface */
     --secondary: 0 0% 12%; /* Dark Elevated */
     --secondary-foreground: 0 0% 96%; /* Light Text */
-    
+
     /* Muted - Subtle Surface */
     --muted: 0 0% 16%; /* Dark Border */
     --muted-foreground: 0 0% 63%; /* Light Muted */
-    
+
     /* Accent - Fresh Yellow */
     --accent: 51 100% 50%; /* Fresh Yellow #FFD700 */
     --accent-foreground: 0 0% 4%; /* Dark BG */
-    
+
     /* Destructive - Bright Red */
     --destructive: 0 70% 71%; /* Error #F87171 */
     --destructive-foreground: 0 0% 4%; /* Dark BG */
-    
+
     /* Borders & Inputs */
     --border: 0 0% 16%; /* Dark Border #2A2A2A */
     --input: 0 0% 16%; /* Dark Border */
     --ring: 142 71% 62%; /* Neon Mint 400 */
-    
+
     /* Border Radius */
     --radius: 0.5rem;
-    
+
     /* Charts */
     --chart-1: 142 71% 62%; /* Neon Mint 400 */
     --chart-2: 51 100% 50%; /* Fresh Yellow */
     --chart-3: 142 77% 73%; /* Bright Sage 300 */
     --chart-4: 45 96% 59%; /* Warning */
     --chart-5: 0 70% 71%; /* Error */
-    
+
     color-scheme: dark;
   }
 
@@ -117,4 +117,3 @@ a {
 .section-heading {
   @apply text-3xl sm:text-4xl font-headline font-bold text-light-text mb-4;
 }
-

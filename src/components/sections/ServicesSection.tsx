@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ServiceCard } from "./ServiceCard";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { services } from "@/lib/constants";
 
 export function ServicesSection() {
@@ -13,47 +18,32 @@ export function ServicesSection() {
             Our <span className="text-neon-mint-400">Services</span>
           </h2>
           <p className="text-light-muted text-lg max-w-2xl mx-auto">
-            Professional cleaning services tailored to your needs. From deep
-            cleans to regular maintenance, we&apos;ve got you covered.
+            Professional cleaning services tailored to your needs
           </p>
         </div>
 
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {services.map((service, idx) => (
-            <ServiceCard
-              key={service.title || idx}
-              icon={service.icon}
-              title={service.title || ""}
-              description={service.description || ""}
-              index={idx}
-            />
-          ))}
-        </div>
-
-        {/* CTA Section */}
-        <div className="text-center mt-16">
-          <p className="text-light-muted mb-6">
-            Ready to get started?
-          </p>
-          <Button size="lg" className="text-lg px-8 shadow-md" asChild>
-            <Link href="/contact">
-              Get Your Free Quote
-              <svg
-                className="ml-2 w-5 h-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
+        {/* Services Accordion */}
+        <div className="max-w-3xl mx-auto mb-16">
+          <Accordion type="single" collapsible className="w-full space-y-4">
+            {services.map((service, idx) => (
+              <AccordionItem
+                key={service.title || idx}
+                value={`item-${idx}`}
+                className="border border-neon-mint-400/20 rounded-2xl px-6 bg-gradient-to-br from-dark-elevated to-dark-surface overflow-hidden"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M17 8l4 4m0 0l-4 4m4-4H3"
-                />
-              </svg>
-            </Link>
-          </Button>
+                <AccordionTrigger className="hover:no-underline py-6">
+                  <span className="text-lg font-medium text-light-text text-left">
+                    {service.title}
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="pb-6 pt-2">
+                  <p className="text-light-muted leading-relaxed">
+                    {service.description}
+                  </p>
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
       </div>
     </section>
