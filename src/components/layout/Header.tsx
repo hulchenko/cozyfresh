@@ -5,6 +5,14 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer";
 
 const navItems = [
   { href: "/", label: "Home" },
@@ -15,7 +23,7 @@ const navItems = [
 
 export function Header() {
   const pathname = usePathname();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   // Handle scroll effect for glassmorphism
@@ -28,23 +36,23 @@ export function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu on route change
+  // Close drawer on route change
   useEffect(() => {
-    setIsMobileMenuOpen(false);
+    setIsDrawerOpen(false);
   }, [pathname]);
 
-  // Prevent body scroll when mobile menu is open
+  // Close drawer on desktop screen resize
   useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-
-    return () => {
-      document.body.style.overflow = "unset";
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        // lg breakpoint
+        setIsDrawerOpen(false);
+      }
     };
-  }, [isMobileMenuOpen]);
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   return (
     <>
@@ -94,78 +102,65 @@ export function Header() {
               })}
             </nav>
 
-            {/* Mobile Menu Button */}
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden"
-              aria-label="Toggle navigation menu"
-            >
-              <div className="w-5 h-5 relative flex items-center justify-center">
-                <span
-                  className={`absolute block w-5 h-0.5 bg-current transform transition-all duration-300 ${
-                    isMobileMenuOpen ? "rotate-45" : "-translate-y-1.5"
-                  }`}
-                />
-                <span
-                  className={`absolute block w-5 h-0.5 bg-current transition-all duration-300 ${
-                    isMobileMenuOpen ? "opacity-0" : "opacity-100"
-                  }`}
-                />
-                <span
-                  className={`absolute block w-5 h-0.5 bg-current transform transition-all duration-300 ${
-                    isMobileMenuOpen ? "-rotate-45" : "translate-y-1.5"
-                  }`}
-                />
-              </div>
-            </Button>
+            {/* Mobile Menu Drawer - Only visible on small screens */}
+            <div className="lg:hidden">
+              <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
+                <DrawerTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Toggle navigation menu"
+                  >
+                    <div className="w-5 h-5 relative flex items-center justify-center">
+                      <span
+                        className={`absolute block w-5 h-0.5 bg-current transform transition-all duration-300 ${
+                          isDrawerOpen ? "rotate-45" : "-translate-y-1.5"
+                        }`}
+                      />
+                      <span
+                        className={`absolute block w-5 h-0.5 bg-current transition-all duration-300 ${
+                          isDrawerOpen ? "opacity-0" : "opacity-100"
+                        }`}
+                      />
+                      <span
+                        className={`absolute block w-5 h-0.5 bg-current transform transition-all duration-300 ${
+                          isDrawerOpen ? "-rotate-45" : "translate-y-1.5"
+                        }`}
+                      />
+                    </div>
+                  </Button>
+                </DrawerTrigger>
+                <DrawerContent className="bg-dark-elevated border-dark-border">
+                  <DrawerHeader className="border-b border-dark-border">
+                    <DrawerTitle className="text-light-text font-headline text-2xl">
+                      Menu
+                    </DrawerTitle>
+                  </DrawerHeader>
+                  <nav className="py-4">
+                    {navItems.map((item) => {
+                      const isActive = pathname === item.href;
+                      return (
+                        <DrawerClose asChild key={item.href}>
+                          <Link
+                            href={item.href}
+                            className={`block px-6 py-4 text-base font-medium transition-colors duration-200 ${
+                              isActive
+                                ? "text-fresh-yellow bg-fresh-yellow/5 border-l-4 border-fresh-yellow"
+                                : "text-light-text hover:text-fresh-yellow hover:bg-dark-surface"
+                            }`}
+                          >
+                            {item.label}
+                          </Link>
+                        </DrawerClose>
+                      );
+                    })}
+                  </nav>
+                </DrawerContent>
+              </Drawer>
+            </div>
           </div>
         </div>
       </header>
-
-      {/* Mobile Menu Overlay */}
-      <div
-        className={`fixed inset-0 z-40 lg:hidden transition-all duration-300 ${
-          isMobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible"
-        }`}
-      >
-        {/* Backdrop */}
-        <div
-          className="absolute inset-0 bg-black/30 backdrop-blur-sm"
-          onClick={() => setIsMobileMenuOpen(false)}
-        />
-
-        {/* Mobile Menu Panel */}
-        <div
-          className={`absolute top-16 left-4 right-4 bg-dark-elevated rounded-2xl shadow-2xl border border-dark-border overflow-hidden transform transition-all duration-300 ${
-            isMobileMenuOpen
-              ? "opacity-100 translate-y-0 scale-100"
-              : "opacity-0 -translate-y-4 scale-95"
-          }`}
-        >
-          {/* Navigation Links */}
-          <nav className="py-6">
-            {navItems.map((item) => {
-              const isActive = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={`block px-6 py-4 text-base font-medium transition-colors duration-200 ${
-                    isActive
-                      ? "text-fresh-yellow bg-fresh-yellow/5 border-r-2 border-fresh-yellow"
-                      : "text-light-text hover:text-fresh-yellow hover:bg-dark-surface"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
-      </div>
 
       {/* Header Spacer */}
       <div className="h-16 lg:h-18" />
