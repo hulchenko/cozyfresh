@@ -6,7 +6,7 @@ export const COMPANY_EMAIL = "cozyfreshcleaningcorp@gmail.com";
 export const COMPANY_PHONE = "+1-825-561-1781";
 export const COMPANY_PHONE_DISPLAY = "825-561-1781";
 export const COMPANY_URL = "https://www.cozyfresh.ca";
-export const COMPANY_NOREPLY_EMAIL = "noreply@cozyfresh.ca";
+export const COMPANY_NOREPLY_EMAIL = "onboarding@resend.dev"; // Temporary - will change to noreply@cozyfresh.ca after domain verification
 
 export const navItems = [
   { href: "/", label: "Home" },
