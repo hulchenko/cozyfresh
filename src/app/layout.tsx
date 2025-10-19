@@ -12,6 +12,10 @@ export const metadata: Metadata = {
   description:
     "Ladies-run cleaning service in Calgary. Sparkling results, friendly care. Before & after gallery, fair pricing, easy booking.",
   alternates: { canonical: "/" },
+  icons: {
+    icon: "/icons/dandelion-logo.svg",
+    apple: "/icons/dandelion-logo.svg",
+  },
   openGraph: {
     type: "website",
     title: "COZYFRESH - Professional Cleaning Services",

@@ -20,7 +20,11 @@ export function AboutSection() {
               <p className="text-light-text leading-relaxed text-xl font-light">
                 Hi, we&apos;re Elena and Natalia. After years of helping Calgary
                 families maintain beautiful homes, we founded our own cleaning
-                service.
+                service. Our clients know us for being reliable,
+                detail-oriented, and always willing to go the extra mile—whether
+                that means tackling stubborn pet hair, making kitchens and
+                bathrooms shine, or leaving every room feeling fresh and
+                welcoming.
               </p>
             </div>
 
@@ -36,7 +40,7 @@ export function AboutSection() {
                   <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z" />
                 </svg>
               </div>
-              <p className="text-light-text leading-relaxed text-sm font-light italic pl-12">
+              <p className="text-light-text leading-relaxed text-md font-light italic pl-12">
                 We&apos;re not just cleaners, we&apos;re a team that shows up
                 with heart, hustle, and an eye for detail. Whether it&apos;s
                 your home, your office, or your Airbnb, we treat your space like
