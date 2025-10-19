@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import {
   Card,
   CardContent,
@@ -46,18 +47,19 @@ export function ServiceCard({
     >
       <CardHeader className="relative z-10 p-8">
         {/* Icon */}
-        {iconSrc && (
-          <div
-            className={`inline-flex items-center justify-center w-16 h-16 ${currentIconColor} rounded-2xl mb-4 shadow-lg`}
-          >
-            <img
-              src={iconSrc}
-              alt=""
-              className="w-8 h-8 object-contain filter brightness-0 invert opacity-90"
-              loading="lazy"
-            />
-          </div>
-        )}
+            {iconSrc && (
+              <div
+                className={`inline-flex items-center justify-center w-16 h-16 ${currentIconColor} rounded-2xl mb-4 shadow-lg relative`}
+              >
+                <Image
+                  src={iconSrc}
+                  alt=""
+                  width={32}
+                  height={32}
+                  className="object-contain filter brightness-0 invert opacity-90"
+                />
+              </div>
+            )}
         <CardTitle className="font-heading text-2xl text-light-text">
           {title}
         </CardTitle>

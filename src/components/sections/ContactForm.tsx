@@ -53,30 +53,44 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       className="space-y-6"
-      aria-describedby="formHelp"
+      aria-label="Contact form"
     >
       <div className="space-y-2">
         <Label htmlFor="name">
-          Name<span className="text-error ml-1">*</span>
+          Name<span className="text-error ml-1" aria-label="required">*</span>
         </Label>
-        <Input id="name" autoComplete="name" {...register("name")} />
+        <Input
+          id="name"
+          autoComplete="name"
+          aria-required="true"
+          aria-invalid={errors.name ? "true" : "false"}
+          aria-describedby={errors.name ? "name-error" : undefined}
+          {...register("name")}
+        />
         {errors.name && (
-          <p className="text-sm text-destructive">{errors.name.message}</p>
+          <p id="name-error" className="text-sm text-destructive" role="alert">
+            {errors.name.message}
+          </p>
         )}
       </div>
 
       <div className="space-y-2">
         <Label htmlFor="email">
-          Email<span className="text-error ml-1">*</span>
+          Email<span className="text-error ml-1" aria-label="required">*</span>
         </Label>
         <Input
           id="email"
           type="email"
           autoComplete="email"
+          aria-required="true"
+          aria-invalid={errors.email ? "true" : "false"}
+          aria-describedby={errors.email ? "email-error" : undefined}
           {...register("email")}
         />
         {errors.email && (
-          <p className="text-sm text-destructive">{errors.email.message}</p>
+          <p id="email-error" className="text-sm text-destructive" role="alert">
+            {errors.email.message}
+          </p>
         )}
       </div>
 
@@ -102,6 +116,7 @@ export function ContactForm() {
                     <Button
                       variant="datePicker"
                       className="flex-1 justify-start font-normal"
+                      aria-label="Choose date"
                     >
                       {field.value ? (
                         format(new Date(field.value), "MMM dd, yyyy")
@@ -130,6 +145,7 @@ export function ContactForm() {
             <Input
               type="time"
               className="w-16 bg-background [&::-webkit-calendar-picker-indicator]:hidden "
+              aria-label="Choose time"
               {...register("time")}
             />
           </div>
@@ -138,28 +154,45 @@ export function ContactForm() {
 
       <div className="space-y-2">
         <Label htmlFor="message">
-          Message<span className="text-error ml-1">*</span>
+          Message<span className="text-error ml-1" aria-label="required">*</span>
         </Label>
-        <Textarea id="message" rows={6} {...register("message")} />
+        <Textarea
+          id="message"
+          rows={6}
+          aria-required="true"
+          aria-invalid={errors.message ? "true" : "false"}
+          aria-describedby={errors.message ? "message-error" : undefined}
+          {...register("message")}
+        />
         {errors.message && (
-          <p className="text-sm text-destructive">{errors.message.message}</p>
+          <p id="message-error" className="text-sm text-destructive" role="alert">
+            {errors.message.message}
+          </p>
         )}
       </div>
 
-      <Button type="submit" size="lg" disabled={status === "loading"}>
+      <Button
+        type="submit"
+        size="lg"
+        disabled={status === "loading"}
+        aria-busy={status === "loading"}
+      >
         {status === "loading" ? "Sending…" : "Send Message"}
       </Button>
 
-      {status === "success" && (
-        <p className="text-sm text-success font-medium">
-          Thanks! Your message was sent.
-        </p>
-      )}
-      {status === "error" && (
-        <p className="text-sm text-destructive font-medium">
-          Something went wrong. Please try again or call us.
-        </p>
-      )}
+      {/* Status messages with aria-live for screen readers */}
+      <div aria-live="polite" aria-atomic="true">
+        {status === "success" && (
+          <p className="text-sm text-success font-medium" role="status">
+            Thanks! Your message was sent.
+          </p>
+        )}
+        {status === "error" && (
+          <p className="text-sm text-destructive font-medium" role="alert">
+            Something went wrong. Please try again or call us.
+          </p>
+        )}
+      </div>
     </form>
   );
 }

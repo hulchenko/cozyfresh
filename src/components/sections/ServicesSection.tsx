@@ -8,11 +8,14 @@ import { services } from "@/lib/constants";
 
 export function ServicesSection() {
   return (
-    <section className="pt-24 pb-16">
+    <section className="pt-24 pb-16" aria-labelledby="services-heading">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4">
+          <h2
+            id="services-heading"
+            className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4"
+          >
             Our <span className="text-neon-mint-400">Services</span>
           </h2>
           <p className="text-light-muted text-lg max-w-2xl mx-auto">

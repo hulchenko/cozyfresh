@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import {
   CheckIcon,
@@ -100,31 +101,34 @@ export function Hero() {
             <div className="relative w-full h-[600px]">
               {/* Main Hero Image */}
               <div className="absolute top-0 right-0 w-80 h-96 rounded-3xl overflow-hidden shadow-2xl transform rotate-3">
-                <img
+                <Image
                   src="/images/img-1.webp"
                   alt="Professional cleaning service in Calgary"
-                  className="w-full h-full object-cover"
-                  loading="eager"
+                  fill
+                  className="object-cover"
+                  priority
+                  sizes="(max-width: 768px) 100vw, 320px"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
               </div>
 
               {/* Secondary Images */}
-              <div className="absolute top-20 left-0 w-54 h-64 rounded-2xl overflow-hidden shadow-xl transform -rotate-6">
-                <img
+              <div className="absolute top-20 left-0 w-56 h-64 rounded-2xl overflow-hidden shadow-xl transform -rotate-6">
+                <Image
                   src="/images/img-2.webp"
                   alt="Clean kitchen after professional service"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 224px"
                 />
               </div>
 
               <div className="absolute bottom-0 left-20 w-64 h-48 rounded-2xl overflow-hidden shadow-xl transform rotate-2">
-                <img
+                <Image
                   src="/images/img-3.webp"
                   alt="Spotless bathroom cleaning"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 256px"
                 />
               </div>
 

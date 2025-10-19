@@ -106,6 +106,24 @@ a {
   @apply underline-offset-4 decoration-transparent hover:decoration-neon-mint-400 transition-colors duration-300;
 }
 
+/* Enhanced focus indicators for accessibility */
+*:focus-visible {
+  @apply outline-2 outline-offset-2 outline-neon-mint-400;
+}
+
+/* Screen reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
 /* Utility Classes */
 .page-container {
   @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;

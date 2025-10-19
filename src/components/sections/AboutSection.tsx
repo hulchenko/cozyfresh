@@ -1,12 +1,16 @@
+import Image from "next/image";
 import { QuoteIcon, CheckIcon, HeartIcon } from "@/components/icons";
 
 export function AboutSection() {
   return (
-    <section className="pt-24 pb-16">
+    <section className="pt-24 pb-16" aria-labelledby="about-heading">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4">
+          <h2
+            id="about-heading"
+            className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4"
+          >
             About <span className="text-neon-mint-400">Us</span>
           </h2>
           <p className="text-light-muted text-lg max-w-2xl mx-auto">
@@ -51,12 +55,13 @@ export function AboutSection() {
           {/* Natalia */}
           <div className="text-center group">
             <div className="relative mb-6 inline-block">
-              <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-dark-border">
-                <img
+              <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-dark-border relative">
+                <Image
                   src="/images/staff-1.webp"
                   alt="Natalia - Co-founder of COZYFRESH"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 192px, 192px"
                 />
               </div>
               <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-neon-mint-400 rounded-full flex items-center justify-center shadow-lg">
@@ -76,12 +81,13 @@ export function AboutSection() {
           {/* Elena */}
           <div className="text-center group">
             <div className="relative mb-6 inline-block">
-              <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-dark-border">
-                <img
+              <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-dark-border relative">
+                <Image
                   src="/images/staff-2.webp"
                   alt="Elena - Co-founder of COZYFRESH"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 192px, 192px"
                 />
               </div>
               <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-neon-mint-400 rounded-full flex items-center justify-center shadow-lg">
