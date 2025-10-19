@@ -2,6 +2,12 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import {
+  CheckIcon,
+  ArrowRightIcon,
+  PhoneIcon,
+  UnderlineDecoration,
+} from "@/components/icons";
 
 export function Hero() {
   return (
@@ -15,19 +21,7 @@ export function Hero() {
           <div className="space-y-6 lg:max-w-none max-w-4xl mx-auto lg:mx-0 text-center lg:text-left">
             {/* Badge */}
             <div className="inline-flex items-center px-4 py-2 bg-neon-mint-400/10 border border-neon-mint-400/30 rounded-full text-sm font-medium text-neon-mint-400">
-              <svg
-                className="w-4 h-4 mr-2"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
+              <CheckIcon className="w-4 h-4 mr-2" />
               Calgary&apos;s Trusted Cleaning Service
             </div>
 
@@ -39,18 +33,7 @@ export function Hero() {
                 for Your{" "}
                 <span className="text-neon-mint-400 relative">
                   Home
-                  <svg
-                    className="absolute -bottom-2 left-0 w-full h-3 text-neon-mint-400/40"
-                    viewBox="0 0 200 12"
-                    fill="none"
-                  >
-                    <path
-                      d="M2 6C50 2 100 2 198 6"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+                  <UnderlineDecoration className="text-neon-mint-400/40" />
                 </span>
               </h1>
               <p className="text-xl text-light-muted leading-relaxed max-w-lg lg:max-w-lg mx-auto lg:mx-0">
@@ -83,19 +66,7 @@ export function Hero() {
               <Button size="lg" className="text-lg px-8 py-6 shadow-lg" asChild>
                 <Link href="/contact">
                   Book Your Cleaning
-                  <svg
-                    className="ml-2 w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M17 8l4 4m0 0l-4 4m4-4H3"
-                    />
-                  </svg>
+                  <ArrowRightIcon className="ml-2 w-5 h-5" />
                 </Link>
               </Button>
               <Button
@@ -105,19 +76,7 @@ export function Hero() {
                 asChild
               >
                 <a href="tel:+18255611781">
-                  <svg
-                    className="mr-2 w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                    />
-                  </svg>
+                  <PhoneIcon className="mr-2 w-5 h-5" />
                   Call Now
                 </a>
               </Button>
@@ -126,35 +85,11 @@ export function Hero() {
             {/* Trust Indicators */}
             <div className="flex items-center justify-center lg:justify-start space-x-4 pt-2">
               <div className="flex items-center text-sm text-light-muted">
-                <svg
-                  className="w-4 h-4 mr-2 text-neon-mint-400"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
+                <CheckIcon className="w-4 h-4 mr-2 text-neon-mint-400" />
                 Insured & Bonded
               </div>
               <div className="flex items-center text-sm text-light-muted">
-                <svg
-                  className="w-4 h-4 mr-2 text-neon-mint-400"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
+                <CheckIcon className="w-4 h-4 mr-2 text-neon-mint-400" />
                 Eco-Friendly Products
               </div>
             </div>
@@ -175,7 +110,7 @@ export function Hero() {
               </div>
 
               {/* Secondary Images */}
-              <div className="absolute top-20 left-0 w-48 h-64 rounded-2xl overflow-hidden shadow-xl transform -rotate-6">
+              <div className="absolute top-20 left-0 w-54 h-64 rounded-2xl overflow-hidden shadow-xl transform -rotate-6">
                 <img
                   src="/images/img-2.webp"
                   alt="Clean kitchen after professional service"
@@ -184,7 +119,7 @@ export function Hero() {
                 />
               </div>
 
-              <div className="absolute bottom-0 left-20 w-56 h-40 rounded-2xl overflow-hidden shadow-xl transform rotate-2">
+              <div className="absolute bottom-0 left-20 w-64 h-48 rounded-2xl overflow-hidden shadow-xl transform rotate-2">
                 <img
                   src="/images/img-3.webp"
                   alt="Spotless bathroom cleaning"
@@ -199,31 +134,19 @@ export function Hero() {
 
               {/* Quality Badge */}
               <div className="absolute bottom-16 right-8 bg-dark-elevated rounded-2xl p-4 shadow-2xl border border-dark-border">
-                <div className="flex items-center space-x-3">
-                  <div className="w-12 h-12 bg-fresh-yellow rounded-full flex items-center justify-center">
-                    <svg
-                      className="w-6 h-6 text-dark-bg"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
+              <div className="flex items-center space-x-3">
+                <div className="w-12 h-12 bg-fresh-yellow rounded-full flex items-center justify-center">
+                  <CheckIcon className="w-6 h-6 text-dark-bg" />
+                </div>
+                <div>
+                  <div className="font-semibold text-light-text">
+                    Quality Guaranteed
                   </div>
-                  <div>
-                    <div className="font-semibold text-light-text">
-                      Quality Guaranteed
-                    </div>
-                    <div className="text-sm text-light-muted">
-                      100% Satisfaction
-                    </div>
+                  <div className="text-sm text-light-muted">
+                    100% Satisfaction
                   </div>
                 </div>
+              </div>
               </div>
             </div>
           </div>
