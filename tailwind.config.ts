@@ -16,7 +16,7 @@ const config: Config = {
   			'dark-border': '#2A2A2A',
   			'light-text': '#F5F5F5',
   			'light-muted': '#A1A1A1',
-  			'light-subtle': '#737373',
+  			'light-subtle': '#A3A3A3', // Improved contrast for WCAG AA compliance
   			'fresh-yellow': '#FFD700',
   			'bright-gold': '#FFC107',
   			'neon-mint': {
@@ -87,25 +87,10 @@ const config: Config = {
   			}
   		},
   		fontFamily: {
-  			headline: [
-  				'Playfair Display"',
-  				'serif'
-  			],
-  			body: [
-  				'Inter',
-  				'ui-sans-serif',
-  				'system-ui',
-  				'-apple-system',
-  				'sans-serif'
-  			],
-  			heading: [
-  				'Playfair Display"',
-  				'serif'
-  			],
-  			logo: [
-  				'Playfair Display"',
-  				'serif'
-  			]
+			headline: ['var(--font-playfair)', 'serif'],
+			body: ['var(--font-inter)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+			heading: ['var(--font-playfair)', 'serif'], // Backward compatibility
+			logo: ['var(--font-playfair)', 'serif'] // Backward compatibility
   		},
   		boxShadow: {
   			soft: '0 10px 30px rgba(0,0,0,0.06)'

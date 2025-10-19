@@ -55,15 +55,16 @@ export function AboutSection() {
           {/* Natalia */}
           <div className="text-center group">
             <div className="relative mb-6 inline-block">
-              <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-dark-border relative">
-                <Image
-                  src="/images/staff-1.webp"
-                  alt="Natalia - Co-founder of COZYFRESH"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 192px, 192px"
-                />
-              </div>
+                      <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-dark-border relative">
+                        <Image
+                          src="/images/staff-1.webp"
+                          alt="Natalia - Co-founder of COZYFRESH"
+                          fill
+                          loading="lazy"
+                          className="object-cover"
+                          sizes="(max-width: 768px) 192px, 192px"
+                        />
+                      </div>
               <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-neon-mint-400 rounded-full flex items-center justify-center shadow-lg">
                 <CheckIcon className="w-6 h-6 text-white" />
               </div>
@@ -81,15 +82,16 @@ export function AboutSection() {
           {/* Elena */}
           <div className="text-center group">
             <div className="relative mb-6 inline-block">
-              <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-dark-border relative">
-                <Image
-                  src="/images/staff-2.webp"
-                  alt="Elena - Co-founder of COZYFRESH"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 192px, 192px"
-                />
-              </div>
+                      <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-dark-border relative">
+                        <Image
+                          src="/images/staff-2.webp"
+                          alt="Elena - Co-founder of COZYFRESH"
+                          fill
+                          loading="lazy"
+                          className="object-cover"
+                          sizes="(max-width: 768px) 192px, 192px"
+                        />
+                      </div>
               <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-neon-mint-400 rounded-full flex items-center justify-center shadow-lg">
                 <HeartIcon className="w-6 h-6 text-white" />
               </div>

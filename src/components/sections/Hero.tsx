@@ -107,30 +107,33 @@ export function Hero() {
                   fill
                   className="object-cover"
                   priority
+                  fetchPriority="high"
                   sizes="(max-width: 768px) 100vw, 320px"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
               </div>
 
               {/* Secondary Images */}
-              <div className="absolute top-20 left-0 w-56 h-64 rounded-2xl overflow-hidden shadow-xl transform -rotate-6">
-                <Image
-                  src="/images/img-2.webp"
-                  alt="Clean kitchen after professional service"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 224px"
-                />
-              </div>
+                      <div className="absolute top-20 left-0 w-56 h-64 rounded-2xl overflow-hidden shadow-xl transform -rotate-6">
+                        <Image
+                          src="/images/img-2.webp"
+                          alt="Clean kitchen after professional service"
+                          fill
+                          loading="lazy"
+                          sizes="(max-width: 768px) 100vw, 224px"
+                        />
+                      </div>
 
-              <div className="absolute bottom-0 left-20 w-64 h-48 rounded-2xl overflow-hidden shadow-xl transform rotate-2">
-                <Image
-                  src="/images/img-3.webp"
-                  alt="Spotless bathroom cleaning"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 256px"
-                />
-              </div>
+                      <div className="absolute bottom-0 left-20 w-64 h-48 rounded-2xl overflow-hidden shadow-xl transform rotate-2">
+                        <Image
+                          src="/images/img-3.webp"
+                          alt="Spotless bathroom cleaning"
+                          fill
+                          loading="lazy"
+                          className="object-cover"
+                          sizes="(max-width: 768px) 100vw, 256px"
+                        />
+                      </div>
 
               {/* Floating Elements */}
               <div className="absolute top-32 right-16 w-16 h-16 bg-neon-mint-400/20 rounded-full blur-xl animate-pulse"></div>

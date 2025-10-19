@@ -6,13 +6,15 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "cdn.coverr.co" },
     ],
+    formats: ["image/avif", "image/webp"],
   },
-  // Temporarily disable CSS minimization to work around build issue
-  webpack: (config, { dev }) => {
-    if (!dev) {
-      config.optimization.minimize = false;
-    }
-    return config;
+  // Enable compiler optimizations
+  compiler: {
+    removeConsole: process.env.NODE_ENV === "production",
+  },
+  // Performance optimizations
+  experimental: {
+    optimizePackageImports: ["lucide-react", "@radix-ui/react-icons"],
   },
 };
 export default nextConfig;
