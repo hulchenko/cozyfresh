@@ -63,8 +63,8 @@ export function Hero() {
             {/* Stats */}
             <div className="flex items-center justify-center lg:justify-start space-x-6 py-3">
               <div className="text-center">
-                <div className="text-2xl font-bold text-light-text">24hr</div>
-                <div className="text-sm text-light-muted">Response Time</div>
+                <div className="text-2xl font-bold text-light-text">100%</div>
+                <div className="text-sm text-light-muted">Woman-Owned</div>
               </div>
               <div className="w-px h-12 bg-dark-border"></div>
               <div className="text-center">

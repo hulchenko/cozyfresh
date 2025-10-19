@@ -1,50 +1,32 @@
-interface AboutSectionProps {
-  showHeader?: boolean;
-}
-
-export function AboutSection({ showHeader = true }: AboutSectionProps) {
+export function AboutSection() {
   return (
-    <section
-      className={`${showHeader ? "py-12" : "pt-24 pb-12"}`}
-    >
+    <section className="pt-24 pb-16">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        {showHeader && (
-          <div className="text-center mb-10">
-            <h2 className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4">
-              About <span className="text-neon-mint-400">Us</span>
-            </h2>
-            <p className="text-light-muted text-lg max-w-2xl mx-auto">
-              Meet the team behind your sparkling clean spaces
-            </p>
-          </div>
-        )}
+        <div className="text-center mb-16">
+          <h2 className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4">
+            About <span className="text-neon-mint-400">Us</span>
+          </h2>
+          <p className="text-light-muted text-lg max-w-2xl mx-auto">
+            A women-owned Calgary business built on trust and care
+          </p>
+        </div>
 
-        {/* Main Content Grid */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-12">
-          {/* Story Content */}
-          <div className="space-y-4">
-            <div className="prose prose-lg">
-              <p className="text-light-text leading-relaxed text-lg">
-                Hi, we&apos;re Elena and Natalia! After years of helping
-                families keep their homes sparkling clean, we decided to start
-                our own locally owned business right here in Calgary.
-              </p>
-              <p className="text-light-text leading-relaxed">
-                Our clients know us for being reliable, detail-oriented, and
-                always willing to go the extra mile—whether that means tackling
-                stubborn pet hair, making kitchens and bathrooms shine, or
-                leaving every room feeling fresh and welcoming.
-              </p>
-              <p className="text-light-text leading-relaxed">
-                We take pride in being a small Canadian business built on trust,
-                care, and the joy of making your home feel its best.
+        {/* Main Content */}
+        <div className="max-w-4xl mx-auto mb-16">
+          <div className="space-y-8">
+            {/* Story Content */}
+            <div className="space-y-6">
+              <p className="text-light-text leading-relaxed text-xl font-light">
+                Hi, we&apos;re Elena and Natalia. After years of helping Calgary
+                families maintain beautiful homes, we founded our own cleaning
+                service, built on trust.
               </p>
             </div>
 
             {/* Mission Statement */}
-            <div className="relative mt-8 p-6 bg-gradient-to-br from-neon-mint-400/5 to-neon-mint-400Light/5 border border-neon-mint-400/20 rounded-2xl">
-              <div className="absolute top-4 left-4 text-neon-mint-400/20">
+            <div className="relative p-8 bg-gradient-to-br from-neon-mint-400/5 to-neon-mint-400Light/5 border border-neon-mint-400/20 rounded-2xl">
+              <div className="absolute top-6 left-6 text-neon-mint-400/20">
                 <svg
                   width="32"
                   height="32"
@@ -54,46 +36,13 @@ export function AboutSection({ showHeader = true }: AboutSectionProps) {
                   <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z" />
                 </svg>
               </div>
-              <p className="text-light-text leading-relaxed text-lg font-medium italic pl-8">
+              <p className="text-light-text leading-relaxed text-sm font-light italic pl-12">
                 We&apos;re not just cleaners, we&apos;re a team that shows up
-                with heart, hustle, and an eye for detail. Whether it&apos;s your
-                home, your office, or your Airbnb, we treat your space like
+                with heart, hustle, and an eye for detail. Whether it&apos;s
+                your home, your office, or your Airbnb, we treat your space like
                 it&apos;s our own. You&apos;ll feel the difference, not just see
                 it.
               </p>
-            </div>
-
-            {/* Values */}
-            <div className="grid grid-cols-2 gap-6 pt-8">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-neon-mint-400 mb-2">2</div>
-                <div className="text-sm text-light-muted">Dedicated Founders</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-neon-mint-400 mb-2">
-                  100%
-                </div>
-                <div className="text-sm text-light-muted">Women-Owned</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Team Photo - Large */}
-          <div className="relative">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl">
-              <img
-                src="/images/staff-3.webp"
-                alt="COZYFRESH Team - Professional Cleaning Service"
-                className="w-full h-[500px] object-cover"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-              <div className="absolute bottom-6 left-6 text-white">
-                <p className="text-lg font-medium">Our Amazing Team</p>
-                <p className="text-sm opacity-90">
-                  Dedicated to making your home sparkle
-                </p>
-              </div>
             </div>
           </div>
         </div>
@@ -130,12 +79,10 @@ export function AboutSection({ showHeader = true }: AboutSectionProps) {
             <h3 className="text-2xl font-semibold text-light-text mb-2">
               Natalia
             </h3>
-            <p className="text-neon-mint-400 font-medium mb-3">
-              Co-Founder & Lead Cleaner
-            </p>
+            <p className="text-neon-mint-400 font-medium mb-3">Co-Founder</p>
             <p className="text-light-muted text-sm leading-relaxed">
-              Detail-oriented perfectionist who ensures every corner sparkles.
-              Specializes in deep cleaning and organization.
+              Specializes in deep cleaning and organization with meticulous
+              attention to detail.
             </p>
           </div>
 
@@ -166,13 +113,13 @@ export function AboutSection({ showHeader = true }: AboutSectionProps) {
                 </svg>
               </div>
             </div>
-            <h3 className="text-2xl font-semibold text-light-text mb-2">Elena</h3>
-            <p className="text-neon-mint-400 font-medium mb-3">
-              Co-Founder & Client Relations
-            </p>
+            <h3 className="text-2xl font-semibold text-light-text mb-2">
+              Elena
+            </h3>
+            <p className="text-neon-mint-400 font-medium mb-3">Co-Founder</p>
             <p className="text-light-muted text-sm leading-relaxed">
-              Customer service expert who builds lasting relationships. Ensures
-              every client feels valued and satisfied.
+              Focuses on client relationships and ensuring every customer feels
+              valued.
             </p>
           </div>
         </div>

@@ -3,28 +3,20 @@ import { Button } from "@/components/ui/button";
 import { ServiceCard } from "./ServiceCard";
 import { services } from "@/lib/constants";
 
-interface ServicesSectionProps {
-  showHeader?: boolean;
-}
-
-export function ServicesSection({ showHeader = true }: ServicesSectionProps) {
+export function ServicesSection() {
   return (
-    <section
-      className={`${showHeader ? "py-12" : "pt-24 pb-12"}`}
-    >
+    <section className="pt-24 pb-16">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        {showHeader && (
-          <div className="text-center mb-10">
-            <h2 className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4">
-              Our <span className="text-neon-mint-400">Services</span>
-            </h2>
-            <p className="text-light-muted text-lg max-w-2xl mx-auto">
-              Professional cleaning services tailored to your needs. From deep
-              cleans to regular maintenance, we&apos;ve got you covered.
-            </p>
-          </div>
-        )}
+        <div className="text-center mb-16">
+          <h2 className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4">
+            Our <span className="text-neon-mint-400">Services</span>
+          </h2>
+          <p className="text-light-muted text-lg max-w-2xl mx-auto">
+            Professional cleaning services tailored to your needs. From deep
+            cleans to regular maintenance, we&apos;ve got you covered.
+          </p>
+        </div>
 
         {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
