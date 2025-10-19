@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { COMPANY_NAME, COMPANY_LEGAL_NAME, COMPANY_EMAIL, COMPANY_PHONE, COMPANY_URL } from "@/lib/constants";
 
-// Optimized font loading with next/font
 const playfair = Playfair_Display({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800", "900"],
@@ -21,10 +21,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.cozyfresh.ca"),
+  metadataBase: new URL(COMPANY_URL),
   title: {
-    default: "COZYFRESH — Professional Home & Office Cleaning Calgary",
-    template: "%s | COZYFRESH",
+    default: `${COMPANY_NAME} — Professional Home & Office Cleaning Calgary`,
+    template: `%s | ${COMPANY_NAME}`,
   },
   description:
     "Ladies-run cleaning service in Calgary. Sparkling results, friendly care. Before & after gallery, fair pricing, easy booking.",
@@ -35,23 +35,23 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    title: "COZYFRESH - Professional Cleaning Services",
-    siteName: "COZYFRESH",
+    title: `${COMPANY_NAME} - Professional Cleaning Services`,
+    siteName: COMPANY_NAME,
     description:
       "Ladies-run cleaning service delivering sparkling results across Calgary.",
-    url: "https://www.cozyfresh.ca",
+    url: COMPANY_URL,
     images: [
       {
         url: "/images/og.jpg",
         width: 1200,
         height: 630,
-        alt: "COZYFRESH - Professional Cleaning Services",
+        alt: `${COMPANY_NAME} - Professional Cleaning Services`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "COZYFRESH - Professional Cleaning Services",
+    title: `${COMPANY_NAME} - Professional Cleaning Services`,
     description:
       "Ladies-run cleaning service delivering sparkling results across Calgary.",
     images: ["/images/og.jpg"],
@@ -66,11 +66,11 @@ export default function RootLayout({
   const localBusinessJsonLd = {
     "@context": "https://schema.org",
     "@type": "CleaningService",
-    name: "COZYFRESH CLEANING CORP.",
+    name: COMPANY_LEGAL_NAME,
     areaServed: "Calgary, AB",
-    email: "cozyfreshcleaningcorp@gmail.com",
-    telephone: "+1-825-561-1781",
-    url: "https://www.cozyfresh.ca",
+    email: COMPANY_EMAIL,
+    telephone: COMPANY_PHONE,
+    url: COMPANY_URL,
     image: "/images/og.jpg",
     sameAs: [],
   };
@@ -78,7 +78,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <head>
-        {/* Preload LCP image for faster page load */}
         <link
           rel="preload"
           as="image"

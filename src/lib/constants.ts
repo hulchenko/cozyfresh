@@ -1,6 +1,20 @@
 import type { Service, Testimonial } from "@/types";
 
-// Services offered by COZYFRESH
+export const COMPANY_NAME = "COZYFRESH";
+export const COMPANY_LEGAL_NAME = "COZYFRESH CLEANING CORP.";
+export const COMPANY_EMAIL = "cozyfreshcleaningcorp@gmail.com";
+export const COMPANY_PHONE = "+1-825-561-1781";
+export const COMPANY_PHONE_DISPLAY = "825-561-1781";
+export const COMPANY_URL = "https://www.cozyfresh.ca";
+export const COMPANY_NOREPLY_EMAIL = "noreply@cozyfresh.ca";
+
+export const navItems = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
+  { href: "/contact", label: "Contact" },
+] as const;
+
 export const services: Service[] = [
   {
     icon: "/icons/icon-1.svg",

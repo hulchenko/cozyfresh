@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { contactSchema } from "@/lib/validation";
+import { COMPANY_NAME, COMPANY_EMAIL, COMPANY_NOREPLY_EMAIL } from "@/lib/constants";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -13,10 +14,10 @@ export async function POST(req: Request) {
     }
     const { name, email, phone, message } = parsed.data;
 
-    const to = process.env.CONTACT_TO || "cozyfreshcleaningcorp@gmail.com";
+    const to = process.env.CONTACT_TO || COMPANY_EMAIL;
 
     await resend.emails.send({
-      from: "COZYFRESH <noreply@cozyfresh.ca>",
+      from: `${COMPANY_NAME} <${COMPANY_NOREPLY_EMAIL}>`,
       to,
       replyTo: email,
       subject: `New inquiry from ${name}`,
