@@ -14,8 +14,6 @@ export async function POST(req: Request) {
     }
     const { name, email, phone, date, time, message } = parsed.data;
 
-    const to = process.env.CONTACT_TO || COMPANY_EMAIL;
-
     // Format date and time for better readability
     let dateTimeText = "Not specified";
     if (date && time) {
@@ -50,7 +48,7 @@ export async function POST(req: Request) {
 
     await resend.emails.send({
       from: `${COMPANY_NAME} <${COMPANY_NOREPLY_EMAIL}>`,
-      to,
+      to: COMPANY_EMAIL,
       replyTo: email,
       subject: `🧹 New Booking Request from ${name}`,
       text: [

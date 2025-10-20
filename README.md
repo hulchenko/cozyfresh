@@ -42,11 +42,8 @@ pnpm install
 Create a `.env.local` file in the root:
 
 ```env
-# Required for contact form
+# Required for contact form to work
 RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxxxx
-
-# Optional - defaults to cozyfreshcleaningcorp@gmail.com
-CONTACT_TO=your-email@example.com
 ```
 
 Get your Resend API key at: https://resend.com/api-keys
@@ -163,7 +160,7 @@ Private project for COZYFRESH CLEANING CORP.
 
 ## 🤝 Contact
 
-- **Email:** cozyfreshcleaningcorp@gmail.com
+- **Email:** madebycozyfresh@gmail.com
 - **Phone:** 825-561-1781
 - **Website:** https://www.cozyfresh.ca
 

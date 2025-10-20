@@ -2,7 +2,7 @@ import type { Service, Testimonial } from "@/types";
 
 export const COMPANY_NAME = "COZYFRESH";
 export const COMPANY_LEGAL_NAME = "COZYFRESH CLEANING CORP.";
-export const COMPANY_EMAIL = "cozyfreshcleaningcorp@gmail.com";
+export const COMPANY_EMAIL = "madebycozyfresh@gmail.com";
 export const COMPANY_PHONE = "+1-825-561-1781";
 export const COMPANY_PHONE_DISPLAY = "825-561-1781";
 export const COMPANY_URL = "https://www.cozyfresh.ca";
