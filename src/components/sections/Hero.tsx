@@ -39,7 +39,7 @@ export function Hero() {
               </h1>
               <p className="text-xl text-light-muted leading-relaxed max-w-lg lg:max-w-lg mx-auto lg:mx-0">
                 We guarantee a spotless environment every time. Calgary&apos;s
-                friendly, ladies-run cleaning service. We treat your place like
+                friendly, women-run cleaning service. We treat your place like
                 our own.
               </p>
             </div>

@@ -12,22 +12,63 @@ export async function POST(req: Request) {
     if (!parsed.success) {
       return NextResponse.json({ message: "Invalid input" }, { status: 400 });
     }
-    const { name, email, phone, message } = parsed.data;
+    const { name, email, phone, date, time, message } = parsed.data;
 
     const to = process.env.CONTACT_TO || COMPANY_EMAIL;
+
+    // Format date and time for better readability
+    let dateTimeText = "Not specified";
+    if (date && time) {
+      const dateObj = new Date(date);
+      const formattedDate = dateObj.toLocaleDateString("en-US", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+      // Convert 24h time to 12h format
+      const [hours, minutes] = time.split(":");
+      const hour = parseInt(hours);
+      const ampm = hour >= 12 ? "PM" : "AM";
+      const hour12 = hour % 12 || 12;
+      dateTimeText = `${formattedDate} at ${hour12}:${minutes} ${ampm}`;
+    } else if (date) {
+      const dateObj = new Date(date);
+      dateTimeText = dateObj.toLocaleDateString("en-US", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+    } else if (time) {
+      const [hours, minutes] = time.split(":");
+      const hour = parseInt(hours);
+      const ampm = hour >= 12 ? "PM" : "AM";
+      const hour12 = hour % 12 || 12;
+      dateTimeText = `${hour12}:${minutes} ${ampm}`;
+    }
 
     await resend.emails.send({
       from: `${COMPANY_NAME} <${COMPANY_NOREPLY_EMAIL}>`,
       to,
       replyTo: email,
-      subject: `New inquiry from ${name}`,
+      subject: `🧹 New Booking Request from ${name}`,
       text: [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Phone: ${phone || "—"}`,
+        "=".repeat(50),
+        "📋 NEW BOOKING REQUEST",
+        "=".repeat(50),
         "",
-        "Message:",
+        "👤 CUSTOMER INFORMATION:",
+        `   Name: ${name}`,
+        `   Email: ${email}`,
+        `   Phone: ${phone || "Not provided"}`,
+        "",
+        "📅 REQUESTED DATE & TIME:",
+        `   ${dateTimeText}`,
+        "",
+        "💬 MESSAGE:",
         message,
+        "",
       ].join("\n"),
     });
 
