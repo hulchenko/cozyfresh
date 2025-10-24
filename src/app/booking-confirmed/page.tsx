@@ -81,10 +81,10 @@ function BookingConfirmedContent() {
             {bookingStart && (
               <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
                 <p className="text-xs text-light-muted mb-1">Date & Time</p>
-                <p className="text-sm text-light-text font-semibold">
+                <p className="text-[15px] text-light-text font-semibold">
                   {bookingStart.date}
                 </p>
-                <p className="text-sm text-light-text">
+                <p className="text-[15px] text-light-text">
                   {bookingStart.time} - {bookingEnd?.time}
                 </p>
               </div>
@@ -93,7 +93,7 @@ function BookingConfirmedContent() {
             {location && (
               <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
                 <p className="text-xs text-light-muted mb-1">Location</p>
-                <p className="text-sm text-light-text font-semibold">{location}</p>
+                <p className="text-[15px] text-light-text font-semibold">{location}</p>
               </div>
             )}
 
@@ -102,14 +102,14 @@ function BookingConfirmedContent() {
                 <p className="text-xs text-light-muted mb-1">
                   Confirmation Email Sent To
                 </p>
-                <p className="text-sm text-light-text font-semibold">{email}</p>
+                <p className="text-[15px] text-light-text font-semibold">{email}</p>
               </div>
             )}
 
             {description && description !== "Test on prod" && (
               <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
                 <p className="text-xs text-light-muted mb-1">Notes</p>
-                <p className="text-sm text-light-text">{description}</p>
+                <p className="text-[15px] text-light-text">{description}</p>
               </div>
             )}
           </div>
@@ -120,7 +120,7 @@ function BookingConfirmedContent() {
           <h2 className="text-base font-semibold text-light-text mb-3">
             What Happens Next:
           </h2>
-          <ul className="space-y-2 text-sm text-light-muted">
+          <ul className="space-y-2 text-[15px] text-light-muted">
             <li className="flex items-start">
               <span className="text-neon-mint-400 mr-2 mt-0.5">•</span>
               <span>
@@ -163,7 +163,7 @@ function BookingConfirmedContent() {
 
           {/* Manage Booking - Compact */}
           {(cancelUrl || rescheduleUrl) && (
-            <div className="flex flex-col sm:flex-row gap-2 justify-center items-center text-sm">
+            <div className="flex flex-col sm:flex-row gap-2 justify-center items-center text-[15px]">
               <span className="text-light-muted">Need to make changes?</span>
               <div className="flex gap-2">
                 {rescheduleUrl && (
@@ -200,7 +200,7 @@ function BookingConfirmedContent() {
         </div>
 
         {/* Footer Message */}
-        <p className="mt-6 text-sm text-light-muted">
+        <p className="mt-6 text-[15px] text-light-muted">
           We look forward to making your space sparkle! ✨
         </p>
       </div>

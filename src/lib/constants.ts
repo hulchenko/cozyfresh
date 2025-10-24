@@ -10,8 +10,8 @@ export const COMPANY_NOREPLY_EMAIL = "noreply@cozyfresh.ca";
 
 export const navItems = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
+  { href: "/about", label: "About" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
   { href: "/book", label: "Book" },

@@ -129,8 +129,8 @@ export function FAQSection() {
 
           {/* Pricing & Billing */}
           <div className="mb-12">
-            <h2 className={`${TYPOGRAPHY.h3} text-light-text mb-6`}>
-              💰 Pricing & <span className="text-neon-mint-400">Billing</span>
+            <h2 className="text-xl font-semibold text-light-text mb-6">
+              Pricing & <span className="text-neon-mint-400">Billing</span>
             </h2>
             <Accordion type="single" collapsible className="space-y-4">
               {faqData.pricing.map((faq, index) => (
@@ -152,9 +152,8 @@ export function FAQSection() {
 
           {/* Services & Scheduling */}
           <div className="mb-12">
-            <h2 className={`${TYPOGRAPHY.h3} text-light-text mb-6`}>
-              📅 Services &{" "}
-              <span className="text-fresh-yellow">Scheduling</span>
+            <h2 className="text-xl font-semibold text-light-text mb-6">
+              Services & <span className="text-fresh-yellow">Scheduling</span>
             </h2>
             <Accordion type="single" collapsible className="space-y-4">
               {faqData.services.map((faq, index) => (
@@ -187,8 +186,8 @@ export function FAQSection() {
 
           {/* Booking & Policies */}
           <div className="mb-12">
-            <h2 className={`${TYPOGRAPHY.h3} text-light-text mb-6`}>
-              📋 Booking & <span className="text-neon-mint-400">Policies</span>
+            <h2 className="text-xl font-semibold text-light-text mb-6">
+              Booking & <span className="text-neon-mint-400">Policies</span>
             </h2>
             <Accordion type="single" collapsible className="space-y-4">
               {faqData.booking.map((faq, index) => (
@@ -221,8 +220,8 @@ export function FAQSection() {
 
           {/* Quality & Trust */}
           <div className="mb-12">
-            <h2 className={`${TYPOGRAPHY.h3} text-light-text mb-6`}>
-              ✨ Quality & <span className="text-fresh-yellow">Trust</span>
+            <h2 className="text-xl font-semibold text-light-text mb-6">
+              Quality & <span className="text-fresh-yellow">Trust</span>
             </h2>
             <Accordion type="single" collapsible className="space-y-4">
               {faqData.quality.map((faq, index) => (
