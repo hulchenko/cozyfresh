@@ -23,17 +23,17 @@ export function BookingSection() {
   }, []);
 
   return (
-    <section className="relative bg-gradient-to-b from-dark-bg via-dark-surface to-dark-bg py-16 sm:py-20">
+    <section className="relative bg-gradient-to-b from-dark-bg via-dark-surface to-dark-bg pt-24 pb-16">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-headline mb-4">
+        <div className="text-center mb-16">
+          <h1 className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4">
             Book Your{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-mint-400 to-fresh-yellow">
               Cleaning
             </span>
           </h1>
-          <p className="text-xl text-light-muted max-w-2xl mx-auto">
+          <p className="text-light-muted text-lg max-w-2xl mx-auto">
             Select your preferred date and time. We&apos;ll confirm within 24 hours.
           </p>
         </div>

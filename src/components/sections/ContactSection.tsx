@@ -7,7 +7,7 @@ export function ContactSection() {
     <section className="pt-24 pb-16" aria-labelledby="contact-heading">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-16">
           <h2
             id="contact-heading"
             className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4"

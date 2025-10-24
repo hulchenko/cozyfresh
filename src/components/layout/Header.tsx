@@ -62,7 +62,7 @@ export function Header() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className="ml-2 px-5 py-2 text-sm font-semibold bg-neon-mint-400 text-dark-bg rounded-full hover:bg-neon-mint-500 transition-all duration-300 shadow-lg hover:shadow-neon-mint-400/20"
+                      className="ml-2 px-5 py-2 text-sm font-semibold bg-neon-mint-400 text-dark-bg rounded-full hover:bg-fresh-yellow transition-colors"
                     >
                       {item.label}
                     </Link>

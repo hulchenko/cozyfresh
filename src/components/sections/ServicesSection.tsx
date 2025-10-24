@@ -32,10 +32,8 @@ export function ServicesSection() {
                 value={`item-${idx}`}
                 className="border border-neon-mint-400/20 rounded-2xl px-6 bg-gradient-to-br from-dark-elevated to-dark-surface overflow-hidden"
               >
-                <AccordionTrigger className="hover:no-underline py-6">
-                  <span className="text-lg font-medium text-light-text text-left">
-                    {service.title}
-                  </span>
+                <AccordionTrigger className="hover:no-underline text-left text-light-text hover:text-neon-mint-400 transition-colors py-6">
+                  {service.title}
                 </AccordionTrigger>
                 <AccordionContent className="pb-6 pt-2">
                   <p className="text-light-muted leading-relaxed">
