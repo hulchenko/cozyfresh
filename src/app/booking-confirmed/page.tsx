@@ -1,91 +1,229 @@
-import { CheckIcon } from "@/components/icons";
+"use client";
+
+import { CheckIcon, UnderlineDecoration } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Metadata } from "next";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
+import { TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
 
-export const metadata: Metadata = {
-  title: "Booking Confirmed",
-  description: "Your cleaning service booking has been received. We'll contact you within 24 hours to confirm.",
-  robots: "noindex", // Don't index confirmation pages
-};
-
-export default function BookingConfirmedPage() {
+function BookingConfirmedContent() {
+  const searchParams = useSearchParams();
+  
+  // Extract booking details from URL parameters with fallbacks
+  const attendeeName = searchParams.get("attendeeName") || "Valued Customer";
+  const email = searchParams.get("email") || null;
+  const location = searchParams.get("location") || null;
+  const startTime = searchParams.get("startTime") || null;
+  const endTime = searchParams.get("endTime") || null;
+  const uid = searchParams.get("uid") || null;
+  const description = searchParams.get("description") || null;
+  
+  // Format date and time
+  const formatDateTime = (isoString: string | null) => {
+    if (!isoString) return null;
+    const date = new Date(isoString);
+    return {
+      date: date.toLocaleDateString("en-US", { 
+        weekday: "long", 
+        year: "numeric", 
+        month: "long", 
+        day: "numeric" 
+      }),
+      time: date.toLocaleTimeString("en-US", { 
+        hour: "numeric", 
+        minute: "2-digit",
+        hour12: true 
+      }),
+    };
+  };
+  
+  const bookingStart = formatDateTime(startTime);
+  const bookingEnd = formatDateTime(endTime);
+  
+  // Cal.com cancel and reschedule URLs
+  const cancelUrl = uid ? `https://cal.com/cancel/${uid}` : null;
+  const rescheduleUrl = uid ? `https://cal.com/reschedule/${uid}` : null;
   return (
-    <section className="relative bg-gradient-to-b from-dark-bg via-dark-surface to-dark-bg py-12 sm:py-16">
+    <section className="relative bg-gradient-to-b from-dark-bg via-dark-surface to-dark-bg py-8 sm:py-12">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Success Icon */}
-        <div className="mb-8 flex justify-center">
-          <div className="w-20 h-20 rounded-full bg-neon-mint-400/10 border-2 border-neon-mint-400 flex items-center justify-center">
-            <CheckIcon className="w-10 h-10 text-neon-mint-400" />
+        <div className="mb-6 flex justify-center">
+          <div className="w-16 h-16 rounded-full bg-neon-mint-400/10 border-2 border-neon-mint-400 flex items-center justify-center">
+            <CheckIcon className="w-8 h-8 text-neon-mint-400" />
           </div>
         </div>
 
         {/* Heading */}
-        <h1 className="text-4xl sm:text-5xl font-bold font-headline mb-4">
+        <h1 className={TYPOGRAPHY.h2}>
           Booking Request{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-mint-400 to-fresh-yellow">
+          <span className={HIGHLIGHT.wrapper}>
             Received!
+            <UnderlineDecoration className={HIGHLIGHT.underline} />
           </span>
         </h1>
 
-        <p className="text-xl text-light-text mb-8">
-          Thank you for choosing COZYFRESH!
+        <p className="text-base text-light-muted mb-6">
+          Thank you,{" "}
+          <span className="text-neon-mint-400 font-semibold">
+            {attendeeName}
+          </span>
+          !
         </p>
 
-        {/* Confirmation Message */}
-        <div className="bg-dark-elevated border border-neon-mint-400/20 rounded-2xl p-8 mb-8 text-left">
-          <h2 className="text-lg font-semibold text-light-text mb-4">
-            📧 Confirmation Email Sent
+        {/* Booking Details */}
+        <div className="bg-dark-elevated border border-neon-mint-400/20 rounded-2xl p-6 mb-6 text-left">
+          <h2 className="text-base font-semibold text-light-text mb-3">
+            📅&nbsp;&nbsp;Your Booking Details
           </h2>
-          <p className="text-light-muted mb-6">
-            We&apos;ve received your booking request and sent a confirmation email to your inbox.
-          </p>
 
-          <h2 className="text-lg font-semibold text-light-text mb-3">
+          <div className="space-y-3">
+            {bookingStart && (
+              <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
+                <p className="text-xs text-light-muted mb-1">Date & Time</p>
+                <p className="text-sm text-light-text font-semibold">
+                  {bookingStart.date}
+                </p>
+                <p className="text-sm text-light-text">
+                  {bookingStart.time} - {bookingEnd?.time}
+                </p>
+              </div>
+            )}
+
+            {location && (
+              <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
+                <p className="text-xs text-light-muted mb-1">Location</p>
+                <p className="text-sm text-light-text font-semibold">{location}</p>
+              </div>
+            )}
+
+            {email && (
+              <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
+                <p className="text-xs text-light-muted mb-1">
+                  Confirmation Email Sent To
+                </p>
+                <p className="text-sm text-light-text font-semibold">{email}</p>
+              </div>
+            )}
+
+            {description && description !== "Test on prod" && (
+              <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
+                <p className="text-xs text-light-muted mb-1">Notes</p>
+                <p className="text-sm text-light-text">{description}</p>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* What Happens Next */}
+        <div className="bg-dark-elevated border border-dark-border rounded-2xl p-6 mb-6 text-left">
+          <h2 className="text-base font-semibold text-light-text mb-3">
             What Happens Next:
           </h2>
-          <ul className="space-y-3 text-light-muted">
+          <ul className="space-y-2 text-sm text-light-muted">
             <li className="flex items-start">
-              <span className="text-neon-mint-400 mr-3 mt-0.5">•</span>
+              <span className="text-neon-mint-400 mr-2 mt-0.5">•</span>
               <span>
-                <strong className="text-light-text">We&apos;ll review your request</strong> within 24 hours
+                <strong className="text-light-text">
+                  We&apos;ll review your request
+                </strong>{" "}
+                within 24 hours
               </span>
             </li>
             <li className="flex items-start">
-              <span className="text-neon-mint-400 mr-3 mt-0.5">•</span>
+              <span className="text-neon-mint-400 mr-2 mt-0.5">•</span>
               <span>
-                <strong className="text-light-text">We&apos;ll call you</strong> to confirm the appointment and discuss your cleaning needs
+                <strong className="text-light-text">We&apos;ll call you</strong>{" "}
+                to confirm the appointment and discuss your cleaning needs
               </span>
             </li>
             <li className="flex items-start">
-              <span className="text-neon-mint-400 mr-3 mt-0.5">•</span>
+              <span className="text-neon-mint-400 mr-2 mt-0.5">•</span>
               <span>
-                <strong className="text-light-text">We&apos;ll provide an accurate quote</strong> based on your property details
+                <strong className="text-light-text">
+                  We&apos;ll provide an accurate quote
+                </strong>{" "}
+                based on your property details
               </span>
             </li>
           </ul>
         </div>
 
         {/* CTAs */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button size="lg" className="text-lg px-8" asChild>
-            <Link href="/">
-              Back to Home
-            </Link>
-          </Button>
-          <Button size="lg" variant="outline" className="text-lg px-8" asChild>
-            <Link href="/faq">
-              View FAQ
-            </Link>
-          </Button>
+        <div className="space-y-4">
+          {/* Primary CTAs */}
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Button size="lg" className="text-lg px-8" asChild>
+              <Link href="/">Back to Home</Link>
+            </Button>
+            <Button size="lg" variant="outline" className="text-lg px-8" asChild>
+              <Link href="/faq">View FAQ</Link>
+            </Button>
+          </div>
+
+          {/* Manage Booking - Compact */}
+          {(cancelUrl || rescheduleUrl) && (
+            <div className="flex flex-col sm:flex-row gap-2 justify-center items-center text-sm">
+              <span className="text-light-muted">Need to make changes?</span>
+              <div className="flex gap-2">
+                {rescheduleUrl && (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    className="text-neon-mint-400 hover:text-neon-mint-500 px-3"
+                    asChild
+                  >
+                    <a
+                      href={rescheduleUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Reschedule
+                    </a>
+                  </Button>
+                )}
+                {cancelUrl && (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    className="text-error hover:text-error/80 px-3"
+                    asChild
+                  >
+                    <a href={cancelUrl} target="_blank" rel="noopener noreferrer">
+                      Cancel
+                    </a>
+                  </Button>
+                )}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Footer Message */}
-        <p className="mt-8 text-sm text-light-muted">
+        <p className="mt-6 text-sm text-light-muted">
           We look forward to making your space sparkle! ✨
         </p>
       </div>
     </section>
+  );
+}
+
+// Wrap in Suspense boundary for useSearchParams
+export default function BookingConfirmedPage() {
+  return (
+    <Suspense fallback={
+      <section className="relative bg-gradient-to-b from-dark-bg via-dark-surface to-dark-bg py-8 sm:py-12">
+        <div className="max-w-2xl mx-auto px-4 text-center">
+          <div className="animate-pulse">
+            <div className="w-16 h-16 mx-auto rounded-full bg-neon-mint-400/10 mb-6"></div>
+            <div className="h-10 bg-dark-elevated rounded mb-4 max-w-md mx-auto"></div>
+            <div className="h-5 bg-dark-elevated rounded w-48 mx-auto"></div>
+          </div>
+        </div>
+      </section>
+    }>
+      <BookingConfirmedContent />
+    </Suspense>
   );
 }
 
