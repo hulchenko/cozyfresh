@@ -135,7 +135,7 @@ export function Header() {
                               className={`block mx-6 mb-2 px-6 py-3 text-base font-semibold rounded-full text-center transition-colors duration-200 ${
                                 isActive
                                   ? "bg-fresh-yellow text-dark-bg"
-                                  : "bg-neon-mint-400 text-dark-bg hover:bg-neon-mint-400/80"
+                                  : "bg-neon-mint-400 text-dark-bg hover:bg-fresh-yellow"
                               }`}
                             >
                               {item.label}

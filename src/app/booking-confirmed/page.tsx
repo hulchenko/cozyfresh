@@ -170,7 +170,7 @@ function BookingConfirmedContent() {
                   <Button
                     size="sm"
                     variant="ghost"
-                    className="text-neon-mint-400 hover:text-neon-mint-500 px-3"
+                    className="text-fresh-yellow hover:bg-fresh-yellow hover:text-dark-bg px-3 transition-colors"
                     asChild
                   >
                     <a
@@ -186,7 +186,7 @@ function BookingConfirmedContent() {
                   <Button
                     size="sm"
                     variant="ghost"
-                    className="text-error hover:text-error/80 px-3"
+                    className="text-error hover:bg-error hover:text-white px-3 transition-colors"
                     asChild
                   >
                     <a href={cancelUrl} target="_blank" rel="noopener noreferrer">

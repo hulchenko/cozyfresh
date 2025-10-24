@@ -253,7 +253,7 @@ export function FAQSection() {
             </p>
             <Link
               href="/contact"
-              className="inline-block px-8 py-3 bg-neon-mint-400 text-dark-bg font-medium rounded-full hover:bg-neon-mint-500 transition-colors"
+              className="inline-block px-8 py-3 bg-neon-mint-400 text-dark-bg font-medium rounded-full hover:bg-fresh-yellow transition-colors"
             >
               Contact Us
             </Link>
