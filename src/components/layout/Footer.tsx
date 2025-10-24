@@ -7,7 +7,7 @@ export function Footer() {
   return (
     <footer className="bg-dark-surface border-t border-dark-border mt-auto">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="relative w-8 h-8">
               <Image
@@ -27,7 +27,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className={`flex flex-col sm:flex-row items-center gap-4 ${TYPOGRAPHY.bodyTiny}`}>
+          <div className={`flex flex-col items-end gap-2 ${TYPOGRAPHY.bodyTiny}`}>
             <a
               href={`tel:${COMPANY_PHONE}`}
               className="flex items-center text-light-subtle hover:text-neon-mint-400 transition-colors"
@@ -35,8 +35,6 @@ export function Footer() {
               <PhoneIcon className="w-3.5 h-3.5 mr-1.5" />
               {COMPANY_PHONE_DISPLAY}
             </a>
-
-            <div className="hidden sm:block w-px h-3 bg-dark-border" />
 
             <a
               href={`mailto:${COMPANY_EMAIL}`}

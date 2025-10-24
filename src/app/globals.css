@@ -102,6 +102,19 @@ body {
   @apply text-light-text font-body antialiased bg-dark-bg;
 }
 
+/* Prevent drawer from manipulating body position */
+body[data-vaul-drawer-visible] {
+  overflow: visible !important;
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+}
+
+/* Keep fixed header stable when drawer opens */
+header {
+  position: fixed !important;
+}
+
 a {
   @apply underline-offset-4 decoration-transparent hover:decoration-neon-mint-400 transition-colors duration-300;
 }

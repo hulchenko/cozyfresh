@@ -90,7 +90,12 @@ export function Header() {
             </nav>
 
             <div className="lg:hidden">
-              <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
+              <Drawer 
+                open={isDrawerOpen} 
+                onOpenChange={setIsDrawerOpen} 
+                modal={false}
+                shouldScaleBackground={false}
+              >
                 <DrawerTrigger asChild>
                   <Button
                     variant="ghost"
