@@ -6,23 +6,24 @@ import {
 } from "@/components/ui/accordion";
 import { UnderlineDecoration } from "@/components/icons";
 import { services } from "@/lib/constants";
+import { TYPOGRAPHY, SECTION, HIGHLIGHT } from "@/lib/styles";
 
 export function ServicesSection() {
   return (
-    <section className="pt-24 pb-16" aria-labelledby="services-heading">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section className={SECTION.padding} aria-labelledby="services-heading">
+      <div className={SECTION.container}>
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className={SECTION.header}>
           <h2
             id="services-heading"
-            className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4"
+            className={TYPOGRAPHY.h2}
           >
-            Our <span className="text-neon-mint-400 relative inline-block">
+            Our <span className={HIGHLIGHT.wrapper}>
               Services
-              <UnderlineDecoration className="text-neon-mint-400/40 -bottom-3" />
+              <UnderlineDecoration className={HIGHLIGHT.underline} />
             </span>
           </h2>
-          <p className="text-light-muted text-lg max-w-2xl mx-auto">
+          <p className={TYPOGRAPHY.subtitle}>
             Professional cleaning services tailored to your needs
           </p>
         </div>

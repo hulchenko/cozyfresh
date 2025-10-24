@@ -1,5 +1,7 @@
 "use client";
 
+import { QuoteIcon, StarIcon } from "@/components/icons";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
   CarouselContent,
@@ -7,24 +9,23 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { Card, CardContent } from "@/components/ui/card";
 import { TESTIMONIALS } from "@/lib/constants";
+import { SECTION, TYPOGRAPHY } from "@/lib/styles";
 import Autoplay from "embla-carousel-autoplay";
-import { QuoteIcon, StarIcon } from "@/components/icons";
 
 export function TestimonialsSection() {
   return (
     <section className="py-12" aria-labelledby="testimonials-heading">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className={SECTION.container}>
         {/* Header */}
         <div className="text-center mb-10">
           <h2
             id="testimonials-heading"
-            className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4"
+            className={TYPOGRAPHY.h2}
           >
             Happy <span className="text-neon-mint-400">Clients</span>
           </h2>
-          <p className="text-light-muted text-lg max-w-2xl mx-auto">
+          <p className={TYPOGRAPHY.subtitle}>
             Don&apos;t just take our word for it. Here&apos;s what our satisfied
             customers have to say about our cleaning services.
           </p>

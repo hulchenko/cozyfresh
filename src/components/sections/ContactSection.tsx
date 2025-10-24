@@ -2,23 +2,24 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { UnderlineDecoration } from "@/components/icons";
+import { TYPOGRAPHY, SECTION, HIGHLIGHT } from "@/lib/styles";
 
 export function ContactSection() {
   return (
-    <section className="pt-24 pb-16" aria-labelledby="contact-heading">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section className={SECTION.padding} aria-labelledby="contact-heading">
+      <div className={SECTION.container}>
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className={SECTION.header}>
           <h2
             id="contact-heading"
-            className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4"
+            className={TYPOGRAPHY.h2}
           >
-            Have <span className="text-neon-mint-400 relative inline-block">
+            Have <span className={HIGHLIGHT.wrapper}>
               Questions?
-              <UnderlineDecoration className="text-neon-mint-400/40 -bottom-3" />
+              <UnderlineDecoration className={HIGHLIGHT.underline} />
             </span>
           </h2>
-          <p className="text-light-muted text-lg max-w-2xl mx-auto mb-6">
+          <p className={`${TYPOGRAPHY.subtitle} mb-6`}>
             Need help or have questions before booking? We&apos;re here to help!
           </p>
 

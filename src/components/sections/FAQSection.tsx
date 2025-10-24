@@ -7,6 +7,7 @@ import {
 import Link from "next/link";
 import { COMPANY_EMAIL, COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 import { UnderlineDecoration } from "@/components/icons";
+import { TYPOGRAPHY, SECTION, HIGHLIGHT } from "@/lib/styles";
 
 type FAQItem = {
   q: string;
@@ -107,28 +108,28 @@ const faqData: Record<string, FAQItem[]> = {
 
 export function FAQSection() {
   return (
-    <section className="pt-40 pb-16" aria-labelledby="faq-heading">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+    <section className={SECTION.paddingFAQ} aria-labelledby="faq-heading">
+      <div className={`${SECTION.container} max-w-4xl`}>
           {/* Header */}
-          <div className="text-center mb-16">
+          <div className={SECTION.header}>
             <h1
               id="faq-heading"
-              className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4"
+              className={TYPOGRAPHY.h2}
             >
               Frequently Asked{" "}
-              <span className="text-neon-mint-400 relative inline-block">
+              <span className={HIGHLIGHT.wrapper}>
                 Questions
-                <UnderlineDecoration className="text-neon-mint-400/40 -bottom-3" />
+                <UnderlineDecoration className={HIGHLIGHT.underline} />
               </span>
             </h1>
-            <p className="text-light-muted text-lg max-w-2xl mx-auto">
+            <p className={TYPOGRAPHY.subtitle}>
               Everything you need to know about our cleaning services in Calgary
             </p>
           </div>
 
           {/* Pricing & Billing */}
           <div className="mb-12">
-            <h2 className="text-2xl font-semibold text-light-text mb-6">
+            <h2 className={`${TYPOGRAPHY.h3} text-light-text mb-6`}>
               💰 Pricing & <span className="text-neon-mint-400">Billing</span>
             </h2>
             <Accordion type="single" collapsible className="space-y-4">
@@ -151,7 +152,7 @@ export function FAQSection() {
 
           {/* Services & Scheduling */}
           <div className="mb-12">
-            <h2 className="text-2xl font-semibold text-light-text mb-6">
+            <h2 className={`${TYPOGRAPHY.h3} text-light-text mb-6`}>
               📅 Services &{" "}
               <span className="text-fresh-yellow">Scheduling</span>
             </h2>
@@ -186,7 +187,7 @@ export function FAQSection() {
 
           {/* Booking & Policies */}
           <div className="mb-12">
-            <h2 className="text-2xl font-semibold text-light-text mb-6">
+            <h2 className={`${TYPOGRAPHY.h3} text-light-text mb-6`}>
               📋 Booking & <span className="text-neon-mint-400">Policies</span>
             </h2>
             <Accordion type="single" collapsible className="space-y-4">
@@ -220,7 +221,7 @@ export function FAQSection() {
 
           {/* Quality & Trust */}
           <div className="mb-12">
-            <h2 className="text-2xl font-semibold text-light-text mb-6">
+            <h2 className={`${TYPOGRAPHY.h3} text-light-text mb-6`}>
               ✨ Quality & <span className="text-fresh-yellow">Trust</span>
             </h2>
             <Accordion type="single" collapsible className="space-y-4">

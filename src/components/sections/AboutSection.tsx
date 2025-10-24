@@ -1,22 +1,23 @@
 import Image from "next/image";
 import { QuoteIcon, CheckIcon, HeartIcon, UnderlineDecoration } from "@/components/icons";
+import { TYPOGRAPHY, SECTION, HIGHLIGHT } from "@/lib/styles";
 
 export function AboutSection({ variant = "individual" }: { variant?: "individual" | "collective" }) {
   return (
-    <section className="pt-24 pb-16" aria-labelledby="about-heading">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section className={SECTION.padding} aria-labelledby="about-heading">
+      <div className={SECTION.container}>
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className={SECTION.header}>
           <h2
             id="about-heading"
-            className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4"
+            className={TYPOGRAPHY.h2}
           >
-            About <span className="text-neon-mint-400 relative inline-block">
+            About <span className={HIGHLIGHT.wrapper}>
               Us
-              <UnderlineDecoration className="text-neon-mint-400/40 -bottom-3" strokeWidth="10" />
+              <UnderlineDecoration className={HIGHLIGHT.underline} strokeWidth="10" />
             </span>
           </h2>
-          <p className="text-light-muted text-lg max-w-2xl mx-auto">
+          <p className={TYPOGRAPHY.subtitle}>
             A women-owned Calgary business built on trust and care
           </p>
         </div>
@@ -37,10 +38,10 @@ export function AboutSection({ variant = "individual" }: { variant?: "individual
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-dark-bg/90 via-dark-bg/20 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-6 text-center">
-                <h3 className="text-xl md:text-2xl font-semibold text-light-text mb-2">
+                <h3 className={`${TYPOGRAPHY.h3} text-light-text mb-2`}>
                   Elena & Natalia
                 </h3>
-                <p className="text-neon-mint-400 font-medium mb-2">
+                <p className={`${TYPOGRAPHY.badge} text-neon-mint-400 mb-2`}>
                   Co-Founders
                 </p>
               </div>
@@ -100,11 +101,11 @@ export function AboutSection({ variant = "individual" }: { variant?: "individual
                 <CheckIcon className="w-6 h-6 text-white" />
               </div>
             </div>
-            <h3 className="text-2xl font-semibold text-light-text mb-2">
+            <h3 className={`${TYPOGRAPHY.h3} text-light-text mb-2`}>
               Natalia
             </h3>
-            <p className="text-neon-mint-400 font-medium mb-3">Co-Founder</p>
-            <p className="text-light-muted text-sm leading-relaxed">
+            <p className={`${TYPOGRAPHY.badge} text-neon-mint-400 mb-3`}>Co-Founder</p>
+            <p className={TYPOGRAPHY.bodySmall}>
               Specializes in deep cleaning and organization with meticulous
               attention to detail.
             </p>
@@ -127,11 +128,11 @@ export function AboutSection({ variant = "individual" }: { variant?: "individual
                 <HeartIcon className="w-6 h-6 text-white" />
               </div>
             </div>
-            <h3 className="text-2xl font-semibold text-light-text mb-2">
+            <h3 className={`${TYPOGRAPHY.h3} text-light-text mb-2`}>
               Elena
             </h3>
-            <p className="text-neon-mint-400 font-medium mb-3">Co-Founder</p>
-            <p className="text-light-muted text-sm leading-relaxed">
+            <p className={`${TYPOGRAPHY.badge} text-neon-mint-400 mb-3`}>Co-Founder</p>
+            <p className={TYPOGRAPHY.bodySmall}>
               Focuses on client relationships and ensuring every customer feels
               valued.
             </p>

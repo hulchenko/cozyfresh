@@ -9,6 +9,7 @@ import {
   PhoneIcon,
   UnderlineDecoration,
 } from "@/components/icons";
+import { TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
 
 export function Hero() {
   return (
@@ -21,23 +22,23 @@ export function Hero() {
           {/* Content Side */}
           <div className="space-y-6 lg:max-w-none max-w-4xl mx-auto lg:mx-0 text-center lg:text-left">
             {/* Badge */}
-            <div className="inline-flex items-center px-4 py-2 bg-neon-mint-400/10 border border-neon-mint-400/30 rounded-full text-sm font-medium text-neon-mint-400">
+            <div className={`inline-flex items-center px-4 py-2 bg-neon-mint-400/10 border border-neon-mint-400/30 rounded-full text-neon-mint-400 ${TYPOGRAPHY.badge}`}>
               <CheckIcon className="w-4 h-4 mr-2" />
               Calgary&apos;s Trusted Cleaning Service
             </div>
 
             {/* Main Heading */}
             <div className="space-y-3">
-              <h1 className="font-headline text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight tracking-tight text-light-text">
+              <h1 className={`${TYPOGRAPHY.h1} text-light-text`}>
                 Luxury Cleaning
                 <br />
                 for Your{" "}
-                <span className="text-neon-mint-400 relative inline-block">
+                <span className={`${HIGHLIGHT.wrapper} text-neon-mint-400`}>
                   Home
-                  <UnderlineDecoration className="text-neon-mint-400/40 -bottom-3" />
+                  <UnderlineDecoration className={HIGHLIGHT.underline} />
                 </span>
               </h1>
-              <p className="text-xl text-light-muted leading-relaxed max-w-lg lg:max-w-lg mx-auto lg:mx-0">
+              <p className={`${TYPOGRAPHY.bodyLarge} max-w-lg lg:max-w-lg mx-auto lg:mx-0`}>
                 We guarantee a spotless environment every time. Calgary&apos;s
                 friendly, women-run cleaning service. We treat your place like
                 our own.
@@ -47,18 +48,18 @@ export function Hero() {
             {/* Stats */}
             <div className="flex items-center justify-center lg:justify-start space-x-6 py-3">
               <div className="text-center">
-                <div className="text-2xl font-bold text-light-text">100%</div>
-                <div className="text-sm text-light-muted">Woman-Owned</div>
+                <div className={TYPOGRAPHY.stat}>100%</div>
+                <div className={TYPOGRAPHY.bodySmall}>Woman-Owned</div>
               </div>
               <div className="w-px h-12 bg-dark-border"></div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-light-text">500+</div>
-                <div className="text-sm text-light-muted">Homes Cleaned</div>
+                <div className={TYPOGRAPHY.stat}>500+</div>
+                <div className={TYPOGRAPHY.bodySmall}>Homes Cleaned</div>
               </div>
               <div className="w-px h-12 bg-dark-border"></div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-light-text">4.9★</div>
-                <div className="text-sm text-light-muted">Average Rating</div>
+                <div className={TYPOGRAPHY.stat}>4.9★</div>
+                <div className={TYPOGRAPHY.bodySmall}>Average Rating</div>
               </div>
             </div>
 

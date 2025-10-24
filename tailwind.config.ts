@@ -87,10 +87,9 @@ const config: Config = {
   			}
   		},
   		fontFamily: {
-			headline: ['var(--font-playfair)', 'serif'],
-			body: ['var(--font-inter)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-			heading: ['var(--font-playfair)', 'serif'], // Backward compatibility
-			logo: ['var(--font-playfair)', 'serif'] // Backward compatibility
+			headline: ['var(--font-manrope)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+			heading: ['var(--font-manrope)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+			body: ['var(--font-manrope)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
   		},
   		boxShadow: {
   			soft: '0 10px 30px rgba(0,0,0,0.06)'
