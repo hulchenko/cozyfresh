@@ -1,8 +1,7 @@
+import { CheckIcon } from "@/components/icons";
+import { Button } from "@/components/ui/button";
 import { Metadata } from "next";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { CheckIcon } from "@/components/icons";
-import { COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Booking Confirmed",

@@ -62,7 +62,11 @@ export function Header() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className="ml-2 px-5 py-2 text-sm font-semibold bg-neon-mint-400 text-dark-bg rounded-full hover:bg-fresh-yellow transition-colors"
+                      className={`ml-2 px-5 py-2 text-sm font-semibold rounded-full transition-colors ${
+                        isActive
+                          ? "bg-fresh-yellow text-dark-bg"
+                          : "bg-neon-mint-400 text-dark-bg hover:bg-fresh-yellow"
+                      }`}
                     >
                       {item.label}
                     </Link>
@@ -128,7 +132,11 @@ export function Header() {
                           <DrawerClose asChild key={item.href}>
                             <Link
                               href={item.href}
-                              className="block px-6 py-4 text-base font-semibold text-neon-mint-400 bg-neon-mint-400/10 border-l-4 border-neon-mint-400 hover:bg-neon-mint-400/20 transition-colors duration-200"
+                              className={`block mx-6 mb-2 px-6 py-3 text-base font-semibold rounded-full text-center transition-colors duration-200 ${
+                                isActive
+                                  ? "bg-fresh-yellow text-dark-bg"
+                                  : "bg-neon-mint-400 text-dark-bg hover:bg-neon-mint-400/80"
+                              }`}
                             >
                               {item.label}
                             </Link>
