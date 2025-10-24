@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "cdn.coverr.co" },
     ],
     formats: ["image/avif", "image/webp"],
+    unoptimized: true,
   },
   // Enable compiler optimizations
   compiler: {

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { QuoteIcon, CheckIcon, HeartIcon } from "@/components/icons";
 
-export function AboutSection() {
+export function AboutSection({ variant = "individual" }: { variant?: "individual" | "collective" }) {
   return (
     <section className="pt-24 pb-16" aria-labelledby="about-heading">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -17,6 +17,33 @@ export function AboutSection() {
             A women-owned Calgary business built on trust and care
           </p>
         </div>
+
+        {/* Team Members */}
+        {variant === "collective" ? (
+          <div className="max-w-2xl mx-auto mb-16">
+            <div className="relative rounded-2xl overflow-hidden shadow-2xl ring-1 ring-dark-border">
+              <div className="relative sm:h-[400px] h-[200px] w-full">
+                <Image
+                  src="/images/staff-3.webp"
+                  alt="Elena and Natalia - COZYFRESH Co-founders"
+                  fill
+                  loading="lazy"
+                  className="object-cover object-center"
+                  sizes="(max-width: 768px) 100vw, 672px"
+                />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-dark-bg/90 via-dark-bg/20 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-6 text-center">
+                <h3 className="text-xl md:text-2xl font-semibold text-light-text mb-2">
+                  Elena & Natalia
+                </h3>
+                <p className="text-neon-mint-400 font-medium mb-2">
+                  Co-Founders
+                </p>
+              </div>
+            </div>
+          </div>
+        ) : null}
 
         {/* Main Content */}
         <div className="max-w-4xl mx-auto mb-16">
@@ -50,8 +77,9 @@ export function AboutSection() {
           </div>
         </div>
 
-        {/* Individual Team Members */}
-        <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+        {/* Individual Team Members (Homepage) */}
+        {variant === "individual" && (
+          <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
           {/* Natalia */}
           <div className="text-center group">
             <div className="relative mb-6 inline-block">
@@ -62,7 +90,7 @@ export function AboutSection() {
                           fill
                           loading="lazy"
                           className="object-cover"
-                          sizes="(max-width: 768px) 192px, 192px"
+                          sizes="192px"
                         />
                       </div>
               <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-neon-mint-400 rounded-full flex items-center justify-center shadow-lg">
@@ -89,7 +117,7 @@ export function AboutSection() {
                           fill
                           loading="lazy"
                           className="object-cover"
-                          sizes="(max-width: 768px) 192px, 192px"
+                          sizes="192px"
                         />
                       </div>
               <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-neon-mint-400 rounded-full flex items-center justify-center shadow-lg">
@@ -106,6 +134,7 @@ export function AboutSection() {
             </p>
           </div>
         </div>
+        )}
       </div>
     </section>
   );
