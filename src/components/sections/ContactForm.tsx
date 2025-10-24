@@ -1,32 +1,22 @@
 "use client";
 
-import { useForm, Controller } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ContactInput, contactSchema } from "@/lib/validation";
 import { useState } from "react";
-import { format } from "date-fns";
-import { CalendarIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Calendar } from "@/components/ui/calendar";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
 
 export function ContactForm() {
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
-  const [dateOpen, setDateOpen] = useState(false);
   const {
     register,
     handleSubmit,
     formState: { errors },
-    control,
     reset,
   } = useForm<ContactInput>({
     resolver: zodResolver(contactSchema),
@@ -94,62 +84,15 @@ export function ContactForm() {
         )}
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-4">
-        <div className="space-y-2">
-          <Label htmlFor="phone">Phone</Label>
-          <Input
-            id="phone"
-            type="tel"
-            autoComplete="tel"
-            {...register("phone")}
-          />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="date">Requested Date & Time</Label>
-          <div className="flex gap-2">
-            <Controller
-              name="date"
-              control={control}
-              render={({ field }) => (
-                <Popover open={dateOpen} onOpenChange={setDateOpen}>
-                  <PopoverTrigger asChild>
-                    <Button
-                      variant="datePicker"
-                      className="flex-1 justify-start font-normal"
-                      aria-label="Choose date"
-                    >
-                      {field.value ? (
-                        format(new Date(field.value), "MMM dd, yyyy")
-                      ) : (
-                        <span className="text-light-muted">Pick a date</span>
-                      )}
-                      <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                    </Button>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0" align="start">
-                    <Calendar
-                      mode="single"
-                      selected={field.value ? new Date(field.value) : undefined}
-                      onSelect={(date) => {
-                        field.onChange(date?.toISOString().split("T")[0]);
-                        setDateOpen(false);
-                      }}
-                      disabled={(date) =>
-                        date < new Date(new Date().setHours(0, 0, 0, 0))
-                      }
-                    />
-                  </PopoverContent>
-                </Popover>
-              )}
-            />
-            <Input
-              type="time"
-              className="w-16 bg-background [&::-webkit-calendar-picker-indicator]:hidden "
-              aria-label="Choose time"
-              {...register("time")}
-            />
-          </div>
-        </div>
+      <div className="space-y-2">
+        <Label htmlFor="phone">Phone</Label>
+        <Input
+          id="phone"
+          type="tel"
+          autoComplete="tel"
+          placeholder="403-123-4567"
+          {...register("phone")}
+        />
       </div>
 
       <div className="space-y-2">
@@ -159,6 +102,7 @@ export function ContactForm() {
         <Textarea
           id="message"
           rows={6}
+          placeholder="How can we help you? Ask us about our services, pricing, availability, or any other questions..."
           aria-required="true"
           aria-invalid={errors.message ? "true" : "false"}
           aria-describedby={errors.message ? "message-error" : undefined}

@@ -4,7 +4,8 @@ import { ContactSection } from "@/components/sections/ContactSection";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Call, email, or send a quick message to COZYFRESH for your cleaning needs.",
+    "Have questions? Contact COZYFRESH. We're here to help with any questions about our cleaning services.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

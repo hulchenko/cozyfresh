@@ -61,12 +61,6 @@ export default function BookingConfirmedPage() {
             <li className="flex items-start">
               <span className="text-neon-mint-400 mr-3 mt-0.5">•</span>
               <span>
-                <strong className="text-light-text">You&apos;ll receive a calendar invitation</strong> once everything is confirmed
-              </span>
-            </li>
-            <li className="flex items-start">
-              <span className="text-neon-mint-400 mr-3 mt-0.5">•</span>
-              <span>
                 <strong className="text-light-text">We&apos;ll provide an accurate quote</strong> based on your property details
               </span>
             </li>

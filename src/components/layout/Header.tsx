@@ -55,6 +55,20 @@ export function Header() {
             <nav className="hidden lg:flex items-center space-x-1">
               {navItems.map((item) => {
                 const isActive = pathname === item.href;
+                const isBookCTA = item.href === "/book";
+                
+                if (isBookCTA) {
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="ml-2 px-5 py-2 text-sm font-semibold bg-neon-mint-400 text-dark-bg rounded-full hover:bg-neon-mint-500 transition-all duration-300 shadow-lg hover:shadow-neon-mint-400/20"
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                }
+                
                 return (
                   <Link
                     key={item.href}
@@ -107,6 +121,21 @@ export function Header() {
                   <nav className="py-4">
                     {navItems.map((item) => {
                       const isActive = pathname === item.href;
+                      const isBookCTA = item.href === "/book";
+                      
+                      if (isBookCTA) {
+                        return (
+                          <DrawerClose asChild key={item.href}>
+                            <Link
+                              href={item.href}
+                              className="block px-6 py-4 text-base font-semibold text-neon-mint-400 bg-neon-mint-400/10 border-l-4 border-neon-mint-400 hover:bg-neon-mint-400/20 transition-colors duration-200"
+                            >
+                              {item.label}
+                            </Link>
+                          </DrawerClose>
+                        );
+                      }
+                      
                       return (
                         <DrawerClose asChild key={item.href}>
                           <Link

@@ -12,48 +12,16 @@ export async function POST(req: Request) {
     if (!parsed.success) {
       return NextResponse.json({ message: "Invalid input" }, { status: 400 });
     }
-    const { name, email, phone, date, time, message } = parsed.data;
-
-    // Format date and time for better readability
-    let dateTimeText = "Not specified";
-    if (date && time) {
-      const dateObj = new Date(date);
-      const formattedDate = dateObj.toLocaleDateString("en-US", {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      });
-      // Convert 24h time to 12h format
-      const [hours, minutes] = time.split(":");
-      const hour = parseInt(hours);
-      const ampm = hour >= 12 ? "PM" : "AM";
-      const hour12 = hour % 12 || 12;
-      dateTimeText = `${formattedDate} at ${hour12}:${minutes} ${ampm}`;
-    } else if (date) {
-      const dateObj = new Date(date);
-      dateTimeText = dateObj.toLocaleDateString("en-US", {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      });
-    } else if (time) {
-      const [hours, minutes] = time.split(":");
-      const hour = parseInt(hours);
-      const ampm = hour >= 12 ? "PM" : "AM";
-      const hour12 = hour % 12 || 12;
-      dateTimeText = `${hour12}:${minutes} ${ampm}`;
-    }
+    const { name, email, phone, message } = parsed.data;
 
     await resend.emails.send({
       from: `${COMPANY_NAME} <${COMPANY_NOREPLY_EMAIL}>`,
       to: COMPANY_EMAIL,
       replyTo: email,
-      subject: `🧹 New Booking Request from ${name}`,
+      subject: `💬 Contact Form: Question from ${name}`,
       text: [
         "=".repeat(50),
-        "📋 NEW BOOKING REQUEST",
+        "💬 NEW CONTACT FORM MESSAGE",
         "=".repeat(50),
         "",
         "👤 CUSTOMER INFORMATION:",
@@ -61,12 +29,12 @@ export async function POST(req: Request) {
         `   Email: ${email}`,
         `   Phone: ${phone || "Not provided"}`,
         "",
-        "📅 REQUESTED DATE & TIME:",
-        `   ${dateTimeText}`,
-        "",
         "💬 MESSAGE:",
         message,
         "",
+        "=".repeat(50),
+        "Note: For bookings, direct customers to cozyfresh.ca/book",
+        "=".repeat(50),
       ].join("\n"),
     });
 
