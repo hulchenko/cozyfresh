@@ -7,7 +7,14 @@ import {
 import Link from "next/link";
 import { COMPANY_EMAIL, COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 
-const faqData = {
+type FAQItem = {
+  q: string;
+  a: string;
+  link?: string;
+  email?: string;
+};
+
+const faqData: Record<string, FAQItem[]> = {
   pricing: [
     {
       q: "How much do your cleaning services cost?",
@@ -203,11 +210,11 @@ export function FAQSection() {
                   </AccordionTrigger>
                   <AccordionContent className="text-light-muted leading-relaxed pb-6 pt-2 whitespace-pre-line">
                     {faq.a}
-                    {(faq as any).link && (
+                    {faq.link && (
                       <>
                         &nbsp;
                         <Link
-                          href={(faq as any).link}
+                          href={faq.link}
                           className="inline-block mt-4 text-neon-mint-400 hover:text-neon-mint-500 underline"
                         >
                           View our services →
@@ -237,11 +244,11 @@ export function FAQSection() {
                   </AccordionTrigger>
                   <AccordionContent className="text-light-muted leading-relaxed pb-6 pt-2 whitespace-pre-line">
                     {faq.a}
-                    {(faq as any).link && (
+                    {faq.link && (
                       <>
                         &nbsp;
                         <Link
-                          href={(faq as any).link}
+                          href={faq.link}
                           className="inline-block mt-4 text-neon-mint-400 hover:text-neon-mint-500 underline"
                         >
                           Visit contact page →
@@ -283,7 +290,7 @@ export function FAQSection() {
               Still have questions?
             </h3>
             <p className="text-light-muted mb-6">
-              We're here to help! Contact us and we'll get back to you within 24
+              We&apos;re here to help! Contact us and we&apos;ll get back to you within 24
               hours.
             </p>
             <Link
