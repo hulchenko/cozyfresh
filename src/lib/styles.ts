@@ -50,9 +50,13 @@ export const TYPOGRAPHY = {
   // Size: 16px | Weight: 400 | Line: 1.6 | Tracking: 0
   body: "font-body text-base text-light-muted leading-relaxed",
   
-  // Body Small: Captions, labels, metadata
-  // Size: 14px | Weight: 400 | Line: 1.5 | Tracking: 0
-  bodySmall: "font-body text-sm text-light-muted leading-normal",
+  // Body Small: Secondary content, captions - Accessible minimum
+  // Size: 15px | Weight: 400 | Line: 1.5 | Tracking: 0
+  bodySmall: "font-body text-[15px] text-light-muted leading-normal",
+  
+  // Body Tiny: Footer, legal text - Truly small text
+  // Size: 13px | Weight: 400 | Line: 1.5 | Tracking: 0
+  bodyTiny: "font-body text-[13px] text-light-muted leading-normal",
   
   // ===== SPECIALIZED =====
   

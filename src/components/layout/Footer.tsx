@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { PhoneIcon, EmailIcon } from "@/components/icons";
 import { COMPANY_NAME, COMPANY_EMAIL, COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from "@/lib/constants";
+import { TYPOGRAPHY } from "@/lib/styles";
 
 export function Footer() {
   return (
@@ -20,13 +21,13 @@ export function Footer() {
               <div className="font-headline text-base font-bold text-light-text">
                 {COMPANY_NAME}
               </div>
-              <p className="text-xs text-light-subtle">
+              <p className={`${TYPOGRAPHY.bodyTiny} text-light-subtle`}>
                 © 2025 All rights reserved.
               </p>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-4 text-xs">
+          <div className={`flex flex-col sm:flex-row items-center gap-4 ${TYPOGRAPHY.bodyTiny}`}>
             <a
               href={`tel:${COMPANY_PHONE}`}
               className="flex items-center text-light-subtle hover:text-neon-mint-400 transition-colors"

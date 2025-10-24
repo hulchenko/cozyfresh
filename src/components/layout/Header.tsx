@@ -62,7 +62,7 @@ export function Header() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`ml-2 px-5 py-2 text-sm font-semibold rounded-full transition-colors ${
+                      className={`ml-2 px-5 py-2 text-[15px] font-semibold rounded-full transition-colors ${
                         isActive
                           ? "bg-fresh-yellow text-dark-bg"
                           : "bg-neon-mint-400 text-dark-bg hover:bg-fresh-yellow"
@@ -77,7 +77,7 @@ export function Header() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`relative px-4 py-2 text-sm font-medium rounded-full transition-all duration-300 group ${
+                    className={`relative px-4 py-2 text-[15px] font-medium rounded-full transition-all duration-300 group ${
                       isActive
                         ? "text-fresh-yellow bg-fresh-yellow/10"
                         : "text-light-text hover:text-fresh-yellow hover:bg-dark-elevated"

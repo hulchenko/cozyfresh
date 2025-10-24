@@ -86,11 +86,11 @@ export function Hero() {
 
             {/* Trust Indicators */}
             <div className="flex items-center justify-center lg:justify-start space-x-4 pt-2">
-              <div className="flex items-center text-sm text-light-muted">
+              <div className="flex items-center text-[15px] text-light-muted">
                 <CheckIcon className="w-4 h-4 mr-2 text-neon-mint-400" />
                 Insured & Bonded
               </div>
-              <div className="flex items-center text-sm text-light-muted">
+              <div className="flex items-center text-[15px] text-light-muted">
                 <CheckIcon className="w-4 h-4 mr-2 text-neon-mint-400" />
                 Eco-Friendly Products
               </div>
@@ -150,7 +150,7 @@ export function Hero() {
                   <div className="font-semibold text-light-text">
                     Quality Guaranteed
                   </div>
-                  <div className="text-sm text-light-muted">
+                  <div className="text-[15px] text-light-muted">
                     100% Satisfaction
                   </div>
                 </div>

@@ -58,7 +58,7 @@ export function ContactForm() {
           {...register("name")}
         />
         {errors.name && (
-          <p id="name-error" className="text-sm text-destructive" role="alert">
+          <p id="name-error" className="text-[15px] text-destructive" role="alert">
             {errors.name.message}
           </p>
         )}
@@ -78,7 +78,7 @@ export function ContactForm() {
           {...register("email")}
         />
         {errors.email && (
-          <p id="email-error" className="text-sm text-destructive" role="alert">
+          <p id="email-error" className="text-[15px] text-destructive" role="alert">
             {errors.email.message}
           </p>
         )}
@@ -109,7 +109,7 @@ export function ContactForm() {
           {...register("message")}
         />
         {errors.message && (
-          <p id="message-error" className="text-sm text-destructive" role="alert">
+          <p id="message-error" className="text-[15px] text-destructive" role="alert">
             {errors.message.message}
           </p>
         )}
@@ -128,12 +128,12 @@ export function ContactForm() {
       {/* Status messages with aria-live for screen readers */}
       <div aria-live="polite" aria-atomic="true">
         {status === "success" && (
-          <p className="text-sm text-success font-medium" role="status">
+          <p className="text-[15px] text-success font-medium" role="status">
             Thanks! Your message was sent.
           </p>
         )}
         {status === "error" && (
-          <p className="text-sm text-destructive font-medium" role="alert">
+          <p className="text-[15px] text-destructive font-medium" role="alert">
             Something went wrong. Please try again or call us.
           </p>
         )}

@@ -83,7 +83,7 @@ export function TestimonialsSection() {
                           <div className="font-semibold text-light-text">
                             {testimonial.name}
                           </div>
-                          <div className="text-sm text-light-muted">
+                          <div className="text-[15px] text-light-muted">
                             {testimonial.role}
                           </div>
                         </div>
