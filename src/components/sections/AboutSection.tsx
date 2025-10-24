@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { QuoteIcon, CheckIcon, HeartIcon } from "@/components/icons";
+import { QuoteIcon, CheckIcon, HeartIcon, UnderlineDecoration } from "@/components/icons";
 
 export function AboutSection({ variant = "individual" }: { variant?: "individual" | "collective" }) {
   return (
@@ -11,7 +11,10 @@ export function AboutSection({ variant = "individual" }: { variant?: "individual
             id="about-heading"
             className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4"
           >
-            About <span className="text-neon-mint-400">Us</span>
+            About <span className="text-neon-mint-400 relative inline-block">
+              Us
+              <UnderlineDecoration className="text-neon-mint-400/40 -bottom-3" strokeWidth="10" />
+            </span>
           </h2>
           <p className="text-light-muted text-lg max-w-2xl mx-auto">
             A women-owned Calgary business built on trust and care

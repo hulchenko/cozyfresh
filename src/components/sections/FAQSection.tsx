@@ -6,6 +6,7 @@ import {
 } from "@/components/ui/accordion";
 import Link from "next/link";
 import { COMPANY_EMAIL, COMPANY_PHONE_DISPLAY } from "@/lib/constants";
+import { UnderlineDecoration } from "@/components/icons";
 
 type FAQItem = {
   q: string;
@@ -115,7 +116,10 @@ export function FAQSection() {
               className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4"
             >
               Frequently Asked{" "}
-              <span className="text-neon-mint-400">Questions</span>
+              <span className="text-neon-mint-400 relative inline-block">
+                Questions
+                <UnderlineDecoration className="text-neon-mint-400/40 -bottom-3" />
+              </span>
             </h1>
             <p className="text-light-muted text-lg max-w-2xl mx-auto">
               Everything you need to know about our cleaning services in Calgary

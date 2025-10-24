@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { Button } from "@/components/ui/button";
-import { PhoneIcon } from "@/components/icons";
+import { PhoneIcon, UnderlineDecoration } from "@/components/icons";
 
 export function BookingSection() {
   useEffect(() => {
@@ -29,8 +29,9 @@ export function BookingSection() {
         <div className="text-center mb-16">
           <h1 className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4">
             Book Your{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-mint-400 to-fresh-yellow">
+            <span className="text-neon-mint-400 relative inline-block">
               Cleaning
+              <UnderlineDecoration className="text-neon-mint-400/40 -bottom-3" />
             </span>
           </h1>
           <p className="text-light-muted text-lg max-w-2xl mx-auto">

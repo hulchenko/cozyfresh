@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ContactForm } from "@/components/sections/ContactForm";
+import { UnderlineDecoration } from "@/components/icons";
 
 export function ContactSection() {
   return (
@@ -12,7 +13,10 @@ export function ContactSection() {
             id="contact-heading"
             className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4"
           >
-            Have <span className="text-neon-mint-400">Questions?</span>
+            Have <span className="text-neon-mint-400 relative inline-block">
+              Questions?
+              <UnderlineDecoration className="text-neon-mint-400/40 -bottom-3" />
+            </span>
           </h2>
           <p className="text-light-muted text-lg max-w-2xl mx-auto mb-6">
             Need help or have questions before booking? We&apos;re here to help!

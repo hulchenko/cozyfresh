@@ -32,9 +32,9 @@ export function Hero() {
                 Luxury Cleaning
                 <br />
                 for Your{" "}
-                <span className="text-neon-mint-400 relative">
+                <span className="text-neon-mint-400 relative inline-block">
                   Home
-                  <UnderlineDecoration className="text-neon-mint-400/40" />
+                  <UnderlineDecoration className="text-neon-mint-400/40 -bottom-3" />
                 </span>
               </h1>
               <p className="text-xl text-light-muted leading-relaxed max-w-lg lg:max-w-lg mx-auto lg:mx-0">

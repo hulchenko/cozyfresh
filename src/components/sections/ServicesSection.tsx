@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { UnderlineDecoration } from "@/components/icons";
 import { services } from "@/lib/constants";
 
 export function ServicesSection() {
@@ -16,7 +17,10 @@ export function ServicesSection() {
             id="services-heading"
             className="font-heading text-4xl sm:text-5xl font-light leading-tight tracking-tight mb-4"
           >
-            Our <span className="text-neon-mint-400">Services</span>
+            Our <span className="text-neon-mint-400 relative inline-block">
+              Services
+              <UnderlineDecoration className="text-neon-mint-400/40 -bottom-3" />
+            </span>
           </h2>
           <p className="text-light-muted text-lg max-w-2xl mx-auto">
             Professional cleaning services tailored to your needs

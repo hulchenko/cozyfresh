@@ -76,7 +76,8 @@ export const HeartIcon = ({ className }: IconProps) => (
 
 export const UnderlineDecoration = ({
   className = "absolute -bottom-2 left-0 w-full h-3",
-}: IconProps) => (
+  strokeWidth = "3",
+}: IconProps & { strokeWidth?: string }) => (
   <svg
     className={`absolute -bottom-2 left-0 w-full h-3 ${className}`}
     viewBox="0 0 200 12"
@@ -85,7 +86,7 @@ export const UnderlineDecoration = ({
     <path
       d="M2 6C50 2 100 2 198 6"
       stroke="currentColor"
-      strokeWidth="3"
+      strokeWidth={strokeWidth}
       strokeLinecap="round"
     />
   </svg>
