@@ -83,7 +83,7 @@ const faqData: Record<string, FAQItem[]> = {
     },
     {
       q: "Do I need to provide cleaning supplies?",
-      a: "No, we bring all necessary cleaning supplies and equipment. Our team arrives fully prepared with professional-grade products. If you have specific products you'd like us to use (eco-friendly, fragrance-free, etc.), just let us know and we'll accommodate your preferences.",
+      a: "No, we bring all necessary cleaning supplies and equipment. Our team arrives fully prepared with professional-grade products that are effective, reliable, and selected with care. We can accommodate eco-conscious or allergy-sensitive preferences upon request.",
     },
   ],
   quality: [

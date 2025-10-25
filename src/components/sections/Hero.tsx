@@ -92,7 +92,7 @@ export function Hero() {
               </div>
               <div className="flex items-center text-[15px] text-light-muted">
                 <CheckIcon className="w-4 h-4 mr-2 text-neon-mint-400" />
-                Eco-Friendly Products
+                Professional Equipment
               </div>
             </div>
           </div>
