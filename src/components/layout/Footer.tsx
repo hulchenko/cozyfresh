@@ -50,13 +50,20 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Terms centered on second row */}
-          <div className="pt-3 border-t border-dark-border/50 text-center">
+          {/* Legal Links centered on second row */}
+          <div className="pt-3 border-t border-dark-border/50 text-center flex items-center justify-center gap-3">
             <Link
               href="/terms"
               className={`${TYPOGRAPHY.bodyTiny} text-light-subtle hover:text-neon-mint-400 transition-colors`}
             >
-              Terms of Service
+              Terms
+            </Link>
+            <span className={`${TYPOGRAPHY.bodyTiny} text-light-subtle/30`}>•</span>
+            <Link
+              href="/privacy"
+              className={`${TYPOGRAPHY.bodyTiny} text-light-subtle hover:text-neon-mint-400 transition-colors`}
+            >
+              Privacy
             </Link>
           </div>
         </div>
@@ -92,6 +99,7 @@ export function Footer() {
               <PhoneIcon className="w-3.5 h-3.5 mr-1.5" />
               {COMPANY_PHONE_DISPLAY}
             </a>
+            <span className="text-light-subtle/30">•</span>
             <a
               href={`mailto:${COMPANY_EMAIL}`}
               className="flex items-center text-light-subtle hover:text-neon-mint-400 transition-colors"
@@ -104,7 +112,14 @@ export function Footer() {
               href="/terms"
               className="text-light-subtle hover:text-neon-mint-400 transition-colors"
             >
-              Terms of Service
+              Terms
+            </Link>
+            <span className="text-light-subtle/30">•</span>
+            <Link
+              href="/privacy"
+              className="text-light-subtle hover:text-neon-mint-400 transition-colors"
+            >
+              Privacy
             </Link>
           </div>
         </div>
