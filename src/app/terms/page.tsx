@@ -44,8 +44,8 @@ export default function TermsPage() {
             <div className="space-y-4">
               <p>
                 By booking {COMPANY_NAME} cleaning services through our website,
-                phone, or email, you ("Customer") enter into a service agreement
-                with {COMPANY_NAME} ("Company", "we", "us", or "our").
+                phone, or email, you (&quot;Customer&quot;) enter into a service agreement
+                with {COMPANY_NAME} (&quot;Company&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;).
               </p>
               <p>
                 The Company will provide residential and commercial cleaning
@@ -238,14 +238,14 @@ export default function TermsPage() {
               <p>
                 We understand that plans change. If you need to cancel or
                 reschedule, please contact us as soon as possible. We appreciate
-                at least 24 hours' notice when possible.
+                at least 24 hours&apos; notice when possible.
               </p>
               <p>
                 <strong className="text-light-text">
                   Cancellation by Customer:
                 </strong>{" "}
-                No cancellation fee if you provide at least 24 hours' notice.
-                Cancellations with less than 24 hours' notice may be subject to
+                No cancellation fee if you provide at least 24 hours&apos; notice.
+                Cancellations with less than 24 hours&apos; notice may be subject to
                 a cancellation fee equal to the 2-hour minimum ($180).
               </p>
               <p>
@@ -333,7 +333,7 @@ export default function TermsPage() {
             </h2>
             <div className="space-y-4">
               <p>
-                <strong className="text-light-text">What's Included:</strong>{" "}
+                <strong className="text-light-text">What&apos;s Included:</strong>{" "}
                 Our cleaning services cover standard residential and commercial
                 cleaning as described in your booking. This typically includes
                 dusting, vacuuming, mopping, bathroom cleaning, kitchen
@@ -341,7 +341,7 @@ export default function TermsPage() {
               </p>
               <p>
                 <strong className="text-light-text">
-                  What's Not Included (Unless Requested):
+                  What&apos;s Not Included (Unless Requested):
                 </strong>
               </p>
               <ul className="list-disc list-inside space-y-2 ml-4">
@@ -443,15 +443,15 @@ export default function TermsPage() {
             </h2>
             <div className="space-y-4">
               <p>
-                Your satisfaction is our priority. If you're not completely
+                Your satisfaction is our priority. If you&apos;re not completely
                 happy with any aspect of our service:
               </p>
               <ol className="list-decimal list-inside space-y-2 ml-4">
                 <li>Contact us within 24 hours of service completion</li>
                 <li>
-                  We'll return to address any concerns at no additional charge
+                  We&apos;ll return to address any concerns at no additional charge
                 </li>
-                <li>We'll work with you until you're satisfied</li>
+                <li>We&apos;ll work with you until you&apos;re satisfied</li>
               </ol>
               <p>
                 We stand behind our work and are committed to exceeding your
@@ -479,7 +479,7 @@ export default function TermsPage() {
                 These Terms are governed by the laws of Alberta, Canada. Any
                 disputes that cannot be resolved through negotiation may be
                 brought before the Provincial Court of Alberta (Small Claims
-                Division) or the Court of King's Bench of Alberta, as
+                Division) or the Court of King&apos;s Bench of Alberta, as
                 appropriate.
               </p>
             </div>
@@ -493,7 +493,7 @@ export default function TermsPage() {
             <div className="space-y-4">
               <p>
                 We respect your privacy and handle your personal information in
-                accordance with Canada's Personal Information Protection and
+                accordance with Canada&apos;s Personal Information Protection and
                 Electronic Documents Act (PIPEDA).
               </p>
               <p>
@@ -514,7 +514,7 @@ export default function TermsPage() {
             <div className="space-y-4">
               <p>
                 We may update these Terms of Service from time to time. Changes
-                will be posted on this page with an updated "Last Updated" date.
+                will be posted on this page with an updated &quot;Last Updated&quot; date.
                 Your continued use of our services after changes are posted
                 constitutes acceptance of the updated Terms.
               </p>
