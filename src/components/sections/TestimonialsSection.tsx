@@ -1,6 +1,6 @@
 "use client";
 
-import { QuoteIcon, StarIcon } from "@/components/icons";
+import { QuoteIcon, StarIcon, UnderlineDecoration } from "@/components/icons";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
@@ -10,7 +10,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { TESTIMONIALS } from "@/lib/constants";
-import { SECTION, TYPOGRAPHY } from "@/lib/styles";
+import { SECTION, TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
 import Autoplay from "embla-carousel-autoplay";
 
 export function TestimonialsSection() {
@@ -23,7 +23,10 @@ export function TestimonialsSection() {
             id="testimonials-heading"
             className={TYPOGRAPHY.h2}
           >
-            Happy <span className="text-neon-mint-400">Clients</span>
+            Happy <span className={HIGHLIGHT.wrapper}>
+              Clients
+              <UnderlineDecoration className={HIGHLIGHT.underline} />
+            </span>
           </h2>
           <p className={TYPOGRAPHY.subtitle}>
             Don&apos;t just take our word for it. Here&apos;s what our satisfied

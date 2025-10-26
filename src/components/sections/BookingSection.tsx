@@ -65,8 +65,8 @@ export function BookingSection() {
               Pricing
             </h3>
             <ul className={`space-y-2 ${TYPOGRAPHY.bodySmall}`}>
-              <li>• $45/hour per cleaner (2-cleaner minimum)</li>
-              <li>• 2-hour minimum charge: $180</li>
+              <li>• $50/hour per cleaner (2-cleaner minimum)</li>
+              <li>• 2-hour minimum charge: $200</li>
               <li>• Additional time: 15-minute increments</li>
               <li>
                 • Travel fees apply outside Calgary -{" "}

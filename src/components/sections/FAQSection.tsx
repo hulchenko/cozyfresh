@@ -20,7 +20,7 @@ const faqData: Record<string, FAQItem[]> = {
   pricing: [
     {
       q: "How much do your cleaning services cost?",
-      a: "Our standard rate is $45 per hour per cleaner, with a 2-cleaner minimum (total $90/hour). We require a 2-hour minimum for all services, making the minimum charge $180. Final cost depends on the size of your space, number of bedrooms and bathrooms, type of service (Move In/Out, Deep Cleaning, Post-Renovation, etc.), and location within our service area. Most residential cleanings take 2-4 hours, with typical costs ranging from $180-$360.",
+      a: "Our standard rate is $50 per hour per cleaner, with a 2-cleaner minimum (total $100/hour). We require a 2-hour minimum for all services, making the minimum charge $200. Final cost depends on the size of your space, number of bedrooms and bathrooms, type of service (Move In/Out, Deep Cleaning, Post-Renovation, etc.), and location within our service area. Most residential cleanings take 2-4 hours, with typical costs ranging from $200-$400.",
     },
     {
       q: "How is time calculated and billed?",
