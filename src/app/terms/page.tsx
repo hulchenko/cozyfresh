@@ -50,9 +50,9 @@ export default function TermsPage() {
             <h2 className="text-2xl font-semibold text-light-text mb-4">2. Pricing & Adjustments</h2>
             <div className="space-y-4">
               <p>
-                <strong className="text-light-text">Standard Rates:</strong> Our standard rate is $45 per hour per cleaner, 
-                with a 2-cleaner minimum (total $90/hour). A 2-hour minimum applies to all services, making the minimum 
-                charge $180.
+                <strong className="text-light-text">Standard Rates:</strong> Our standard rate is $50 per hour per cleaner, 
+                with a 2-cleaner minimum (total $100/hour). A 2-hour minimum applies to all services, making the minimum 
+                charge $200.
               </p>
               <p>
                 <strong className="text-light-text">Quote Accuracy:</strong> Quotes provided remotely (via phone, email, 
@@ -234,14 +234,17 @@ export default function TermsPage() {
                 <strong className="text-light-text">What's Not Included (Unless Requested):</strong>
               </p>
               <ul className="list-disc list-inside space-y-2 ml-4">
-                <li>Deep appliance cleaning (interior of oven, fridge, dishwasher)</li>
+                <li>Basement cleaning</li>
+                <li>Deep appliance cleaning (interior of oven, fridge, dishwasher, microwave)</li>
                 <li>Interior window cleaning</li>
                 <li>Inside kitchen cabinets or drawers</li>
                 <li>Ceiling fan cleaning</li>
                 <li>Blinds or curtain cleaning</li>
                 <li>Wall washing</li>
                 <li>Balcony or patio cleaning</li>
-                <li>Laundry services</li>
+                <li>Garbage disposal cleaning</li>
+                <li>Laundry room deep cleaning</li>
+                <li>Laundry services (washing, drying, folding)</li>
                 <li>Organization or decluttering services</li>
               </ul>
               <p>
