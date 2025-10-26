@@ -356,7 +356,7 @@ export default function PrivacyPage() {
             <div className="space-y-4">
               <p>
                 With your consent, we may send you promotional emails about special
-                offers, discounts, and updates about our services.
+                offers and updates about our services.
               </p>
               <p>
                 <strong className="text-light-text">You can opt out at any time</strong> by:

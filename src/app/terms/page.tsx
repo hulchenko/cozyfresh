@@ -179,35 +179,10 @@ export default function TermsPage() {
             </div>
           </div>
 
-          {/* 5. Discounts */}
+          {/* 5. Booking & Scheduling */}
           <div>
             <h2 className="text-2xl font-semibold text-light-text mb-4">
-              5. Discounts
-            </h2>
-            <div className="space-y-4">
-              <p>We offer the following discounts:</p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
-                <li>
-                  <strong className="text-light-text">5% discount:</strong> For
-                  seniors and referrals
-                </li>
-                <li>
-                  <strong className="text-light-text">10% discount:</strong> For
-                  loyal customers (applies automatically after your first
-                  cleaning)
-                </li>
-              </ul>
-              <p>
-                Discounts cannot be combined. We will automatically apply the
-                best discount available for you.
-              </p>
-            </div>
-          </div>
-
-          {/* 6. Booking & Scheduling */}
-          <div>
-            <h2 className="text-2xl font-semibold text-light-text mb-4">
-              6. Booking & Scheduling
+              5. Booking & Scheduling
             </h2>
             <div className="space-y-4">
               <p>
@@ -229,10 +204,10 @@ export default function TermsPage() {
             </div>
           </div>
 
-          {/* 7. Cancellations & Rescheduling */}
+          {/* 6. Cancellations & Rescheduling */}
           <div>
             <h2 className="text-2xl font-semibold text-light-text mb-4">
-              7. Cancellations & Rescheduling
+              6. Cancellations & Rescheduling
             </h2>
             <div className="space-y-4">
               <p>
@@ -246,7 +221,7 @@ export default function TermsPage() {
                 </strong>{" "}
                 No cancellation fee if you provide at least 24 hours&apos; notice.
                 Cancellations with less than 24 hours&apos; notice may be subject to
-                a cancellation fee equal to the 2-hour minimum ($180).
+                a cancellation fee equal to the 2-hour minimum ($200).
               </p>
               <p>
                 <strong className="text-light-text">
@@ -259,10 +234,10 @@ export default function TermsPage() {
             </div>
           </div>
 
-          {/* 8. Access & Safety */}
+          {/* 7. Access & Safety */}
           <div>
             <h2 className="text-2xl font-semibold text-light-text mb-4">
-              8. Access & Safety
+              7. Access & Safety
             </h2>
             <div className="space-y-4">
               <p>
@@ -306,10 +281,10 @@ export default function TermsPage() {
             </div>
           </div>
 
-          {/* 9. Cleaning Supplies */}
+          {/* 8. Cleaning Supplies */}
           <div>
             <h2 className="text-2xl font-semibold text-light-text mb-4">
-              9. Cleaning Supplies
+              8. Cleaning Supplies
             </h2>
             <div className="space-y-4">
               <p>
@@ -326,10 +301,10 @@ export default function TermsPage() {
             </div>
           </div>
 
-          {/* 10. Scope of Service */}
+          {/* 9. Scope of Service */}
           <div>
             <h2 className="text-2xl font-semibold text-light-text mb-4">
-              10. Scope of Service
+              9. Scope of Service
             </h2>
             <div className="space-y-4">
               <p>
@@ -399,10 +374,10 @@ export default function TermsPage() {
             </div>
           </div>
 
-          {/* 11. Liability & Insurance */}
+          {/* 10. Liability & Insurance */}
           <div>
             <h2 className="text-2xl font-semibold text-light-text mb-4">
-              11. Liability & Insurance
+              10. Liability & Insurance
             </h2>
             <div className="space-y-4">
               <p>
@@ -436,10 +411,10 @@ export default function TermsPage() {
             </div>
           </div>
 
-          {/* 12. Satisfaction Guarantee */}
+          {/* 11. Satisfaction Guarantee */}
           <div>
             <h2 className="text-2xl font-semibold text-light-text mb-4">
-              12. Satisfaction Guarantee
+              11. Satisfaction Guarantee
             </h2>
             <div className="space-y-4">
               <p>
@@ -460,10 +435,10 @@ export default function TermsPage() {
             </div>
           </div>
 
-          {/* 13. Dispute Resolution */}
+          {/* 12. Dispute Resolution */}
           <div>
             <h2 className="text-2xl font-semibold text-light-text mb-4">
-              13. Dispute Resolution
+              12. Dispute Resolution
             </h2>
             <div className="space-y-4">
               <p>
@@ -485,10 +460,10 @@ export default function TermsPage() {
             </div>
           </div>
 
-          {/* 14. Privacy */}
+          {/* 13. Privacy & Data Protection */}
           <div>
             <h2 className="text-2xl font-semibold text-light-text mb-4">
-              14. Privacy & Data Protection
+              13. Privacy & Data Protection
             </h2>
             <div className="space-y-4">
               <p>
@@ -506,10 +481,10 @@ export default function TermsPage() {
             </div>
           </div>
 
-          {/* 15. Changes to Terms */}
+          {/* 14. Changes to These Terms */}
           <div>
             <h2 className="text-2xl font-semibold text-light-text mb-4">
-              15. Changes to These Terms
+              14. Changes to These Terms
             </h2>
             <div className="space-y-4">
               <p>

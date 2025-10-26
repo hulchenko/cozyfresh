@@ -35,10 +35,6 @@ const faqData: Record<string, FAQItem[]> = {
       a: "We accept e-transfer (Interac), credit card, and cash. Payment is collected in-person after the service is completed.",
     },
     {
-      q: "Do you offer any discounts?",
-      a: "Yes! We offer:\n\n• 5% discount for seniors and referrals\n\n• 10% discount for loyal customers (returning clients)\n\nThese discounts cannot be combined. We'll automatically apply the best discount available for you.",
-    },
-    {
       q: "Is there a deposit required?",
       a: "No, we do not require deposits. Payment is collected after service completion.",
     },
@@ -58,10 +54,6 @@ const faqData: Record<string, FAQItem[]> = {
       link: "/services",
     },
     {
-      q: "How many jobs do you do per day?",
-      a: "We handle a maximum of 4 jobs per day (up to 12 hours total) to ensure quality service. Our single team of 2 professional cleaners focuses on one job at a time.",
-    },
-    {
       q: "Why do you require a 2-cleaner minimum?",
       a: "Our 2-cleaner team approach offers several benefits:\n\n• Faster service - Two people complete jobs more efficiently\n\n• Better quality - One cleans while the other inspects\n\n• Safety - Team members support each other\n\n• Consistency - Same quality every visit\n\nMost customers find the 2-cleaner team completes jobs faster than a single cleaner would, providing better value overall.",
     },
@@ -75,7 +67,7 @@ const faqData: Record<string, FAQItem[]> = {
     },
     {
       q: "What if I need to cancel or reschedule?",
-      a: "We understand plans change! Please contact us as soon as possible if you need to cancel or reschedule. We appreciate at least 24 hours notice when possible.",
+      a: "Rescheduling to another day is always welcome if done with advance notice. However, we respectfully ask for the same consideration we show you:\n\n• Free rescheduling with 24+ hours notice\n\n• Cancellations with less than 24 hours notice incur the 2-hour minimum charge ($200)\n\n• Same-day cancellations or denied property access will be charged the full 2-hour minimum, as our team has already allocated time and traveled to your location\n\nWe value your time and ask for mutual respect of ours.",
     },
     {
       q: "Do I need to be home during the cleaning?",
@@ -98,10 +90,6 @@ const faqData: Record<string, FAQItem[]> = {
     {
       q: "Who will be cleaning my home?",
       a: "Your home will be cleaned by our professional 2-person team. We're a locally-owned Calgary business, and we treat every home with the same care and respect we'd give our own.",
-    },
-    {
-      q: 'How do I become a "loyal customer" for the 10% discount?',
-      a: "You automatically become a loyal customer after your first cleaning with us! The 10% discount applies to all subsequent bookings. It's our way of saying thank you for trusting us with your home.",
     },
   ],
 };
