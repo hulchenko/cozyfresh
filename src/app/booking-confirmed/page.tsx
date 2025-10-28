@@ -4,11 +4,13 @@ import { CheckIcon, UnderlineDecoration } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
+import { trackBookingConversion, trackFacebookEvent } from "@/lib/analytics";
 
 function BookingConfirmedContent() {
   const searchParams = useSearchParams();
+  const hasTracked = useRef(false);
   
   // Extract booking details from URL parameters with fallbacks
   const attendeeName = searchParams.get("attendeeName") || "Valued Customer";
@@ -44,6 +46,62 @@ function BookingConfirmedContent() {
   // Cal.com cancel and reschedule URLs
   const cancelUrl = uid ? `https://cal.com/cancel/${uid}` : null;
   const rescheduleUrl = uid ? `https://cal.com/reschedule/${uid}` : null;
+
+  // Track conversion once on page load
+  useEffect(() => {
+    // Prevent duplicate tracking (strict mode double-render in dev)
+    if (hasTracked.current) return;
+    hasTracked.current = true;
+
+    // Extract service type from description or default to "Standard Cleaning"
+    const serviceType = description || "Standard Cleaning";
+    
+    // Estimate booking value (minimum charge is $200)
+    // This could be refined later by parsing additional booking details
+    const estimatedValue = 200; // Minimum 2-hour booking for 2 cleaners
+
+    // Get UTM source from sessionStorage if available
+    let source = 'direct';
+    try {
+      const utmData = sessionStorage.getItem('utm_params');
+      if (utmData) {
+        const params = JSON.parse(utmData);
+        source = params.utm_source || 'direct';
+      }
+    } catch (e) {
+      console.warn('[Analytics] Could not read UTM params:', e);
+    }
+
+    // Track the conversion
+    trackBookingConversion({
+      value: estimatedValue,
+      service: serviceType,
+      source: source,
+    });
+  }, []); // Empty deps - run once on mount
+
+  // Track reschedule click
+  const handleRescheduleClick = () => {
+    trackFacebookEvent('ViewContent', {
+      content_name: 'Reschedule Booking',
+      content_category: 'Booking Management',
+    });
+    if (process.env.NODE_ENV === 'development') {
+      console.log('[Booking] Reschedule clicked');
+    }
+  };
+
+  // Track cancel click
+  const handleCancelClick = () => {
+    trackFacebookEvent('ViewContent', {
+      content_name: 'Cancel Booking',
+      content_category: 'Booking Management',
+    });
+    if (process.env.NODE_ENV === 'development') {
+      console.log('[Booking] Cancel clicked');
+    }
+  };
+
   return (
     <section className="relative bg-gradient-to-b from-dark-bg via-dark-surface to-dark-bg py-8 sm:py-12">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -177,6 +235,7 @@ function BookingConfirmedContent() {
                       href={rescheduleUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={handleRescheduleClick}
                     >
                       Reschedule
                     </a>
@@ -189,7 +248,12 @@ function BookingConfirmedContent() {
                     className="text-error hover:bg-error hover:text-white px-3 transition-colors"
                     asChild
                   >
-                    <a href={cancelUrl} target="_blank" rel="noopener noreferrer">
+                    <a 
+                      href={cancelUrl} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      onClick={handleCancelClick}
+                    >
                       Cancel
                     </a>
                   </Button>

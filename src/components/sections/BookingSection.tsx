@@ -5,6 +5,7 @@ import Cal, { getCalApi } from "@calcom/embed-react";
 import { Button } from "@/components/ui/button";
 import { PhoneIcon, UnderlineDecoration } from "@/components/icons";
 import { TYPOGRAPHY, SECTION, HIGHLIGHT } from "@/lib/styles";
+import { trackPhoneClick } from "@/lib/analytics";
 
 export function BookingSection() {
   useEffect(() => {
@@ -94,7 +95,7 @@ export function BookingSection() {
               className="w-full text-lg px-8 py-6"
               asChild
             >
-              <a href="tel:+18255611781">
+              <a href="tel:+18255611781" onClick={trackPhoneClick}>
                 <PhoneIcon className="mr-2 w-5 h-5" />
                 Call Now
               </a>

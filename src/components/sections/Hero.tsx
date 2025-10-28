@@ -10,6 +10,7 @@ import {
   UnderlineDecoration,
 } from "@/components/icons";
 import { TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
+import { trackPhoneClick } from "@/lib/analytics";
 
 export function Hero() {
   return (
@@ -77,7 +78,7 @@ export function Hero() {
                 className="text-lg px-8 py-6"
                 asChild
               >
-                <a href="tel:+18255611781">
+                <a href="tel:+18255611781" onClick={trackPhoneClick}>
                   <PhoneIcon className="mr-2 w-5 h-5" />
                   Call Now
                 </a>

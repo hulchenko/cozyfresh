@@ -1,8 +1,11 @@
+'use client';
+
 import Image from "next/image";
 import Link from "next/link";
 import { PhoneIcon, EmailIcon } from "@/components/icons";
 import { COMPANY_NAME, COMPANY_EMAIL, COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 import { TYPOGRAPHY } from "@/lib/styles";
+import { trackPhoneClick } from "@/lib/analytics";
 
 export function Footer() {
   return (
@@ -35,6 +38,7 @@ export function Footer() {
             <div className={`flex flex-col items-end gap-2 ${TYPOGRAPHY.bodyTiny}`}>
               <a
                 href={`tel:${COMPANY_PHONE}`}
+                onClick={trackPhoneClick}
                 className="flex items-center text-light-subtle hover:text-neon-mint-400 transition-colors"
               >
                 <PhoneIcon className="w-3.5 h-3.5 mr-1.5" />
@@ -94,6 +98,7 @@ export function Footer() {
           <div className={`flex items-center gap-6 ${TYPOGRAPHY.bodyTiny}`}>
             <a
               href={`tel:${COMPANY_PHONE}`}
+              onClick={trackPhoneClick}
               className="flex items-center text-light-subtle hover:text-neon-mint-400 transition-colors"
             >
               <PhoneIcon className="w-3.5 h-3.5 mr-1.5" />

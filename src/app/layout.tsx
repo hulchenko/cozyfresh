@@ -4,6 +4,7 @@ import { Manrope } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { TrackingScripts } from "@/components/analytics/TrackingScripts";
 import { COMPANY_NAME, COMPANY_LEGAL_NAME, COMPANY_EMAIL, COMPANY_PHONE, COMPANY_URL } from "@/lib/constants";
 
 // Manrope - Modern, minimal, exceptional readability
@@ -100,6 +101,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <SpeedInsights />
+        <TrackingScripts />
       </body>
     </html>
   );

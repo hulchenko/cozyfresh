@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { trackContactFormSubmission } from "@/lib/analytics";
 
 export function ContactForm() {
   const [status, setStatus] = useState<
@@ -32,6 +33,10 @@ export function ContactForm() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.message || "Failed to send");
+      
+      // Track contact form submission
+      trackContactFormSubmission();
+      
       setStatus("success");
       reset();
     } catch {
