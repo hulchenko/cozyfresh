@@ -57,6 +57,8 @@ export function TrackingScripts() {
             }}
           />
           <noscript>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {/* Facebook Pixel noscript fallback requires <img> not Next.js <image /> */}
             <img
               height="1"
               width="1"

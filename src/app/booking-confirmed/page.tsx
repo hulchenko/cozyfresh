@@ -78,7 +78,7 @@ function BookingConfirmedContent() {
       service: serviceType,
       source: source,
     });
-  }, []); // Empty deps - run once on mount
+  }, [description]); // Track when description changes
 
   // Track reschedule click
   const handleRescheduleClick = () => {

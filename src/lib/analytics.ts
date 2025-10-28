@@ -19,7 +19,7 @@ export interface ConversionEvent {
  */
 export function trackFacebookEvent(
   eventName: 'PageView' | 'Lead' | 'Contact' | 'ViewContent',
-  params?: Record<string, any>
+  params?: Record<string, string | number | boolean | null | undefined>
 ) {
   if (typeof window === 'undefined') return;
   
@@ -218,12 +218,12 @@ declare global {
     fbq?: (
       command: 'track' | 'trackCustom',
       eventName: string,
-      params?: Record<string, any>
+      params?: Record<string, string | number | boolean | null | undefined>
     ) => void;
     gtag?: (
       command: 'event' | 'config',
       eventName: string,
-      params?: Record<string, any>
+      params?: Record<string, string | number | boolean | null | undefined>
     ) => void;
   }
 }
