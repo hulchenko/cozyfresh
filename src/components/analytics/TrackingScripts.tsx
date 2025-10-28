@@ -1,9 +1,35 @@
 'use client';
 
 import Script from 'next/script';
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { trackPageView, captureUtmParams } from '@/lib/analytics';
+
+/**
+ * UTM Capture Component (requires Suspense)
+ */
+function UtmCapture() {
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    captureUtmParams();
+  }, [searchParams]);
+
+  return null;
+}
+
+/**
+ * Page View Tracker
+ */
+function PageViewTracker() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    trackPageView(pathname);
+  }, [pathname]);
+
+  return null;
+}
 
 /**
  * Analytics Tracking Scripts Component
@@ -20,18 +46,6 @@ import { trackPageView, captureUtmParams } from '@/lib/analytics';
 export function TrackingScripts() {
   const fbPixelId = process.env.NEXT_PUBLIC_FB_PIXEL_ID;
   const googleAdsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-
-  // Capture UTM parameters on initial load and when they change
-  useEffect(() => {
-    captureUtmParams();
-  }, [searchParams]);
-
-  // Track page views on route change
-  useEffect(() => {
-    trackPageView(pathname);
-  }, [pathname]);
 
   return (
     <>
@@ -57,8 +71,8 @@ export function TrackingScripts() {
             }}
           />
           <noscript>
+            {/* Facebook Pixel noscript fallback requires <img> not Next.js <Image /> */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {/* Facebook Pixel noscript fallback requires <img> not Next.js <image /> */}
             <img
               height="1"
               width="1"
@@ -108,6 +122,14 @@ export function TrackingScripts() {
           }}
         />
       )}
+
+      {/* Page View Tracking */}
+      <PageViewTracker />
+
+      {/* UTM Parameter Capture (wrapped in Suspense) */}
+      <Suspense fallback={null}>
+        <UtmCapture />
+      </Suspense>
     </>
   );
 }
