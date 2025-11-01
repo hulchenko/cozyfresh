@@ -166,7 +166,7 @@ export function buildCustomerNote(booking: CalComBookingData): string {
     bookingDetails.push(`Estimated: $${responses.estimatedTotal} CAD`);
   }
   
-  return bookingDetails.join('\n');
+  return bookingDetails.join('\n\n');
 }
 
 /**
