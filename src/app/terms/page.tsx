@@ -125,16 +125,9 @@ export default function TermsPage() {
                 </li>
                 <li>
                   <strong className="text-light-text">
-                    Airdrie, Cochrane, Okotoks, or Chestermere:
+                    Within 50km radius (Airdrie, Cochrane, Okotoks, or Chestermere):
                   </strong>{" "}
                   $50 flat rate
-                </li>
-                <li>
-                  <strong className="text-light-text">
-                    Beyond 100km from Calgary:
-                  </strong>{" "}
-                  $630 flat rate (includes 5 hours of work + 1 hour of travel
-                  time)
                 </li>
               </ul>
               <p>

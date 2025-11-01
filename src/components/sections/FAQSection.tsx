@@ -28,7 +28,7 @@ const faqData: Record<string, FAQItem[]> = {
     },
     {
       q: "Do you charge travel fees?",
-      a: "Travel fees depend on your location:\n\n• Within Calgary city limits: No travel fee\n\n• Airdrie, Cochrane, Okotoks, or Chestermere: $50 flat rate\n\n• Beyond 100km from Calgary: $630 flat rate (includes 5 hours of work + 1 hour of travel time)",
+      a: "Travel fees depend on your location:\n\n• Within Calgary city limits: No travel fee\n\n• Within 50km radius (Airdrie, Cochrane, Okotoks, or Chestermere): $50 flat rate",
     },
     {
       q: "What payment methods do you accept?",

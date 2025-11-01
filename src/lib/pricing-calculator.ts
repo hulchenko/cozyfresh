@@ -1,0 +1,214 @@
+import { PRICING_CONFIG, isDeepCleaning } from './pricing-config';
+import type { BookingFormData, PriceBreakdown, PriceLineItem, ServiceType } from '@/types/booking';
+
+export function calculateBookingPrice(formData: BookingFormData): PriceBreakdown {
+  const lineItems: PriceLineItem[] = [];
+  let totalMinutes = 0;
+
+  const isDeep = isDeepCleaning(formData.serviceType as ServiceType);
+  const isSmallProperty = formData.squareFootage < PRICING_CONFIG.roomTimes.smallProperty.threshold;
+
+  // Determine minutes per room
+  let minutesPerRoom: number;
+  if (isDeep) {
+    minutesPerRoom = PRICING_CONFIG.roomTimes.deepCleaning.minutesPerRoom;
+  } else if (isSmallProperty) {
+    minutesPerRoom = PRICING_CONFIG.roomTimes.smallProperty.minutesPerRoom;
+  } else {
+    minutesPerRoom = PRICING_CONFIG.roomTimes.largeProperty.minutesPerRoom;
+  }
+
+  // Bedrooms
+  if (formData.bedrooms > 0) {
+    const minutes = formData.bedrooms * minutesPerRoom;
+    totalMinutes += minutes;
+    lineItems.push({
+      description: `${formData.bedrooms} Bedroom${formData.bedrooms > 1 ? 's' : ''}`,
+      minutes,
+      price: 0,
+    });
+  }
+
+  // Bathrooms
+  if (formData.bathrooms > 0) {
+    const minutes = formData.bathrooms * minutesPerRoom;
+    totalMinutes += minutes;
+    lineItems.push({
+      description: `${formData.bathrooms} Bathroom${formData.bathrooms > 1 ? 's' : ''}`,
+      minutes,
+      price: 0,
+    });
+  }
+
+  // Kitchens
+  if (formData.kitchens > 0) {
+    const minutes = formData.kitchens * PRICING_CONFIG.fixedTimes.kitchen;
+    totalMinutes += minutes;
+    lineItems.push({
+      description: `${formData.kitchens} Kitchen${formData.kitchens > 1 ? 's' : ''}`,
+      minutes,
+      price: 0,
+    });
+  }
+
+  // Laundry Room
+  if (formData.hasLaundryRoom) {
+    const minutes = PRICING_CONFIG.fixedTimes.laundryRoom;
+    totalMinutes += minutes;
+    lineItems.push({
+      description: 'Laundry Room',
+      minutes,
+      price: 0,
+    });
+  }
+
+  // Basement
+  if (formData.hasBasement) {
+    const minutes = PRICING_CONFIG.fixedTimes.basement;
+    totalMinutes += minutes;
+    lineItems.push({
+      description: 'Basement',
+      minutes,
+      price: 0,
+    });
+  }
+
+  // Staircases
+  if (formData.staircases > 0) {
+    const minutes = formData.staircases * PRICING_CONFIG.fixedTimes.staircase;
+    totalMinutes += minutes;
+    lineItems.push({
+      description: `${formData.staircases} Staircase${formData.staircases > 1 ? 's' : ''}`,
+      minutes,
+      price: 0,
+    });
+  }
+
+  // Fridge
+  if (formData.cleanFridge) {
+    const minutes = PRICING_CONFIG.fixedTimes.fridge;
+    totalMinutes += minutes;
+    lineItems.push({
+      description: 'Fridge Deep Clean',
+      minutes,
+      price: PRICING_CONFIG.fixedPrices.fridgeFee,
+    });
+  }
+
+  // Oven
+  if (formData.cleanOven) {
+    const minutes = PRICING_CONFIG.fixedTimes.oven;
+    totalMinutes += minutes;
+    lineItems.push({
+      description: 'Oven Deep Clean',
+      minutes,
+      price: PRICING_CONFIG.fixedPrices.ovenFee,
+    });
+  }
+
+  // Blinds/Curtains
+  if (formData.blindsWindows > 0) {
+    const minutes = formData.blindsWindows * PRICING_CONFIG.fixedTimes.blindsPerWindow;
+    totalMinutes += minutes;
+    lineItems.push({
+      description: `Blinds/Curtains (${formData.blindsWindows} windows)`,
+      minutes,
+      price: 0,
+    });
+  }
+
+  // Bedsheet Changes
+  if (formData.bedsheetChanges > 0) {
+    const minutes = formData.bedsheetChanges * PRICING_CONFIG.fixedTimes.bedsheetChange;
+    totalMinutes += minutes;
+    lineItems.push({
+      description: `${formData.bedsheetChanges} Bedsheet Change${formData.bedsheetChanges > 1 ? 's' : ''}`,
+      minutes,
+      price: 0,
+    });
+  }
+
+  // Windows (fixed price)
+  if (formData.windows > 0) {
+    const price = formData.windows * PRICING_CONFIG.fixedPrices.window;
+    lineItems.push({
+      description: `${formData.windows} Window${formData.windows > 1 ? 's' : ''}`,
+      price,
+    });
+  }
+
+  // Furniture Cleaning
+  const { lazyBoys, chairs, sofa2Seater, sofa3Seater } = formData.furnitureCleaning;
+  
+  if (lazyBoys > 0) {
+    const price = lazyBoys * PRICING_CONFIG.furniture.lazyBoy;
+    lineItems.push({
+      description: `${lazyBoys} Lazy Boy${lazyBoys > 1 ? 's' : ''}`,
+      price,
+    });
+  }
+
+  if (chairs > 0) {
+    const price = chairs * PRICING_CONFIG.furniture.chair;
+    lineItems.push({
+      description: `${chairs} Chair${chairs > 1 ? 's' : ''}`,
+      price,
+    });
+  }
+
+  if (sofa2Seater > 0) {
+    const price = sofa2Seater * PRICING_CONFIG.furniture.sofa2Seater;
+    lineItems.push({
+      description: `${sofa2Seater} Sofa (2-seater)${sofa2Seater > 1 ? 's' : ''}`,
+      price,
+    });
+  }
+
+  if (sofa3Seater > 0) {
+    const price = sofa3Seater * PRICING_CONFIG.furniture.sofa3Seater;
+    lineItems.push({
+      description: `${sofa3Seater} Sofa (3-seater/sectional)${sofa3Seater > 1 ? 's' : ''}`,
+      price,
+    });
+  }
+
+  // Calculate billable hours (2 hour minimum, round to 15-min increments)
+  const totalHours = totalMinutes / 60;
+  const billableHours = Math.max(
+    PRICING_CONFIG.minimums.hours,
+    Math.ceil(totalHours * 4) / 4
+  );
+
+  // Calculate costs
+  const baseLabor = billableHours * PRICING_CONFIG.hourlyRate.total;
+  const fixedFees = lineItems.reduce((sum, item) => sum + item.price, 0);
+  const subtotal = baseLabor + fixedFees;
+  const gst = subtotal * PRICING_CONFIG.tax.gst;
+  const travelFee = formData.requiresTravelFee ? PRICING_CONFIG.travelFees.within50km : 0;
+  const total = subtotal + gst + travelFee;
+
+  return {
+    lineItems,
+    totalMinutes,
+    billableHours,
+    baseLabor,
+    fixedFees,
+    subtotal,
+    gst,
+    travelFee,
+    total,
+  };
+}
+
+export function formatCurrency(amount: number): string {
+  return `$${amount.toFixed(2)}`;
+}
+
+export function formatTime(minutes: number): string {
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+  if (hours === 0) return `${mins}min`;
+  if (mins === 0) return `${hours}hr`;
+  return `${hours}hr ${mins}min`;
+}
+
