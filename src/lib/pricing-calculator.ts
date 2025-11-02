@@ -177,6 +177,17 @@ export function calculateBookingPrice(formData: BookingFormData): PriceBreakdown
     });
   }
 
+  // Pet Hair Surcharge
+  const petHairLevel = formData.petHairLevel.toLowerCase() as keyof typeof PRICING_CONFIG.petHair;
+  const petHairPrice = PRICING_CONFIG.petHair[petHairLevel] || 0;
+  if (petHairPrice > 0) {
+    const levelLabel = formData.petHairLevel.charAt(0).toUpperCase() + formData.petHairLevel.slice(1);
+    lineItems.push({
+      description: `Pet Hair Surcharge (${levelLabel})`,
+      price: petHairPrice,
+    });
+  }
+
   // Calculate billable hours (2 hour minimum, round to 15-min increments)
   const totalHours = totalMinutes / 60;
   const billableHours = Math.max(

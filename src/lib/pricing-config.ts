@@ -51,6 +51,13 @@ export const PRICING_CONFIG = {
     chair: 10,
   },
 
+  petHair: {
+    none: 0,
+    light: 20,
+    moderate: 40,
+    heavy: 60,
+  },
+
   travelFees: {
     calgaryCity: 0,
     within50km: 50,
