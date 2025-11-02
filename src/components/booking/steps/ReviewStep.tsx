@@ -15,6 +15,7 @@ export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
   const [accepted, setAccepted] = useState(false);
   const pricing = calculateBookingPrice(formData);
 
+  // Helper functions
   const getServiceTypeName = (type: string) => {
     const names: Record<string, string> = {
       regular: 'Regular Clean / AirBnb',
@@ -32,6 +33,22 @@ export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
       day: 'numeric',
     });
   };
+
+  // Check what add-ons are selected
+  const hasAdditionalAreas = formData.hasBasement || formData.hasLaundryRoom || formData.staircases > 0;
+  const hasCheckboxAddOns = formData.hasCeilingFans;
+  const hasApplianceCleaning = formData.cleanFridge || formData.cleanOven;
+  const hasOtherServices = formData.blindsWindows > 0 || formData.bedsheetChanges > 0;
+  
+  const hasUpholsteryCleaning = formData.furnitureCleaning.oneSeater > 0 || 
+    formData.furnitureCleaning.twoSeater > 0 || 
+    formData.furnitureCleaning.threeSeater > 0 || 
+    formData.furnitureCleaning.chair > 0;
+  
+  const hasAnyAddOns = hasAdditionalAreas || hasCheckboxAddOns || hasApplianceCleaning || 
+    hasOtherServices || hasUpholsteryCleaning;
+  
+  const hasAdditionalDetails = !!(formData.parking || formData.accessDetails || formData.additionalNotes);
 
   return (
     <div className="space-y-5">
@@ -80,8 +97,128 @@ export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
               <dd className="text-light-text font-medium">{formData.windows}</dd>
             </div>
           )}
+          <div className="flex justify-between">
+            <dt className="text-light-muted">Pet Hair Level:</dt>
+            <dd className="text-light-text font-medium capitalize">{formData.petHairLevel}</dd>
+          </div>
         </dl>
       </div>
+
+      {/* Add-Ons & Extras */}
+      {hasAnyAddOns && (
+        <div className="bg-dark-surface border border-dark-border rounded-lg p-5">
+          <div className="flex justify-between items-center mb-3">
+            <h3 className="text-lg font-semibold text-light-text">Add-Ons & Extras</h3>
+            <button
+              type="button"
+              onClick={() => jumpToStep(BookingStep.ADD_ONS)}
+              className="flex items-center gap-2 text-neon-mint-500 hover:text-neon-mint-400 transition-colors"
+            >
+              <Edit2 className="w-4 h-4" />
+              Edit
+            </button>
+          </div>
+          <dl className="space-y-2">
+            {/* Additional Areas */}
+            {hasAdditionalAreas && (
+              <>
+                {formData.hasBasement && (
+                  <div className="flex justify-between">
+                    <dt className="text-light-muted">Basement:</dt>
+                    <dd className="text-light-text font-medium">✓ Included</dd>
+                  </div>
+                )}
+                {formData.hasLaundryRoom && (
+                  <div className="flex justify-between">
+                    <dt className="text-light-muted">Laundry Room:</dt>
+                    <dd className="text-light-text font-medium">✓ Included</dd>
+                  </div>
+                )}
+                {formData.staircases > 0 && (
+                  <div className="flex justify-between">
+                    <dt className="text-light-muted">Staircases:</dt>
+                    <dd className="text-light-text font-medium">{formData.staircases}</dd>
+                  </div>
+                )}
+              </>
+            )}
+
+            {/* Checkbox Add-Ons */}
+            {hasCheckboxAddOns && (
+              <div className="flex justify-between">
+                <dt className="text-light-muted">Ceiling Fans:</dt>
+                <dd className="text-light-text font-medium">✓ Included</dd>
+              </div>
+            )}
+            
+            {/* Deep Appliance Cleaning */}
+            {hasApplianceCleaning && (
+              <>
+                {formData.cleanFridge && (
+                  <div className="flex justify-between">
+                    <dt className="text-light-muted">Fridge Deep Clean:</dt>
+                    <dd className="text-light-text font-medium">✓ Included (+$20)</dd>
+                  </div>
+                )}
+                {formData.cleanOven && (
+                  <div className="flex justify-between">
+                    <dt className="text-light-muted">Oven Deep Clean:</dt>
+                    <dd className="text-light-text font-medium">✓ Included (+$35)</dd>
+                  </div>
+                )}
+              </>
+            )}
+
+            {/* Other Services */}
+            {hasOtherServices && (
+              <>
+                {formData.blindsWindows > 0 && (
+                  <div className="flex justify-between">
+                    <dt className="text-light-muted">Blinds/Curtains Windows:</dt>
+                    <dd className="text-light-text font-medium">{formData.blindsWindows}</dd>
+                  </div>
+                )}
+                {formData.bedsheetChanges > 0 && (
+                  <div className="flex justify-between">
+                    <dt className="text-light-muted">Bedsheet Changes:</dt>
+                    <dd className="text-light-text font-medium">{formData.bedsheetChanges}</dd>
+                  </div>
+                )}
+              </>
+            )}
+
+            {/* Upholstery Cleaning */}
+            {hasUpholsteryCleaning && (
+              <>
+                {formData.furnitureCleaning.oneSeater > 0 && (
+                  <div className="flex justify-between">
+                    <dt className="text-light-muted">1-Seater:</dt>
+                    <dd className="text-light-text font-medium">{formData.furnitureCleaning.oneSeater}</dd>
+                  </div>
+                )}
+                {formData.furnitureCleaning.twoSeater > 0 && (
+                  <div className="flex justify-between">
+                    <dt className="text-light-muted">2-Seater:</dt>
+                    <dd className="text-light-text font-medium">{formData.furnitureCleaning.twoSeater}</dd>
+                  </div>
+                )}
+                {formData.furnitureCleaning.threeSeater > 0 && (
+                  <div className="flex justify-between">
+                    <dt className="text-light-muted">3-Seater:</dt>
+                    <dd className="text-light-text font-medium">{formData.furnitureCleaning.threeSeater}</dd>
+                  </div>
+                )}
+                {formData.furnitureCleaning.chair > 0 && (
+                  <div className="flex justify-between">
+                    <dt className="text-light-muted">Chair:</dt>
+                    <dd className="text-light-text font-medium">{formData.furnitureCleaning.chair}</dd>
+                  </div>
+                )}
+              </>
+            )}
+          </dl>
+        </div>
+      )}
 
       {/* Date & Time */}
       <div className="bg-dark-surface border border-dark-border rounded-lg p-5">
@@ -140,6 +277,43 @@ export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
           </div>
         </dl>
       </div>
+
+      {/* Additional Details */}
+      {hasAdditionalDetails && (
+        <div className="bg-dark-surface border border-dark-border rounded-lg p-5">
+          <div className="flex justify-between items-center mb-3">
+            <h3 className="text-lg font-semibold text-light-text">Additional Details</h3>
+            <button
+              type="button"
+              onClick={() => jumpToStep(BookingStep.CONTACT)}
+              className="flex items-center gap-2 text-neon-mint-500 hover:text-neon-mint-400 transition-colors"
+            >
+              <Edit2 className="w-4 h-4" />
+              Edit
+            </button>
+          </div>
+          <dl className="space-y-3">
+            {formData.parking && (
+              <div>
+                <dt className="text-light-muted text-sm mb-1">Parking Instructions:</dt>
+                <dd className="text-light-text">{formData.parking}</dd>
+              </div>
+            )}
+            {formData.accessDetails && (
+              <div>
+                <dt className="text-light-muted text-sm mb-1">Access Details:</dt>
+                <dd className="text-light-text">{formData.accessDetails}</dd>
+              </div>
+            )}
+            {formData.additionalNotes && (
+              <div>
+                <dt className="text-light-muted text-sm mb-1">Additional Notes:</dt>
+                <dd className="text-light-text">{formData.additionalNotes}</dd>
+              </div>
+            )}
+          </dl>
+        </div>
+      )}
 
       {/* Price Breakdown */}
       <PriceBreakdown breakdown={pricing} />
