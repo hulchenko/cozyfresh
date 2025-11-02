@@ -53,6 +53,7 @@ export interface BookingFormData {
   // Date & Time (Step 3)
   selectedDate: Date | null;
   selectedTime: string;
+  selectedDateTime: string; // Full ISO datetime from Cal.com
 
   // Contact Info (Step 4)
   name: string;

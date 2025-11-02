@@ -26,6 +26,7 @@ const INITIAL_FORM_DATA: BookingFormData = {
   },
   selectedDate: null,
   selectedTime: '',
+  selectedDateTime: '',
   name: '',
   email: '',
   phone: '',

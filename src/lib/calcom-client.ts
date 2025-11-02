@@ -21,8 +21,9 @@ export interface BookingCreateData {
   responses: {
     name: string;
     email: string;
-    phone?: string;
-    location?: string;
+    attendeePhoneNumber?: string;
+    location?: string | { value: string; optionValue: string };
+    terms_link?: boolean;
     notes?: string;
     guests?: string[];
   };

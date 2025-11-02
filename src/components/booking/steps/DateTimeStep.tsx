@@ -12,8 +12,13 @@ interface DateTimeStepProps {
   updateField: <K extends keyof BookingFormData>(field: K, value: BookingFormData[K]) => void;
 }
 
+interface TimeSlot {
+  time: string;
+  dateTime: string;
+}
+
 export function DateTimeStep({ formData, errors, updateField }: DateTimeStepProps) {
-  const [availableTimes, setAvailableTimes] = useState<string[]>([]);
+  const [availableTimes, setAvailableTimes] = useState<TimeSlot[]>([]);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -33,8 +38,7 @@ export function DateTimeStep({ formData, errors, updateField }: DateTimeStepProp
       }
 
       const data = await response.json();
-      const times = data.slots.map((slot: { time: string }) => slot.time);
-      setAvailableTimes(times);
+      setAvailableTimes(data.slots);
     } catch (error) {
       console.error('Error fetching times:', error);
       setAvailableTimes([]);
@@ -95,18 +99,21 @@ export function DateTimeStep({ formData, errors, updateField }: DateTimeStepProp
             </div>
           ) : availableTimes.length > 0 ? (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              {availableTimes.map(time => (
+              {availableTimes.map(slot => (
                 <button
-                  key={time}
+                  key={slot.dateTime}
                   type="button"
-                  onClick={() => updateField('selectedTime', time)}
+                  onClick={() => {
+                    updateField('selectedTime', slot.time);
+                    updateField('selectedDateTime', slot.dateTime);
+                  }}
                   className={`px-6 py-3 rounded-lg border-2 font-medium transition-colors ${
-                    formData.selectedTime === time
+                    formData.selectedTime === slot.time
                       ? 'border-neon-mint-500 bg-neon-mint-500/10 text-neon-mint-500'
                       : 'border-dark-border bg-dark-surface text-light-text hover:border-neon-mint-500'
                   }`}
                 >
-                  {time}
+                  {slot.time}
                 </button>
               ))}
             </div>

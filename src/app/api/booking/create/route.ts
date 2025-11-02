@@ -14,10 +14,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Parse the selected date and time into an ISO string
-    const [hours, minutes] = formData.selectedTime.split(':').map(Number);
-    const bookingDate = new Date(formData.selectedDate);
-    bookingDate.setHours(hours, minutes, 0, 0);
+    // Use the full ISO datetime from Cal.com
+    if (!formData.selectedDateTime) {
+      return NextResponse.json(
+        { error: 'Invalid datetime format' },
+        { status: 400 }
+      );
+    }
 
     // Calculate pricing for metadata
     const pricing = calculateBookingPrice(formData);
@@ -27,21 +30,25 @@ export async function POST(request: NextRequest) {
     
     const bookingData = {
       eventTypeId,
-      start: bookingDate.toISOString(),
+      start: formData.selectedDateTime,
       responses: {
         name: formData.name,
         email: formData.email,
-        phone: formData.phone,
-        location: formData.address,
+        attendeePhoneNumber: `+1${formData.phone.replace(/\D/g, '')}`,
+        location: {
+          value: 'attendeeInPerson',
+          optionValue: formData.address,
+        },
+        terms_link: true,
         notes: buildBookingNotes(formData, pricing),
       },
       timeZone: 'America/Edmonton',
       language: 'en',
       metadata: {
         serviceType: formData.serviceType,
-        squareFootage: formData.squareFootage,
-        estimatedTotal: pricing.total,
-        billableHours: pricing.billableHours,
+        squareFootage: String(formData.squareFootage),
+        estimatedTotal: String(pricing.total),
+        billableHours: String(pricing.billableHours),
       },
     };
 
