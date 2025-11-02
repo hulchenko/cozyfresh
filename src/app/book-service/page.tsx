@@ -132,7 +132,7 @@ export default function BookServicePage() {
                 type="button"
                 onClick={handleSubmit}
                 disabled={submitting}
-                className="flex items-center gap-2 px-8 py-3 rounded-lg bg-neon-mint-500 text-dark-bg font-semibold hover:bg-neon-mint-400 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="flex items-center gap-2 px-8 py-3 rounded-lg bg-neon-mint-500 text-dark-bg font-semibold hover:bg-accent hover:text-accent-foreground disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 {submitting ? (
                   <>
@@ -150,7 +150,7 @@ export default function BookServicePage() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="flex items-center gap-2 px-8 py-3 rounded-lg bg-neon-mint-500 text-dark-bg font-semibold hover:bg-neon-mint-400 transition-colors"
+                className="flex items-center gap-2 px-8 py-3 rounded-lg bg-neon-mint-500 text-dark-bg font-semibold hover:bg-accent hover:text-accent-foreground transition-colors"
               >
                 Continue
                 <ArrowRight className="w-5 h-5" />

@@ -36,28 +36,6 @@ input[type="number"] {
   color: #A1A1AA;
 }
 
-.rdp-custom .rdp-day {
-  color: #F5F5F5;
-}
-
-.rdp-custom .rdp-day:hover:not(.rdp-day_disabled):not(.rdp-day_selected) {
-  background-color: #1E1E1E;
-}
-
-.rdp-custom .rdp-day_selected,
-.rdp-custom .rdp-day_selected:hover {
-  background-color: #4ADE80 !important;
-  color: #0A0A0A !important;
-}
-
-.rdp-custom .rdp-day_today:not(.rdp-day_selected) {
-  border: 1px solid #4ADE80 !important;
-}
-
-.rdp-custom .rdp-day_disabled {
-  color: #52525B;
-}
-
 .rdp-custom .rdp-nav button,
 .rdp-custom .rdp-nav button svg {
   color: #4ADE80 !important;
