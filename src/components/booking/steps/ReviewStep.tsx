@@ -15,7 +15,6 @@ export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
   const [accepted, setAccepted] = useState(false);
   const pricing = calculateBookingPrice(formData);
 
-  // Helper functions
   const getServiceTypeName = (type: string) => {
     const names: Record<string, string> = {
       regular: 'Regular Clean / AirBnb',
@@ -34,20 +33,16 @@ export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
     });
   };
 
-  // Check what add-ons are selected
   const hasAdditionalAreas = formData.hasBasement || formData.hasLaundryRoom || formData.staircases > 0;
   const hasCheckboxAddOns = formData.hasCeilingFans;
   const hasApplianceCleaning = formData.cleanFridge || formData.cleanOven;
   const hasOtherServices = formData.blindsWindows > 0 || formData.bedsheetChanges > 0;
-  
   const hasUpholsteryCleaning = formData.furnitureCleaning.oneSeater > 0 || 
     formData.furnitureCleaning.twoSeater > 0 || 
     formData.furnitureCleaning.threeSeater > 0 || 
     formData.furnitureCleaning.chair > 0;
-  
   const hasAnyAddOns = hasAdditionalAreas || hasCheckboxAddOns || hasApplianceCleaning || 
     hasOtherServices || hasUpholsteryCleaning;
-  
   const hasAdditionalDetails = !!(formData.parking || formData.accessDetails || formData.additionalNotes);
 
   return (
@@ -104,7 +99,6 @@ export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
         </dl>
       </div>
 
-      {/* Add-Ons & Extras */}
       {hasAnyAddOns && (
         <div className="bg-dark-surface border border-dark-border rounded-lg p-5">
           <div className="flex justify-between items-center mb-3">
@@ -119,7 +113,6 @@ export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
             </button>
           </div>
           <dl className="space-y-2">
-            {/* Additional Areas */}
             {hasAdditionalAreas && (
               <>
                 {formData.hasBasement && (
@@ -143,15 +136,13 @@ export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
               </>
             )}
 
-            {/* Checkbox Add-Ons */}
             {hasCheckboxAddOns && (
               <div className="flex justify-between">
                 <dt className="text-light-muted">Ceiling Fans:</dt>
                 <dd className="text-light-text font-medium">✓ Included</dd>
               </div>
             )}
-            
-            {/* Deep Appliance Cleaning */}
+
             {hasApplianceCleaning && (
               <>
                 {formData.cleanFridge && (
@@ -169,7 +160,6 @@ export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
               </>
             )}
 
-            {/* Other Services */}
             {hasOtherServices && (
               <>
                 {formData.blindsWindows > 0 && (
@@ -187,7 +177,6 @@ export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
               </>
             )}
 
-            {/* Upholstery Cleaning */}
             {hasUpholsteryCleaning && (
               <>
                 {formData.furnitureCleaning.oneSeater > 0 && (
@@ -220,7 +209,6 @@ export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
         </div>
       )}
 
-      {/* Date & Time */}
       <div className="bg-dark-surface border border-dark-border rounded-lg p-5">
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-lg font-semibold text-light-text">Date & Time</h3>
@@ -245,7 +233,6 @@ export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
         </dl>
       </div>
 
-      {/* Contact Information */}
       <div className="bg-dark-surface border border-dark-border rounded-lg p-5">
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-lg font-semibold text-light-text">Contact Information</h3>
@@ -278,7 +265,6 @@ export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
         </dl>
       </div>
 
-      {/* Additional Details */}
       {hasAdditionalDetails && (
         <div className="bg-dark-surface border border-dark-border rounded-lg p-5">
           <div className="flex justify-between items-center mb-3">
@@ -315,10 +301,8 @@ export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
         </div>
       )}
 
-      {/* Price Breakdown */}
       <PriceBreakdown breakdown={pricing} />
 
-      {/* Terms Acceptance */}
       <label className="flex items-start gap-3 p-3 bg-dark-surface border border-dark-border rounded-lg cursor-pointer">
         <input
           type="checkbox"

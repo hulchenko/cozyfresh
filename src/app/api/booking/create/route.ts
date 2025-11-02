@@ -64,6 +64,11 @@ export async function POST(request: NextRequest) {
 function buildBookingNotes(formData: BookingFormData, pricing: ReturnType<typeof calculateBookingPrice>): string {
   const notes: string[] = [];
 
+  const hasAdditionalAreas = formData.hasBasement || formData.hasLaundryRoom || formData.staircases > 0;
+  const hasAddOns = formData.blindsWindows > 0 || formData.bedsheetChanges > 0 || formData.cleanFridge || formData.cleanOven;
+  const { oneSeater, twoSeater, threeSeater, chair } = formData.furnitureCleaning;
+  const hasUpholsteryCleaning = oneSeater > 0 || twoSeater > 0 || threeSeater > 0 || chair > 0;
+
   notes.push(`=== PROPERTY DETAILS ===`);
   notes.push(`Service Type: ${formData.serviceType}`);
   notes.push(`Square Footage: ${formData.squareFootage} sq ft`);
@@ -75,7 +80,7 @@ function buildBookingNotes(formData: BookingFormData, pricing: ReturnType<typeof
 
   notes.push(`Pet Hair Level: ${formData.petHairLevel}`);
 
-  if (formData.hasBasement || formData.hasLaundryRoom || formData.staircases > 0) {
+  if (hasAdditionalAreas) {
     notes.push(``);
     notes.push(`=== ADDITIONAL AREAS ===`);
     if (formData.hasBasement) notes.push(`✓ Basement`);
@@ -83,7 +88,7 @@ function buildBookingNotes(formData: BookingFormData, pricing: ReturnType<typeof
     if (formData.staircases > 0) notes.push(`Staircases: ${formData.staircases}`);
   }
 
-  if (formData.blindsWindows > 0 || formData.bedsheetChanges > 0 || formData.cleanFridge || formData.cleanOven) {
+  if (hasAddOns) {
     notes.push(``);
     notes.push(`=== ADD-ONS ===`);
     if (formData.blindsWindows > 0) notes.push(`Blinds/Curtains: ${formData.blindsWindows} windows`);
@@ -92,8 +97,7 @@ function buildBookingNotes(formData: BookingFormData, pricing: ReturnType<typeof
     if (formData.cleanOven) notes.push(`✓ Oven Deep Clean (+$35)`);
   }
 
-  const { oneSeater, twoSeater, threeSeater, chair } = formData.furnitureCleaning;
-  if (oneSeater > 0 || twoSeater > 0 || threeSeater > 0 || chair > 0) {
+  if (hasUpholsteryCleaning) {
     notes.push(``);
     notes.push(`=== UPHOLSTERY CLEANING ===`);
     if (oneSeater > 0) notes.push(`1-Seater: ${oneSeater}`);

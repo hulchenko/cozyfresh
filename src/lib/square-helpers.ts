@@ -110,14 +110,14 @@ export function buildCustomerNote(booking: CalComBookingData): string {
     bookingDetails.push(`Property: ${propertyInfo}${levelsInfo}${sqFtInfo}`);
   }
   
-  // Build extras list (Add-Ons)
+  const isSelected = (value?: string) => value === 'yes' || value === 'true';
   const extras = [];
-  if (responses?.basement === 'yes' || responses?.basement === 'true') extras.push('Basement');
-  if (responses?.insideCabinets === 'yes' || responses?.insideCabinets === 'true') extras.push('Inside Cabinets');
-  if (responses?.ceilingFans === 'yes' || responses?.ceilingFans === 'true') extras.push('Ceiling Fans');
-  if (responses?.blindsCurtains === 'yes' || responses?.blindsCurtains === 'true') extras.push('Blinds/Curtains');
-  if (responses?.balconyPatio === 'yes' || responses?.balconyPatio === 'true') extras.push('Balcony/Patio');
-  if (responses?.garbageDisposal === 'yes' || responses?.garbageDisposal === 'true') extras.push('Garbage Disposal');
+  if (isSelected(responses?.basement)) extras.push('Basement');
+  if (isSelected(responses?.insideCabinets)) extras.push('Inside Cabinets');
+  if (isSelected(responses?.ceilingFans)) extras.push('Ceiling Fans');
+  if (isSelected(responses?.blindsCurtains)) extras.push('Blinds/Curtains');
+  if (isSelected(responses?.balconyPatio)) extras.push('Balcony/Patio');
+  if (isSelected(responses?.garbageDisposal)) extras.push('Garbage Disposal');
   if (responses?.kitchens && responses.kitchens !== '1') extras.push(`${responses.kitchens} Kitchens`);
   if (responses?.windows) extras.push(`${responses.windows} Windows`);
   
@@ -125,43 +125,40 @@ export function buildCustomerNote(booking: CalComBookingData): string {
     bookingDetails.push(`Add-Ons: ${extras.join(', ')}`);
   }
   
-  // Deep appliance cleaning
   const appliances = [];
-  if (responses?.oven === 'yes' || responses?.oven === 'true') appliances.push('Oven');
-  if (responses?.refrigerator === 'yes' || responses?.refrigerator === 'true') appliances.push('Refrigerator');
-  if (responses?.dishwasher === 'yes' || responses?.dishwasher === 'true') appliances.push('Dishwasher');
-  if (responses?.microwave === 'yes' || responses?.microwave === 'true') appliances.push('Microwave');
+  if (isSelected(responses?.oven)) appliances.push('Oven');
+  if (isSelected(responses?.refrigerator)) appliances.push('Refrigerator');
+  if (isSelected(responses?.dishwasher)) appliances.push('Dishwasher');
+  if (isSelected(responses?.microwave)) appliances.push('Microwave');
   
   if (appliances.length > 0) {
     bookingDetails.push(`Deep Appliance Cleaning: ${appliances.join(', ')}`);
   }
   
-  // Pet information
-  if (responses?.petHairLevel && responses.petHairLevel !== 'None' && responses.petHairLevel !== 'No') {
+  const hasPetHair = responses?.petHairLevel && 
+    responses.petHairLevel !== 'None' && 
+    responses.petHairLevel !== 'No';
+  
+  if (hasPetHair) {
     bookingDetails.push(`Pets: ${responses.petHairLevel} pet hair`);
   }
   
-  // Location/Address
   if (location || responses?.address) {
     bookingDetails.push(`Location: ${location || responses?.address}`);
   }
   
-  // Access details (door code, buzzer, key location)
   if (responses?.accessDetails) {
     bookingDetails.push(`Access: ${responses.accessDetails}`);
   }
   
-  // Parking instructions
   if (responses?.parking) {
     bookingDetails.push(`Parking: ${responses.parking}`);
   }
   
-  // Additional notes
   if (responses?.additionalNotes) {
     bookingDetails.push(`Notes: ${responses.additionalNotes}`);
   }
   
-  // Estimated pricing
   if (responses?.estimatedTotal) {
     bookingDetails.push(`Estimated: $${responses.estimatedTotal} CAD`);
   }
