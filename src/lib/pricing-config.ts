@@ -12,21 +12,23 @@ export const PRICING_CONFIG = {
   billingIncrement: 15, // minutes
 
   roomTimes: {
-    smallProperty: {
-      threshold: 1200, // sq ft
-      minutesPerRoom: 45,
-    },
-    largeProperty: {
-      threshold: 1200, // sq ft
-      minutesPerRoom: 55,
+    regular: {
+      smallProperty: {
+        threshold: 1200, // sq ft
+        minutesPerRoom: 45,
+      },
+      largeProperty: {
+        minutesPerRoom: 55,
+      },
     },
     deepCleaning: {
       minutesPerRoom: 60,
+      kitchen: 90, // Deep clean has longer kitchen time
     },
   },
 
   fixedTimes: {
-    kitchen: 60,
+    kitchen: 60, // Regular cleaning
     laundryRoom: 15,
     basement: 45,
     staircase: 15,
@@ -43,10 +45,10 @@ export const PRICING_CONFIG = {
   },
 
   furniture: {
-    lazyBoy: 60,
+    oneSeater: 60,
+    twoSeater: 100,
+    threeSeater: 150,
     chair: 10,
-    sofa2Seater: 100,
-    sofa3Seater: 150,
   },
 
   travelFees: {
@@ -59,9 +61,9 @@ export const PRICING_CONFIG = {
   },
 } as const;
 
-export type ServiceType = 'residential' | 'commercial' | 'post-construction' | 'move-out';
+export type ServiceType = 'regular' | 'deep-clean';
 
 export const isDeepCleaning = (serviceType: ServiceType): boolean => {
-  return serviceType === 'move-out' || serviceType === 'post-construction';
+  return serviceType === 'deep-clean';
 };
 

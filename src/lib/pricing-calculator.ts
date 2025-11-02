@@ -6,16 +6,18 @@ export function calculateBookingPrice(formData: BookingFormData): PriceBreakdown
   let totalMinutes = 0;
 
   const isDeep = isDeepCleaning(formData.serviceType as ServiceType);
-  const isSmallProperty = formData.squareFootage < PRICING_CONFIG.roomTimes.smallProperty.threshold;
+  const isSmallProperty = formData.squareFootage < PRICING_CONFIG.roomTimes.regular.smallProperty.threshold;
 
-  // Determine minutes per room
+  // Determine minutes per room based on service type
   let minutesPerRoom: number;
   if (isDeep) {
+    // Deep cleaning: always 60 min/room, not affected by square footage
     minutesPerRoom = PRICING_CONFIG.roomTimes.deepCleaning.minutesPerRoom;
-  } else if (isSmallProperty) {
-    minutesPerRoom = PRICING_CONFIG.roomTimes.smallProperty.minutesPerRoom;
   } else {
-    minutesPerRoom = PRICING_CONFIG.roomTimes.largeProperty.minutesPerRoom;
+    // Regular/AirBnb: 45 min for <1200 sqft, 55 min for >=1200 sqft
+    minutesPerRoom = isSmallProperty
+      ? PRICING_CONFIG.roomTimes.regular.smallProperty.minutesPerRoom
+      : PRICING_CONFIG.roomTimes.regular.largeProperty.minutesPerRoom;
   }
 
   // Bedrooms
@@ -40,9 +42,12 @@ export function calculateBookingPrice(formData: BookingFormData): PriceBreakdown
     });
   }
 
-  // Kitchens
+  // Kitchens (90 min for deep clean, 60 min for regular)
   if (formData.kitchens > 0) {
-    const minutes = formData.kitchens * PRICING_CONFIG.fixedTimes.kitchen;
+    const kitchenMinutes = isDeep 
+      ? PRICING_CONFIG.roomTimes.deepCleaning.kitchen 
+      : PRICING_CONFIG.fixedTimes.kitchen;
+    const minutes = formData.kitchens * kitchenMinutes;
     totalMinutes += minutes;
     lineItems.push({
       description: `${formData.kitchens} Kitchen${formData.kitchens > 1 ? 's' : ''}`,
@@ -138,36 +143,36 @@ export function calculateBookingPrice(formData: BookingFormData): PriceBreakdown
   }
 
   // Furniture Cleaning
-  const { lazyBoys, chairs, sofa2Seater, sofa3Seater } = formData.furnitureCleaning;
+  const { oneSeater, twoSeater, threeSeater, chair } = formData.furnitureCleaning;
   
-  if (lazyBoys > 0) {
-    const price = lazyBoys * PRICING_CONFIG.furniture.lazyBoy;
+  if (oneSeater > 0) {
+    const price = oneSeater * PRICING_CONFIG.furniture.oneSeater;
     lineItems.push({
-      description: `${lazyBoys} Lazy Boy${lazyBoys > 1 ? 's' : ''}`,
+      description: `${oneSeater} 1-Seater${oneSeater > 1 ? 's' : ''}`,
       price,
     });
   }
 
-  if (chairs > 0) {
-    const price = chairs * PRICING_CONFIG.furniture.chair;
+  if (twoSeater > 0) {
+    const price = twoSeater * PRICING_CONFIG.furniture.twoSeater;
     lineItems.push({
-      description: `${chairs} Chair${chairs > 1 ? 's' : ''}`,
+      description: `${twoSeater} 2-Seater${twoSeater > 1 ? 's' : ''}`,
       price,
     });
   }
 
-  if (sofa2Seater > 0) {
-    const price = sofa2Seater * PRICING_CONFIG.furniture.sofa2Seater;
+  if (threeSeater > 0) {
+    const price = threeSeater * PRICING_CONFIG.furniture.threeSeater;
     lineItems.push({
-      description: `${sofa2Seater} Sofa (2-seater)${sofa2Seater > 1 ? 's' : ''}`,
+      description: `${threeSeater} 3-Seater${threeSeater > 1 ? 's' : ''}`,
       price,
     });
   }
 
-  if (sofa3Seater > 0) {
-    const price = sofa3Seater * PRICING_CONFIG.furniture.sofa3Seater;
+  if (chair > 0) {
+    const price = chair * PRICING_CONFIG.furniture.chair;
     lineItems.push({
-      description: `${sofa3Seater} Sofa (3-seater/sectional)${sofa3Seater > 1 ? 's' : ''}`,
+      description: `${chair} Chair${chair > 1 ? 's' : ''}`,
       price,
     });
   }

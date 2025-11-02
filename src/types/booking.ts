@@ -1,8 +1,6 @@
 export enum ServiceType {
-  RESIDENTIAL = 'residential',
-  COMMERCIAL = 'commercial',
-  POST_CONSTRUCTION = 'post-construction',
-  MOVE_OUT = 'move-out',
+  REGULAR = 'regular',
+  DEEP_CLEAN = 'deep-clean',
 }
 
 export enum PetHairLevel {
@@ -21,10 +19,10 @@ export enum BookingStep {
 }
 
 export interface FurnitureCleaning {
-  lazyBoys: number;
-  chairs: number;
-  sofa2Seater: number;
-  sofa3Seater: number;
+  oneSeater: number;
+  twoSeater: number;
+  threeSeater: number;
+  chair: number;
 }
 
 export interface BookingFormData {

@@ -50,7 +50,7 @@ const faqData: Record<string, FAQItem[]> = {
     },
     {
       q: "What services do you offer?",
-      a: "We provide a comprehensive range of cleaning services including deep cleaning, move-in/move-out cleaning, Airbnb turnovers, commercial cleaning, post-construction cleanup, and regular maintenance.\n\nFor detailed descriptions of each service, please visit our Services page.",
+      a: "We provide a comprehensive range of cleaning services including regular cleaning, deep cleaning, move-in/move-out cleaning, and Airbnb turnovers.\n\nFor detailed descriptions of each service, please visit our Services page.",
       link: "/services",
     },
     {

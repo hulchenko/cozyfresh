@@ -48,9 +48,9 @@ export default function TermsPage() {
                 with {COMPANY_NAME} (&quot;Company&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;).
               </p>
               <p>
-                The Company will provide residential and commercial cleaning
-                services as described in your booking request. All services are
-                performed by our professional cleaning team.
+                The Company will provide residential cleaning services as 
+                described in your booking request. All services are performed 
+                by our professional cleaning team.
               </p>
             </div>
           </div>
@@ -302,9 +302,9 @@ export default function TermsPage() {
             <div className="space-y-4">
               <p>
                 <strong className="text-light-text">What&apos;s Included:</strong>{" "}
-                Our cleaning services cover standard residential and commercial
-                cleaning as described in your booking. This typically includes
-                dusting, vacuuming, mopping, bathroom cleaning, kitchen
+                Our cleaning services cover standard residential cleaning as 
+                described in your booking. This typically includes dusting, 
+                vacuuming, mopping, bathroom cleaning, kitchen
                 cleaning, and general tidying.
               </p>
               <p>

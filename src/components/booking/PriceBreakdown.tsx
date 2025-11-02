@@ -1,0 +1,31 @@
+'use client';
+
+import { PriceBreakdown as PriceBreakdownType } from '@/types/booking';
+import { formatCurrency, formatTime } from '@/lib/pricing-calculator';
+
+interface PriceBreakdownProps {
+  breakdown: PriceBreakdownType;
+}
+
+export function PriceBreakdown({ breakdown }: PriceBreakdownProps) {
+  return (
+    <div className="bg-gradient-to-br from-dark-surface to-dark-elevated border border-neon-mint-500/30 rounded-lg p-8 space-y-4 shadow-lg">
+      <div className="text-center space-y-2">
+        <h3 className="text-lg font-medium text-light-muted">Estimated Total</h3>
+        <div className="text-5xl font-bold text-neon-mint-500">
+          {formatCurrency(breakdown.subtotal)}
+        </div>
+        <p className="text-light-subtle text-sm">
+          GST not included
+        </p>
+      </div>
+      
+      <div className="border-t border-dark-border pt-4">
+        <p className="text-light-muted text-sm text-center">
+          Final price may be adjusted on-site based on actual conditions
+        </p>
+      </div>
+    </div>
+  );
+}
+
