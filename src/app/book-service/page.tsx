@@ -106,17 +106,17 @@ export default function BookServicePage() {
   const isFirstStep = currentStep === BookingStep.SERVICE_DETAILS;
 
   return (
-    <div className="min-h-screen bg-dark-bg pt-24 pb-16 px-4">
+    <div className="min-h-screen bg-dark-bg pt-24 pb-12 px-4">
       <div className="max-w-4xl mx-auto">
         {/* Progress Bar */}
         <ProgressBar currentStep={currentStep} />
 
         {/* Form Content */}
-        <div className="bg-dark-elevated rounded-lg p-6 md:p-8 shadow-soft">
+        <div className="bg-dark-elevated rounded-lg p-5 md:p-6 shadow-soft">
           {renderStep()}
 
           {/* Navigation Buttons */}
-          <div className="flex justify-between mt-8 pt-6 border-t border-dark-border">
+          <div className="flex justify-between mt-6 pt-5 border-t border-dark-border">
             <button
               type="button"
               onClick={prevStep}

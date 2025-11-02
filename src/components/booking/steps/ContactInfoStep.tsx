@@ -17,9 +17,9 @@ export function ContactInfoStep({ formData, errors, updateField }: ContactInfoSt
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       <div>
-        <h2 className="text-2xl font-bold text-light-text mb-2">Contact Information</h2>
+        <h2 className="text-2xl font-bold text-light-text mb-1">Contact Information</h2>
         <p className="text-light-muted text-sm">How should we reach you?</p>
       </div>
 
@@ -88,7 +88,7 @@ export function ContactInfoStep({ formData, errors, updateField }: ContactInfoSt
       </div>
 
       {/* Optional Details Card */}
-      <div className="bg-dark-surface/50 border border-dark-border rounded-xl p-6 space-y-6">
+      <div className="bg-dark-surface/50 border border-dark-border rounded-xl p-5 space-y-4">
         <h3 className="text-lg font-semibold text-light-text">Additional Details (Optional)</h3>
         
         {/* Parking */}

@@ -12,9 +12,9 @@ interface ServiceDetailsStepProps {
 
 export function ServiceDetailsStep({ formData, errors, updateField }: ServiceDetailsStepProps) {
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       <div>
-        <h2 className="text-2xl font-bold text-light-text mb-2">Property & Service Details</h2>
+        <h2 className="text-2xl font-bold text-light-text mb-1">Property & Service Details</h2>
         <p className="text-light-muted text-sm">Tell us about your property and cleaning needs</p>
       </div>
 
@@ -53,9 +53,9 @@ export function ServiceDetailsStep({ formData, errors, updateField }: ServiceDet
       </div>
 
       {/* Property Layout */}
-      <div className="bg-dark-surface/50 border border-dark-border rounded-xl p-6">
-        <h3 className="text-lg font-semibold text-light-text mb-4">Property Layout</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="bg-dark-surface/50 border border-dark-border rounded-xl p-5">
+        <h3 className="text-lg font-semibold text-light-text mb-3">Property Layout</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <Stepper
             label="Bedrooms *"

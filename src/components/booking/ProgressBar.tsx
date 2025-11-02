@@ -18,7 +18,7 @@ export function ProgressBar({ currentStep }: ProgressBarProps) {
   ];
 
   return (
-    <div className="w-full py-8">
+    <div className="w-full py-6">
       <div className="flex items-center justify-between max-w-4xl mx-auto">
         {steps.map((step, index) => {
           const isComplete = isStepComplete(step, currentStep);
@@ -69,7 +69,7 @@ export function ProgressBar({ currentStep }: ProgressBarProps) {
       </div>
 
       {/* Mobile Step Title */}
-      <div className="text-center mt-4 md:hidden">
+      <div className="text-center mt-3 md:hidden">
         <span className="text-light-text font-medium">
           {STEP_TITLES[currentStep]}
         </span>

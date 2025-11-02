@@ -55,9 +55,9 @@ export function DateTimeStep({ formData, errors, updateField }: DateTimeStepProp
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       <div>
-        <h2 className="text-2xl font-bold text-light-text mb-2">Select Date & Time</h2>
+        <h2 className="text-2xl font-bold text-light-text mb-1">Select Date & Time</h2>
         <p className="text-light-muted text-sm">Choose when you&apos;d like us to clean</p>
       </div>
 
@@ -66,7 +66,7 @@ export function DateTimeStep({ formData, errors, updateField }: DateTimeStepProp
         <label className="block text-light-text font-medium text-sm mb-2">
           Select a Date *
         </label>
-        <div className="bg-dark-surface border border-dark-border rounded-lg p-6">
+        <div className="bg-dark-surface border border-dark-border rounded-lg p-4">
           <DayPicker
             mode="single"
             selected={formData.selectedDate || undefined}

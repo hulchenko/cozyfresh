@@ -34,15 +34,15 @@ export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       <div>
-        <h2 className="text-2xl font-bold text-light-text mb-2">Review Your Booking</h2>
+        <h2 className="text-2xl font-bold text-light-text mb-1">Review Your Booking</h2>
         <p className="text-light-muted">Please review all details before confirming</p>
       </div>
 
       {/* Service Details */}
-      <div className="bg-dark-surface border border-dark-border rounded-lg p-6">
-        <div className="flex justify-between items-center mb-4">
+      <div className="bg-dark-surface border border-dark-border rounded-lg p-5">
+        <div className="flex justify-between items-center mb-3">
           <h3 className="text-lg font-semibold text-light-text">Service Details</h3>
           <button
             type="button"
@@ -84,8 +84,8 @@ export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
       </div>
 
       {/* Date & Time */}
-      <div className="bg-dark-surface border border-dark-border rounded-lg p-6">
-        <div className="flex justify-between items-center mb-4">
+      <div className="bg-dark-surface border border-dark-border rounded-lg p-5">
+        <div className="flex justify-between items-center mb-3">
           <h3 className="text-lg font-semibold text-light-text">Date & Time</h3>
           <button
             type="button"
@@ -109,8 +109,8 @@ export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
       </div>
 
       {/* Contact Information */}
-      <div className="bg-dark-surface border border-dark-border rounded-lg p-6">
-        <div className="flex justify-between items-center mb-4">
+      <div className="bg-dark-surface border border-dark-border rounded-lg p-5">
+        <div className="flex justify-between items-center mb-3">
           <h3 className="text-lg font-semibold text-light-text">Contact Information</h3>
           <button
             type="button"
@@ -145,7 +145,7 @@ export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
       <PriceBreakdown breakdown={pricing} />
 
       {/* Terms Acceptance */}
-      <label className="flex items-start gap-3 p-4 bg-dark-surface border border-dark-border rounded-lg cursor-pointer">
+      <label className="flex items-start gap-3 p-3 bg-dark-surface border border-dark-border rounded-lg cursor-pointer">
         <input
           type="checkbox"
           checked={accepted}
