@@ -47,17 +47,19 @@ export async function POST(request: NextRequest) {
       metadata: {
         serviceType: formData.serviceType,
         squareFootage: String(formData.squareFootage),
-        estimatedTotal: String(pricing.total),
+        estimatedTotal: String(pricing.subtotal),
         billableHours: String(pricing.billableHours),
       },
     };
 
     const booking = await createBooking(bookingData);
 
+    console.log('[Booking API] Cal.com response:', JSON.stringify(booking, null, 2));
+
     return NextResponse.json({ 
       success: true, 
       booking,
-      estimatedTotal: pricing.total,
+      estimatedTotal: pricing.subtotal, // Subtotal (excl. GST) to match what user saw
     });
   } catch (error) {
     console.error('Error in booking creation API:', error);

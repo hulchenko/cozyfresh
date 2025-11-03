@@ -67,6 +67,9 @@ export interface BookingFormData {
   // Location for travel fee calculation
   isWithinCalgary: boolean;
   requiresTravelFee: boolean;
+  
+  // Review & Terms (Step 5)
+  termsAccepted: boolean;
 }
 
 export interface PriceLineItem {

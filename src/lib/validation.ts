@@ -66,7 +66,9 @@ export function validateStep(step: BookingStep, formData: BookingFormData): Form
       break;
 
     case BookingStep.REVIEW:
-      // No additional validation needed
+      if (!formData.termsAccepted) {
+        errors.termsAccepted = 'Please accept the terms and conditions';
+      }
       break;
   }
 

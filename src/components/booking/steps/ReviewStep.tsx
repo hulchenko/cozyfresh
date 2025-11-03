@@ -1,18 +1,19 @@
 'use client';
 
-import { useState } from 'react';
-import { BookingFormData, BookingStep } from '@/types/booking';
+import { BookingFormData, BookingStep, FormErrors } from '@/types/booking';
 import { calculateBookingPrice } from '@/lib/pricing-calculator';
 import { PriceBreakdown } from '../PriceBreakdown';
+import { ErrorMessage } from '../ErrorMessage';
 import { Edit2 } from 'lucide-react';
 
 interface ReviewStepProps {
   formData: BookingFormData;
   jumpToStep: (step: BookingStep) => void;
+  updateField: <K extends keyof BookingFormData>(field: K, value: BookingFormData[K]) => void;
+  errors: FormErrors;
 }
 
-export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
-  const [accepted, setAccepted] = useState(false);
+export function ReviewStep({ formData, jumpToStep, updateField, errors }: ReviewStepProps) {
   const pricing = calculateBookingPrice(formData);
 
   const getServiceTypeName = (type: string) => {
@@ -306,8 +307,8 @@ export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
       <label className="flex items-start gap-3 p-3 bg-dark-surface border border-dark-border rounded-lg cursor-pointer">
         <input
           type="checkbox"
-          checked={accepted}
-          onChange={(e) => setAccepted(e.target.checked)}
+          checked={formData.termsAccepted}
+          onChange={(e) => updateField('termsAccepted', e.target.checked)}
           className="w-5 h-5 mt-0.5 rounded border-dark-border bg-dark-elevated text-neon-mint-500 focus:ring-neon-mint-500 focus:ring-offset-0"
         />
         <span className="text-light-text text-sm">
@@ -324,11 +325,7 @@ export function ReviewStep({ formData, jumpToStep }: ReviewStepProps) {
         </span>
       </label>
 
-      {!accepted && (
-        <p className="text-error text-sm text-center">
-          Please accept the terms to continue
-        </p>
-      )}
+      <ErrorMessage message={errors.termsAccepted} />
     </div>
   );
 }

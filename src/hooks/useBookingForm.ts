@@ -36,6 +36,7 @@ const INITIAL_FORM_DATA: BookingFormData = {
   additionalNotes: '',
   isWithinCalgary: true,
   requiresTravelFee: false,
+  termsAccepted: false,
 };
 
 export function useBookingForm() {

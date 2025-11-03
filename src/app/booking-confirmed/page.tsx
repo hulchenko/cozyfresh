@@ -4,7 +4,7 @@ import { CheckIcon, UnderlineDecoration } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useRef } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
 import { trackBookingConversion, trackFacebookEvent } from "@/lib/analytics";
 
@@ -12,14 +12,78 @@ function BookingConfirmedContent() {
   const searchParams = useSearchParams();
   const hasTracked = useRef(false);
   
-  // Extract booking details from URL parameters with fallbacks
-  const attendeeName = searchParams.get("attendeeName") || "Valued Customer";
-  const email = searchParams.get("email") || null;
-  const location = searchParams.get("location") || null;
-  const startTime = searchParams.get("startTime") || null;
-  const endTime = searchParams.get("endTime") || null;
-  const uid = searchParams.get("uid") || null;
-  const description = searchParams.get("description") || null;
+  // State to store booking data
+  const [bookingData, setBookingData] = useState({
+    attendeeName: "Valued Customer",
+    email: null as string | null,
+    location: null as string | null,
+    startTime: null as string | null,
+    endTime: null as string | null,
+    uid: null as string | null,
+    description: null as string | null,
+    estimatedTotal: null as number | null,
+  });
+
+  // Load booking data from sessionStorage or URL params on mount
+  useEffect(() => {
+    let data = {
+      attendeeName: "Valued Customer",
+      email: null as string | null,
+      location: null as string | null,
+      startTime: null as string | null,
+      endTime: null as string | null,
+      uid: null as string | null,
+      description: null as string | null,
+      estimatedTotal: null as number | null,
+    };
+
+    // Try sessionStorage first (custom booking form)
+    try {
+      const storedData = sessionStorage.getItem('bookingConfirmation');
+      if (storedData) {
+        const parsed = JSON.parse(storedData);
+        console.log('[Booking] Loaded from sessionStorage:', parsed);
+        
+        data = {
+          attendeeName: parsed.name || parsed.attendeeName || "Valued Customer",
+          email: parsed.email || parsed.attendeeEmail,
+          location: parsed.address || parsed.location,
+          startTime: parsed.startTime || parsed.start,
+          endTime: parsed.endTime || parsed.end,
+          uid: parsed.uid,
+          description: null,
+          estimatedTotal: parsed.estimatedTotal,
+        };
+        
+        // Clear after reading
+        sessionStorage.removeItem('bookingConfirmation');
+        setBookingData(data);
+        return; // Don't fall back to URL params if we found sessionStorage data
+      }
+    } catch (e) {
+      console.warn('[Booking] Could not read sessionStorage:', e);
+    }
+
+    // Fall back to URL parameters (Cal.com embedded form redirect)
+    const urlName = searchParams.get("attendeeName");
+    if (urlName) {
+      data = {
+        attendeeName: urlName,
+        email: searchParams.get("email"),
+        location: searchParams.get("location"),
+        startTime: searchParams.get("startTime"),
+        endTime: searchParams.get("endTime"),
+        uid: searchParams.get("uid"),
+        description: searchParams.get("description"),
+        estimatedTotal: null,
+      };
+    }
+
+    setBookingData(data);
+  }, [searchParams]);
+
+  // Destructure for easier access
+  const { attendeeName, email, location, startTime, endTime, uid, description, estimatedTotal } = bookingData;
   
   // Format date and time
   const formatDateTime = (isoString: string | null) => {
@@ -56,9 +120,8 @@ function BookingConfirmedContent() {
     // Extract service type from description or default to "Standard Cleaning"
     const serviceType = description || "Standard Cleaning";
     
-    // Estimate booking value (minimum charge is $200)
-    // This could be refined later by parsing additional booking details
-    const estimatedValue = 200; // Minimum 2-hour booking for 2 cleaners
+    // Use actual estimated value from booking or fall back to minimum
+    const estimatedValue = estimatedTotal || 200;
 
     // Get UTM source from sessionStorage if available
     let source = 'direct';
@@ -168,6 +231,14 @@ function BookingConfirmedContent() {
               <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
                 <p className="text-xs text-light-muted mb-1">Notes</p>
                 <p className="text-[15px] text-light-text">{description}</p>
+              </div>
+            )}
+
+            {estimatedTotal && (
+              <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
+                <p className="text-xs text-light-muted mb-1">Estimated Total (excl. GST)</p>
+                <p className="text-[15px] text-light-text font-semibold">${estimatedTotal.toFixed(2)}</p>
+                <p className="text-xs text-light-muted mt-1">Final price may be adjusted on-site</p>
               </div>
             )}
           </div>
