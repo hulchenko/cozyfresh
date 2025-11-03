@@ -54,7 +54,7 @@ export default function BookingConfirmationEmail({
             </Text>
 
             <Text style={paragraph}>
-              Your cleaning service request has been confirmed. We'll review your details and call you within 24 hours to confirm the appointment.
+              Your cleaning service request has been confirmed. We'll review your details and reach out if we have any questions.
             </Text>
 
             {/* Booking Details Box */}
@@ -89,21 +89,98 @@ export default function BookingConfirmationEmail({
               </Text>
             </Section>
 
+            {/* Complete Service List */}
+            <Section style={serviceListBox}>
+              <Heading style={h3}>📋 Complete Service List</Heading>
+              
+              {/* Property Details */}
+              <Text style={serviceCategory}>Property Layout:</Text>
+              <Text style={serviceItem}>• {booking.bedrooms} Bedrooms</Text>
+              <Text style={serviceItem}>• {booking.bathrooms} Bathrooms</Text>
+              <Text style={serviceItem}>• {booking.kitchens} Kitchens</Text>
+              <Text style={serviceItem}>• {booking.windows} Windows</Text>
+              <Text style={serviceItem}>• {booking.square_footage} sq ft</Text>
+              {booking.pet_hair_level !== 'none' && (
+                <Text style={serviceItem}>• Pet Hair ({booking.pet_hair_level})</Text>
+              )}
+              
+              {/* Add-Ons */}
+              {(booking.has_basement || booking.has_ceiling_fans || booking.has_laundry_room ||
+                booking.staircases > 0 || booking.blinds_windows > 0 || booking.bedsheet_changes > 0) && (
+                <>
+                  <Text style={serviceCategory}>Add-Ons:</Text>
+                  {booking.has_basement && <Text style={serviceItem}>• Basement</Text>}
+                  {booking.has_ceiling_fans && <Text style={serviceItem}>• Ceiling Fans</Text>}
+                  {booking.has_laundry_room && <Text style={serviceItem}>• Laundry Room</Text>}
+                  {booking.staircases > 0 && <Text style={serviceItem}>• Staircases: {booking.staircases}</Text>}
+                  {booking.blinds_windows > 0 && <Text style={serviceItem}>• Blinds/Curtains: {booking.blinds_windows} windows</Text>}
+                  {booking.bedsheet_changes > 0 && <Text style={serviceItem}>• Bed Sheet Changes: {booking.bedsheet_changes}</Text>}
+                </>
+              )}
+
+              {/* Deep Cleaning */}
+              {(booking.clean_fridge || booking.clean_oven) && (
+                <>
+                  <Text style={serviceCategory}>Deep Cleaning:</Text>
+                  {booking.clean_fridge && <Text style={serviceItem}>• Inside Fridge</Text>}
+                  {booking.clean_oven && <Text style={serviceItem}>• Inside Oven</Text>}
+                </>
+              )}
+
+              {/* Furniture Cleaning */}
+              {booking.furniture_cleaning && 
+               (booking.furniture_cleaning.oneSeater > 0 || 
+                booking.furniture_cleaning.twoSeater > 0 || 
+                booking.furniture_cleaning.threeSeater > 0 || 
+                booking.furniture_cleaning.chair > 0) && (
+                <>
+                  <Text style={serviceCategory}>Upholstery Cleaning:</Text>
+                  {booking.furniture_cleaning.oneSeater > 0 && (
+                    <Text style={serviceItem}>• 1-Seater: {booking.furniture_cleaning.oneSeater}</Text>
+                  )}
+                  {booking.furniture_cleaning.twoSeater > 0 && (
+                    <Text style={serviceItem}>• 2-Seater: {booking.furniture_cleaning.twoSeater}</Text>
+                  )}
+                  {booking.furniture_cleaning.threeSeater > 0 && (
+                    <Text style={serviceItem}>• 3-Seater: {booking.furniture_cleaning.threeSeater}</Text>
+                  )}
+                  {booking.furniture_cleaning.chair > 0 && (
+                    <Text style={serviceItem}>• Chair: {booking.furniture_cleaning.chair}</Text>
+                  )}
+                </>
+              )}
+
+              {/* Special Instructions */}
+              {(booking.parking_instructions || booking.access_details || booking.additional_notes) && (
+                <>
+                  <Text style={serviceCategory}>Special Instructions:</Text>
+                  {booking.parking_instructions && (
+                    <Text style={serviceItem}>• Parking: {booking.parking_instructions}</Text>
+                  )}
+                  {booking.access_details && (
+                    <Text style={serviceItem}>• Access: {booking.access_details}</Text>
+                  )}
+                  {booking.additional_notes && (
+                    <Text style={serviceItem}>• Notes: {booking.additional_notes}</Text>
+                  )}
+                </>
+              )}
+            </Section>
+
             {/* What Happens Next */}
             <Section style={infoBox}>
               <Heading style={h3}>What Happens Next:</Heading>
               <Text style={bulletPoint}>• We'll review your request within 24 hours</Text>
-              <Text style={bulletPoint}>• We'll call you to confirm the appointment</Text>
-              <Text style={bulletPoint}>• We'll provide an accurate quote based on your details</Text>
-              <Text style={bulletPoint}>• You'll receive a reminder 24 hours before your service</Text>
+              <Text style={bulletPoint}>• We'll reach out if we have any questions regarding your booking</Text>
+              <Text style={bulletPoint}>• You'll receive a reminder email 24 hours before your service</Text>
             </Section>
 
             {/* Cancellation */}
             <Section style={cancelSection}>
               <Text style={paragraph}>
-                Need to cancel or reschedule?{' '}
+                Need to cancel or reschedule?
                 <Link href={cancellationUrl} style={link}>
-                  Click here to cancel
+                  Click here
                 </Link>
               </Text>
             </Section>
@@ -254,5 +331,27 @@ const footer = {
   lineHeight: '24px',
   textAlign: 'center' as const,
   margin: '32px 0 0',
+};
+
+const serviceListBox = {
+  backgroundColor: '#FAFAFA',
+  borderRadius: '8px',
+  padding: '20px',
+  margin: '24px 0',
+};
+
+const serviceCategory = {
+  color: '#0A0A0A',
+  fontSize: '15px',
+  fontWeight: '600',
+  margin: '16px 0 8px',
+};
+
+const serviceItem = {
+  color: '#525252',
+  fontSize: '14px',
+  lineHeight: '20px',
+  margin: '4px 0',
+  paddingLeft: '8px',
 };
 

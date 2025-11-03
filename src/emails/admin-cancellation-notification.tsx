@@ -26,6 +26,11 @@ export default function AdminCancellationNotification({ booking }: AdminCancella
     day: 'numeric',
   });
 
+  const serviceTypeNames: Record<string, string> = {
+    'regular': 'Regular Clean / AirBnb',
+    'deep-clean': 'Deep Clean / Move Out',
+  };
+
   return (
     <Html>
       <Head />
@@ -78,6 +83,85 @@ export default function AdminCancellationNotification({ booking }: AdminCancella
               <Text style={detailRow}>
                 <strong>Estimated Total:</strong> ${booking.estimated_subtotal} (excl. GST)
               </Text>
+            </Section>
+
+            {/* Complete Service Details */}
+            <Section style={serviceBox}>
+              <Heading style={h3}>📋 Service Details</Heading>
+              
+              {/* Property Details */}
+              <Text style={serviceCategory}>Property Layout:</Text>
+              <Text style={serviceItem}>• Type: {serviceTypeNames[booking.service_type] || booking.service_type}</Text>
+              <Text style={serviceItem}>• {booking.bedrooms} Bedrooms</Text>
+              <Text style={serviceItem}>• {booking.bathrooms} Bathrooms</Text>
+              <Text style={serviceItem}>• {booking.kitchens} Kitchens</Text>
+              <Text style={serviceItem}>• {booking.windows} Windows</Text>
+              <Text style={serviceItem}>• {booking.square_footage} sq ft</Text>
+              {booking.pet_hair_level !== 'none' && (
+                <Text style={serviceItem}>• Pet Hair ({booking.pet_hair_level})</Text>
+              )}
+              
+              {/* Add-Ons */}
+              {(booking.has_basement || booking.has_ceiling_fans || booking.has_laundry_room ||
+                booking.staircases > 0 || booking.blinds_windows > 0 || booking.bedsheet_changes > 0) && (
+                <>
+                  <Text style={serviceCategory}>Add-Ons:</Text>
+                  {booking.has_basement && <Text style={serviceItem}>• Basement</Text>}
+                  {booking.has_ceiling_fans && <Text style={serviceItem}>• Ceiling Fans</Text>}
+                  {booking.has_laundry_room && <Text style={serviceItem}>• Laundry Room</Text>}
+                  {booking.staircases > 0 && <Text style={serviceItem}>• Staircases: {booking.staircases}</Text>}
+                  {booking.blinds_windows > 0 && <Text style={serviceItem}>• Blinds/Curtains: {booking.blinds_windows} windows</Text>}
+                  {booking.bedsheet_changes > 0 && <Text style={serviceItem}>• Bed Sheet Changes: {booking.bedsheet_changes}</Text>}
+                </>
+              )}
+
+              {/* Deep Cleaning */}
+              {(booking.clean_fridge || booking.clean_oven) && (
+                <>
+                  <Text style={serviceCategory}>Deep Cleaning:</Text>
+                  {booking.clean_fridge && <Text style={serviceItem}>• Inside Fridge</Text>}
+                  {booking.clean_oven && <Text style={serviceItem}>• Inside Oven</Text>}
+                </>
+              )}
+
+              {/* Furniture Cleaning */}
+              {booking.furniture_cleaning && 
+               (booking.furniture_cleaning.oneSeater > 0 || 
+                booking.furniture_cleaning.twoSeater > 0 || 
+                booking.furniture_cleaning.threeSeater > 0 || 
+                booking.furniture_cleaning.chair > 0) && (
+                <>
+                  <Text style={serviceCategory}>Upholstery Cleaning:</Text>
+                  {booking.furniture_cleaning.oneSeater > 0 && (
+                    <Text style={serviceItem}>• 1-Seater: {booking.furniture_cleaning.oneSeater}</Text>
+                  )}
+                  {booking.furniture_cleaning.twoSeater > 0 && (
+                    <Text style={serviceItem}>• 2-Seater: {booking.furniture_cleaning.twoSeater}</Text>
+                  )}
+                  {booking.furniture_cleaning.threeSeater > 0 && (
+                    <Text style={serviceItem}>• 3-Seater: {booking.furniture_cleaning.threeSeater}</Text>
+                  )}
+                  {booking.furniture_cleaning.chair > 0 && (
+                    <Text style={serviceItem}>• Chair: {booking.furniture_cleaning.chair}</Text>
+                  )}
+                </>
+              )}
+
+              {/* Special Instructions */}
+              {(booking.parking_instructions || booking.access_details || booking.additional_notes) && (
+                <>
+                  <Text style={serviceCategory}>Special Instructions:</Text>
+                  {booking.parking_instructions && (
+                    <Text style={serviceItem}>• Parking: {booking.parking_instructions}</Text>
+                  )}
+                  {booking.access_details && (
+                    <Text style={serviceItem}>• Access: {booking.access_details}</Text>
+                  )}
+                  {booking.additional_notes && (
+                    <Text style={serviceItem}>• Notes: {booking.additional_notes}</Text>
+                  )}
+                </>
+              )}
             </Section>
 
             {/* CTA to Dashboard */}
@@ -206,5 +290,28 @@ const footer = {
   lineHeight: '24px',
   textAlign: 'center' as const,
   margin: '32px 0 0',
+};
+
+const serviceBox = {
+  backgroundColor: '#F9FAFB',
+  border: '1px solid #E5E7EB',
+  borderRadius: '8px',
+  padding: '20px',
+  margin: '24px 0',
+};
+
+const serviceCategory = {
+  color: '#0A0A0A',
+  fontSize: '15px',
+  fontWeight: '600',
+  margin: '16px 0 8px',
+};
+
+const serviceItem = {
+  color: '#525252',
+  fontSize: '14px',
+  lineHeight: '20px',
+  margin: '4px 0',
+  paddingLeft: '8px',
 };
 

@@ -209,17 +209,17 @@ function BookingConfirmedContent() {
             <li className="flex items-start">
               <span className="text-neon-mint-400 mr-2 mt-0.5">•</span>
               <span>
-                <strong className="text-light-text">We&apos;ll call you</strong>{" "}
-                to confirm the appointment and discuss your cleaning needs
+                <strong className="text-light-text">We&apos;ll reach out</strong>{" "}
+                if we have any questions regarding your booking
               </span>
             </li>
             <li className="flex items-start">
               <span className="text-neon-mint-400 mr-2 mt-0.5">•</span>
               <span>
                 <strong className="text-light-text">
-                  We&apos;ll provide an accurate quote
+                  You&apos;ll receive a reminder email
                 </strong>{" "}
-                based on your property details
+                24 hours before your service
               </span>
             </li>
           </ul>

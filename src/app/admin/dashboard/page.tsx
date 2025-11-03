@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Loader2, CheckCircle, XCircle, LogOut, Calendar, MapPin, User, Phone, Mail, DollarSign } from 'lucide-react';
+import { Loader2, CheckCircle, XCircle, LogOut, Calendar, MapPin, User, Phone, Mail, DollarSign, ChevronDown, ChevronUp } from 'lucide-react';
 import { signOut } from 'next-auth/react';
 import { Booking, BookingStatus } from '@/types/database';
 
@@ -13,6 +13,19 @@ export default function AdminDashboardPage() {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
+  const [expandedCards, setExpandedCards] = useState<Set<string>>(new Set());
+
+  const toggleExpanded = (id: string) => {
+    setExpandedCards(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(id)) {
+        newSet.delete(id);
+      } else {
+        newSet.add(id);
+      }
+      return newSet;
+    });
+  };
 
   // Fetch bookings
   const fetchBookings = async () => {
@@ -110,13 +123,13 @@ export default function AdminDashboardPage() {
               onClick={() => setActiveTab('active')}
               className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors ${
                 activeTab === 'active'
-                  ? 'bg-neon-mint-400 text-dark-bg'
+                  ? 'bg-green-600 text-white'
                   : 'bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text'
               }`}
             >
               Active
               {activeTab === 'active' && bookings.length > 0 && (
-                <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-dark-bg/20">
+                <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-white/20">
                   {bookings.length}
                 </span>
               )}
@@ -125,13 +138,13 @@ export default function AdminDashboardPage() {
               onClick={() => setActiveTab('completed')}
               className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors ${
                 activeTab === 'completed'
-                  ? 'bg-neon-mint-400 text-dark-bg'
+                  ? 'bg-yellow-600 text-white'
                   : 'bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text'
               }`}
             >
               Completed
               {activeTab === 'completed' && bookings.length > 0 && (
-                <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-dark-bg/20">
+                <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-white/20">
                   {bookings.length}
                 </span>
               )}
@@ -140,13 +153,13 @@ export default function AdminDashboardPage() {
               onClick={() => setActiveTab('cancelled')}
               className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors ${
                 activeTab === 'cancelled'
-                  ? 'bg-neon-mint-400 text-dark-bg'
+                  ? 'bg-red-600 text-white'
                   : 'bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text'
               }`}
             >
               Cancelled
               {activeTab === 'cancelled' && bookings.length > 0 && (
-                <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-dark-bg/20">
+                <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-white/20">
                   {bookings.length}
                 </span>
               )}
@@ -228,31 +241,104 @@ export default function AdminDashboardPage() {
                     </div>
                   </div>
 
-                  {/* Service Details */}
+                  {/* Service Details - Expandable */}
                   <div className="pt-3 border-t border-dark-border">
-                    <p className="text-xs text-light-subtle mb-2">Service Details</p>
-                    <div className="text-xs text-light-muted space-y-1">
-                      {booking.service_type && (
-                        <p>
-                          Type: <span className="text-light-text capitalize">{booking.service_type.replace('-', ' ')}</span>
-                        </p>
+                    <button
+                      onClick={() => toggleExpanded(booking.id)}
+                      className="flex items-center justify-between w-full text-left hover:text-neon-mint-500 transition-colors"
+                    >
+                      <p className="text-xs text-light-subtle font-medium">Full Service Details</p>
+                      {expandedCards.has(booking.id) ? (
+                        <ChevronUp className="w-4 h-4 text-light-subtle" />
+                      ) : (
+                        <ChevronDown className="w-4 h-4 text-light-subtle" />
                       )}
-                      {booking.square_footage && (
-                        <p>
-                          Size: <span className="text-light-text">{booking.square_footage} sq ft</span>
-                        </p>
-                      )}
-                      {booking.bedrooms > 0 && (
-                        <p>
-                          Bedrooms: <span className="text-light-text">{booking.bedrooms}</span>
-                        </p>
-                      )}
-                      {booking.bathrooms > 0 && (
-                        <p>
-                          Bathrooms: <span className="text-light-text">{booking.bathrooms}</span>
-                        </p>
-                      )}
-                    </div>
+                    </button>
+                    
+                    {expandedCards.has(booking.id) && (
+                      <div className="mt-3 text-xs space-y-3">
+                        {/* Property Layout */}
+                        <div>
+                          <p className="text-light-subtle font-medium mb-1">Property Layout</p>
+                          <div className="text-light-muted space-y-0.5 pl-2">
+                            <p>Type: <span className="text-light-text capitalize">{booking.service_type.replace('-', ' ')}</span></p>
+                            <p>Size: <span className="text-light-text">{booking.square_footage} sq ft</span></p>
+                            <p>Bedrooms: <span className="text-light-text">{booking.bedrooms}</span></p>
+                            <p>Bathrooms: <span className="text-light-text">{booking.bathrooms}</span></p>
+                            <p>Kitchens: <span className="text-light-text">{booking.kitchens}</span></p>
+                            <p>Windows: <span className="text-light-text">{booking.windows}</span></p>
+                            {booking.pet_hair_level !== 'none' && (
+                              <p>Pet Hair: <span className="text-light-text capitalize">{booking.pet_hair_level}</span></p>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Add-Ons */}
+                        {(booking.has_basement || booking.has_ceiling_fans || booking.has_laundry_room ||
+                          booking.staircases > 0 || booking.blinds_windows > 0 || booking.bedsheet_changes > 0) && (
+                          <div>
+                            <p className="text-light-subtle font-medium mb-1">Add-Ons</p>
+                            <div className="text-light-muted space-y-0.5 pl-2">
+                              {booking.has_basement && <p>• Basement</p>}
+                              {booking.has_ceiling_fans && <p>• Ceiling Fans</p>}
+                              {booking.has_laundry_room && <p>• Laundry Room</p>}
+                              {booking.staircases > 0 && <p>• Staircases: {booking.staircases}</p>}
+                              {booking.blinds_windows > 0 && <p>• Blinds/Curtains: {booking.blinds_windows} windows</p>}
+                              {booking.bedsheet_changes > 0 && <p>• Bed Sheet Changes: {booking.bedsheet_changes}</p>}
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Deep Cleaning */}
+                        {(booking.clean_fridge || booking.clean_oven) && (
+                          <div>
+                            <p className="text-light-subtle font-medium mb-1">Deep Cleaning</p>
+                            <div className="text-light-muted space-y-0.5 pl-2">
+                              {booking.clean_fridge && <p>• Inside Fridge</p>}
+                              {booking.clean_oven && <p>• Inside Oven</p>}
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Furniture Cleaning */}
+                        {booking.furniture_cleaning && 
+                         (booking.furniture_cleaning.oneSeater > 0 || 
+                          booking.furniture_cleaning.twoSeater > 0 || 
+                          booking.furniture_cleaning.threeSeater > 0 || 
+                          booking.furniture_cleaning.chair > 0) && (
+                          <div>
+                            <p className="text-light-subtle font-medium mb-1">Upholstery Cleaning</p>
+                            <div className="text-light-muted space-y-0.5 pl-2">
+                              {booking.furniture_cleaning.oneSeater > 0 && <p>• 1-Seater: {booking.furniture_cleaning.oneSeater}</p>}
+                              {booking.furniture_cleaning.twoSeater > 0 && <p>• 2-Seater: {booking.furniture_cleaning.twoSeater}</p>}
+                              {booking.furniture_cleaning.threeSeater > 0 && <p>• 3-Seater: {booking.furniture_cleaning.threeSeater}</p>}
+                              {booking.furniture_cleaning.chair > 0 && <p>• Chair: {booking.furniture_cleaning.chair}</p>}
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Special Instructions */}
+                        {(booking.parking_instructions || booking.access_details || booking.additional_notes) && (
+                          <div>
+                            <p className="text-light-subtle font-medium mb-1">Special Instructions</p>
+                            <div className="text-light-muted space-y-0.5 pl-2">
+                              {booking.parking_instructions && <p>Parking: <span className="text-light-text">{booking.parking_instructions}</span></p>}
+                              {booking.access_details && <p>Access: <span className="text-light-text">{booking.access_details}</span></p>}
+                              {booking.additional_notes && <p>Notes: <span className="text-light-text">{booking.additional_notes}</span></p>}
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Pricing */}
+                        <div>
+                          <p className="text-light-subtle font-medium mb-1">Pricing</p>
+                          <div className="text-light-muted space-y-0.5 pl-2">
+                            <p>Estimated Time: <span className="text-light-text">{booking.billable_hours} hours</span></p>
+                            <p>Subtotal: <span className="text-light-text">${booking.estimated_subtotal} (excl. GST)</span></p>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   {/* Actions */}
