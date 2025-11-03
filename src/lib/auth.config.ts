@@ -1,19 +1,35 @@
 import type { NextAuthConfig } from 'next-auth';
-import Resend from 'next-auth/providers/resend';
-
-const ADMIN_EMAIL = 'madebycozyfresh@gmail.com';
+import Credentials from 'next-auth/providers/credentials';
 
 export const authConfig = {
   providers: [
-    Resend({
-      apiKey: process.env.RESEND_API_KEY,
-      from: 'CozyFresh Admin <noreply@cozyfresh.ca>',
+    Credentials({
+      credentials: {
+        username: { label: 'Username', type: 'text' },
+        password: { label: 'Password', type: 'password' },
+      },
+      async authorize(credentials) {
+        const username = credentials?.username as string;
+        const password = credentials?.password as string;
+
+        // Simple hardcoded check
+        if (
+          username === process.env.ADMIN_USERNAME &&
+          password === process.env.ADMIN_PASSWORD
+        ) {
+          return {
+            id: '1',
+            name: 'Admin',
+            email: 'madebycozyfresh@gmail.com',
+          };
+        }
+
+        return null;
+      },
     }),
   ],
   pages: {
     signIn: '/admin/login',
-    verifyRequest: '/admin/verify',
-    error: '/admin/error',
   },
   callbacks: {
     authorized({ auth, request: { nextUrl } }) {
@@ -21,19 +37,14 @@ export const authConfig = {
       const isOnAdminPage = nextUrl.pathname.startsWith('/admin/dashboard');
       
       if (isOnAdminPage) {
-        return isLoggedIn; // Redirect unauthenticated users to login
+        return isLoggedIn;
       }
       
       return true;
     },
-    async signIn({ user }) {
-      // Only allow the admin email to sign in
-      if (user.email === ADMIN_EMAIL) {
-        return true;
-      }
-      
-      return false; // Deny access
-    },
+  },
+  session: {
+    strategy: 'jwt',
   },
 } satisfies NextAuthConfig;
 
