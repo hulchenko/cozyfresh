@@ -182,11 +182,11 @@ export default function AdminDashboardPage() {
               <p className="text-light-muted">No {activeTab} bookings found</p>
             </div>
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 items-start">
               {bookings.map((booking) => (
                 <div
                   key={booking.id}
-                  className="bg-dark-elevated border border-dark-border rounded-lg p-4 sm:p-6 space-y-4"
+                  className="bg-dark-elevated border border-dark-border rounded-lg p-4 sm:p-6 space-y-4 h-fit"
                 >
                   {/* Date */}
                   <div className="flex items-start justify-between gap-2">
