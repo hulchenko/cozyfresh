@@ -55,7 +55,7 @@ export function Header() {
             <nav className="hidden lg:flex items-center space-x-1">
               {navItems.map((item) => {
                 const isActive = pathname === item.href;
-                const isBookCTA = item.href === "/book";
+                const isBookCTA = item.href === "/book-service";
                 
                 if (isBookCTA) {
                   return (
@@ -130,7 +130,7 @@ export function Header() {
                   <nav className="py-4">
                     {navItems.map((item) => {
                       const isActive = pathname === item.href;
-                      const isBookCTA = item.href === "/book";
+                      const isBookCTA = item.href === "/book-service";
                       
                       if (isBookCTA) {
                         return (

@@ -14,7 +14,7 @@ export const navItems = [
   { href: "/about", label: "About" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
-  { href: "/book", label: "Book" },
+  { href: "/book-service", label: "Book" },
 ] as const;
 
 export const services: Service[] = [

@@ -77,7 +77,7 @@ function BookingConfirmedContent() {
   const formattedDate = formatDate(bookingDate);
   
   // Cancellation URL (our own endpoint)
-  const cancelUrl = cancellationToken ? `/cancel-booking?token=${cancellationToken}` : null;
+  const cancelUrl = cancellationToken ? `/cancel/${cancellationToken}` : null;
 
   // Track conversion once on page load
   useEffect(() => {

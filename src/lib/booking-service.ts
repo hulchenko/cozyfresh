@@ -299,3 +299,27 @@ export async function getMonthAvailability(year: number, month: number): Promise
   return { availableDates, fullyBookedDates };
 }
 
+/**
+ * Get bookings scheduled for tomorrow (for reminder emails)
+ */
+export async function getTomorrowBookings(): Promise<Booking[]> {
+  const supabase = getServerSupabaseClient();
+
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const tomorrowDate = tomorrow.toISOString().split('T')[0];
+
+  const { data, error } = await supabase
+    .from('bookings')
+    .select('*')
+    .eq('booking_date', tomorrowDate)
+    .eq('status', 'active');
+
+  if (error) {
+    console.error('[Booking Service] Error fetching tomorrow bookings:', error);
+    throw new Error('Failed to fetch tomorrow bookings');
+  }
+
+  return data || [];
+}
+

@@ -117,7 +117,7 @@ export function AddOnsStep({ formData, updateField }: AddOnsStepProps) {
           <h3 className="text-lg font-semibold text-light-text mb-3">Other Services</h3>
           <div className="space-y-3">
             <Stepper
-              label="Blinds/Curtains Windows"
+              label="Blinds/Curtains"
               value={formData.blindsWindows}
               onChange={(value) => updateField('blindsWindows', value)}
               min={0}

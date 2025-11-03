@@ -67,7 +67,7 @@ export function Hero() {
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <Button size="lg" className="text-lg px-8 py-6 shadow-lg" asChild>
-                <Link href="/book">
+                <Link href="/book-service">
                   Book Your Cleaning
                   <ArrowRightIcon className="ml-2 w-5 h-5" />
                 </Link>

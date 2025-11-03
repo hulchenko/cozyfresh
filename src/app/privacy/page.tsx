@@ -146,9 +146,6 @@ export default function PrivacyPage() {
                   We use trusted third-party services to help operate our business:
                   <ul className="list-disc list-inside space-y-1 ml-8 mt-2">
                     <li>
-                      <strong>Cal.com</strong> - Booking and scheduling platform
-                    </li>
-                    <li>
                       <strong>Resend</strong> - Email delivery service for
                       confirmations and communications
                     </li>
@@ -392,9 +389,8 @@ export default function PrivacyPage() {
               </ul>
               <p>
                 <strong className="text-light-text">Essential Cookies:</strong> Our
-                website may use essential cookies required for booking functionality
-                through Cal.com. These cookies are necessary for the website to
-                function properly.
+                website may use essential cookies required for booking functionality.
+                These cookies are necessary for the website to function properly.
               </p>
             </div>
           </div>

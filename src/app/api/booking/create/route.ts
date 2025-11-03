@@ -126,12 +126,22 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Step 5: Send confirmation email
+    // Step 5: Send confirmation email to customer
     try {
       await sendBookingConfirmation(booking);
       console.log('[Booking API] Confirmation email sent to:', booking.customer_email);
     } catch (error) {
       console.error('[Booking API] Failed to send confirmation email:', error);
+      // Don't fail the booking if email fails
+    }
+
+    // Step 6: Send admin notification email
+    try {
+      const { sendAdminBookingNotification } = await import('@/lib/email-service');
+      await sendAdminBookingNotification(booking);
+      console.log('[Booking API] Admin notification sent');
+    } catch (error) {
+      console.error('[Booking API] Failed to send admin notification:', error);
       // Don't fail the booking if email fails
     }
 

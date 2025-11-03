@@ -29,7 +29,7 @@ export function ContactSection() {
               Ready to book your cleaning?
             </p>
             <Button size="lg" asChild>
-              <Link href="/book">
+              <Link href="/book-service">
                 Book Now
               </Link>
             </Button>

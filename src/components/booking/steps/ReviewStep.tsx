@@ -165,7 +165,7 @@ export function ReviewStep({ formData, jumpToStep, updateField, errors }: Review
               <>
                 {formData.blindsWindows > 0 && (
                   <div className="flex justify-between">
-                    <dt className="text-light-muted">Blinds/Curtains Windows:</dt>
+                    <dt className="text-light-muted">Blinds/Curtains:</dt>
                     <dd className="text-light-text font-medium">{formData.blindsWindows}</dd>
                   </div>
                 )}
