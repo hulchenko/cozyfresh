@@ -52,28 +52,19 @@ export default function BookServicePage() {
       const result = await response.json();
       
       console.log('[Booking] Full API response:', result);
-      console.log('[Booking] Cal.com booking object:', result.booking);
       
       // Store booking data in session storage for confirmation page
-      // Include both Cal.com response and our form data
       const confirmationData = {
-        // Cal.com booking response
-        uid: result.booking?.data?.uid,
-        startTime: result.booking?.data?.start || formData.selectedDateTime,
-        endTime: result.booking?.data?.end,
-        // Our form data
         name: formData.name,
         email: formData.email,
         address: formData.address,
+        date: result.booking?.date,
         estimatedTotal: result.estimatedTotal,
+        cancellationToken: result.booking?.cancellationToken,
       };
       
       console.log('[Booking] Storing in sessionStorage:', confirmationData);
       sessionStorage.setItem('bookingConfirmation', JSON.stringify(confirmationData));
-      
-      // Verify it was stored
-      const verify = sessionStorage.getItem('bookingConfirmation');
-      console.log('[Booking] Verified storage:', verify);
 
       // Redirect to confirmation page
       window.location.href = '/booking-confirmed';

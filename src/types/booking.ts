@@ -50,10 +50,8 @@ export interface BookingFormData {
   // Furniture Cleaning
   furnitureCleaning: FurnitureCleaning;
 
-  // Date & Time (Step 3)
+  // Date (Step 3) - Date-only booking, no time selection
   selectedDate: Date | null;
-  selectedTime: string;
-  selectedDateTime: string; // Full ISO datetime from Cal.com
 
   // Contact Info (Step 4)
   name: string;

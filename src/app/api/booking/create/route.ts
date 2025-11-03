@@ -1,152 +1,155 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createBooking } from '@/lib/calcom-client';
 import { BookingFormData } from '@/types/booking';
 import { calculateBookingPrice } from '@/lib/pricing-calculator';
+import { 
+  createBooking as createBookingInDB, 
+  generateCancellationToken,
+  isDateFullyBooked 
+} from '@/lib/booking-service';
+import { sendBookingConfirmation } from '@/lib/email-service';
+import { createSquareCustomer, createSquareInvoiceDraft } from '@/lib/square-helpers';
+import { BookingInsert } from '@/types/database';
 
 export async function POST(request: NextRequest) {
   try {
     const formData: BookingFormData = await request.json();
 
-    if (!formData.selectedDate || !formData.selectedTime) {
+    // Validate required fields
+    if (!formData.selectedDate) {
       return NextResponse.json(
-        { error: 'Date and time are required' },
+        { error: 'Date is required' },
         { status: 400 }
       );
     }
 
-    // Use the full ISO datetime from Cal.com
-    if (!formData.selectedDateTime) {
+    // Convert Date object to ISO date string (YYYY-MM-DD)
+    const bookingDate = formData.selectedDate instanceof Date 
+      ? formData.selectedDate.toISOString().split('T')[0]
+      : new Date(formData.selectedDate).toISOString().split('T')[0];
+
+    // Check availability (max 2 bookings per day)
+    const fullyBooked = await isDateFullyBooked(bookingDate);
+    if (fullyBooked) {
       return NextResponse.json(
-        { error: 'Invalid datetime format' },
+        { error: 'This date is fully booked. Please select another date.' },
         { status: 400 }
       );
     }
 
-    // Calculate pricing for metadata
+    // Calculate pricing
     const pricing = calculateBookingPrice(formData);
 
-    // Prepare booking data for Cal.com
-    const eventTypeId = parseInt(process.env.CAL_COM_EVENT_TYPE_ID || '0');
-    
-    const bookingData = {
-      eventTypeId,
-      start: formData.selectedDateTime,
-      responses: {
+    // Generate unique cancellation token
+    const cancellationToken = generateCancellationToken();
+
+    console.log('[Booking API] Creating booking for:', bookingDate);
+    console.log('[Booking API] Customer:', formData.name, formData.email);
+
+    // Step 1: Create or get Square customer
+    let squareCustomerId: string | undefined;
+    try {
+      const customer = await createSquareCustomer({
         name: formData.name,
         email: formData.email,
-        attendeePhoneNumber: `+1${formData.phone.replace(/\D/g, '')}`,
-        location: {
-          value: 'attendeeInPerson',
-          optionValue: formData.address,
-        },
-        terms_link: true,
-        notes: buildBookingNotes(formData, pricing),
-      },
-      timeZone: 'America/Edmonton',
-      language: 'en',
-      metadata: {
-        serviceType: formData.serviceType,
-        squareFootage: String(formData.squareFootage),
-        estimatedTotal: String(pricing.subtotal),
-        billableHours: String(pricing.billableHours),
-      },
+        phone: formData.phone,
+        address: formData.address,
+      });
+      squareCustomerId = customer.id;
+      console.log('[Booking API] Square customer created/found:', squareCustomerId);
+    } catch (error) {
+      console.error('[Booking API] Failed to create Square customer:', error);
+      // Continue anyway - we'll handle invoice manually if needed
+    }
+
+    // Step 2: Prepare booking data for database
+    const bookingInsert: BookingInsert = {
+      booking_date: bookingDate,
+      status: 'active',
+      cancellation_token: cancellationToken,
+      
+      service_type: formData.serviceType,
+      square_footage: formData.squareFootage,
+      bedrooms: formData.bedrooms,
+      bathrooms: formData.bathrooms,
+      kitchens: formData.kitchens,
+      windows: formData.windows,
+      pet_hair_level: formData.petHairLevel,
+      
+      has_basement: formData.hasBasement,
+      has_ceiling_fans: formData.hasCeilingFans,
+      has_laundry_room: formData.hasLaundryRoom,
+      staircases: formData.staircases,
+      blinds_windows: formData.blindsWindows,
+      bedsheet_changes: formData.bedsheetChanges,
+      
+      clean_fridge: formData.cleanFridge,
+      clean_oven: formData.cleanOven,
+      
+      furniture_cleaning: formData.furnitureCleaning,
+      
+      customer_name: formData.name,
+      customer_email: formData.email,
+      customer_phone: formData.phone,
+      customer_address: formData.address,
+      parking_instructions: formData.parking || null,
+      access_details: formData.accessDetails || null,
+      additional_notes: formData.additionalNotes || null,
+      
+      estimated_subtotal: pricing.subtotal,
+      billable_hours: pricing.billableHours,
+      
+      square_customer_id: squareCustomerId || null,
     };
 
-    const booking = await createBooking(bookingData);
+    // Step 3: Create booking in database
+    const booking = await createBookingInDB(bookingInsert);
+    console.log('[Booking API] Booking created in database:', booking.id);
 
-    console.log('[Booking API] Cal.com response:', JSON.stringify(booking, null, 2));
+    // Step 4: Create Square invoice draft
+    let squareInvoiceId: string | undefined;
+    if (squareCustomerId) {
+      try {
+        const invoice = await createSquareInvoiceDraft({
+          customerId: squareCustomerId,
+          bookingDate: booking.booking_date,
+          formData,
+          pricing,
+        });
+        squareInvoiceId = invoice.id;
+        console.log('[Booking API] Square invoice draft created:', squareInvoiceId);
+        
+        // Update booking with invoice ID
+        // We'll do this in a separate call to avoid circular dependency
+      } catch (error) {
+        console.error('[Booking API] Failed to create Square invoice:', error);
+        // Continue anyway - can create invoice manually
+      }
+    }
 
+    // Step 5: Send confirmation email
+    try {
+      await sendBookingConfirmation(booking);
+      console.log('[Booking API] Confirmation email sent to:', booking.customer_email);
+    } catch (error) {
+      console.error('[Booking API] Failed to send confirmation email:', error);
+      // Don't fail the booking if email fails
+    }
+
+    // Return success response
     return NextResponse.json({ 
       success: true, 
-      booking,
-      estimatedTotal: pricing.subtotal, // Subtotal (excl. GST) to match what user saw
+      booking: {
+        id: booking.id,
+        date: booking.booking_date,
+        cancellationToken: booking.cancellation_token,
+      },
+      estimatedTotal: pricing.subtotal,
     });
   } catch (error) {
-    console.error('Error in booking creation API:', error);
+    console.error('[Booking API] Error creating booking:', error);
     return NextResponse.json(
       { error: error instanceof Error ? error.message : 'Failed to create booking' },
       { status: 500 }
     );
   }
 }
-
-function buildBookingNotes(formData: BookingFormData, pricing: ReturnType<typeof calculateBookingPrice>): string {
-  const notes: string[] = [];
-
-  const hasAdditionalAreas = formData.hasBasement || formData.hasLaundryRoom || formData.staircases > 0;
-  const hasAddOns = formData.blindsWindows > 0 || formData.bedsheetChanges > 0 || formData.cleanFridge || formData.cleanOven;
-  const { oneSeater, twoSeater, threeSeater, chair } = formData.furnitureCleaning;
-  const hasUpholsteryCleaning = oneSeater > 0 || twoSeater > 0 || threeSeater > 0 || chair > 0;
-
-  notes.push(`=== PROPERTY DETAILS ===`);
-  notes.push(`Service Type: ${formData.serviceType}`);
-  notes.push(`Square Footage: ${formData.squareFootage} sq ft`);
-  notes.push(`Bedrooms: ${formData.bedrooms}, Bathrooms: ${formData.bathrooms}, Kitchens: ${formData.kitchens}`);
-  
-  if (formData.windows > 0) {
-    notes.push(`Windows: ${formData.windows}`);
-  }
-
-  notes.push(`Pet Hair Level: ${formData.petHairLevel}`);
-
-  if (hasAdditionalAreas) {
-    notes.push(``);
-    notes.push(`=== ADDITIONAL AREAS ===`);
-    if (formData.hasBasement) notes.push(`✓ Basement`);
-    if (formData.hasLaundryRoom) notes.push(`✓ Laundry Room`);
-    if (formData.staircases > 0) notes.push(`Staircases: ${formData.staircases}`);
-  }
-
-  if (hasAddOns) {
-    notes.push(``);
-    notes.push(`=== ADD-ONS ===`);
-    if (formData.blindsWindows > 0) notes.push(`Blinds/Curtains: ${formData.blindsWindows} windows`);
-    if (formData.bedsheetChanges > 0) notes.push(`Bedsheet Changes: ${formData.bedsheetChanges}`);
-    if (formData.cleanFridge) notes.push(`✓ Fridge Deep Clean (+$20)`);
-    if (formData.cleanOven) notes.push(`✓ Oven Deep Clean (+$35)`);
-  }
-
-  if (hasUpholsteryCleaning) {
-    notes.push(``);
-    notes.push(`=== UPHOLSTERY CLEANING ===`);
-    if (oneSeater > 0) notes.push(`1-Seater: ${oneSeater}`);
-    if (twoSeater > 0) notes.push(`2-Seater: ${twoSeater}`);
-    if (threeSeater > 0) notes.push(`3-Seater: ${threeSeater}`);
-    if (chair > 0) notes.push(`Chair: ${chair}`);
-  }
-
-  notes.push(``);
-  notes.push(`=== PRICING ESTIMATE ===`);
-  notes.push(`Billable Hours: ${pricing.billableHours}hrs @ $100/hr`);
-  notes.push(`Labor: $${pricing.baseLabor.toFixed(2)}`);
-  if (pricing.fixedFees > 0) {
-    notes.push(`Additional Fees: $${pricing.fixedFees.toFixed(2)}`);
-  }
-  notes.push(`Subtotal: $${pricing.subtotal.toFixed(2)}`);
-  notes.push(`GST (5%): $${pricing.gst.toFixed(2)}`);
-  if (pricing.travelFee > 0) {
-    notes.push(`Travel Fee: $${pricing.travelFee.toFixed(2)}`);
-  }
-  notes.push(`ESTIMATED TOTAL: $${pricing.total.toFixed(2)}`);
-
-  if (formData.parking) {
-    notes.push(``);
-    notes.push(`=== PARKING ===`);
-    notes.push(formData.parking);
-  }
-
-  if (formData.accessDetails) {
-    notes.push(``);
-    notes.push(`=== ACCESS DETAILS ===`);
-    notes.push(formData.accessDetails);
-  }
-
-  if (formData.additionalNotes) {
-    notes.push(``);
-    notes.push(`=== ADDITIONAL NOTES ===`);
-    notes.push(formData.additionalNotes);
-  }
-
-  return notes.join('\n');
-}
-

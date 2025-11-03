@@ -17,27 +17,23 @@ function BookingConfirmedContent() {
     attendeeName: "Valued Customer",
     email: null as string | null,
     location: null as string | null,
-    startTime: null as string | null,
-    endTime: null as string | null,
-    uid: null as string | null,
-    description: null as string | null,
+    bookingDate: null as string | null,
     estimatedTotal: null as number | null,
+    cancellationToken: null as string | null,
   });
 
-  // Load booking data from sessionStorage or URL params on mount
+  // Load booking data from sessionStorage on mount
   useEffect(() => {
     let data = {
       attendeeName: "Valued Customer",
       email: null as string | null,
       location: null as string | null,
-      startTime: null as string | null,
-      endTime: null as string | null,
-      uid: null as string | null,
-      description: null as string | null,
+      bookingDate: null as string | null,
       estimatedTotal: null as number | null,
+      cancellationToken: null as string | null,
     };
 
-    // Try sessionStorage first (custom booking form)
+    // Load from sessionStorage (set by booking form)
     try {
       const storedData = sessionStorage.getItem('bookingConfirmation');
       if (storedData) {
@@ -45,71 +41,43 @@ function BookingConfirmedContent() {
         console.log('[Booking] Loaded from sessionStorage:', parsed);
         
         data = {
-          attendeeName: parsed.name || parsed.attendeeName || "Valued Customer",
-          email: parsed.email || parsed.attendeeEmail,
-          location: parsed.address || parsed.location,
-          startTime: parsed.startTime || parsed.start,
-          endTime: parsed.endTime || parsed.end,
-          uid: parsed.uid,
-          description: null,
+          attendeeName: parsed.name || "Valued Customer",
+          email: parsed.email,
+          location: parsed.address,
+          bookingDate: parsed.date,
           estimatedTotal: parsed.estimatedTotal,
+          cancellationToken: parsed.cancellationToken,
         };
         
         // Clear after reading
         sessionStorage.removeItem('bookingConfirmation');
-        setBookingData(data);
-        return; // Don't fall back to URL params if we found sessionStorage data
       }
     } catch (e) {
       console.warn('[Booking] Could not read sessionStorage:', e);
-    }
-
-    // Fall back to URL parameters (Cal.com embedded form redirect)
-    const urlName = searchParams.get("attendeeName");
-    if (urlName) {
-      data = {
-        attendeeName: urlName,
-        email: searchParams.get("email"),
-        location: searchParams.get("location"),
-        startTime: searchParams.get("startTime"),
-        endTime: searchParams.get("endTime"),
-        uid: searchParams.get("uid"),
-        description: searchParams.get("description"),
-        estimatedTotal: null,
-      };
     }
 
     setBookingData(data);
   }, [searchParams]);
 
   // Destructure for easier access
-  const { attendeeName, email, location, startTime, endTime, uid, description, estimatedTotal } = bookingData;
+  const { attendeeName, email, location, bookingDate, estimatedTotal, cancellationToken } = bookingData;
   
-  // Format date and time
-  const formatDateTime = (isoString: string | null) => {
-    if (!isoString) return null;
-    const date = new Date(isoString);
-    return {
-      date: date.toLocaleDateString("en-US", { 
-        weekday: "long", 
-        year: "numeric", 
-        month: "long", 
-        day: "numeric" 
-      }),
-      time: date.toLocaleTimeString("en-US", { 
-        hour: "numeric", 
-        minute: "2-digit",
-        hour12: true 
-      }),
-    };
+  // Format date
+  const formatDate = (dateStr: string | null) => {
+    if (!dateStr) return null;
+    const date = new Date(dateStr + 'T00:00:00'); // Add time to avoid timezone issues
+    return date.toLocaleDateString("en-US", { 
+      weekday: "long", 
+      year: "numeric", 
+      month: "long", 
+      day: "numeric" 
+    });
   };
   
-  const bookingStart = formatDateTime(startTime);
-  const bookingEnd = formatDateTime(endTime);
+  const formattedDate = formatDate(bookingDate);
   
-  // Cal.com cancel and reschedule URLs
-  const cancelUrl = uid ? `https://cal.com/cancel/${uid}` : null;
-  const rescheduleUrl = uid ? `https://cal.com/reschedule/${uid}` : null;
+  // Cancellation URL (our own endpoint)
+  const cancelUrl = cancellationToken ? `/cancel-booking?token=${cancellationToken}` : null;
 
   // Track conversion once on page load
   useEffect(() => {
@@ -117,9 +85,6 @@ function BookingConfirmedContent() {
     if (hasTracked.current) return;
     hasTracked.current = true;
 
-    // Extract service type from description or default to "Standard Cleaning"
-    const serviceType = description || "Standard Cleaning";
-    
     // Use actual estimated value from booking or fall back to minimum
     const estimatedValue = estimatedTotal || 200;
 
@@ -138,21 +103,10 @@ function BookingConfirmedContent() {
     // Track the conversion
     trackBookingConversion({
       value: estimatedValue,
-      service: serviceType,
+      service: "Cleaning Service",
       source: source,
     });
-  }, [description]); // Track when description changes
-
-  // Track reschedule click
-  const handleRescheduleClick = () => {
-    trackFacebookEvent('ViewContent', {
-      content_name: 'Reschedule Booking',
-      content_category: 'Booking Management',
-    });
-    if (process.env.NODE_ENV === 'development') {
-      console.log('[Booking] Reschedule clicked');
-    }
-  };
+  }, [estimatedTotal]); // Track when estimatedTotal changes
 
   // Track cancel click
   const handleCancelClick = () => {
@@ -199,21 +153,21 @@ function BookingConfirmedContent() {
           </h2>
 
           <div className="space-y-3">
-            {bookingStart && (
+            {formattedDate && (
               <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
-                <p className="text-xs text-light-muted mb-1">Date & Time</p>
+                <p className="text-xs text-light-muted mb-1">Booking Date</p>
                 <p className="text-[15px] text-light-text font-semibold">
-                  {bookingStart.date}
+                  {formattedDate}
                 </p>
-                <p className="text-[15px] text-light-text">
-                  {bookingStart.time} - {bookingEnd?.time}
+                <p className="text-xs text-light-muted mt-1">
+                  We&apos;ll contact you to confirm the exact time
                 </p>
               </div>
             )}
 
             {location && (
               <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
-                <p className="text-xs text-light-muted mb-1">Location</p>
+                <p className="text-xs text-light-muted mb-1">Property Address</p>
                 <p className="text-[15px] text-light-text font-semibold">{location}</p>
               </div>
             )}
@@ -224,13 +178,6 @@ function BookingConfirmedContent() {
                   Confirmation Email Sent To
                 </p>
                 <p className="text-[15px] text-light-text font-semibold">{email}</p>
-              </div>
-            )}
-
-            {description && description !== "Test on prod" && (
-              <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
-                <p className="text-xs text-light-muted mb-1">Notes</p>
-                <p className="text-[15px] text-light-text">{description}</p>
               </div>
             )}
 
@@ -290,46 +237,23 @@ function BookingConfirmedContent() {
             </Button>
           </div>
 
-          {/* Manage Booking - Compact */}
-          {(cancelUrl || rescheduleUrl) && (
+          {/* Cancel Booking */}
+          {cancelUrl && (
             <div className="flex flex-col sm:flex-row gap-2 justify-center items-center text-[15px]">
-              <span className="text-light-muted">Need to make changes?</span>
-              <div className="flex gap-2">
-                {rescheduleUrl && (
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    className="text-fresh-yellow hover:bg-fresh-yellow hover:text-dark-bg px-3 transition-colors"
-                    asChild
-                  >
-                    <a
-                      href={rescheduleUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={handleRescheduleClick}
-                    >
-                      Reschedule
-                    </a>
-                  </Button>
-                )}
-                {cancelUrl && (
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    className="text-error hover:bg-error hover:text-white px-3 transition-colors"
-                    asChild
-                  >
-                    <a 
-                      href={cancelUrl} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      onClick={handleCancelClick}
-                    >
-                      Cancel
-                    </a>
-                  </Button>
-                )}
-              </div>
+              <span className="text-light-muted">Need to cancel?</span>
+              <Button
+                size="sm"
+                variant="ghost"
+                className="text-error hover:bg-error hover:text-white px-3 transition-colors"
+                asChild
+              >
+                <a 
+                  href={cancelUrl}
+                  onClick={handleCancelClick}
+                >
+                  Cancel Booking
+                </a>
+              </Button>
             </div>
           )}
         </div>

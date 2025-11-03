@@ -45,9 +45,6 @@ export function validateStep(step: BookingStep, formData: BookingFormData): Form
       if (!formData.selectedDate) {
         errors.selectedDate = 'Please select a date';
       }
-      if (!formData.selectedTime) {
-        errors.selectedTime = 'Please select a time';
-      }
       break;
 
     case BookingStep.CONTACT:

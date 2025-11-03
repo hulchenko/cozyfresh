@@ -212,7 +212,7 @@ export function ReviewStep({ formData, jumpToStep, updateField, errors }: Review
 
       <div className="bg-dark-surface border border-dark-border rounded-lg p-5">
         <div className="flex justify-between items-center mb-3">
-          <h3 className="text-lg font-semibold text-light-text">Date & Time</h3>
+          <h3 className="text-lg font-semibold text-light-text">Booking Date</h3>
           <button
             type="button"
             onClick={() => jumpToStep(BookingStep.DATE_TIME)}
@@ -227,11 +227,10 @@ export function ReviewStep({ formData, jumpToStep, updateField, errors }: Review
             <dt className="text-light-muted">Date:</dt>
             <dd className="text-light-text font-medium">{formatDate(formData.selectedDate)}</dd>
           </div>
-          <div className="flex justify-between">
-            <dt className="text-light-muted">Time:</dt>
-            <dd className="text-light-text font-medium">{formData.selectedTime || 'Not selected'}</dd>
-          </div>
         </dl>
+        <p className="text-light-muted text-xs mt-3 pt-3 border-t border-dark-border">
+          We&apos;ll contact you to confirm the exact time after your booking.
+        </p>
       </div>
 
       <div className="bg-dark-surface border border-dark-border rounded-lg p-5">
