@@ -23,13 +23,14 @@ interface DateAvailability {
 export function DateTimeStep({ formData, errors, updateField }: DateTimeStepProps) {
   const [loading, setLoading] = useState(true);
   const [availability, setAvailability] = useState<DateAvailability>({});
+  const [month, setMonth] = useState<Date>(new Date());
 
-  // Minimum date is tomorrow
+  // Minimum date is 2 days ahead
   const getMinDate = () => {
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    tomorrow.setHours(0, 0, 0, 0);
-    return tomorrow;
+    const minDate = new Date();
+    minDate.setDate(minDate.getDate() + 2);
+    minDate.setHours(0, 0, 0, 0);
+    return minDate;
   };
 
   // Max date is 3 months from now
@@ -40,11 +41,12 @@ export function DateTimeStep({ formData, errors, updateField }: DateTimeStepProp
   };
 
   // Fetch availability for a month when user navigates
-  const fetchAvailability = async (month: Date) => {
+  const fetchAvailability = async (newMonth: Date) => {
     setLoading(true);
+    setMonth(newMonth);
     try {
-      const year = month.getFullYear();
-      const monthNum = month.getMonth() + 1;
+      const year = newMonth.getFullYear();
+      const monthNum = newMonth.getMonth() + 1;
       
       const response = await fetch(
         `/api/booking/availability?year=${year}&month=${monthNum}`
@@ -75,12 +77,13 @@ export function DateTimeStep({ formData, errors, updateField }: DateTimeStepProp
     return availability[dateStr]?.bookings >= 2;
   };
 
-  // Disable dates that are in the past, too far in future, or fully booked
+  // Disable dates that are in the past, too far in future, fully booked, or Sundays
   const disabledDates = (date: Date) => {
     const isPast = date < getMinDate();
     const isTooFar = date > getMaxDate();
     const isFullyBooked = isDateFullyBooked(date);
-    return isPast || isTooFar || isFullyBooked;
+    const isSunday = date.getDay() === 0;
+    return isPast || isTooFar || isFullyBooked || isSunday;
   };
 
   const handleDateChange = (date: Date | undefined) => {
@@ -105,24 +108,26 @@ export function DateTimeStep({ formData, errors, updateField }: DateTimeStepProp
           Select a Date *
         </label>
         
-        <div className="bg-dark-surface border border-dark-border rounded-lg p-6 min-h-[400px] flex items-center justify-center">
-          {loading ? (
-            <div className="flex flex-col items-center justify-center gap-3">
-              <Loader2 className="w-8 h-8 animate-spin text-neon-mint-500" />
-              <p className="text-light-muted text-sm">Loading availability...</p>
+        <div className="bg-dark-surface border border-dark-border rounded-lg p-6 min-h-[400px] flex items-center justify-center relative">
+          {loading && (
+            <div className="absolute inset-0 bg-dark-surface/80 backdrop-blur-sm flex items-center justify-center z-10 rounded-lg">
+              <div className="flex flex-col items-center justify-center gap-3">
+                <Loader2 className="w-8 h-8 animate-spin text-neon-mint-500" />
+                <p className="text-light-muted text-sm">Loading availability...</p>
+              </div>
             </div>
-          ) : (
-            <DayPicker
-              mode="single"
-              required
-              selected={formData.selectedDate || undefined}
-              onSelect={handleDateChange}
-              disabled={disabledDates}
-              onMonthChange={fetchAvailability}
-              fromDate={getMinDate()}
-              toDate={getMaxDate()}
-            />
           )}
+          <DayPicker
+            mode="single"
+            required
+            selected={formData.selectedDate || undefined}
+            onSelect={handleDateChange}
+            disabled={disabledDates}
+            month={month}
+            onMonthChange={fetchAvailability}
+            fromDate={getMinDate()}
+            toDate={getMaxDate()}
+          />
         </div>
 
         <ErrorMessage message={errors.selectedDate} />
