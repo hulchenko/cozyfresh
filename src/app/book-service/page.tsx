@@ -51,9 +51,6 @@ export default function BookServicePage() {
 
       const result = await response.json();
       
-      console.log('[Booking] Full API response:', result);
-      
-      // Store booking data in session storage for confirmation page
       const confirmationData = {
         name: formData.name,
         email: formData.email,
@@ -63,13 +60,9 @@ export default function BookServicePage() {
         cancellationToken: result.booking?.cancellationToken,
       };
       
-      console.log('[Booking] Storing in sessionStorage:', confirmationData);
       sessionStorage.setItem('bookingConfirmation', JSON.stringify(confirmationData));
-
-      // Redirect to confirmation page
       window.location.href = '/booking-confirmed';
     } catch (error) {
-      console.error('Error submitting booking:', error);
       alert(error instanceof Error ? error.message : 'Error submitting booking. Please try again.');
     } finally {
       setSubmitting(false);

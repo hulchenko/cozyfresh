@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Loader2, CheckCircle, XCircle, LogOut, Calendar, MapPin, User, Phone, Mail, DollarSign, ChevronDown, ChevronUp } from 'lucide-react';
 import { signOut } from 'next-auth/react';
-import { Booking, BookingStatus } from '@/types/database';
+import { Booking } from '@/types/database';
 
 type Tab = 'active' | 'completed' | 'cancelled';
 
@@ -45,6 +45,7 @@ export default function AdminDashboardPage() {
 
   useEffect(() => {
     fetchBookings();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTab]);
 
   // Complete booking

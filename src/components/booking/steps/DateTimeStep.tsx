@@ -25,7 +25,6 @@ export function DateTimeStep({ formData, errors, updateField }: DateTimeStepProp
   const [availability, setAvailability] = useState<DateAvailability>({});
   const [month, setMonth] = useState<Date>(new Date());
 
-  // Minimum date is 2 days ahead
   const getMinDate = () => {
     const minDate = new Date();
     minDate.setDate(minDate.getDate() + 2);
@@ -33,14 +32,12 @@ export function DateTimeStep({ formData, errors, updateField }: DateTimeStepProp
     return minDate;
   };
 
-  // Max date is 3 months from now
   const getMaxDate = () => {
     const maxDate = new Date();
     maxDate.setMonth(maxDate.getMonth() + 3);
     return maxDate;
   };
 
-  // Fetch availability for a month when user navigates
   const fetchAvailability = async (newMonth: Date) => {
     setLoading(true);
     setMonth(newMonth);
@@ -58,26 +55,22 @@ export function DateTimeStep({ formData, errors, updateField }: DateTimeStepProp
 
       const data = await response.json();
       setAvailability(data.availability);
-    } catch (error) {
-      console.error('Error fetching availability:', error);
+    } catch {
       setAvailability({});
     } finally {
       setLoading(false);
     }
   };
 
-  // Fetch availability for current month on mount
   useEffect(() => {
     fetchAvailability(new Date());
   }, []);
 
-  // Check if a date is fully booked (2 bookings)
   const isDateFullyBooked = (date: Date): boolean => {
     const dateStr = date.toISOString().split('T')[0];
     return availability[dateStr]?.bookings >= 2;
   };
 
-  // Disable dates that are in the past, too far in future, fully booked, or Sundays
   const disabledDates = (date: Date) => {
     const isPast = date < getMinDate();
     const isTooFar = date > getMaxDate();

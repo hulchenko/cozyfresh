@@ -22,21 +22,15 @@ function BookingConfirmedContent() {
     cancellationToken: null as string | null,
   });
 
-  // Load booking data from sessionStorage on mount
   useEffect(() => {
-    // Load from sessionStorage (set by booking form)
     try {
       const storedData = sessionStorage.getItem('bookingConfirmation');
       if (!storedData) {
-        // No booking data, redirect to home
-        console.log('[Booking] No confirmation data found, redirecting to home');
         window.location.href = '/';
         return;
       }
 
       const parsed = JSON.parse(storedData);
-      console.log('[Booking] Loaded from sessionStorage:', parsed);
-      
       const data = {
         attendeeName: parsed.name || "Valued Customer",
         email: parsed.email,
@@ -46,23 +40,18 @@ function BookingConfirmedContent() {
         cancellationToken: parsed.cancellationToken,
       };
       
-      // Clear after reading
       sessionStorage.removeItem('bookingConfirmation');
       setBookingData(data);
-    } catch (e) {
-      console.warn('[Booking] Could not read sessionStorage:', e);
-      // Redirect to home on error
+    } catch {
       window.location.href = '/';
     }
   }, [searchParams]);
 
-  // Destructure for easier access
   const { attendeeName, email, location, bookingDate, estimatedTotal, cancellationToken } = bookingData;
   
-  // Format date
   const formatDate = (dateStr: string | null) => {
     if (!dateStr) return null;
-    const date = new Date(dateStr + 'T00:00:00'); // Add time to avoid timezone issues
+    const date = new Date(dateStr + 'T00:00:00');
     return date.toLocaleDateString("en-US", { 
       weekday: "long", 
       year: "numeric", 
@@ -72,20 +61,14 @@ function BookingConfirmedContent() {
   };
   
   const formattedDate = formatDate(bookingDate);
-  
-  // Cancellation URL (our own endpoint)
   const cancelUrl = cancellationToken ? `/cancel/${cancellationToken}` : null;
 
-  // Track conversion once on page load
   useEffect(() => {
-    // Prevent duplicate tracking (strict mode double-render in dev)
     if (hasTracked.current) return;
     hasTracked.current = true;
 
-    // Use actual estimated value from booking or fall back to minimum
     const estimatedValue = estimatedTotal || 200;
 
-    // Get UTM source from sessionStorage if available
     let source = 'direct';
     try {
       const utmData = sessionStorage.getItem('utm_params');
@@ -93,27 +76,22 @@ function BookingConfirmedContent() {
         const params = JSON.parse(utmData);
         source = params.utm_source || 'direct';
       }
-    } catch (e) {
-      console.warn('[Analytics] Could not read UTM params:', e);
+    } catch {
+      // Silent fail
     }
 
-    // Track the conversion
     trackBookingConversion({
       value: estimatedValue,
       service: "Cleaning Service",
       source: source,
     });
-  }, [estimatedTotal]); // Track when estimatedTotal changes
+  }, [estimatedTotal]);
 
-  // Track cancel click
   const handleCancelClick = () => {
     trackFacebookEvent('ViewContent', {
       content_name: 'Cancel Booking',
       content_category: 'Booking Management',
     });
-    if (process.env.NODE_ENV === 'development') {
-      console.log('[Booking] Cancel clicked');
-    }
   };
 
   return (

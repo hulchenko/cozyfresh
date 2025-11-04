@@ -54,7 +54,7 @@ export default function BookingConfirmationEmail({
             </Text>
 
             <Text style={paragraph}>
-              Your cleaning service request has been confirmed. We'll review your details and reach out if we have any questions.
+              Your cleaning service request has been confirmed. We&apos;ll review your details and reach out if we have any questions.
             </Text>
 
             {/* Booking Details Box */}
@@ -170,15 +170,15 @@ export default function BookingConfirmationEmail({
             {/* What Happens Next */}
             <Section style={infoBox}>
               <Heading style={h3}>What Happens Next:</Heading>
-              <Text style={bulletPoint}>• We'll review your request within 24 hours</Text>
-              <Text style={bulletPoint}>• We'll contact you to confirm the exact time after your booking</Text>
-              <Text style={bulletPoint}>• You'll receive a reminder email 24 hours before your service</Text>
+              <Text style={bulletPoint}>• We&apos;ll review your request within 24 hours</Text>
+              <Text style={bulletPoint}>• We&apos;ll contact you to confirm the exact time after your booking</Text>
+              <Text style={bulletPoint}>• You&apos;ll receive a reminder email 24 hours before your service</Text>
             </Section>
 
             {/* Cancellation */}
             <Section style={cancelSection}>
               <Text style={paragraph}>
-                Need to cancel or reschedule?
+                Need to cancel or reschedule?&nbsp;
                 <Link href={cancellationUrl} style={link}>
                   Click here
                 </Link>

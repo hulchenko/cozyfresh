@@ -71,26 +71,22 @@ export async function createSquareCustomer(params: {
       },
     });
 
-    // If customer exists, return their ID
     if (searchResponse.customers && searchResponse.customers.length > 0) {
       const customerId = searchResponse.customers[0].id;
-      console.log('[Square] ✅ Found existing customer:', customerId);
       return { id: customerId! };
     }
 
-    // Step 2: Create new customer if not found
     const createResponse = await client.customers.create({
       givenName,
       familyName,
       emailAddress: email,
-      phoneNumber: phone.replace(/\D/g, ''), // Remove formatting
+      phoneNumber: phone.replace(/\D/g, ''),
       address: {
         addressLine1: address,
       },
     });
 
     const customerId = createResponse.customer?.id;
-    console.log('[Square] ✅ Created new customer:', customerId);
     
     if (!customerId) {
       throw new Error('Customer ID not returned from Square');
@@ -116,7 +112,7 @@ export async function createSquareInvoiceDraft(params: {
   formData: BookingFormData;
   pricing: ReturnType<typeof import('./pricing-calculator').calculateBookingPrice>;
 }): Promise<{ id: string }> {
-  const { customerId, bookingDate, formData, pricing } = params;
+  const { customerId, bookingDate, formData } = params;
   const client = getSquareClient();
 
   try {
@@ -159,7 +155,6 @@ export async function createSquareInvoiceDraft(params: {
     });
 
     const invoiceId = createResponse.invoice?.id;
-    console.log('[Square] ✅ Created invoice draft:', invoiceId);
     
     if (!invoiceId) {
       throw new Error('Invoice ID not returned from Square');

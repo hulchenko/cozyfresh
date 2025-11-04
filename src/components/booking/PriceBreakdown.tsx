@@ -1,7 +1,7 @@
 'use client';
 
 import { PriceBreakdown as PriceBreakdownType } from '@/types/booking';
-import { formatCurrency, formatTime } from '@/lib/pricing-calculator';
+import { formatCurrency } from '@/lib/pricing-calculator';
 
 interface PriceBreakdownProps {
   breakdown: PriceBreakdownType;

@@ -65,11 +65,11 @@ export async function createBooking(booking: BookingInsert): Promise<Booking> {
 
   const { data, error } = await supabase
     .from('bookings')
-    .insert(booking)
+    .insert(booking as never)
     .select()
-    .single();
+    .single() as { data: Booking | null; error: Error | null };
 
-  if (error) {
+  if (error || !data) {
     console.error('[Booking Service] Error creating booking:', error);
     throw new Error('Failed to create booking');
   }
@@ -146,12 +146,12 @@ export async function updateBooking(id: string, updates: BookingUpdate): Promise
 
   const { data, error } = await supabase
     .from('bookings')
-    .update(updates)
+    .update(updates as never)
     .eq('id', id)
     .select()
-    .single();
+    .single() as { data: Booking | null; error: Error | null };
 
-  if (error) {
+  if (error || !data) {
     console.error('[Booking Service] Error updating booking:', error);
     throw new Error('Failed to update booking');
   }
@@ -270,7 +270,7 @@ export async function getMonthAvailability(year: number, month: number): Promise
     .select('booking_date')
     .gte('booking_date', startDate)
     .lte('booking_date', endDate)
-    .eq('status', 'active');
+    .eq('status', 'active') as { data: Array<{ booking_date: string }> | null; error: Error | null };
 
   if (error) {
     console.error('[Booking Service] Error fetching month availability:', error);

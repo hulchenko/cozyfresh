@@ -39,13 +39,8 @@ export async function POST(request: NextRequest) {
     // Calculate pricing
     const pricing = calculateBookingPrice(formData);
 
-    // Generate unique cancellation token
     const cancellationToken = generateCancellationToken();
 
-    console.log('[Booking API] Creating booking for:', bookingDate);
-    console.log('[Booking API] Customer:', formData.name, formData.email);
-
-    // Step 1: Create or get Square customer
     let squareCustomerId: string | undefined;
     try {
       const customer = await createSquareCustomer({
@@ -55,10 +50,8 @@ export async function POST(request: NextRequest) {
         address: formData.address,
       });
       squareCustomerId = customer.id;
-      console.log('[Booking API] Square customer created/found:', squareCustomerId);
     } catch (error) {
       console.error('[Booking API] Failed to create Square customer:', error);
-      // Continue anyway - we'll handle invoice manually if needed
     }
 
     // Step 2: Prepare booking data for database
@@ -101,48 +94,32 @@ export async function POST(request: NextRequest) {
       square_customer_id: squareCustomerId || null,
     };
 
-    // Step 3: Create booking in database
     const booking = await createBookingInDB(bookingInsert);
-    console.log('[Booking API] Booking created in database:', booking.id);
 
-    // Step 4: Create Square invoice draft
-    let squareInvoiceId: string | undefined;
     if (squareCustomerId) {
       try {
-        const invoice = await createSquareInvoiceDraft({
+        await createSquareInvoiceDraft({
           customerId: squareCustomerId,
           bookingDate: booking.booking_date,
           formData,
           pricing,
         });
-        squareInvoiceId = invoice.id;
-        console.log('[Booking API] Square invoice draft created:', squareInvoiceId);
-        
-        // Update booking with invoice ID
-        // We'll do this in a separate call to avoid circular dependency
       } catch (error) {
         console.error('[Booking API] Failed to create Square invoice:', error);
-        // Continue anyway - can create invoice manually
       }
     }
 
-    // Step 5: Send confirmation email to customer
     try {
       await sendBookingConfirmation(booking);
-      console.log('[Booking API] Confirmation email sent to:', booking.customer_email);
     } catch (error) {
       console.error('[Booking API] Failed to send confirmation email:', error);
-      // Don't fail the booking if email fails
     }
 
-    // Step 6: Send admin notification email
     try {
       const { sendAdminBookingNotification } = await import('@/lib/email-service');
       await sendAdminBookingNotification(booking);
-      console.log('[Booking API] Admin notification sent');
     } catch (error) {
       console.error('[Booking API] Failed to send admin notification:', error);
-      // Don't fail the booking if email fails
     }
 
     // Return success response

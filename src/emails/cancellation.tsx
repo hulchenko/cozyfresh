@@ -62,7 +62,7 @@ export default function CancellationEmail({ booking }: CancellationEmailProps) {
             </Section>
 
             <Text style={paragraph}>
-              We're sorry we couldn't serve you this time. If you cancelled by mistake or would like to reschedule, we'd love to hear from you!
+              We&apos;re sorry we couldn&apos;t serve you this time. If you cancelled by mistake or would like to reschedule, we&apos;d love to hear from you!
             </Text>
 
             {/* Book Again */}

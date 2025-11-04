@@ -11,7 +11,15 @@ export default function CancelBookingPage() {
   const token = params.token as string;
   
   const [loading, setLoading] = useState(true);
-  const [booking, setBooking] = useState<any>(null);
+  const [booking, setBooking] = useState<{ 
+    id: string; 
+    booking_date: string; 
+    customer_name: string; 
+    customer_address: string; 
+    estimated_subtotal: number; 
+    status: string;
+    created_at: string;
+  } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [cancelling, setCancelling] = useState(false);
   const [cancelled, setCancelled] = useState(false);

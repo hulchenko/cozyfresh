@@ -59,14 +59,14 @@ export default function AdminBookingNotification({ booking }: AdminBookingNotifi
               </Text>
               
               <Text style={detailRow}>
-                <strong>Email:</strong>{' '}
+                <strong>Email:</strong>&nbsp;
                 <Link href={`mailto:${booking.customer_email}`} style={link}>
                   {booking.customer_email}
                 </Link>
               </Text>
               
               <Text style={detailRow}>
-                <strong>Phone:</strong>{' '}
+                <strong>Phone:</strong>&nbsp;
                 <Link href={`tel:${booking.customer_phone}`} style={link}>
                   {booking.customer_phone}
                 </Link>
