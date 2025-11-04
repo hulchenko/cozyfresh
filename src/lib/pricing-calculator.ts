@@ -96,7 +96,7 @@ export function calculateBookingPrice(formData: BookingFormData): PriceBreakdown
     lineItems.push({
       description: 'Fridge Deep Clean',
       minutes,
-      price: PRICING_CONFIG.fixedPrices.fridgeFee,
+      price: 0,
     });
   }
 
@@ -107,7 +107,7 @@ export function calculateBookingPrice(formData: BookingFormData): PriceBreakdown
     lineItems.push({
       description: 'Oven Deep Clean',
       minutes,
-      price: PRICING_CONFIG.fixedPrices.ovenFee,
+      price: 0,
     });
   }
 
@@ -133,12 +133,14 @@ export function calculateBookingPrice(formData: BookingFormData): PriceBreakdown
     });
   }
 
-  // Windows (fixed price)
+  // Windows (time-based)
   if (formData.windows > 0) {
-    const price = formData.windows * PRICING_CONFIG.fixedPrices.window;
+    const minutes = formData.windows * PRICING_CONFIG.fixedTimes.window;
+    totalMinutes += minutes;
     lineItems.push({
       description: `${formData.windows} Window${formData.windows > 1 ? 's' : ''}`,
-      price,
+      minutes,
+      price: 0,
     });
   }
 
@@ -189,7 +191,8 @@ export function calculateBookingPrice(formData: BookingFormData): PriceBreakdown
   }
 
   // Calculate billable hours (2 hour minimum, round to 15-min increments)
-  const totalHours = totalMinutes / 60;
+  // Divide by 2 because 2 cleaners work simultaneously
+  const totalHours = (totalMinutes / 60) / 2;
   const billableHours = Math.max(
     PRICING_CONFIG.minimums.hours,
     Math.ceil(totalHours * 4) / 4

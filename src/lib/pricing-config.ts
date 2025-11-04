@@ -32,16 +32,11 @@ export const PRICING_CONFIG = {
     laundryRoom: 15,
     basement: 45,
     staircase: 15,
-    fridge: 30,
-    oven: 40,
+    fridge: 60,
+    oven: 120,
+    window: 15,
     blindsPerWindow: 5,
     bedsheetChange: 10,
-  },
-
-  fixedPrices: {
-    window: 5,
-    fridgeFee: 20,
-    ovenFee: 35,
   },
 
   furniture: {
