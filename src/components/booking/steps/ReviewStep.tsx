@@ -149,13 +149,13 @@ export function ReviewStep({ formData, jumpToStep, updateField, errors }: Review
                 {formData.cleanFridge && (
                   <div className="flex justify-between">
                     <dt className="text-light-muted">Fridge Deep Clean:</dt>
-                    <dd className="text-light-text font-medium">✓ Included (+$20)</dd>
+                    <dd className="text-light-text font-medium">✓ Included</dd>
                   </div>
                 )}
                 {formData.cleanOven && (
                   <div className="flex justify-between">
                     <dt className="text-light-muted">Oven Deep Clean:</dt>
-                    <dd className="text-light-text font-medium">✓ Included (+$35)</dd>
+                    <dd className="text-light-text font-medium">✓ Included</dd>
                   </div>
                 )}
               </>

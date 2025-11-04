@@ -24,39 +24,36 @@ function BookingConfirmedContent() {
 
   // Load booking data from sessionStorage on mount
   useEffect(() => {
-    let data = {
-      attendeeName: "Valued Customer",
-      email: null as string | null,
-      location: null as string | null,
-      bookingDate: null as string | null,
-      estimatedTotal: null as number | null,
-      cancellationToken: null as string | null,
-    };
-
     // Load from sessionStorage (set by booking form)
     try {
       const storedData = sessionStorage.getItem('bookingConfirmation');
-      if (storedData) {
-        const parsed = JSON.parse(storedData);
-        console.log('[Booking] Loaded from sessionStorage:', parsed);
-        
-        data = {
-          attendeeName: parsed.name || "Valued Customer",
-          email: parsed.email,
-          location: parsed.address,
-          bookingDate: parsed.date,
-          estimatedTotal: parsed.estimatedTotal,
-          cancellationToken: parsed.cancellationToken,
-        };
-        
-        // Clear after reading
-        sessionStorage.removeItem('bookingConfirmation');
+      if (!storedData) {
+        // No booking data, redirect to home
+        console.log('[Booking] No confirmation data found, redirecting to home');
+        window.location.href = '/';
+        return;
       }
+
+      const parsed = JSON.parse(storedData);
+      console.log('[Booking] Loaded from sessionStorage:', parsed);
+      
+      const data = {
+        attendeeName: parsed.name || "Valued Customer",
+        email: parsed.email,
+        location: parsed.address,
+        bookingDate: parsed.date,
+        estimatedTotal: parsed.estimatedTotal,
+        cancellationToken: parsed.cancellationToken,
+      };
+      
+      // Clear after reading
+      sessionStorage.removeItem('bookingConfirmation');
+      setBookingData(data);
     } catch (e) {
       console.warn('[Booking] Could not read sessionStorage:', e);
+      // Redirect to home on error
+      window.location.href = '/';
     }
-
-    setBookingData(data);
   }, [searchParams]);
 
   // Destructure for easier access
@@ -120,7 +117,7 @@ function BookingConfirmedContent() {
   };
 
   return (
-    <section className="relative bg-gradient-to-b from-dark-bg via-dark-surface to-dark-bg py-8 sm:py-12">
+    <section className="relative bg-gradient-to-b from-dark-bg via-dark-surface to-dark-bg min-h-screen pt-28 pb-16">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Success Icon */}
         <div className="mb-6 flex justify-center">
@@ -209,8 +206,8 @@ function BookingConfirmedContent() {
             <li className="flex items-start">
               <span className="text-neon-mint-400 mr-2 mt-0.5">•</span>
               <span>
-                <strong className="text-light-text">We&apos;ll reach out</strong>{" "}
-                if we have any questions regarding your booking
+                <strong className="text-light-text">We&apos;ll contact you</strong>{" "}
+                to confirm the exact time after your booking
               </span>
             </li>
             <li className="flex items-start">
@@ -271,7 +268,7 @@ function BookingConfirmedContent() {
 export default function BookingConfirmedPage() {
   return (
     <Suspense fallback={
-      <section className="relative bg-gradient-to-b from-dark-bg via-dark-surface to-dark-bg py-8 sm:py-12">
+      <section className="relative bg-gradient-to-b from-dark-bg via-dark-surface to-dark-bg min-h-screen pt-28 pb-16">
         <div className="max-w-2xl mx-auto px-4 text-center">
           <div className="animate-pulse">
             <div className="w-16 h-16 mx-auto rounded-full bg-neon-mint-400/10 mb-6"></div>

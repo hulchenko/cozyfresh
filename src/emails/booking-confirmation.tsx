@@ -171,7 +171,7 @@ export default function BookingConfirmationEmail({
             <Section style={infoBox}>
               <Heading style={h3}>What Happens Next:</Heading>
               <Text style={bulletPoint}>• We'll review your request within 24 hours</Text>
-              <Text style={bulletPoint}>• We'll reach out if we have any questions regarding your booking</Text>
+              <Text style={bulletPoint}>• We'll contact you to confirm the exact time after your booking</Text>
               <Text style={bulletPoint}>• You'll receive a reminder email 24 hours before your service</Text>
             </Section>
 
