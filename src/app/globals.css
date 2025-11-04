@@ -12,38 +12,74 @@ input[type="number"] {
   -moz-appearance: textfield;
 }
 
-/* React Day Picker - Clean COZYFRESH Styling */
-.rdp-custom {
-  --rdp-accent-color: #4ADE80 !important;
-  --rdp-background-color: transparent;
-  width: 100%;
-}
-
-.rdp-custom .rdp-month {
-  width: 100%;
-}
-
-.rdp-custom .rdp-month table {
-  width: 100%;
-  table-layout: fixed;
-}
-
-.rdp-custom .rdp-caption {
+/* React DayPicker Base Styling */
+.rdp {
+  --rdp-accent-color: #4ADE80;
+  --rdp-accent-background-color: rgba(74, 222, 128, 0.2);
   color: #F5F5F5;
 }
 
-.rdp-custom .rdp-weekday {
-  color: #A1A1AA;
-}
-
-.rdp-custom .rdp-nav button,
-.rdp-custom .rdp-nav button svg {
+.rdp-day_button[aria-label*="selected"] {
+  background-color: rgba(74, 222, 128, 0.2) !important;
+  border: 2px solid #4ADE80 !important;
   color: #4ADE80 !important;
 }
 
-.rdp-custom .rdp-nav button:hover {
+.rdp-day_button[aria-label*="selected"]:hover {
+  background-color: rgba(74, 222, 128, 0.3) !important;
+  border: 2px solid #4ADE80 !important;
+  color: #4ADE80 !important;
+}
+
+.rdp-today .rdp-day_button {
+  background-color: rgba(74, 222, 128, 0.1);
+  color: #4ADE80;
+  font-weight: bold;
+}
+
+.rdp-today .rdp-day_button:hover:not(:disabled) {
+  background-color: rgba(74, 222, 128, 0.2);
+}
+
+.rdp-month_caption {
+  color: #F5F5F5;
+}
+
+.rdp-weekday {
+  color: #A1A1AA;
+}
+
+.rdp-day_button {
+  color: #F5F5F5;
+}
+
+.rdp-day_button:hover:not(.rdp-day_disabled) {
   background-color: #1E1E1E;
 }
+
+.rdp-day_disabled {
+  color: #525252;
+  opacity: 0.5;
+}
+
+.rdp-nav button {
+  color: #4ADE80 !important;
+}
+
+.rdp-nav button svg {
+  color: #4ADE80 !important;
+  fill: #4ADE80 !important;
+}
+
+.rdp-nav button:hover {
+  background-color: rgba(74, 222, 128, 0.1);
+}
+
+.rdp-nav button:hover svg {
+  color: #4ADE80 !important;
+  fill: #4ADE80 !important;
+}
+
 
 @layer base {
   :root {

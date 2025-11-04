@@ -5,6 +5,7 @@ import { BookingFormData, FormErrors } from '@/types/booking';
 import { ErrorMessage } from '../ErrorMessage';
 import { DayPicker } from 'react-day-picker';
 import { Loader2 } from 'lucide-react';
+import 'react-day-picker/style.css';
 
 interface DateTimeStepProps {
   formData: BookingFormData;
@@ -20,7 +21,7 @@ interface DateAvailability {
 }
 
 export function DateTimeStep({ formData, errors, updateField }: DateTimeStepProps) {
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [availability, setAvailability] = useState<DateAvailability>({});
 
   // Minimum date is tomorrow
@@ -88,36 +89,8 @@ export function DateTimeStep({ formData, errors, updateField }: DateTimeStepProp
       return;
     }
 
-    // Set time to midnight to avoid timezone issues
     date.setHours(0, 0, 0, 0);
     updateField('selectedDate', date);
-  };
-
-  // Get availability indicator for a date
-  const getAvailabilityIndicator = (date: Date): JSX.Element | null => {
-    const dateStr = date.toISOString().split('T')[0];
-    const info = availability[dateStr];
-
-    if (!info) return null;
-
-    const bookings = info.bookings;
-    
-    if (bookings === 0) {
-      return (
-        <div className="absolute bottom-1 left-1/2 -translate-x-1/2 flex gap-0.5">
-          <div className="w-1.5 h-1.5 rounded-full bg-neon-mint-500" />
-          <div className="w-1.5 h-1.5 rounded-full bg-neon-mint-500" />
-        </div>
-      );
-    } else if (bookings === 1) {
-      return (
-        <div className="absolute bottom-1 left-1/2 -translate-x-1/2">
-          <div className="w-1.5 h-1.5 rounded-full bg-yellow-500" />
-        </div>
-      );
-    }
-    // bookings >= 2 will be disabled by disabledDates
-    return null;
   };
 
   return (
@@ -132,76 +105,28 @@ export function DateTimeStep({ formData, errors, updateField }: DateTimeStepProp
           Select a Date *
         </label>
         
-        {loading && (
-          <div className="flex items-center justify-center py-8">
-            <Loader2 className="w-6 h-6 animate-spin text-neon-mint-500" />
-          </div>
-        )}
-
-        <div className="bg-dark-surface border border-dark-border rounded-lg p-4">
-          <DayPicker
-            mode="single"
-            selected={formData.selectedDate || undefined}
-            onSelect={handleDateChange}
-            disabled={disabledDates}
-            onMonthChange={fetchAvailability}
-            className="rdp-custom"
-            styles={{
-              root: { width: '100%' },
-              month: { width: '100%' },
-            }}
-            components={{
-              DayContent: (props) => {
-                const indicator = getAvailabilityIndicator(props.date);
-                return (
-                  <div className="relative w-full h-full flex items-center justify-center">
-                    {props.date.getDate()}
-                    {indicator}
-                  </div>
-                );
-              },
-            }}
-          />
-        </div>
-
-        {/* Availability Legend */}
-        <div className="mt-3 flex items-center justify-center gap-6 text-xs text-light-muted">
-          <div className="flex items-center gap-2">
-            <div className="flex gap-0.5">
-              <div className="w-1.5 h-1.5 rounded-full bg-neon-mint-500" />
-              <div className="w-1.5 h-1.5 rounded-full bg-neon-mint-500" />
+        <div className="bg-dark-surface border border-dark-border rounded-lg p-6 min-h-[400px] flex items-center justify-center">
+          {loading ? (
+            <div className="flex flex-col items-center justify-center gap-3">
+              <Loader2 className="w-8 h-8 animate-spin text-neon-mint-500" />
+              <p className="text-light-muted text-sm">Loading availability...</p>
             </div>
-            <span>2 slots available</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-1.5 h-1.5 rounded-full bg-yellow-500" />
-            <span>1 slot available</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-1.5 h-1.5 rounded-full bg-gray-500" />
-            <span>Fully booked</span>
-          </div>
+          ) : (
+            <DayPicker
+              mode="single"
+              required
+              selected={formData.selectedDate || undefined}
+              onSelect={handleDateChange}
+              disabled={disabledDates}
+              onMonthChange={fetchAvailability}
+              fromDate={getMinDate()}
+              toDate={getMaxDate()}
+            />
+          )}
         </div>
 
         <ErrorMessage message={errors.selectedDate} />
       </div>
-
-      {formData.selectedDate && (
-        <div className="bg-neon-mint-500/10 border border-neon-mint-500/30 rounded-lg p-4">
-          <p className="text-light-text text-sm">
-            <strong className="text-neon-mint-500">Selected:</strong>{' '}
-            {formData.selectedDate.toLocaleDateString('en-CA', {
-              weekday: 'long',
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-            })}
-          </p>
-          <p className="text-light-muted text-xs mt-1">
-            We&apos;ll contact you to confirm the exact time.
-          </p>
-        </div>
-      )}
     </div>
   );
 }
