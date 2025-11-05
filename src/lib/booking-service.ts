@@ -323,3 +323,12 @@ export async function getTomorrowBookings(): Promise<Booking[]> {
   return data || [];
 }
 
+/**
+ * Update booking with Square invoice ID
+ */
+export async function updateBookingSquareInvoice(bookingId: string, invoiceId: string): Promise<void> {
+  await updateBooking(bookingId, {
+    square_invoice_id: invoiceId,
+  });
+}
+

@@ -96,14 +96,21 @@ export async function POST(request: NextRequest) {
 
     const booking = await createBookingInDB(bookingInsert);
 
+    let squareInvoiceId: string | undefined;
     if (squareCustomerId) {
       try {
-        await createSquareInvoiceDraft({
+        const invoice = await createSquareInvoiceDraft({
           customerId: squareCustomerId,
           bookingDate: booking.booking_date,
           formData,
           pricing,
         });
+        squareInvoiceId = invoice.id;
+        
+        // Update booking with Square invoice ID
+        const { updateBookingSquareInvoice } = await import('@/lib/booking-service');
+        await updateBookingSquareInvoice(booking.id, squareInvoiceId);
+        console.log('[Booking API] ✅ Square invoice created and linked:', squareInvoiceId);
       } catch (error) {
         console.error('[Booking API] Failed to create Square invoice:', error);
       }

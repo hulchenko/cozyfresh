@@ -2,27 +2,31 @@
  * Square API Helper Functions
  * Utilities for working with Square customer data and bookings
  * 
- * Based on official Square Node.js SDK (Modern API):
+ * Based on official Square Node.js SDK (Modern API v43):
  * https://github.com/square/square-nodejs-sdk
  * https://developer.squareup.com/docs/customers-api
  * https://developer.squareup.com/docs/invoices-api
  */
 
-import { SquareClient } from 'square';
+import { SquareClient, SquareEnvironment } from 'square';
 import { BookingFormData } from '@/types/booking';
 
 const LOCATION_ID = process.env.SQUARE_LOCATION_ID || '';
 const ACCESS_TOKEN = process.env.SQUARE_ACCESS_TOKEN || '';
-const ENVIRONMENT = process.env.SQUARE_ENVIRONMENT === 'production' ? 'production' : 'sandbox';
+const IS_PRODUCTION = process.env.SQUARE_ENVIRONMENT === 'production';
 
 /**
  * Initialize Square client using modern SDK
  * @see https://github.com/square/square-nodejs-sdk#usage
  */
 function getSquareClient(): SquareClient {
+  if (!ACCESS_TOKEN || !LOCATION_ID) {
+    throw new Error('Square credentials not configured. Set SQUARE_ACCESS_TOKEN and SQUARE_LOCATION_ID environment variables.');
+  }
+  
   return new SquareClient({ 
     token: ACCESS_TOKEN,
-    environment: ENVIRONMENT,
+    environment: IS_PRODUCTION ? SquareEnvironment.Production : SquareEnvironment.Sandbox,
   });
 }
 
@@ -73,9 +77,11 @@ export async function createSquareCustomer(params: {
 
     if (searchResponse.customers && searchResponse.customers.length > 0) {
       const customerId = searchResponse.customers[0].id;
+      console.log('[Square] ✅ Found existing customer:', customerId);
       return { id: customerId! };
     }
 
+    // Step 2: Create new customer
     const createResponse = await client.customers.create({
       givenName,
       familyName,
@@ -92,6 +98,7 @@ export async function createSquareCustomer(params: {
       throw new Error('Customer ID not returned from Square');
     }
     
+    console.log('[Square] ✅ Created new customer:', customerId);
     return { id: customerId };
   } catch (error) {
     console.error('[Square] ❌ Error creating/finding customer:', error);
@@ -102,7 +109,10 @@ export async function createSquareCustomer(params: {
 /**
  * Create Square invoice draft using modern SDK
  * 
+ * Square invoices require an Order to be created first with line items.
+ * 
  * @see https://github.com/square/square-nodejs-sdk#usage
+ * @see https://developer.squareup.com/reference/square/orders-api/create-order
  * @see https://developer.squareup.com/reference/square/invoices-api/create-invoice
  * @see https://developer.squareup.com/docs/invoices-api/walkthrough
  */
@@ -111,8 +121,8 @@ export async function createSquareInvoiceDraft(params: {
   bookingDate: string;
   formData: BookingFormData;
   pricing: ReturnType<typeof import('./pricing-calculator').calculateBookingPrice>;
-}): Promise<{ id: string }> {
-  const { customerId, bookingDate, formData } = params;
+}): Promise<{ id: string; orderId: string }> {
+  const { customerId, bookingDate, formData, pricing } = params;
   const client = getSquareClient();
 
   try {
@@ -128,15 +138,44 @@ export async function createSquareInvoiceDraft(params: {
       'deep-clean': 'Deep Clean / Move Out',
     };
 
-    // Create invoice draft using modern SDK
-    const createResponse = await client.invoices.create({
+    const serviceName = serviceTypeNames[formData.serviceType] || 'Cleaning Service';
+    
+    // Step 1: Create an Order (required for invoices)
+    const orderResponse = await client.orders.create({
+      order: {
+        locationId: LOCATION_ID,
+        customerId: customerId,
+        lineItems: [
+          {
+            name: `${serviceName} - ${formattedDate}`,
+            quantity: '1',
+            note: `Scheduled cleaning service for ${formData.address}`,
+            basePriceMoney: {
+              amount: BigInt(Math.round(pricing.subtotal * 100)), // Convert dollars to cents
+              currency: 'CAD',
+            },
+          },
+        ],
+      },
+      idempotencyKey: `order-${customerId}-${Date.now()}`,
+    });
+
+    const orderId = orderResponse.order?.id;
+    
+    if (!orderId) {
+      throw new Error('Order ID not returned from Square');
+    }
+    
+    console.log('[Square] ✅ Created order:', orderId);
+
+    // Step 2: Create invoice draft linked to the order
+    const invoiceResponse = await client.invoices.create({
       invoice: {
         locationId: LOCATION_ID,
+        orderId: orderId,
         primaryRecipient: {
           customerId,
         },
-        title: `${serviceTypeNames[formData.serviceType] || 'Cleaning'} - ${formattedDate}`,
-        description: `Scheduled cleaning service for ${formData.address}`,
         paymentRequests: [
           {
             requestType: 'BALANCE',
@@ -154,13 +193,14 @@ export async function createSquareInvoiceDraft(params: {
       idempotencyKey: `invoice-${customerId}-${Date.now()}`,
     });
 
-    const invoiceId = createResponse.invoice?.id;
+    const invoiceId = invoiceResponse.invoice?.id;
     
     if (!invoiceId) {
       throw new Error('Invoice ID not returned from Square');
     }
     
-    return { id: invoiceId };
+    console.log('[Square] ✅ Created invoice draft:', invoiceId);
+    return { id: invoiceId, orderId };
   } catch (error) {
     console.error('[Square] ❌ Error creating invoice:', error);
     throw new Error(`Failed to create Square invoice: ${error instanceof Error ? error.message : 'Unknown error'}`);
