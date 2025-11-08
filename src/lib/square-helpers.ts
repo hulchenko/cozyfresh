@@ -8,7 +8,7 @@
  * https://developer.squareup.com/docs/invoices-api
  */
 
-import { SquareClient, SquareEnvironment } from 'square';
+import { SquareClient, SquareEnvironment, Currency } from 'square';
 import { BookingFormData } from '@/types/booking';
 
 const LOCATION_ID = process.env.SQUARE_LOCATION_ID || '';
@@ -156,7 +156,7 @@ export async function createSquareInvoiceDraft(params: {
       note: `${pricing.billableHours} hours × 2 cleaners (${serviceSummary})`,
       basePriceMoney: {
         amount: BigInt(Math.round(pricing.baseLabor * 100)),
-        currency: 'CAD',
+        currency: Currency.Cad,
       },
     });
     
@@ -187,7 +187,7 @@ export async function createSquareInvoiceDraft(params: {
           quantity: '1',
           basePriceMoney: {
             amount: BigInt(Math.round(item.price * 100)),
-            currency: 'CAD',
+            currency: Currency.Cad,
           },
         });
       }

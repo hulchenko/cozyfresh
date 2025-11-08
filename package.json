@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "next lint",
     "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,css,md}\"",
-    "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,json,css,md}\""
+    "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,json,css,md}\"",
+    "validate": "pnpm lint && pnpm build",
+    "push:dev": "pnpm validate && git push origin dev",
+    "push:prod": "pnpm validate && git push origin main"
   },
   "engines": {
     "node": ">=22.0.0",
