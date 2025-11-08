@@ -140,22 +140,65 @@ export async function createSquareInvoiceDraft(params: {
 
     const serviceName = serviceTypeNames[formData.serviceType] || 'Cleaning Service';
     
+    // Build detailed line items for the order
+    const orderLineItems = [];
+    
+    // Build service summary for the labor line
+    const serviceSummary = pricing.lineItems
+      .filter(item => item.minutes && item.minutes > 0)
+      .map(item => item.description)
+      .join(', ');
+    
+    // 1. Main labor line: Service type with total hours and price
+    orderLineItems.push({
+      name: `${serviceName} - ${formattedDate}`,
+      quantity: '1',
+      note: `${pricing.billableHours} hours × 2 cleaners (${serviceSummary})`,
+      basePriceMoney: {
+        amount: BigInt(Math.round(pricing.baseLabor * 100)),
+        currency: 'CAD',
+      },
+    });
+    
+    // 2. Add-ons: Only fixed-price items (furniture, pet hair, etc.)
+    for (const item of pricing.lineItems) {
+      if (item.price > 0) {
+        // Extract quantity and format with × symbol
+        const match = item.description.match(/^(\d+)\s+(.+?)s?$/);
+        
+        let itemName = item.description;
+        let quantity = 1;
+        
+        if (match) {
+          quantity = parseInt(match[1], 10);
+          const baseName = match[2];
+          const unitPrice = item.price / quantity;
+          
+          // Show unit price for multi-quantity items
+          if (quantity > 1) {
+            itemName = `${baseName} (${quantity} × $${unitPrice.toFixed(2)})`;
+          } else {
+            itemName = baseName;
+          }
+        }
+        
+        orderLineItems.push({
+          name: itemName,
+          quantity: '1',
+          basePriceMoney: {
+            amount: BigInt(Math.round(item.price * 100)),
+            currency: 'CAD',
+          },
+        });
+      }
+    }
+    
     // Step 1: Create an Order (required for invoices)
     const orderResponse = await client.orders.create({
       order: {
         locationId: LOCATION_ID,
         customerId: customerId,
-        lineItems: [
-          {
-            name: `${serviceName} - ${formattedDate}`,
-            quantity: '1',
-            note: `Scheduled cleaning service for ${formData.address}`,
-            basePriceMoney: {
-              amount: BigInt(Math.round(pricing.subtotal * 100)), // Convert dollars to cents
-              currency: 'CAD',
-            },
-          },
-        ],
+        lineItems: orderLineItems,
       },
       idempotencyKey: `order-${customerId}-${Date.now()}`,
     });
