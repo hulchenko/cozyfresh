@@ -22,6 +22,8 @@ export default function BookingConfirmationEmail({
   booking,
   cancellationUrl,
 }: BookingConfirmationEmailProps) {
+  const invoiceId = booking?.square_invoice_id || "";
+
   const bookingDate = new Date(booking.booking_date).toLocaleDateString('en-US', {
     weekday: 'long',
     year: 'numeric',
@@ -37,7 +39,9 @@ export default function BookingConfirmationEmail({
   return (
     <Html>
       <Head />
-      <Preview>Your CozyFresh cleaning is confirmed for {bookingDate}</Preview>
+      <Preview>
+        Your CozyFresh cleaning is confirmed for {bookingDate} - Invoice ID: {invoiceId}
+      </Preview>
       <Body style={main}>
         <Container style={container}>
           {/* Header */}
@@ -48,42 +52,47 @@ export default function BookingConfirmationEmail({
           {/* Main Content */}
           <Section style={content}>
             <Heading style={h2}>Booking Confirmed!</Heading>
-            
+
             <Text style={paragraph}>
               Thank you, <strong>{booking.customer_name}</strong>!
             </Text>
 
             <Text style={paragraph}>
-              Your cleaning service request has been confirmed. We&apos;ll review your details and reach out if we have any questions.
+              Your cleaning service request has been confirmed. We&apos;ll
+              review your details and reach out if we have any questions.
             </Text>
 
             {/* Booking Details Box */}
             <Section style={bookingBox}>
               <Heading style={h3}>📅 Your Booking Details</Heading>
-              
+
               <Text style={detailRow}>
                 <strong>Date:</strong> {bookingDate}
               </Text>
-              
+
               <Text style={detailRow}>
-                <strong>Service Type:</strong> {serviceTypeNames[booking.service_type] || booking.service_type}
+                <strong>Service Type:</strong>{" "}
+                {serviceTypeNames[booking.service_type] || booking.service_type}
               </Text>
-              
+
               <Text style={detailRow}>
                 <strong>Address:</strong> {booking.customer_address}
               </Text>
 
               <Text style={detailRow}>
-                <strong>Property:</strong> {booking.bedrooms} Bedrooms • {booking.bathrooms} Bathrooms • {booking.square_footage} sq ft
+                <strong>Property:</strong> {booking.bedrooms} Bedrooms •{" "}
+                {booking.bathrooms} Bathrooms • {booking.square_footage} sq ft
               </Text>
-              
+
               <Hr style={hr} />
-              
+
               <Text style={priceRow}>
-                <strong>Estimated Total (excl. GST):</strong>{' '}
-                <span style={price}>${booking.estimated_subtotal.toFixed(2)}</span>
+                <strong>Estimated Total (excl. GST):</strong>{" "}
+                <span style={price}>
+                  ${booking.estimated_subtotal.toFixed(2)}
+                </span>
               </Text>
-              
+
               <Text style={disclaimer}>
                 Final price may be adjusted on-site based on actual conditions.
               </Text>
@@ -92,7 +101,7 @@ export default function BookingConfirmationEmail({
             {/* Complete Service List */}
             <Section style={serviceListBox}>
               <Heading style={h3}>📋 Complete Service List</Heading>
-              
+
               {/* Property Details */}
               <Text style={serviceCategory}>Property Layout:</Text>
               <Text style={serviceItem}>• {booking.bedrooms} Bedrooms</Text>
@@ -100,21 +109,45 @@ export default function BookingConfirmationEmail({
               <Text style={serviceItem}>• {booking.kitchens} Kitchens</Text>
               <Text style={serviceItem}>• {booking.windows} Windows</Text>
               <Text style={serviceItem}>• {booking.square_footage} sq ft</Text>
-              {booking.pet_hair_level !== 'none' && (
-                <Text style={serviceItem}>• Pet Hair ({booking.pet_hair_level})</Text>
+              {booking.pet_hair_level !== "none" && (
+                <Text style={serviceItem}>
+                  • Pet Hair ({booking.pet_hair_level})
+                </Text>
               )}
-              
+
               {/* Add-Ons */}
-              {(booking.has_basement || booking.has_ceiling_fans || booking.has_laundry_room ||
-                booking.staircases > 0 || booking.blinds_windows > 0 || booking.bedsheet_changes > 0) && (
+              {(booking.has_basement ||
+                booking.has_ceiling_fans ||
+                booking.has_laundry_room ||
+                booking.staircases > 0 ||
+                booking.blinds_windows > 0 ||
+                booking.bedsheet_changes > 0) && (
                 <>
                   <Text style={serviceCategory}>Add-Ons:</Text>
-                  {booking.has_basement && <Text style={serviceItem}>• Basement</Text>}
-                  {booking.has_ceiling_fans && <Text style={serviceItem}>• Ceiling Fans</Text>}
-                  {booking.has_laundry_room && <Text style={serviceItem}>• Laundry Room</Text>}
-                  {booking.staircases > 0 && <Text style={serviceItem}>• Staircases: {booking.staircases}</Text>}
-                  {booking.blinds_windows > 0 && <Text style={serviceItem}>• Blinds/Curtains: {booking.blinds_windows} windows</Text>}
-                  {booking.bedsheet_changes > 0 && <Text style={serviceItem}>• Bed Sheet Changes: {booking.bedsheet_changes}</Text>}
+                  {booking.has_basement && (
+                    <Text style={serviceItem}>• Basement</Text>
+                  )}
+                  {booking.has_ceiling_fans && (
+                    <Text style={serviceItem}>• Ceiling Fans</Text>
+                  )}
+                  {booking.has_laundry_room && (
+                    <Text style={serviceItem}>• Laundry Room</Text>
+                  )}
+                  {booking.staircases > 0 && (
+                    <Text style={serviceItem}>
+                      • Staircases: {booking.staircases}
+                    </Text>
+                  )}
+                  {booking.blinds_windows > 0 && (
+                    <Text style={serviceItem}>
+                      • Blinds/Curtains: {booking.blinds_windows} windows
+                    </Text>
+                  )}
+                  {booking.bedsheet_changes > 0 && (
+                    <Text style={serviceItem}>
+                      • Bed Sheet Changes: {booking.bedsheet_changes}
+                    </Text>
+                  )}
                 </>
               )}
 
@@ -122,46 +155,66 @@ export default function BookingConfirmationEmail({
               {(booking.clean_fridge || booking.clean_oven) && (
                 <>
                   <Text style={serviceCategory}>Deep Cleaning:</Text>
-                  {booking.clean_fridge && <Text style={serviceItem}>• Inside Fridge</Text>}
-                  {booking.clean_oven && <Text style={serviceItem}>• Inside Oven</Text>}
+                  {booking.clean_fridge && (
+                    <Text style={serviceItem}>• Inside Fridge</Text>
+                  )}
+                  {booking.clean_oven && (
+                    <Text style={serviceItem}>• Inside Oven</Text>
+                  )}
                 </>
               )}
 
               {/* Furniture Cleaning */}
-              {booking.furniture_cleaning && 
-               (booking.furniture_cleaning.oneSeater > 0 || 
-                booking.furniture_cleaning.twoSeater > 0 || 
-                booking.furniture_cleaning.threeSeater > 0 || 
-                booking.furniture_cleaning.chair > 0) && (
-                <>
-                  <Text style={serviceCategory}>Upholstery Cleaning:</Text>
-                  {booking.furniture_cleaning.oneSeater > 0 && (
-                    <Text style={serviceItem}>• 1-Seater: {booking.furniture_cleaning.oneSeater}</Text>
-                  )}
-                  {booking.furniture_cleaning.twoSeater > 0 && (
-                    <Text style={serviceItem}>• 2-Seater: {booking.furniture_cleaning.twoSeater}</Text>
-                  )}
-                  {booking.furniture_cleaning.threeSeater > 0 && (
-                    <Text style={serviceItem}>• 3-Seater: {booking.furniture_cleaning.threeSeater}</Text>
-                  )}
-                  {booking.furniture_cleaning.chair > 0 && (
-                    <Text style={serviceItem}>• Chair: {booking.furniture_cleaning.chair}</Text>
-                  )}
-                </>
-              )}
+              {booking.furniture_cleaning &&
+                (booking.furniture_cleaning.oneSeater > 0 ||
+                  booking.furniture_cleaning.twoSeater > 0 ||
+                  booking.furniture_cleaning.threeSeater > 0 ||
+                  booking.furniture_cleaning.chair > 0) && (
+                  <>
+                    <Text style={serviceCategory}>Upholstery Cleaning:</Text>
+                    {booking.furniture_cleaning.oneSeater > 0 && (
+                      <Text style={serviceItem}>
+                        • 1-Seater: {booking.furniture_cleaning.oneSeater}
+                      </Text>
+                    )}
+                    {booking.furniture_cleaning.twoSeater > 0 && (
+                      <Text style={serviceItem}>
+                        • 2-Seater: {booking.furniture_cleaning.twoSeater}
+                      </Text>
+                    )}
+                    {booking.furniture_cleaning.threeSeater > 0 && (
+                      <Text style={serviceItem}>
+                        • 3-Seater: {booking.furniture_cleaning.threeSeater}
+                      </Text>
+                    )}
+                    {booking.furniture_cleaning.chair > 0 && (
+                      <Text style={serviceItem}>
+                        • Chair: {booking.furniture_cleaning.chair}
+                      </Text>
+                    )}
+                  </>
+                )}
 
               {/* Special Instructions */}
-              {(booking.parking_instructions || booking.access_details || booking.additional_notes) && (
+              {(booking.parking_instructions ||
+                booking.access_details ||
+                booking.additional_notes) && (
                 <>
                   <Text style={serviceCategory}>Special Instructions:</Text>
                   {booking.parking_instructions && (
-                    <Text style={serviceItem}>• Parking: {booking.parking_instructions}</Text>
+                    <Text style={serviceItem}>
+                      • Parking: {booking.parking_instructions}
+                    </Text>
                   )}
                   {booking.access_details && (
-                    <Text style={serviceItem}>• Access: {booking.access_details}</Text>
+                    <Text style={serviceItem}>
+                      • Access: {booking.access_details}
+                    </Text>
                   )}
                   {booking.additional_notes && (
-                    <Text style={serviceItem}>• Notes: {booking.additional_notes}</Text>
+                    <Text style={serviceItem}>
+                      • Notes: {booking.additional_notes}
+                    </Text>
                   )}
                 </>
               )}
@@ -170,9 +223,17 @@ export default function BookingConfirmationEmail({
             {/* What Happens Next */}
             <Section style={infoBox}>
               <Heading style={h3}>What Happens Next:</Heading>
-              <Text style={bulletPoint}>• We&apos;ll review your request within 24 hours</Text>
-              <Text style={bulletPoint}>• We&apos;ll contact you to confirm the exact time after your booking</Text>
-              <Text style={bulletPoint}>• You&apos;ll receive a reminder email 24 hours before your service</Text>
+              <Text style={bulletPoint}>
+                • We&apos;ll review your request within 24 hours
+              </Text>
+              <Text style={bulletPoint}>
+                • We&apos;ll contact you to confirm the exact time after your
+                booking
+              </Text>
+              <Text style={bulletPoint}>
+                • You&apos;ll receive a reminder email 24 hours before your
+                service
+              </Text>
             </Section>
 
             {/* Cancellation */}
@@ -187,9 +248,10 @@ export default function BookingConfirmationEmail({
 
             {/* Contact Info */}
             <Hr style={hr} />
-            
+
             <Text style={paragraph}>
-              Questions? Call us at <strong>(825) 561-1781</strong> or reply to this email.
+              Questions? Call us at <strong>(825) 561-1781</strong> or reply to
+              this email.
             </Text>
 
             <Text style={footer}>
