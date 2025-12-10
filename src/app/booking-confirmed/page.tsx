@@ -2,32 +2,21 @@
 
 import { CheckIcon, UnderlineDecoration } from "@/components/icons";
 import { Button } from "@/components/ui/button";
+import { trackBookingConversion, trackFacebookEvent } from "@/lib/analytics";
+import { HIGHLIGHT, TYPOGRAPHY } from "@/lib/styles";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useRef, useState } from "react";
-import { TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
-import { trackBookingConversion, trackFacebookEvent } from "@/lib/analytics";
+import { Suspense, useEffect, useMemo, useRef } from "react";
 
 function BookingConfirmedContent() {
-  const searchParams = useSearchParams();
   const hasTracked = useRef(false);
   
-  // State to store booking data
-  const [bookingData, setBookingData] = useState({
-    attendeeName: "Valued Customer",
-    email: null as string | null,
-    location: null as string | null,
-    bookingDate: null as string | null,
-    estimatedTotal: null as number | null,
-    cancellationToken: null as string | null,
-  });
-
-  useEffect(() => {
+  // Initialize booking data from sessionStorage (runs once on mount)
+  const bookingData = useMemo(() => {
     try {
       const storedData = sessionStorage.getItem('bookingConfirmation');
       if (!storedData) {
-        window.location.href = '/';
-        return;
+        return null; // Signal that data is missing
       }
 
       const parsed = JSON.parse(storedData);
@@ -40,34 +29,27 @@ function BookingConfirmedContent() {
         cancellationToken: parsed.cancellationToken,
       };
       
+      // Clean up sessionStorage after reading
       sessionStorage.removeItem('bookingConfirmation');
-      setBookingData(data);
+      return data;
     } catch {
+      return null; // Signal that parsing failed
+    }
+  }, []); // Empty deps: run only once on mount
+
+  // Handle redirect if booking data is missing
+  useEffect(() => {
+    if (!bookingData) {
       window.location.href = '/';
     }
-  }, [searchParams]);
+  }, [bookingData]);
 
-  const { attendeeName, email, location, bookingDate, estimatedTotal, cancellationToken } = bookingData;
-  
-  const formatDate = (dateStr: string | null) => {
-    if (!dateStr) return null;
-    const date = new Date(dateStr + 'T00:00:00');
-    return date.toLocaleDateString("en-US", { 
-      weekday: "long", 
-      year: "numeric", 
-      month: "long", 
-      day: "numeric" 
-    });
-  };
-  
-  const formattedDate = formatDate(bookingDate);
-  const cancelUrl = cancellationToken ? `/cancel/${cancellationToken}` : null;
-
+  // Track conversion analytics (only if booking data exists)
   useEffect(() => {
-    if (hasTracked.current) return;
+    if (!bookingData || hasTracked.current) return;
     hasTracked.current = true;
 
-    const estimatedValue = estimatedTotal || 200;
+    const estimatedValue = bookingData.estimatedTotal || 200;
 
     let source = 'direct';
     try {
@@ -85,7 +67,28 @@ function BookingConfirmedContent() {
       service: "Cleaning Service",
       source: source,
     });
-  }, [estimatedTotal]);
+  }, [bookingData]);
+
+  // Early return if no booking data (redirect will happen in useEffect)
+  if (!bookingData) {
+    return null;
+  }
+
+  const { attendeeName, email, location, bookingDate, estimatedTotal, cancellationToken } = bookingData;
+  
+  const formatDate = (dateStr: string | null) => {
+    if (!dateStr) return null;
+    const date = new Date(dateStr + 'T00:00:00');
+    return date.toLocaleDateString("en-US", { 
+      weekday: "long", 
+      year: "numeric", 
+      month: "long", 
+      day: "numeric" 
+    });
+  };
+  
+  const formattedDate = formatDate(bookingDate);
+  const cancelUrl = cancellationToken ? `/cancel/${cancellationToken}` : null;
 
   const handleCancelClick = () => {
     trackFacebookEvent('ViewContent', {

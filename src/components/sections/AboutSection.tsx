@@ -98,7 +98,7 @@ export function AboutSection({ variant = "individual" }: { variant?: "individual
                         />
                       </div>
               <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-neon-mint-400 rounded-full flex items-center justify-center shadow-lg">
-                <CheckIcon className="w-6 h-6 text-white" />
+                <CheckIcon className="w-6 h-6 text-dark-bg" />
               </div>
             </div>
             <h3 className={`${TYPOGRAPHY.h3} text-light-text mb-2`}>
@@ -125,7 +125,7 @@ export function AboutSection({ variant = "individual" }: { variant?: "individual
                         />
                       </div>
               <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-neon-mint-400 rounded-full flex items-center justify-center shadow-lg">
-                <HeartIcon className="w-6 h-6 text-white" />
+                <HeartIcon className="w-6 h-6 text-dark-bg" />
               </div>
             </div>
             <h3 className={`${TYPOGRAPHY.h3} text-light-text mb-2`}>

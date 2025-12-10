@@ -108,7 +108,7 @@ export function TestimonialsSection() {
 
                       {/* Author Info */}
                       <div className="flex items-center gap-4 pt-4 border-t border-dark-border">
-                        <div className="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-br from-neon-mint-400 to-neon-mint-400Light flex items-center justify-center text-white font-semibold shadow-md">
+                        <div className="flex-shrink-0 w-12 h-12 rounded-full bg-neon-mint-400 flex items-center justify-center text-dark-bg font-semibold shadow-md">
                             {getInitials(review.author)}
                         </div>
                         <div className="flex-1">

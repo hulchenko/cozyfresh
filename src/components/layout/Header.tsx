@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, startTransition } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -20,7 +20,10 @@ export function Header() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   useEffect(() => {
-    setIsDrawerOpen(false);
+    // Use startTransition to mark this as a non-urgent update
+    startTransition(() => {
+      setIsDrawerOpen(false);
+    });
   }, [pathname]);
 
   useEffect(() => {
