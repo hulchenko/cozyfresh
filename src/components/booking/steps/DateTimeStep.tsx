@@ -27,7 +27,7 @@ export function DateTimeStep({ formData, errors, updateField }: DateTimeStepProp
 
   const getMinDate = () => {
     const minDate = new Date();
-    minDate.setDate(minDate.getDate() + 2);
+    minDate.setDate(minDate.getDate() + 1);
     minDate.setHours(0, 0, 0, 0);
     return minDate;
   };
