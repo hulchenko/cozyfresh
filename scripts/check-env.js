@@ -21,6 +21,11 @@ const optionalVars = [
   'SQUARE_LOCATION_ID',
   'SQUARE_ENVIRONMENT',
   'NEXT_PUBLIC_BASE_URL',
+  'GOOGLE_CLIENT_ID',
+  'GOOGLE_CLIENT_SECRET',
+  'GOOGLE_REFRESH_TOKEN',
+  'GOOGLE_BUSINESS_ACCOUNT_NAME',
+  'GOOGLE_BUSINESS_LOCATION_NAME',
 ];
 
 console.log('🔍 Checking environment variables...\n');

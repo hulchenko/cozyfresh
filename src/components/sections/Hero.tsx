@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   CheckIcon,
@@ -11,8 +12,20 @@ import {
 } from "@/components/icons";
 import { TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
 import { trackPhoneClick } from "@/lib/analytics";
+import { GOOGLE_BUSINESS_URL, REVIEWS_DEFAULT_RATING } from "@/lib/constants";
+import type { ReviewsSummary } from "@/types/reviews";
 
 export function Hero() {
+  const [reviews, setReviews] = useState<ReviewsSummary | null>(null);
+
+  useEffect(() => {
+    fetch('/api/reviews')
+      .then((res) => res.json())
+      .then((data) => setReviews(data))
+      .catch((err) => console.error('Failed to fetch reviews:', err));
+  }, []);
+
+  const rating = reviews?.averageRating || REVIEWS_DEFAULT_RATING;
   return (
     <section className="relative min-h-screen bg-gradient-to-br from-dark-bg via-dark-surface to-dark-elevated overflow-hidden">
       {/* Background Pattern */}
@@ -58,10 +71,19 @@ export function Hero() {
                 <div className={TYPOGRAPHY.bodySmall}>Homes Cleaned</div>
               </div>
               <div className="w-px h-12 bg-dark-border"></div>
-              <div className="text-center">
-                <div className={TYPOGRAPHY.stat}>4.9★</div>
-                <div className={TYPOGRAPHY.bodySmall}>Average Rating</div>
-              </div>
+              <a
+                href={GOOGLE_BUSINESS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-center hover:opacity-80 transition-opacity"
+              >
+                <div className={TYPOGRAPHY.stat}>
+                  {rating}★
+                </div>
+                <div className={TYPOGRAPHY.bodySmall}>
+                  Google Reviews
+                </div>
+              </a>
             </div>
 
             {/* CTA Buttons */}

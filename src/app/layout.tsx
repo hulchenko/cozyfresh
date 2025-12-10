@@ -5,7 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { TrackingScripts } from "@/components/analytics/TrackingScripts";
-import { COMPANY_NAME, COMPANY_LEGAL_NAME, COMPANY_EMAIL, COMPANY_PHONE, COMPANY_URL } from "@/lib/constants";
+import { COMPANY_NAME, COMPANY_LEGAL_NAME, COMPANY_EMAIL, COMPANY_PHONE, COMPANY_URL, REVIEWS_DEFAULT_RATING, REVIEWS_DEFAULT_COUNT } from "@/lib/constants";
 
 // Manrope - Modern, minimal, exceptional readability
 // Used for both headings and body text for a cohesive, clean aesthetic
@@ -69,7 +69,18 @@ export default function RootLayout({
     url: COMPANY_URL,
     image: "/images/og.jpg",
     sameAs: [],
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: REVIEWS_DEFAULT_RATING.toString(),
+      reviewCount: REVIEWS_DEFAULT_COUNT.toString(),
+      bestRating: "5",
+      worstRating: "1",
+    },
   };
+
+  // TODO: Once Google Business Profile API is approved and working,
+  // fetch reviews dynamically and update aggregateRating with live data
+  // from the reviews API endpoint
 
   return (
     <html lang="en" className={manrope.variable}>

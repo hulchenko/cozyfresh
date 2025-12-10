@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { QuoteIcon, StarIcon, UnderlineDecoration } from "@/components/icons";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -9,11 +10,39 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { TESTIMONIALS } from "@/lib/constants";
 import { SECTION, TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
+import { REVIEW_TEXT_MAX_LENGTH } from "@/lib/constants";
 import Autoplay from "embla-carousel-autoplay";
+import type { ReviewsSummary } from "@/types/reviews";
+
+function getInitials(authorName: string): string {
+  return authorName
+    .split(' ')
+    .map(n => n[0])
+    .filter(char => char && char !== '.')
+    .join('')
+    .toUpperCase()
+    .slice(0, 2);
+}
+
+function truncateReviewText(text: string, maxLength: number): string {
+  if (text.length <= maxLength) {
+    return text;
+  }
+  return text.slice(0, maxLength).trim() + '...';
+}
 
 export function TestimonialsSection() {
+  const [reviewsData, setReviewsData] = useState<ReviewsSummary | null>(null);
+
+  useEffect(() => {
+    fetch('/api/reviews')
+      .then((res) => res.json())
+      .then((data) => setReviewsData(data))
+      .catch((err) => console.error('Failed to fetch reviews:', err));
+  }, []);
+
+  const reviews = reviewsData?.reviews || [];
   return (
     <section className="py-12" aria-labelledby="testimonials-heading">
       <div className={SECTION.container}>
@@ -50,44 +79,41 @@ export function TestimonialsSection() {
             aria-label="Customer testimonials carousel"
           >
             <CarouselContent className="-ml-4 px-px">
-              {TESTIMONIALS.map((testimonial, index) => (
+              {reviews.map((review, index) => (
                 <CarouselItem
                   key={index}
                   className="pl-4 basis-full md:basis-1/2 lg:basis-1/3"
                 >
                   <Card className="w-full h-[420px] bg-gradient-to-br from-dark-elevated to-dark-surface border-neon-mint-400/20">
                     <CardContent className="flex flex-col h-full p-6 space-y-4">
-                      {/* Quote Icon */}
-                      <div className="text-neon-mint-400/30">
-                        <QuoteIcon className="w-6 h-6" />
-                      </div>
+                        {/* Quote Icon */}
+                        <div className="text-neon-mint-400/30">
+                          <QuoteIcon className="w-6 h-6" />
+                        </div>
 
-                      {/* Stars */}
-                      <div className="flex gap-1 text-yellow-400">
-                        {[...Array(testimonial.rating)].map((_, i) => (
-                          <StarIcon key={i} />
-                        ))}
-                      </div>
+                        {/* Stars */}
+                        <div className="flex gap-1 text-yellow-400">
+                          {[...Array(review.rating)].map((_, i) => (
+                            <StarIcon key={i} />
+                          ))}
+                        </div>
 
-                      {/* Testimonial Text */}
+                        {/* Review Text */}
                       <blockquote
-                        className="flex-1 text-light-text italic leading-relaxed"
-                        aria-label={`Testimonial from ${testimonial.name}`}
+                          className="flex-1 text-light-text italic leading-relaxed"
+                          aria-label={`Review from ${review.author}`}
                       >
-                        &ldquo;{testimonial.text}&rdquo;
+                          {truncateReviewText(review.text, REVIEW_TEXT_MAX_LENGTH)}
                       </blockquote>
 
                       {/* Author Info */}
                       <div className="flex items-center gap-4 pt-4 border-t border-dark-border">
                         <div className="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-br from-neon-mint-400 to-neon-mint-400Light flex items-center justify-center text-white font-semibold shadow-md">
-                          {testimonial.avatar}
+                            {getInitials(review.author)}
                         </div>
                         <div className="flex-1">
-                          <div className="font-semibold text-light-text">
-                            {testimonial.name}
-                          </div>
-                          <div className="text-[15px] text-light-muted">
-                            {testimonial.role}
+                          <div className="font-semibold text-light-muted">
+                              {review.author}
                           </div>
                         </div>
                       </div>
