@@ -6,17 +6,27 @@ import { trackBookingConversion, trackFacebookEvent } from "@/lib/analytics";
 import { HIGHLIGHT, TYPOGRAPHY } from "@/lib/styles";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useMemo, useRef } from "react";
+import { Suspense, useEffect, useState, useRef } from "react";
 
 function BookingConfirmedContent() {
   const hasTracked = useRef(false);
-  
-  // Initialize booking data from sessionStorage (runs once on mount)
-  const bookingData = useMemo(() => {
+  const [bookingData, setBookingData] = useState<{
+    attendeeName: string;
+    email: string;
+    location: string;
+    bookingDate: string;
+    estimatedTotal: number;
+    cancellationToken: string;
+  } | null>(null);
+  const [hasCheckedStorage, setHasCheckedStorage] = useState(false);
+
+  // Read booking data from sessionStorage on mount
+  useEffect(() => {
     try {
       const storedData = sessionStorage.getItem('bookingConfirmation');
       if (!storedData) {
-        return null; // Signal that data is missing
+        setHasCheckedStorage(true);
+        return;
       }
 
       const parsed = JSON.parse(storedData);
@@ -31,18 +41,20 @@ function BookingConfirmedContent() {
       
       // Clean up sessionStorage after reading
       sessionStorage.removeItem('bookingConfirmation');
-      return data;
+      setBookingData(data);
     } catch {
-      return null; // Signal that parsing failed
+      // Silent fail
+    } finally {
+      setHasCheckedStorage(true);
     }
-  }, []); // Empty deps: run only once on mount
+  }, []);
 
-  // Handle redirect if booking data is missing
+  // Handle redirect if booking data is missing (only after we've checked storage)
   useEffect(() => {
-    if (!bookingData) {
+    if (hasCheckedStorage && !bookingData) {
       window.location.href = '/';
     }
-  }, [bookingData]);
+  }, [bookingData, hasCheckedStorage]);
 
   // Track conversion analytics (only if booking data exists)
   useEffect(() => {
