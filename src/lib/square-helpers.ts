@@ -1,13 +1,3 @@
-/**
- * Square API Helper Functions
- * Utilities for working with Square customer data and bookings
- * 
- * Based on official Square Node.js SDK (Modern API v43):
- * https://github.com/square/square-nodejs-sdk
- * https://developer.squareup.com/docs/customers-api
- * https://developer.squareup.com/docs/invoices-api
- */
-
 import { SquareClient, SquareEnvironment, Currency } from 'square';
 import { BookingFormData } from '@/types/booking';
 
@@ -15,10 +5,6 @@ const LOCATION_ID = process.env.SQUARE_LOCATION_ID || '';
 const ACCESS_TOKEN = process.env.SQUARE_ACCESS_TOKEN || '';
 const IS_PRODUCTION = process.env.SQUARE_ENVIRONMENT === 'production';
 
-/**
- * Initialize Square client using modern SDK
- * @see https://github.com/square/square-nodejs-sdk#usage
- */
 function getSquareClient(): SquareClient {
   if (!ACCESS_TOKEN || !LOCATION_ID) {
     throw new Error('Square credentials not configured. Set SQUARE_ACCESS_TOKEN and SQUARE_LOCATION_ID environment variables.');
@@ -30,28 +16,57 @@ function getSquareClient(): SquareClient {
   });
 }
 
-/**
- * Helper to split full name into given and family names.
- */
+function capitalizeName(name: string): string {
+  if (!name) return '';
+  
+  return name
+    .trim()
+    .toLowerCase()
+    .split(' ')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
+function capitalizeAddress(address: string): string {
+  if (!address) return '';
+  
+  const abbreviations: Record<string, string> = {
+    'st': 'St',
+    'rd': 'Rd',
+    'ave': 'Ave',
+    'blvd': 'Blvd',
+    'dr': 'Dr',
+    'ln': 'Ln',
+    'cir': 'Cir',
+    'ct': 'Ct',
+  };
+  
+  return address
+    .trim()
+    .toLowerCase()
+    .split(' ')
+    .map((word, index) => {
+      const cleaned = word.replace(/[.,]/g, '');
+      if (index === 0 && /^\d+$/.test(cleaned)) {
+        return word;
+      }
+      if (abbreviations[cleaned]) {
+        return abbreviations[cleaned];
+      }
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    })
+    .join(' ');
+}
+
 export function parseName(fullName: string): { givenName: string; familyName: string } {
-  const nameParts = fullName.trim().split(' ');
-  const givenName = nameParts[0] || fullName;
+  const capitalized = capitalizeName(fullName);
+  const nameParts = capitalized.trim().split(' ');
+  const givenName = nameParts[0] || capitalized;
   const familyName = nameParts.slice(1).join(' ') || '';
   
   return { givenName, familyName };
 }
 
-// ============================================================================
-// NEW BOOKING SYSTEM INTEGRATION
-// ============================================================================
-
-/**
- * Create or find existing Square customer using modern SDK
- * 
- * @see https://github.com/square/square-nodejs-sdk#usage
- * @see https://developer.squareup.com/reference/square/customers-api/search-customers
- * @see https://developer.squareup.com/reference/square/customers-api/create-customer
- */
 export async function createSquareCustomer(params: {
   name: string;
   email: string;
@@ -59,12 +74,15 @@ export async function createSquareCustomer(params: {
   address: string;
 }): Promise<{ id: string }> {
   const { name, email, phone, address } = params;
-  const { givenName, familyName } = parseName(name);
+  
+  const normalizedName = capitalizeName(name);
+  const normalizedAddress = capitalizeAddress(address);
+  const cleanedPhone = phone.replace(/\D/g, '');
+  const { givenName, familyName } = parseName(normalizedName);
 
   const client = getSquareClient();
   
   try {
-    // Step 1: Search for existing customer by email to avoid duplicates
     const searchResponse = await client.customers.search({
       query: {
         filter: {
@@ -76,19 +94,80 @@ export async function createSquareCustomer(params: {
     });
 
     if (searchResponse.customers && searchResponse.customers.length > 0) {
-      const customerId = searchResponse.customers[0].id;
-      console.log('[Square] ✅ Found existing customer:', customerId);
-      return { id: customerId! };
+      const existingCustomer = searchResponse.customers[0];
+      const customerId = existingCustomer.id!;
+      
+      const customerVersion = (existingCustomer as any).version ?? 0;
+      
+      const existingName = `${existingCustomer.givenName || ''} ${existingCustomer.familyName || ''}`.trim();
+      const existingPhone = existingCustomer.phoneNumber?.replace(/\D/g, '') || '';
+      const existingAddress = existingCustomer.address?.addressLine1 || '';
+      const existingNote = existingCustomer.note || '';
+      
+      const normalizedExistingName = capitalizeName(existingName);
+      const normalizedExistingAddress = capitalizeAddress(existingAddress);
+      
+      const nameChanged = normalizedExistingName !== normalizedName && normalizedExistingName !== '';
+      const phoneChanged = existingPhone !== cleanedPhone && cleanedPhone.length >= 10;
+      const addressChanged = normalizedExistingAddress !== normalizedAddress && normalizedExistingAddress !== '';
+      
+      const noteEntries: string[] = [];
+      const timestamp = new Date().toISOString().split('T')[0];
+      
+      if (nameChanged && existingName) {
+        noteEntries.push(`Name: ${existingName}`);
+      }
+      if (phoneChanged && existingPhone) {
+        noteEntries.push(`Phone: ${existingPhone}`);
+      }
+      if (addressChanged && existingAddress) {
+        noteEntries.push(`Address: ${existingAddress}`);
+      }
+      
+      const updateData: any = {
+        customerId,
+        version: customerVersion,
+        givenName,
+        familyName,
+        emailAddress: email,
+      };
+      
+      if (cleanedPhone && cleanedPhone.length >= 10) {
+        updateData.phoneNumber = cleanedPhone;
+      }
+      
+      if (normalizedAddress) {
+        updateData.address = {
+          addressLine1: normalizedAddress,
+        };
+      }
+      
+      let finalNote = existingNote || '';
+      if (noteEntries.length > 0) {
+        const newEntry = `[${timestamp}] ${noteEntries.join(' | ')}`;
+        finalNote = existingNote 
+          ? `${existingNote}\n${newEntry}`
+          : newEntry;
+      }
+      
+      updateData.note = finalNote.substring(0, 2000);
+      
+      const updateResponse = await client.customers.update(updateData);
+      
+      if (updateResponse.customer?.id) {
+        return { id: customerId };
+      } else {
+        return { id: customerId };
+      }
     }
 
-    // Step 2: Create new customer
     const createResponse = await client.customers.create({
       givenName,
       familyName,
       emailAddress: email,
-      phoneNumber: phone.replace(/\D/g, ''),
+      phoneNumber: cleanedPhone && cleanedPhone.length >= 10 ? cleanedPhone : undefined,
       address: {
-        addressLine1: address,
+        addressLine1: normalizedAddress,
       },
     });
 
@@ -98,7 +177,6 @@ export async function createSquareCustomer(params: {
       throw new Error('Customer ID not returned from Square');
     }
     
-    console.log('[Square] ✅ Created new customer:', customerId);
     return { id: customerId };
   } catch (error) {
     console.error('[Square] ❌ Error creating/finding customer:', error);
@@ -106,16 +184,6 @@ export async function createSquareCustomer(params: {
   }
 }
 
-/**
- * Create Square invoice draft using modern SDK
- * 
- * Square invoices require an Order to be created first with line items.
- * 
- * @see https://github.com/square/square-nodejs-sdk#usage
- * @see https://developer.squareup.com/reference/square/orders-api/create-order
- * @see https://developer.squareup.com/reference/square/invoices-api/create-invoice
- * @see https://developer.squareup.com/docs/invoices-api/walkthrough
- */
 export async function createSquareInvoiceDraft(params: {
   customerId: string;
   bookingDate: string;
@@ -126,7 +194,6 @@ export async function createSquareInvoiceDraft(params: {
   const client = getSquareClient();
 
   try {
-    // Format date for invoice title
     const formattedDate = new Date(bookingDate + 'T00:00:00').toLocaleDateString('en-US', {
       month: 'short',
       day: 'numeric',
@@ -140,16 +207,13 @@ export async function createSquareInvoiceDraft(params: {
 
     const serviceName = serviceTypeNames[formData.serviceType] || 'Cleaning Service';
     
-    // Build detailed line items for the order
     const orderLineItems = [];
     
-    // Build service summary for the labor line
     const serviceSummary = pricing.lineItems
       .filter(item => item.minutes && item.minutes > 0)
       .map(item => item.description)
       .join(', ');
     
-    // 1. Main labor line: Service type with total hours and price
     orderLineItems.push({
       name: `${serviceName} - ${formattedDate}`,
       quantity: '1',
@@ -160,10 +224,8 @@ export async function createSquareInvoiceDraft(params: {
       },
     });
     
-    // 2. Add-ons: Only fixed-price items (furniture, pet hair, etc.)
     for (const item of pricing.lineItems) {
       if (item.price > 0) {
-        // Extract quantity and format with × symbol
         const match = item.description.match(/^(\d+)\s+(.+?)s?$/);
         
         let itemName = item.description;
@@ -174,7 +236,6 @@ export async function createSquareInvoiceDraft(params: {
           const baseName = match[2];
           const unitPrice = item.price / quantity;
           
-          // Show unit price for multi-quantity items
           if (quantity > 1) {
             itemName = `${baseName} (${quantity} × $${unitPrice.toFixed(2)})`;
           } else {
@@ -193,7 +254,6 @@ export async function createSquareInvoiceDraft(params: {
       }
     }
     
-    // Step 1: Create an Order (required for invoices)
     const orderResponse = await client.orders.create({
       order: {
         locationId: LOCATION_ID,
@@ -208,10 +268,7 @@ export async function createSquareInvoiceDraft(params: {
     if (!orderId) {
       throw new Error('Order ID not returned from Square');
     }
-    
-    console.log('[Square] ✅ Created order:', orderId);
 
-    // Step 2: Create invoice draft linked to the order
     const invoiceResponse = await client.invoices.create({
       invoice: {
         locationId: LOCATION_ID,
@@ -242,7 +299,6 @@ export async function createSquareInvoiceDraft(params: {
       throw new Error('Invoice ID not returned from Square');
     }
     
-    console.log('[Square] ✅ Created invoice draft:', invoiceId);
     return { id: invoiceId, orderId };
   } catch (error) {
     console.error('[Square] ❌ Error creating invoice:', error);
