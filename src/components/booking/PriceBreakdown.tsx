@@ -19,7 +19,7 @@ export function PriceBreakdown({ breakdown }: PriceBreakdownProps) {
           GST not included
         </p>
         <p className="text-light-muted text-sm mt-2">
-          Estimated time with 2 cleaners: <span className="font-semibold text-light-text">{formatEstimatedTime(breakdown.billableHours)}</span>
+          Estimated duration with 2 cleaners: <span className="font-semibold text-light-text">{formatEstimatedTime(breakdown.billableHours)}</span>
         </p>
       </div>
       

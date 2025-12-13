@@ -212,7 +212,7 @@ function BookingConfirmedContent() {
                   <p className="text-[15px] text-light-text font-semibold">${estimatedTotal.toFixed(2)}</p>
                   {billableHours > 0 && (
                     <p className="text-xs text-light-muted mt-1">
-                      Estimated time with 2 cleaners: <span className="font-semibold text-light-text">{formatEstimatedTime(billableHours)}</span>
+                      Estimated duration with 2 cleaners: <span className="font-semibold text-light-text">{formatEstimatedTime(billableHours)}</span>
                     </p>
                   )}
                   <p className="text-xs text-light-muted mt-1">Price and duration are estimates and may vary based on actual conditions</p>
