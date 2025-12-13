@@ -4,6 +4,7 @@ import { CheckIcon, UnderlineDecoration } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { trackBookingConversion, trackFacebookEvent } from "@/lib/analytics";
 import { HIGHLIGHT, TYPOGRAPHY } from "@/lib/styles";
+import { formatEstimatedTime } from "@/lib/pricing-calculator";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Suspense, useEffect, useState, useRef } from "react";
@@ -18,6 +19,7 @@ function BookingConfirmedContent() {
     location: string;
     bookingDate: string;
     estimatedTotal: number;
+    billableHours: number;
     cancellationToken: string;
   } | null>(null);
   const [hasCheckedStorage, setHasCheckedStorage] = useState(false);
@@ -41,6 +43,7 @@ function BookingConfirmedContent() {
           location: "",
           bookingDate: "",
           estimatedTotal: 0,
+          billableHours: 0,
           cancellationToken: "",
         });
         setUsingFallback(true);
@@ -56,6 +59,7 @@ function BookingConfirmedContent() {
         location: parsed.address || "",
         bookingDate: parsed.date || "",
         estimatedTotal: parsed.estimatedTotal || 0,
+        billableHours: parsed.billableHours || 0,
         cancellationToken: parsed.cancellationToken || "",
       };
       
@@ -72,6 +76,7 @@ function BookingConfirmedContent() {
         location: "",
         bookingDate: "",
         estimatedTotal: 0,
+        billableHours: 0,
         cancellationToken: "",
       });
       setUsingFallback(true);
@@ -109,7 +114,7 @@ function BookingConfirmedContent() {
     return null;
   }
 
-  const { attendeeName, email, location, bookingDate, estimatedTotal, cancellationToken } = bookingData;
+  const { attendeeName, email, location, bookingDate, estimatedTotal, billableHours, cancellationToken } = bookingData;
   
   const formatDate = (dateStr: string | null) => {
     if (!dateStr) return null;
@@ -205,7 +210,12 @@ function BookingConfirmedContent() {
                 <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
                   <p className="text-xs text-light-muted mb-1">Estimated Total (excl. GST)</p>
                   <p className="text-[15px] text-light-text font-semibold">${estimatedTotal.toFixed(2)}</p>
-                  <p className="text-xs text-light-muted mt-1">Final price may be adjusted on-site</p>
+                  {billableHours > 0 && (
+                    <p className="text-xs text-light-muted mt-1">
+                      Estimated time with 2 cleaners: <span className="font-semibold text-light-text">{formatEstimatedTime(billableHours)}</span>
+                    </p>
+                  )}
+                  <p className="text-xs text-light-muted mt-1">Price and duration are estimates and may vary based on actual conditions</p>
                 </div>
               )}
             </div>

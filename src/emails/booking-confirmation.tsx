@@ -94,7 +94,7 @@ export default function BookingConfirmationEmail({
               </Text>
 
               <Text style={disclaimer}>
-                Final price may be adjusted on-site based on actual conditions.
+                Price and duration are estimates and may vary based on actual conditions.
               </Text>
             </Section>
 

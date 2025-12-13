@@ -1,7 +1,7 @@
 'use client';
 
 import { PriceBreakdown as PriceBreakdownType } from '@/types/booking';
-import { formatCurrency } from '@/lib/pricing-calculator';
+import { formatCurrency, formatEstimatedTime } from '@/lib/pricing-calculator';
 
 interface PriceBreakdownProps {
   breakdown: PriceBreakdownType;
@@ -18,11 +18,14 @@ export function PriceBreakdown({ breakdown }: PriceBreakdownProps) {
         <p className="text-light-subtle text-sm">
           GST not included
         </p>
+        <p className="text-light-muted text-sm mt-2">
+          Estimated time with 2 cleaners: <span className="font-semibold text-light-text">{formatEstimatedTime(breakdown.billableHours)}</span>
+        </p>
       </div>
       
       <div className="border-t border-dark-border pt-4">
         <p className="text-light-muted text-sm text-center">
-          Final price may be adjusted on-site based on actual conditions
+          Price and duration are estimates and may vary based on actual conditions
         </p>
       </div>
     </div>

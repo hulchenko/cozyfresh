@@ -65,6 +65,7 @@ export default function BookServicePage() {
         address: formData.address,
         date: result.booking.date,
         estimatedTotal: result.estimatedTotal,
+        billableHours: result.billableHours,
         cancellationToken: result.booking.cancellationToken,
       };
       

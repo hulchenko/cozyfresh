@@ -231,3 +231,28 @@ export function formatTime(minutes: number): string {
   return `${hours}hr ${mins}min`;
 }
 
+export function formatEstimatedTime(billableHours: number): string {
+  // Convert billable hours to minutes for calculation
+  const totalMinutes = billableHours * 60;
+  
+  // Since 2 cleaners work simultaneously, actual time is half
+  // But we show the total time it will take (not per cleaner)
+  const actualMinutes = totalMinutes / 2;
+  
+  // Round to nearest 15 minutes
+  const roundedMinutes = Math.round(actualMinutes / 15) * 15;
+  
+  const hours = Math.floor(roundedMinutes / 60);
+  const mins = roundedMinutes % 60;
+  
+  if (hours === 0) {
+    return `${mins} ${mins === 1 ? 'minute' : 'minutes'}`;
+  }
+  
+  if (mins === 0) {
+    return `${hours} ${hours === 1 ? 'hour' : 'hours'}`;
+  }
+  
+  return `${hours} ${hours === 1 ? 'hour' : 'hours'} ${mins} ${mins === 1 ? 'minute' : 'minutes'}`;
+}
+

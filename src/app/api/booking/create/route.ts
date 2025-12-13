@@ -168,6 +168,7 @@ export async function POST(request: NextRequest) {
         cancellationToken: booking.cancellation_token,
       },
       estimatedTotal: pricing.subtotal,
+      billableHours: pricing.billableHours,
     });
   } catch (error) {
     console.error('[Booking API] Error creating booking:', error);

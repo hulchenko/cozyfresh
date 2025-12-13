@@ -311,7 +311,6 @@ export function ReviewStep({ formData, jumpToStep, updateField, errors }: Review
           className="w-5 h-5 mt-0.5 rounded border-dark-border bg-dark-elevated text-neon-mint-500 focus:ring-neon-mint-500 focus:ring-offset-0"
         />
         <span className="text-light-text text-sm">
-          I accept this estimate and understand that the final price may be adjusted on-site based on actual conditions.
           I agree to the&nbsp;
           <a href="/terms" target="_blank" className="text-neon-mint-500 hover:underline">
             Terms of Service
