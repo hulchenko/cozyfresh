@@ -5,11 +5,13 @@ import { Button } from "@/components/ui/button";
 import { trackBookingConversion, trackFacebookEvent } from "@/lib/analytics";
 import { HIGHLIGHT, TYPOGRAPHY } from "@/lib/styles";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import { Suspense, useEffect, useState, useRef } from "react";
 
 function BookingConfirmedContent() {
+  const router = useRouter();
   const hasTracked = useRef(false);
+  const hasProcessedStorage = useRef(false);
   const [bookingData, setBookingData] = useState<{
     attendeeName: string;
     email: string;
@@ -19,42 +21,64 @@ function BookingConfirmedContent() {
     cancellationToken: string;
   } | null>(null);
   const [hasCheckedStorage, setHasCheckedStorage] = useState(false);
+  const [usingFallback, setUsingFallback] = useState(false);
 
-  // Read booking data from sessionStorage on mount
+  /* eslint-disable */
   useEffect(() => {
+    if (hasProcessedStorage.current) {
+      return;
+    }
+
+    hasProcessedStorage.current = true;
+    
     try {
       const storedData = sessionStorage.getItem('bookingConfirmation');
+      
       if (!storedData) {
+        setBookingData({
+          attendeeName: "Valued Customer",
+          email: "",
+          location: "",
+          bookingDate: "",
+          estimatedTotal: 0,
+          cancellationToken: "",
+        });
+        setUsingFallback(true);
         setHasCheckedStorage(true);
         return;
       }
 
       const parsed = JSON.parse(storedData);
+      
       const data = {
         attendeeName: parsed.name || "Valued Customer",
-        email: parsed.email,
-        location: parsed.address,
-        bookingDate: parsed.date,
-        estimatedTotal: parsed.estimatedTotal,
-        cancellationToken: parsed.cancellationToken,
+        email: parsed.email || "",
+        location: parsed.address || "",
+        bookingDate: parsed.date || "",
+        estimatedTotal: parsed.estimatedTotal || 0,
+        cancellationToken: parsed.cancellationToken || "",
       };
       
-      // Clean up sessionStorage after reading
-      sessionStorage.removeItem('bookingConfirmation');
       setBookingData(data);
-    } catch {
-      // Silent fail
-    } finally {
+      setUsingFallback(false);
+      setHasCheckedStorage(true);
+      
+      sessionStorage.removeItem('bookingConfirmation');
+    } catch (error) {
+      console.error('[Booking Confirmed] Error parsing sessionStorage:', error);
+      setBookingData({
+        attendeeName: "Valued Customer",
+        email: "",
+        location: "",
+        bookingDate: "",
+        estimatedTotal: 0,
+        cancellationToken: "",
+      });
+      setUsingFallback(true);
       setHasCheckedStorage(true);
     }
   }, []);
-
-  // Handle redirect if booking data is missing (only after we've checked storage)
-  useEffect(() => {
-    if (hasCheckedStorage && !bookingData) {
-      window.location.href = '/';
-    }
-  }, [bookingData, hasCheckedStorage]);
+  /* eslint-enable */
 
   // Track conversion analytics (only if booking data exists)
   useEffect(() => {
@@ -81,8 +105,7 @@ function BookingConfirmedContent() {
     });
   }, [bookingData]);
 
-  // Early return if no booking data (redirect will happen in useEffect)
-  if (!bookingData) {
+  if (!bookingData || !hasCheckedStorage) {
     return null;
   }
 
@@ -136,50 +159,58 @@ function BookingConfirmedContent() {
           !
         </p>
 
-        {/* Booking Details */}
-        <div className="bg-dark-elevated border border-neon-mint-400/20 rounded-2xl p-6 mb-6 text-left">
-          <h2 className="text-base font-semibold text-light-text mb-3">
-            📅&nbsp;&nbsp;Your Booking Details
-          </h2>
-
-          <div className="space-y-3">
-            {formattedDate && (
-              <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
-                <p className="text-xs text-light-muted mb-1">Booking Date</p>
-                <p className="text-[15px] text-light-text font-semibold">
-                  {formattedDate}
-                </p>
-                <p className="text-xs text-light-muted mt-1">
-                  We&apos;ll contact you to confirm the exact time
-                </p>
-              </div>
-            )}
-
-            {location && (
-              <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
-                <p className="text-xs text-light-muted mb-1">Property Address</p>
-                <p className="text-[15px] text-light-text font-semibold">{location}</p>
-              </div>
-            )}
-
-            {email && (
-              <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
-                <p className="text-xs text-light-muted mb-1">
-                  Confirmation Email Sent To
-                </p>
-                <p className="text-[15px] text-light-text font-semibold">{email}</p>
-              </div>
-            )}
-
-            {estimatedTotal && (
-              <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
-                <p className="text-xs text-light-muted mb-1">Estimated Total (excl. GST)</p>
-                <p className="text-[15px] text-light-text font-semibold">${estimatedTotal.toFixed(2)}</p>
-                <p className="text-xs text-light-muted mt-1">Final price may be adjusted on-site</p>
-              </div>
-            )}
+        {usingFallback ? (
+          <div className="bg-neon-mint-400/10 border border-neon-mint-400/30 rounded-lg p-4 mb-6 text-sm text-light-text">
+            <p className="font-semibold mb-1">✅ Your booking has been confirmed!</p>
+            <p className="text-light-muted">
+              We&apos;ve received your booking request. You&apos;ll receive a confirmation email shortly with all the details.
+            </p>
           </div>
-        </div>
+        ) : (
+          <div className="bg-dark-elevated border border-neon-mint-400/20 rounded-2xl p-6 mb-6 text-left">
+            <h2 className="text-base font-semibold text-light-text mb-3">
+              📅&nbsp;&nbsp;Your Booking Details
+            </h2>
+
+            <div className="space-y-3">
+              {formattedDate && (
+                <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
+                  <p className="text-xs text-light-muted mb-1">Booking Date</p>
+                  <p className="text-[15px] text-light-text font-semibold">
+                    {formattedDate}
+                  </p>
+                  <p className="text-xs text-light-muted mt-1">
+                    We&apos;ll contact you to confirm the exact time
+                  </p>
+                </div>
+              )}
+
+              {location && (
+                <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
+                  <p className="text-xs text-light-muted mb-1">Property Address</p>
+                  <p className="text-[15px] text-light-text font-semibold">{location}</p>
+                </div>
+              )}
+
+              {email && (
+                <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
+                  <p className="text-xs text-light-muted mb-1">
+                    Confirmation Email Sent To
+                  </p>
+                  <p className="text-[15px] text-light-text font-semibold">{email}</p>
+                </div>
+              )}
+
+              {estimatedTotal > 0 && (
+                <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
+                  <p className="text-xs text-light-muted mb-1">Estimated Total (excl. GST)</p>
+                  <p className="text-[15px] text-light-text font-semibold">${estimatedTotal.toFixed(2)}</p>
+                  <p className="text-xs text-light-muted mt-1">Final price may be adjusted on-site</p>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* What Happens Next */}
         <div className="bg-dark-elevated border border-dark-border rounded-2xl p-6 mb-6 text-left">

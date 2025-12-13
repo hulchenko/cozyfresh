@@ -10,8 +10,10 @@ import { ContactInfoStep } from '@/components/booking/steps/ContactInfoStep';
 import { ReviewStep } from '@/components/booking/steps/ReviewStep';
 import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 export default function BookServicePage() {
+  const router = useRouter();
   const {
     currentStep,
     formData,
@@ -46,23 +48,30 @@ export default function BookServicePage() {
 
       if (!response.ok) {
         const error = await response.json();
+        console.error('[Booking Form] API error:', error);
         throw new Error(error.error || 'Failed to create booking');
       }
 
       const result = await response.json();
       
+      if (!result.success || !result.booking) {
+        console.error('[Booking Form] Invalid response structure:', result);
+        throw new Error('Invalid response from server');
+      }
+      
       const confirmationData = {
         name: formData.name,
         email: formData.email,
         address: formData.address,
-        date: result.booking?.date,
+        date: result.booking.date,
         estimatedTotal: result.estimatedTotal,
-        cancellationToken: result.booking?.cancellationToken,
+        cancellationToken: result.booking.cancellationToken,
       };
       
       sessionStorage.setItem('bookingConfirmation', JSON.stringify(confirmationData));
-      window.location.href = '/booking-confirmed';
+      router.push('/booking-confirmed');
     } catch (error) {
+      console.error('[Booking Form] Error:', error);
       alert(error instanceof Error ? error.message : 'Error submitting booking. Please try again.');
     } finally {
       setSubmitting(false);
