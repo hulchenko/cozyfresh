@@ -30,7 +30,6 @@ export const PRICING_CONFIG = {
   fixedTimes: {
     kitchen: 60, // Regular cleaning
     laundryRoom: 15,
-    basement: 45,
     staircase: 15,
     fridge: 60,
     oven: 120,

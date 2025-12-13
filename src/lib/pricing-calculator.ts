@@ -67,9 +67,9 @@ export function calculateBookingPrice(formData: BookingFormData): PriceBreakdown
     });
   }
 
-  // Basement
+  // Basement (uses same minutesPerRoom logic as bedrooms/bathrooms)
   if (formData.hasBasement) {
-    const minutes = PRICING_CONFIG.fixedTimes.basement;
+    const minutes = minutesPerRoom;
     totalMinutes += minutes;
     lineItems.push({
       description: 'Basement',
