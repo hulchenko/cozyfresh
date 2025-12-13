@@ -189,7 +189,7 @@ export async function createSquareInvoiceDraft(params: {
   bookingDate: string;
   formData: BookingFormData;
   pricing: ReturnType<typeof import('./pricing-calculator').calculateBookingPrice>;
-}): Promise<{ id: string; orderId: string }> {
+}): Promise<{ id: string; orderId: string; invoiceNumber: string | null }> {
   const { customerId, bookingDate, formData, pricing } = params;
   const client = getSquareClient();
 
@@ -294,12 +294,15 @@ export async function createSquareInvoiceDraft(params: {
     });
 
     const invoiceId = invoiceResponse.invoice?.id;
+    const invoiceNumber = invoiceResponse.invoice?.invoiceNumber;
     
     if (!invoiceId) {
       throw new Error('Invoice ID not returned from Square');
     }
     
-    return { id: invoiceId, orderId };
+    console.log('[Square] ✅ Invoice created:', { invoiceId, invoiceNumber });
+    
+    return { id: invoiceId, orderId, invoiceNumber: invoiceNumber || null };
   } catch (error) {
     console.error('[Square] ❌ Error creating invoice:', error);
     throw new Error(`Failed to create Square invoice: ${error instanceof Error ? error.message : 'Unknown error'}`);

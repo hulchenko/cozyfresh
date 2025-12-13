@@ -46,13 +46,13 @@ export default function BookServicePage() {
         body: JSON.stringify(formData),
       });
 
-      if (!response.ok) {
-        const error = await response.json();
-        console.error('[Booking Form] API error:', error);
-        throw new Error(error.error || 'Failed to create booking');
-      }
-
       const result = await response.json();
+      
+      if (!response.ok) {
+        console.error('[Booking Form] API error:', result);
+        const errorMessage = result.error || 'Failed to create booking';
+        throw new Error(errorMessage);
+      }
       
       if (!result.success || !result.booking) {
         console.error('[Booking Form] Invalid response structure:', result);

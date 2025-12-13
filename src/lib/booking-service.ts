@@ -324,11 +324,33 @@ export async function getTomorrowBookings(): Promise<Booking[]> {
 }
 
 /**
- * Update booking with Square invoice ID
+ * Update booking with Square invoice ID and invoice number
  */
-export async function updateBookingSquareInvoice(bookingId: string, invoiceId: string): Promise<void> {
+export async function updateBookingSquareInvoice(
+  bookingId: string, 
+  invoiceId: string, 
+  invoiceNumber: string | null = null
+): Promise<void> {
   await updateBooking(bookingId, {
     square_invoice_id: invoiceId,
+    square_invoice_number: invoiceNumber,
   });
+}
+
+/**
+ * Delete a booking by ID
+ */
+export async function deleteBooking(bookingId: string): Promise<void> {
+  const supabase = getServerSupabaseClient();
+  
+  const { error } = await supabase
+    .from('bookings')
+    .delete()
+    .eq('id', bookingId);
+  
+  if (error) {
+    console.error('[Booking Service] Error deleting booking:', error);
+    throw new Error('Failed to delete booking');
+  }
 }
 

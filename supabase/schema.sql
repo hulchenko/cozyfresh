@@ -56,6 +56,7 @@ CREATE TABLE IF NOT EXISTS bookings (
   -- Square Integration
   square_customer_id TEXT,
   square_invoice_id TEXT,
+  square_invoice_number TEXT,
   
   -- Metadata & Timestamps
   created_at TIMESTAMPTZ DEFAULT NOW(),

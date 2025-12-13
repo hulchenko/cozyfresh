@@ -65,6 +65,7 @@ export interface Database {
           // Square Integration
           square_customer_id: string | null;
           square_invoice_id: string | null;
+          square_invoice_number: string | null;
           
           // Metadata
           created_at: string; // ISO timestamp
@@ -116,6 +117,7 @@ export interface Database {
           
           square_customer_id?: string | null;
           square_invoice_id?: string | null;
+          square_invoice_number?: string | null;
           
           // Timestamps (optional, auto-generated)
           created_at?: string;
@@ -164,6 +166,7 @@ export interface Database {
           
           square_customer_id?: string | null;
           square_invoice_id?: string | null;
+          square_invoice_number?: string | null;
           
           updated_at?: string;
           completed_at?: string | null;

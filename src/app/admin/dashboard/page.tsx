@@ -10,7 +10,20 @@ type Tab = 'active' | 'completed' | 'cancelled';
 
 export default function AdminDashboardPage() {
   const [activeTab, setActiveTab] = useState<Tab>('active');
-  const [bookings, setBookings] = useState<Booking[]>([]);
+  const [allBookings, setAllBookings] = useState<{
+    active: Booking[];
+    completed: Booking[];
+    cancelled: Booking[];
+  }>({
+    active: [],
+    completed: [],
+    cancelled: [],
+  });
+  const [tabCounts, setTabCounts] = useState({
+    active: 0,
+    completed: 0,
+    cancelled: 0,
+  });
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const [expandedCards, setExpandedCards] = useState<Set<string>>(new Set());
@@ -27,15 +40,32 @@ export default function AdminDashboardPage() {
     });
   };
 
-  // Fetch bookings
-  const fetchBookings = async () => {
+  // Fetch all bookings once on initial load
+  const fetchAllBookings = async () => {
     setLoading(true);
     try {
-      const response = await fetch(`/api/admin/bookings?status=${activeTab}`);
-      if (response.ok) {
-        const data = await response.json();
-        setBookings(data.bookings);
-      }
+      const [activeRes, completedRes, cancelledRes] = await Promise.all([
+        fetch('/api/admin/bookings?status=active'),
+        fetch('/api/admin/bookings?status=completed'),
+        fetch('/api/admin/bookings?status=cancelled'),
+      ]);
+
+      const activeData = activeRes.ok ? await activeRes.json() : { bookings: [] };
+      const completedData = completedRes.ok ? await completedRes.json() : { bookings: [] };
+      const cancelledData = cancelledRes.ok ? await cancelledRes.json() : { bookings: [] };
+
+      const bookings = {
+        active: activeData.bookings || [],
+        completed: completedData.bookings || [],
+        cancelled: cancelledData.bookings || [],
+      };
+
+      setAllBookings(bookings);
+      setTabCounts({
+        active: bookings.active.length,
+        completed: bookings.completed.length,
+        cancelled: bookings.cancelled.length,
+      });
     } catch (error) {
       console.error('Failed to fetch bookings:', error);
     } finally {
@@ -43,10 +73,13 @@ export default function AdminDashboardPage() {
     }
   };
 
+  // Fetch all bookings on initial load
   useEffect(() => {
-    fetchBookings();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeTab]);
+    fetchAllBookings();
+  }, []);
+
+  // Get current tab's bookings
+  const bookings = allBookings[activeTab];
 
   // Complete booking
   const handleComplete = async (id: string) => {
@@ -59,7 +92,8 @@ export default function AdminDashboardPage() {
       });
 
       if (response.ok) {
-        fetchBookings();
+        // Refetch all bookings after completing
+        await fetchAllBookings();
       }
     } catch (error) {
       console.error('Failed to complete booking:', error);
@@ -81,7 +115,8 @@ export default function AdminDashboardPage() {
       });
 
       if (response.ok) {
-        fetchBookings();
+        // Refetch all bookings after cancelling
+        await fetchAllBookings();
       }
     } catch (error) {
       console.error('Failed to cancel booking:', error);
@@ -129,9 +164,9 @@ export default function AdminDashboardPage() {
               }`}
             >
               Active
-              {activeTab === 'active' && bookings.length > 0 && (
+              {tabCounts.active > 0 && (
                 <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-white/20">
-                  {bookings.length}
+                  {tabCounts.active}
                 </span>
               )}
             </button>
@@ -144,9 +179,9 @@ export default function AdminDashboardPage() {
               }`}
             >
               Completed
-              {activeTab === 'completed' && bookings.length > 0 && (
+              {tabCounts.completed > 0 && (
                 <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-white/20">
-                  {bookings.length}
+                  {tabCounts.completed}
                 </span>
               )}
             </button>
@@ -159,9 +194,9 @@ export default function AdminDashboardPage() {
               }`}
             >
               Cancelled
-              {activeTab === 'cancelled' && bookings.length > 0 && (
+              {tabCounts.cancelled > 0 && (
                 <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-white/20">
-                  {bookings.length}
+                  {tabCounts.cancelled}
                 </span>
               )}
             </button>
@@ -196,9 +231,12 @@ export default function AdminDashboardPage() {
                         <Calendar className="w-4 h-4 flex-shrink-0" />
                         <span className="font-semibold truncate">{formatDate(booking.booking_date)}</span>
                       </div>
-                      <p className="text-xs text-light-subtle">
-                        Booked {new Date(booking.created_at).toLocaleDateString()}
-                      </p>
+                      <div className="space-y-0.5 text-xs text-light-subtle">
+                        <p>Booked on {new Date(booking.created_at).toLocaleDateString()}</p>
+                        {booking.square_invoice_number && (
+                          <p className="text-light-muted">Square Invoice ID: {booking.square_invoice_number}</p>
+                        )}
+                      </div>
                     </div>
                   </div>
 
