@@ -2,10 +2,19 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { TrackingScripts } from "@/components/analytics/TrackingScripts";
-import { COMPANY_NAME, COMPANY_LEGAL_NAME, COMPANY_EMAIL, COMPANY_PHONE, COMPANY_URL, REVIEWS_DEFAULT_RATING, REVIEWS_DEFAULT_COUNT } from "@/lib/constants";
+import {
+  COMPANY_NAME,
+  COMPANY_LEGAL_NAME,
+  COMPANY_EMAIL,
+  COMPANY_PHONE,
+  COMPANY_URL,
+  REVIEWS_DEFAULT_RATING,
+  REVIEWS_DEFAULT_COUNT,
+} from "@/lib/constants";
 
 // Manrope - Modern, minimal, exceptional readability
 // Used for both headings and body text for a cohesive, clean aesthetic
@@ -112,6 +121,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <SpeedInsights />
+        <Analytics />
         <TrackingScripts />
       </body>
     </html>
