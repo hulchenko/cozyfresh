@@ -1,6 +1,11 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { COMPANY_NAME, COMPANY_EMAIL, COMPANY_PHONE_DISPLAY } from "@/lib/constants";
+import {
+  COMPANY_NAME,
+  COMPANY_EMAIL,
+  COMPANY_PHONE_DISPLAY,
+} from "@/lib/constants";
+import { PRICING_DISPLAY } from "@/lib/pricing-config";
 import { TYPOGRAPHY, SECTION } from "@/lib/styles";
 
 export const metadata: Metadata = {
@@ -44,13 +49,14 @@ export default function TermsPage() {
             <div className="space-y-4">
               <p>
                 By booking {COMPANY_NAME} cleaning services through our website,
-                phone, or email, you (&quot;Customer&quot;) enter into a service agreement
-                with {COMPANY_NAME} (&quot;Company&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;).
+                phone, or email, you (&quot;Customer&quot;) enter into a service
+                agreement with {COMPANY_NAME} (&quot;Company&quot;,
+                &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;).
               </p>
               <p>
-                The Company will provide residential cleaning services as 
-                described in your booking request. All services are performed 
-                by our professional cleaning team.
+                The Company will provide residential cleaning services as
+                described in your booking request. All services are performed by
+                our professional cleaning team.
               </p>
             </div>
           </div>
@@ -63,9 +69,12 @@ export default function TermsPage() {
             <div className="space-y-4">
               <p>
                 <strong className="text-light-text">Standard Rates:</strong> Our
-                standard rate is $50 per hour per cleaner, with a 2-cleaner
-                minimum (total $100/hour). A 2-hour minimum applies to all
-                services, making the minimum charge $200.
+                standard rate is {PRICING_DISPLAY.perCleaner} per hour per
+                cleaner, with a 2-cleaner minimum (total{" "}
+                {PRICING_DISPLAY.totalHourly}/hour). A{" "}
+                {PRICING_DISPLAY.minimumHours}-hour minimum applies to all
+                services, making the minimum charge{" "}
+                {PRICING_DISPLAY.minimumCharge}.
               </p>
               <p>
                 <strong className="text-light-text">Quote Accuracy:</strong>{" "}
@@ -98,7 +107,8 @@ export default function TermsPage() {
                 </li>
                 <li>
                   Adjust billing based on actual time spent (billed in 15-minute
-                  increments after the 2-hour minimum)
+                  increments after the {PRICING_DISPLAY.minimumHours}-hour
+                  minimum)
                 </li>
               </ul>
               <p>
@@ -125,9 +135,10 @@ export default function TermsPage() {
                 </li>
                 <li>
                   <strong className="text-light-text">
-                    Within 50km radius (Airdrie, Cochrane, Okotoks, or Chestermere):
+                    Within 50km radius (Airdrie, Cochrane, Okotoks, or
+                    Chestermere):
                   </strong>{" "}
-                  $50 flat rate
+                  {PRICING_DISPLAY.travelFee} flat rate
                 </li>
               </ul>
               <p>
@@ -212,9 +223,11 @@ export default function TermsPage() {
                 <strong className="text-light-text">
                   Cancellation by Customer:
                 </strong>{" "}
-                No cancellation fee if you provide at least 24 hours&apos; notice.
-                Cancellations with less than 24 hours&apos; notice may be subject to
-                a cancellation fee equal to the 2-hour minimum ($200).
+                No cancellation fee if you provide at least 24 hours&apos;
+                notice. Cancellations with less than 24 hours&apos; notice may
+                be subject to a cancellation fee equal to the{" "}
+                {PRICING_DISPLAY.minimumHours}-hour minimum (
+                {PRICING_DISPLAY.minimumCharge}).
               </p>
               <p>
                 <strong className="text-light-text">
@@ -301,11 +314,13 @@ export default function TermsPage() {
             </h2>
             <div className="space-y-4">
               <p>
-                <strong className="text-light-text">What&apos;s Included:</strong>{" "}
-                Our cleaning services cover standard residential cleaning as 
-                described in your booking. This typically includes dusting, 
-                vacuuming, mopping, bathroom cleaning, kitchen
-                cleaning, and general tidying.
+                <strong className="text-light-text">
+                  What&apos;s Included:
+                </strong>{" "}
+                Our cleaning services cover standard residential cleaning as
+                described in your booking. This typically includes dusting,
+                vacuuming, mopping, bathroom cleaning, kitchen cleaning, and
+                general tidying.
               </p>
               <p>
                 <strong className="text-light-text">
@@ -417,7 +432,8 @@ export default function TermsPage() {
               <ol className="list-decimal list-inside space-y-2 ml-4">
                 <li>Contact us within 24 hours of service completion</li>
                 <li>
-                  We&apos;ll return to address any concerns at no additional charge
+                  We&apos;ll return to address any concerns at no additional
+                  charge
                 </li>
                 <li>We&apos;ll work with you until you&apos;re satisfied</li>
               </ol>
@@ -461,8 +477,8 @@ export default function TermsPage() {
             <div className="space-y-4">
               <p>
                 We respect your privacy and handle your personal information in
-                accordance with Canada&apos;s Personal Information Protection and
-                Electronic Documents Act (PIPEDA).
+                accordance with Canada&apos;s Personal Information Protection
+                and Electronic Documents Act (PIPEDA).
               </p>
               <p>
                 We collect only the information necessary to provide our
@@ -482,9 +498,9 @@ export default function TermsPage() {
             <div className="space-y-4">
               <p>
                 We may update these Terms of Service from time to time. Changes
-                will be posted on this page with an updated &quot;Last Updated&quot; date.
-                Your continued use of our services after changes are posted
-                constitutes acceptance of the updated Terms.
+                will be posted on this page with an updated &quot;Last
+                Updated&quot; date. Your continued use of our services after
+                changes are posted constitutes acceptance of the updated Terms.
               </p>
             </div>
           </div>
@@ -534,4 +550,3 @@ export default function TermsPage() {
     </section>
   );
 }
-

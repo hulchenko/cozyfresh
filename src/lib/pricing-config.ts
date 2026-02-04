@@ -1,12 +1,12 @@
 export const PRICING_CONFIG = {
   hourlyRate: {
-    perCleaner: 50,
-    total: 100, // 2 cleaners minimum
+    perCleaner: 40,
+    total: 80, // 2 cleaners minimum
   },
 
   minimums: {
     hours: 2,
-    charge: 200,
+    charge: 160,
   },
 
   billingIncrement: 15, // minutes
@@ -62,9 +62,18 @@ export const PRICING_CONFIG = {
   },
 } as const;
 
-export type ServiceType = 'regular' | 'deep-clean';
-
-export const isDeepCleaning = (serviceType: ServiceType): boolean => {
-  return serviceType === 'deep-clean';
+export const PRICING_DISPLAY = {
+  perCleaner: `$${PRICING_CONFIG.hourlyRate.perCleaner}`,
+  totalHourly: `$${PRICING_CONFIG.hourlyRate.total}`,
+  minimumCharge: `$${PRICING_CONFIG.minimums.charge}`,
+  minimumHours: PRICING_CONFIG.minimums.hours,
+  travelFee: `$${PRICING_CONFIG.travelFees.within50km}`,
+  typicalRangeLow: `$${PRICING_CONFIG.minimums.charge}`,
+  typicalRangeHigh: `$${PRICING_CONFIG.minimums.charge * 2}`,
 };
 
+export type ServiceType = "regular" | "deep-clean";
+
+export const isDeepCleaning = (serviceType: ServiceType): boolean => {
+  return serviceType === "deep-clean";
+};

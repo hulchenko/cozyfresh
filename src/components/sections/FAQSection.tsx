@@ -6,6 +6,7 @@ import {
 } from "@/components/ui/accordion";
 import Link from "next/link";
 import { COMPANY_EMAIL, COMPANY_PHONE_DISPLAY } from "@/lib/constants";
+import { PRICING_DISPLAY } from "@/lib/pricing-config";
 import { UnderlineDecoration } from "@/components/icons";
 import { TYPOGRAPHY, SECTION, HIGHLIGHT } from "@/lib/styles";
 
@@ -20,15 +21,15 @@ const faqData: Record<string, FAQItem[]> = {
   pricing: [
     {
       q: "How much do your cleaning services cost?",
-      a: "Our standard rate is $50 per hour per cleaner, with a 2-cleaner minimum (total $100/hour). We require a 2-hour minimum for all services, making the minimum charge $200. Final cost depends on the size of your space, number of bedrooms and bathrooms, type of service (Move In/Out, Deep Cleaning, Post-Renovation, etc.), and location within our service area. Most residential cleanings take 2-4 hours, with typical costs ranging from $200-$400.",
+      a: `Our standard rate is ${PRICING_DISPLAY.perCleaner} per hour per cleaner, with a 2-cleaner minimum (total ${PRICING_DISPLAY.totalHourly}/hour). We require a ${PRICING_DISPLAY.minimumHours}-hour minimum for all services, making the minimum charge ${PRICING_DISPLAY.minimumCharge}. Final cost depends on the size of your space, number of bedrooms and bathrooms, type of service (Move In/Out, Deep Cleaning, Post-Renovation, etc.), and location within our service area. Most residential cleanings take 2-4 hours, with typical costs ranging from ${PRICING_DISPLAY.typicalRangeLow}-${PRICING_DISPLAY.typicalRangeHigh}.`,
     },
     {
       q: "How is time calculated and billed?",
-      a: "We have a 2-hour minimum for all services. After the minimum, additional time is billed in 15-minute increments.\n\nExample: If your cleaning takes 3 hours and 25 minutes, you'll be billed for 3.5 hours (3 hours + 30 minutes rounded up).",
+      a: `We have a ${PRICING_DISPLAY.minimumHours}-hour minimum for all services. After the minimum, additional time is billed in 15-minute increments.\n\nExample: If your cleaning takes 3 hours and 25 minutes, you'll be billed for 3.5 hours (3 hours + 30 minutes rounded up).`,
     },
     {
       q: "Do you charge travel fees?",
-      a: "Travel fees depend on your location:\n\n• Within Calgary city limits: No travel fee\n\n• Within 50km radius (Airdrie, Cochrane, Okotoks, or Chestermere): $50 flat rate",
+      a: `Travel fees depend on your location:\n\n• Within Calgary city limits: No travel fee\n\n• Within 50km radius (Airdrie, Cochrane, Okotoks, or Chestermere): ${PRICING_DISPLAY.travelFee} flat rate`,
     },
     {
       q: "What payment methods do you accept?",
@@ -67,7 +68,7 @@ const faqData: Record<string, FAQItem[]> = {
     },
     {
       q: "What if I need to cancel or reschedule?",
-      a: "Rescheduling to another day is always welcome if done with advance notice. However, we respectfully ask for the same consideration we show you:\n\n• Free rescheduling with 24+ hours notice\n\n• Cancellations with less than 24 hours notice incur the 2-hour minimum charge ($200)\n\n• Same-day cancellations or denied property access will be charged the full 2-hour minimum, as our team has already allocated time and traveled to your location\n\nWe value your time and ask for mutual respect of ours.",
+      a: `Rescheduling to another day is always welcome if done with advance notice. However, we respectfully ask for the same consideration we show you:\n\n• Free rescheduling with 24+ hours notice\n\n• Cancellations with less than 24 hours notice incur the ${PRICING_DISPLAY.minimumHours}-hour minimum charge (${PRICING_DISPLAY.minimumCharge})\n\n• Same-day cancellations or denied property access will be charged the full ${PRICING_DISPLAY.minimumHours}-hour minimum, as our team has already allocated time and traveled to your location\n\nWe value your time and ask for mutual respect of ours.`,
     },
     {
       q: "Do I need to be home during the cleaning?",
@@ -98,154 +99,151 @@ export function FAQSection() {
   return (
     <section className={SECTION.paddingFAQ} aria-labelledby="faq-heading">
       <div className={`${SECTION.container} max-w-4xl`}>
-          {/* Header */}
-          <div className={SECTION.header}>
-            <h1
-              id="faq-heading"
-              className={TYPOGRAPHY.h2}
-            >
-              Frequently Asked{" "}
-              <span className={HIGHLIGHT.wrapper}>
-                Questions
-                <UnderlineDecoration className={HIGHLIGHT.underline} />
-              </span>
-            </h1>
-            <p className={TYPOGRAPHY.subtitle}>
-              Everything you need to know about our cleaning services in Calgary
-            </p>
-          </div>
-
-          {/* Pricing & Billing */}
-          <div className="mb-12">
-            <h2 className="text-xl font-semibold text-light-text mb-6">
-              Pricing & <span className="text-neon-mint-400">Billing</span>
-            </h2>
-            <Accordion type="single" collapsible className="space-y-4">
-              {faqData.pricing.map((faq, index) => (
-                <AccordionItem
-                  key={index}
-                  value={`pricing-${index}`}
-                  className="border border-neon-mint-400/20 rounded-2xl px-6 bg-gradient-to-br from-dark-elevated to-dark-surface overflow-hidden"
-                >
-                  <AccordionTrigger className="hover:no-underline text-left text-light-text hover:text-neon-mint-400 transition-colors py-6">
-                    {faq.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-light-muted leading-relaxed pb-6 pt-2 whitespace-pre-line">
-                    {faq.a}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </div>
-
-          {/* Services & Scheduling */}
-          <div className="mb-12">
-            <h2 className="text-xl font-semibold text-light-text mb-6">
-              Services & <span className="text-fresh-yellow">Scheduling</span>
-            </h2>
-            <Accordion type="single" collapsible className="space-y-4">
-              {faqData.services.map((faq, index) => (
-                <AccordionItem
-                  key={index}
-                  value={`services-${index}`}
-                  className="border border-neon-mint-400/20 rounded-2xl px-6 bg-gradient-to-br from-dark-elevated to-dark-surface overflow-hidden"
-                >
-                  <AccordionTrigger className="hover:no-underline text-left text-light-text hover:text-neon-mint-400 transition-colors py-6">
-                    {faq.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-light-muted leading-relaxed pb-6 pt-2 whitespace-pre-line">
-                    {faq.a}
-                    {faq.link && (
-                      <>
-                        &nbsp;
-                        <Link
-                          href={faq.link}
-                          className="inline-block mt-4 text-neon-mint-400 hover:text-neon-mint-500 underline"
-                        >
-                          View our services →
-                        </Link>
-                      </>
-                    )}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </div>
-
-          {/* Booking & Policies */}
-          <div className="mb-12">
-            <h2 className="text-xl font-semibold text-light-text mb-6">
-              Booking & <span className="text-neon-mint-400">Policies</span>
-            </h2>
-            <Accordion type="single" collapsible className="space-y-4">
-              {faqData.booking.map((faq, index) => (
-                <AccordionItem
-                  key={index}
-                  value={`booking-${index}`}
-                  className="border border-neon-mint-400/20 rounded-2xl px-6 bg-gradient-to-br from-dark-elevated to-dark-surface overflow-hidden"
-                >
-                  <AccordionTrigger className="hover:no-underline text-left text-light-text hover:text-neon-mint-400 transition-colors py-6">
-                    {faq.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-light-muted leading-relaxed pb-6 pt-2 whitespace-pre-line">
-                    {faq.a}
-                    {faq.link && (
-                      <>
-                        &nbsp;
-                        <Link
-                          href={faq.link}
-                          className="inline-block mt-4 text-neon-mint-400 hover:text-neon-mint-500 underline"
-                        >
-                          Visit contact page →
-                        </Link>
-                      </>
-                    )}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </div>
-
-          {/* Quality & Trust */}
-          <div className="mb-12">
-            <h2 className="text-xl font-semibold text-light-text mb-6">
-              Quality & <span className="text-fresh-yellow">Trust</span>
-            </h2>
-            <Accordion type="single" collapsible className="space-y-4">
-              {faqData.quality.map((faq, index) => (
-                <AccordionItem
-                  key={index}
-                  value={`quality-${index}`}
-                  className="border border-neon-mint-400/20 rounded-2xl px-6 bg-gradient-to-br from-dark-elevated to-dark-surface overflow-hidden"
-                >
-                  <AccordionTrigger className="hover:no-underline text-left text-light-text hover:text-neon-mint-400 transition-colors py-6">
-                    {faq.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-light-muted leading-relaxed pb-6 pt-2 whitespace-pre-line">
-                    {faq.a}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </div>
-
-          {/* CTA */}
-          <div className="mt-16 text-center p-8 bg-gradient-to-br from-neon-mint-400/5 to-neon-mint-400Light/5 border border-neon-mint-400/20 rounded-2xl">
-            <h3 className="text-2xl font-semibold text-light-text mb-4">
-              Still have questions?
-            </h3>
-            <p className="text-light-muted mb-6">
-              We&apos;re here to help! Contact us and we&apos;ll get back to you within 24
-              hours.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-block px-8 py-3 bg-neon-mint-400 text-dark-bg font-medium rounded-full hover:bg-fresh-yellow transition-colors"
-            >
-              Contact Us
-            </Link>
-          </div>
+        {/* Header */}
+        <div className={SECTION.header}>
+          <h1 id="faq-heading" className={TYPOGRAPHY.h2}>
+            Frequently Asked{" "}
+            <span className={HIGHLIGHT.wrapper}>
+              Questions
+              <UnderlineDecoration className={HIGHLIGHT.underline} />
+            </span>
+          </h1>
+          <p className={TYPOGRAPHY.subtitle}>
+            Everything you need to know about our cleaning services in Calgary
+          </p>
         </div>
+
+        {/* Pricing & Billing */}
+        <div className="mb-12">
+          <h2 className="text-xl font-semibold text-light-text mb-6">
+            Pricing & <span className="text-neon-mint-400">Billing</span>
+          </h2>
+          <Accordion type="single" collapsible className="space-y-4">
+            {faqData.pricing.map((faq, index) => (
+              <AccordionItem
+                key={index}
+                value={`pricing-${index}`}
+                className="border border-neon-mint-400/20 rounded-2xl px-6 bg-gradient-to-br from-dark-elevated to-dark-surface overflow-hidden"
+              >
+                <AccordionTrigger className="hover:no-underline text-left text-light-text hover:text-neon-mint-400 transition-colors py-6">
+                  {faq.q}
+                </AccordionTrigger>
+                <AccordionContent className="text-light-muted leading-relaxed pb-6 pt-2 whitespace-pre-line">
+                  {faq.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+
+        {/* Services & Scheduling */}
+        <div className="mb-12">
+          <h2 className="text-xl font-semibold text-light-text mb-6">
+            Services & <span className="text-fresh-yellow">Scheduling</span>
+          </h2>
+          <Accordion type="single" collapsible className="space-y-4">
+            {faqData.services.map((faq, index) => (
+              <AccordionItem
+                key={index}
+                value={`services-${index}`}
+                className="border border-neon-mint-400/20 rounded-2xl px-6 bg-gradient-to-br from-dark-elevated to-dark-surface overflow-hidden"
+              >
+                <AccordionTrigger className="hover:no-underline text-left text-light-text hover:text-neon-mint-400 transition-colors py-6">
+                  {faq.q}
+                </AccordionTrigger>
+                <AccordionContent className="text-light-muted leading-relaxed pb-6 pt-2 whitespace-pre-line">
+                  {faq.a}
+                  {faq.link && (
+                    <>
+                      &nbsp;
+                      <Link
+                        href={faq.link}
+                        className="inline-block mt-4 text-neon-mint-400 hover:text-neon-mint-500 underline"
+                      >
+                        View our services →
+                      </Link>
+                    </>
+                  )}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+
+        {/* Booking & Policies */}
+        <div className="mb-12">
+          <h2 className="text-xl font-semibold text-light-text mb-6">
+            Booking & <span className="text-neon-mint-400">Policies</span>
+          </h2>
+          <Accordion type="single" collapsible className="space-y-4">
+            {faqData.booking.map((faq, index) => (
+              <AccordionItem
+                key={index}
+                value={`booking-${index}`}
+                className="border border-neon-mint-400/20 rounded-2xl px-6 bg-gradient-to-br from-dark-elevated to-dark-surface overflow-hidden"
+              >
+                <AccordionTrigger className="hover:no-underline text-left text-light-text hover:text-neon-mint-400 transition-colors py-6">
+                  {faq.q}
+                </AccordionTrigger>
+                <AccordionContent className="text-light-muted leading-relaxed pb-6 pt-2 whitespace-pre-line">
+                  {faq.a}
+                  {faq.link && (
+                    <>
+                      &nbsp;
+                      <Link
+                        href={faq.link}
+                        className="inline-block mt-4 text-neon-mint-400 hover:text-neon-mint-500 underline"
+                      >
+                        Visit contact page →
+                      </Link>
+                    </>
+                  )}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+
+        {/* Quality & Trust */}
+        <div className="mb-12">
+          <h2 className="text-xl font-semibold text-light-text mb-6">
+            Quality & <span className="text-fresh-yellow">Trust</span>
+          </h2>
+          <Accordion type="single" collapsible className="space-y-4">
+            {faqData.quality.map((faq, index) => (
+              <AccordionItem
+                key={index}
+                value={`quality-${index}`}
+                className="border border-neon-mint-400/20 rounded-2xl px-6 bg-gradient-to-br from-dark-elevated to-dark-surface overflow-hidden"
+              >
+                <AccordionTrigger className="hover:no-underline text-left text-light-text hover:text-neon-mint-400 transition-colors py-6">
+                  {faq.q}
+                </AccordionTrigger>
+                <AccordionContent className="text-light-muted leading-relaxed pb-6 pt-2 whitespace-pre-line">
+                  {faq.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+
+        {/* CTA */}
+        <div className="mt-16 text-center p-8 bg-gradient-to-br from-neon-mint-400/5 to-neon-mint-400Light/5 border border-neon-mint-400/20 rounded-2xl">
+          <h3 className="text-2xl font-semibold text-light-text mb-4">
+            Still have questions?
+          </h3>
+          <p className="text-light-muted mb-6">
+            We&apos;re here to help! Contact us and we&apos;ll get back to you
+            within 24 hours.
+          </p>
+          <Link
+            href="/contact"
+            className="inline-block px-8 py-3 bg-neon-mint-400 text-dark-bg font-medium rounded-full hover:bg-fresh-yellow transition-colors"
+          >
+            Contact Us
+          </Link>
+        </div>
+      </div>
     </section>
   );
 }
@@ -293,4 +291,3 @@ export function generateFAQSchema() {
     ],
   };
 }
-
