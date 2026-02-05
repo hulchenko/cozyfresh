@@ -5,7 +5,6 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { TrackingScripts } from "@/components/analytics/TrackingScripts";
 import {
   COMPANY_NAME,
   COMPANY_LEGAL_NAME,
@@ -87,10 +86,6 @@ export default function RootLayout({
     },
   };
 
-  // TODO: Once Google Business Profile API is approved and working,
-  // fetch reviews dynamically and update aggregateRating with live data
-  // from the reviews API endpoint
-
   return (
     <html lang="en" className={manrope.variable}>
       <head>
@@ -122,7 +117,6 @@ export default function RootLayout({
         <Footer />
         <SpeedInsights />
         <Analytics />
-        <TrackingScripts />
       </body>
     </html>
   );

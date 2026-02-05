@@ -8,7 +8,14 @@ export const COMPANY_PHONE_DISPLAY = "825-561-1781";
 export const COMPANY_URL = "https://www.cozyfresh.ca";
 export const COMPANY_NOREPLY_EMAIL = "noreply@cozyfresh.ca";
 
-export const GOOGLE_BUSINESS_URL = "https://www.google.com/maps/place/COZYFRESH+CLEANING+CORP/@51.0706133,-114.3930302,9z/data=!4m15!1m8!3m7!1s0xa880a449bd503003:0xcfceb0b4fedd2cc3!2sCOZYFRESH+CLEANING+CORP!8m2!3d51.0706133!4d-114.3930302!10e1!16s%2Fg%2F11mkg2h6gn!3m5!1s0xa880a449bd503003:0xcfceb0b4fedd2cc3!8m2!3d51.0706133!4d-114.3930302!16s%2Fg%2F11mkg2h6gn";
+export const GOOGLE_BUSINESS_URL =
+  "https://www.google.com/maps/place/COZYFRESH+CLEANING+CORP/@51.0706133,-114.3930302,9z/data=!4m15!1m8!3m7!1s0xa880a449bd503003:0xcfceb0b4fedd2cc3!2sCOZYFRESH+CLEANING+CORP!8m2!3d51.0706133!4d-114.3930302!10e1!16s%2Fg%2F11mkg2h6gn!3m5!1s0xa880a449bd503003:0xcfceb0b4fedd2cc3!8m2!3d51.0706133!4d-114.3930302!16s%2Fg%2F11mkg2h6gn";
+
+export const SOCIAL_LINKS = {
+  facebook: "https://www.facebook.com/profile.php?id=61582799495733",
+  instagram: "https://www.instagram.com/cozyfresh.cleaning",
+  google: GOOGLE_BUSINESS_URL,
+} as const;
 
 export const REVIEWS_DEFAULT_RATING = 5.0;
 export const REVIEWS_DEFAULT_COUNT = 11;

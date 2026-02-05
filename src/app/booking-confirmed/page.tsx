@@ -2,16 +2,12 @@
 
 import { CheckIcon, UnderlineDecoration } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { trackBookingConversion, trackFacebookEvent } from "@/lib/analytics";
 import { HIGHLIGHT, TYPOGRAPHY } from "@/lib/styles";
 import { formatEstimatedTime } from "@/lib/pricing-calculator";
 import Link from "next/link";
-import { useSearchParams, useRouter } from "next/navigation";
 import { Suspense, useEffect, useState, useRef } from "react";
 
 function BookingConfirmedContent() {
-  const router = useRouter();
-  const hasTracked = useRef(false);
   const hasProcessedStorage = useRef(false);
   const [bookingData, setBookingData] = useState<{
     attendeeName: string;
@@ -32,10 +28,10 @@ function BookingConfirmedContent() {
     }
 
     hasProcessedStorage.current = true;
-    
+
     try {
-      const storedData = sessionStorage.getItem('bookingConfirmation');
-      
+      const storedData = sessionStorage.getItem("bookingConfirmation");
+
       if (!storedData) {
         setBookingData({
           attendeeName: "Valued Customer",
@@ -52,7 +48,7 @@ function BookingConfirmedContent() {
       }
 
       const parsed = JSON.parse(storedData);
-      
+
       const data = {
         attendeeName: parsed.name || "Valued Customer",
         email: parsed.email || "",
@@ -62,14 +58,14 @@ function BookingConfirmedContent() {
         billableHours: parsed.billableHours || 0,
         cancellationToken: parsed.cancellationToken || "",
       };
-      
+
       setBookingData(data);
       setUsingFallback(false);
       setHasCheckedStorage(true);
-      
-      sessionStorage.removeItem('bookingConfirmation');
+
+      sessionStorage.removeItem("bookingConfirmation");
     } catch (error) {
-      console.error('[Booking Confirmed] Error parsing sessionStorage:', error);
+      console.error("[Booking Confirmed] Error parsing sessionStorage:", error);
       setBookingData({
         attendeeName: "Valued Customer",
         email: "",
@@ -85,57 +81,33 @@ function BookingConfirmedContent() {
   }, []);
   /* eslint-enable */
 
-  // Track conversion analytics (only if booking data exists)
-  useEffect(() => {
-    if (!bookingData || hasTracked.current) return;
-    hasTracked.current = true;
-
-    const estimatedValue = bookingData.estimatedTotal || 200;
-
-    let source = 'direct';
-    try {
-      const utmData = sessionStorage.getItem('utm_params');
-      if (utmData) {
-        const params = JSON.parse(utmData);
-        source = params.utm_source || 'direct';
-      }
-    } catch {
-      // Silent fail
-    }
-
-    trackBookingConversion({
-      value: estimatedValue,
-      service: "Cleaning Service",
-      source: source,
-    });
-  }, [bookingData]);
-
   if (!bookingData || !hasCheckedStorage) {
     return null;
   }
 
-  const { attendeeName, email, location, bookingDate, estimatedTotal, billableHours, cancellationToken } = bookingData;
-  
+  const {
+    attendeeName,
+    email,
+    location,
+    bookingDate,
+    estimatedTotal,
+    billableHours,
+    cancellationToken,
+  } = bookingData;
+
   const formatDate = (dateStr: string | null) => {
     if (!dateStr) return null;
-    const date = new Date(dateStr + 'T00:00:00');
-    return date.toLocaleDateString("en-US", { 
-      weekday: "long", 
-      year: "numeric", 
-      month: "long", 
-      day: "numeric" 
+    const date = new Date(dateStr + "T00:00:00");
+    return date.toLocaleDateString("en-US", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
     });
   };
-  
+
   const formattedDate = formatDate(bookingDate);
   const cancelUrl = cancellationToken ? `/cancel/${cancellationToken}` : null;
-
-  const handleCancelClick = () => {
-    trackFacebookEvent('ViewContent', {
-      content_name: 'Cancel Booking',
-      content_category: 'Booking Management',
-    });
-  };
 
   return (
     <section className="relative bg-gradient-to-b from-dark-bg via-dark-surface to-dark-bg min-h-screen pt-28 pb-16">
@@ -166,9 +138,12 @@ function BookingConfirmedContent() {
 
         {usingFallback ? (
           <div className="bg-neon-mint-400/10 border border-neon-mint-400/30 rounded-lg p-4 mb-6 text-sm text-light-text">
-            <p className="font-semibold mb-1">✅ Your booking has been confirmed!</p>
+            <p className="font-semibold mb-1">
+              ✅ Your booking has been confirmed!
+            </p>
             <p className="text-light-muted">
-              We&apos;ve received your booking request. You&apos;ll receive a confirmation email shortly with all the details.
+              We&apos;ve received your booking request. You&apos;ll receive a
+              confirmation email shortly with all the details.
             </p>
           </div>
         ) : (
@@ -192,8 +167,12 @@ function BookingConfirmedContent() {
 
               {location && (
                 <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
-                  <p className="text-xs text-light-muted mb-1">Property Address</p>
-                  <p className="text-[15px] text-light-text font-semibold">{location}</p>
+                  <p className="text-xs text-light-muted mb-1">
+                    Property Address
+                  </p>
+                  <p className="text-[15px] text-light-text font-semibold">
+                    {location}
+                  </p>
                 </div>
               )}
 
@@ -202,20 +181,32 @@ function BookingConfirmedContent() {
                   <p className="text-xs text-light-muted mb-1">
                     Confirmation Email Sent To
                   </p>
-                  <p className="text-[15px] text-light-text font-semibold">{email}</p>
+                  <p className="text-[15px] text-light-text font-semibold">
+                    {email}
+                  </p>
                 </div>
               )}
 
               {estimatedTotal > 0 && (
                 <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
-                  <p className="text-xs text-light-muted mb-1">Estimated Total (excl. GST)</p>
-                  <p className="text-[15px] text-light-text font-semibold">${estimatedTotal.toFixed(2)}</p>
+                  <p className="text-xs text-light-muted mb-1">
+                    Estimated Total (excl. GST)
+                  </p>
+                  <p className="text-[15px] text-light-text font-semibold">
+                    ${estimatedTotal.toFixed(2)}
+                  </p>
                   {billableHours > 0 && (
                     <p className="text-xs text-light-muted mt-1">
-                      Estimated duration with 2 cleaners: <span className="font-semibold text-light-text">{formatEstimatedTime(billableHours)}</span>
+                      Estimated duration with 2 cleaners:{" "}
+                      <span className="font-semibold text-light-text">
+                        {formatEstimatedTime(billableHours)}
+                      </span>
                     </p>
                   )}
-                  <p className="text-xs text-light-muted mt-1">Price and duration are estimates and may vary based on actual conditions</p>
+                  <p className="text-xs text-light-muted mt-1">
+                    Price and duration are estimates and may vary based on
+                    actual conditions
+                  </p>
                 </div>
               )}
             </div>
@@ -240,7 +231,9 @@ function BookingConfirmedContent() {
             <li className="flex items-start">
               <span className="text-neon-mint-400 mr-2 mt-0.5">•</span>
               <span>
-                <strong className="text-light-text">We&apos;ll contact you</strong>{" "}
+                <strong className="text-light-text">
+                  We&apos;ll contact you
+                </strong>{" "}
                 to confirm the exact time after your booking
               </span>
             </li>
@@ -263,7 +256,12 @@ function BookingConfirmedContent() {
             <Button size="lg" className="text-lg px-8" asChild>
               <Link href="/">Back to Home</Link>
             </Button>
-            <Button size="lg" variant="outline" className="text-lg px-8" asChild>
+            <Button
+              size="lg"
+              variant="outline"
+              className="text-lg px-8"
+              asChild
+            >
               <Link href="/faq">View FAQ</Link>
             </Button>
           </div>
@@ -278,12 +276,7 @@ function BookingConfirmedContent() {
                 className="text-error hover:bg-error hover:text-white px-3 transition-colors"
                 asChild
               >
-                <a 
-                  href={cancelUrl}
-                  onClick={handleCancelClick}
-                >
-                  Cancel Booking
-                </a>
+                <a href={cancelUrl}>Cancel Booking</a>
               </Button>
             </div>
           )}
@@ -301,19 +294,20 @@ function BookingConfirmedContent() {
 // Wrap in Suspense boundary for useSearchParams
 export default function BookingConfirmedPage() {
   return (
-    <Suspense fallback={
-      <section className="relative bg-gradient-to-b from-dark-bg via-dark-surface to-dark-bg min-h-screen pt-28 pb-16">
-        <div className="max-w-2xl mx-auto px-4 text-center">
-          <div className="animate-pulse">
-            <div className="w-16 h-16 mx-auto rounded-full bg-neon-mint-400/10 mb-6"></div>
-            <div className="h-10 bg-dark-elevated rounded mb-4 max-w-md mx-auto"></div>
-            <div className="h-5 bg-dark-elevated rounded w-48 mx-auto"></div>
+    <Suspense
+      fallback={
+        <section className="relative bg-gradient-to-b from-dark-bg via-dark-surface to-dark-bg min-h-screen pt-28 pb-16">
+          <div className="max-w-2xl mx-auto px-4 text-center">
+            <div className="animate-pulse">
+              <div className="w-16 h-16 mx-auto rounded-full bg-neon-mint-400/10 mb-6"></div>
+              <div className="h-10 bg-dark-elevated rounded mb-4 max-w-md mx-auto"></div>
+              <div className="h-5 bg-dark-elevated rounded w-48 mx-auto"></div>
+            </div>
           </div>
-        </div>
-      </section>
-    }>
+        </section>
+      }
+    >
       <BookingConfirmedContent />
     </Suspense>
   );
 }
-

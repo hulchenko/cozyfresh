@@ -11,7 +11,6 @@ import {
   UnderlineDecoration,
 } from "@/components/icons";
 import { TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
-import { trackPhoneClick } from "@/lib/analytics";
 import { GOOGLE_BUSINESS_URL, REVIEWS_DEFAULT_RATING } from "@/lib/constants";
 import type { ReviewsSummary } from "@/types/reviews";
 
@@ -19,10 +18,10 @@ export function Hero() {
   const [reviews, setReviews] = useState<ReviewsSummary | null>(null);
 
   useEffect(() => {
-    fetch('/api/reviews')
+    fetch("/api/reviews")
       .then((res) => res.json())
       .then((data) => setReviews(data))
-      .catch((err) => console.error('Failed to fetch reviews:', err));
+      .catch((err) => console.error("Failed to fetch reviews:", err));
   }, []);
 
   const rating = reviews?.averageRating || REVIEWS_DEFAULT_RATING;
@@ -36,7 +35,9 @@ export function Hero() {
           {/* Content Side */}
           <div className="space-y-6 lg:max-w-none max-w-4xl mx-auto lg:mx-0 text-center lg:text-left">
             {/* Badge */}
-            <div className={`inline-flex items-center px-4 py-2 bg-neon-mint-400/10 border border-neon-mint-400/30 rounded-full text-neon-mint-400 ${TYPOGRAPHY.badge}`}>
+            <div
+              className={`inline-flex items-center px-4 py-2 bg-neon-mint-400/10 border border-neon-mint-400/30 rounded-full text-neon-mint-400 ${TYPOGRAPHY.badge}`}
+            >
               <CheckIcon className="w-4 h-4 mr-2" />
               Calgary&apos;s Trusted Cleaning Service
             </div>
@@ -52,7 +53,9 @@ export function Hero() {
                   <UnderlineDecoration className={HIGHLIGHT.underline} />
                 </span>
               </h1>
-              <p className={`${TYPOGRAPHY.bodyLarge} max-w-lg lg:max-w-lg mx-auto lg:mx-0`}>
+              <p
+                className={`${TYPOGRAPHY.bodyLarge} max-w-lg lg:max-w-lg mx-auto lg:mx-0`}
+              >
                 We guarantee a spotless environment every time. Calgary&apos;s
                 friendly, women-run cleaning service. We treat your place like
                 our own.
@@ -77,12 +80,8 @@ export function Hero() {
                 rel="noopener noreferrer"
                 className="text-center hover:opacity-80 transition-opacity"
               >
-                <div className={TYPOGRAPHY.stat}>
-                  {rating}★
-                </div>
-                <div className={TYPOGRAPHY.bodySmall}>
-                  Google Reviews
-                </div>
+                <div className={TYPOGRAPHY.stat}>{rating}★</div>
+                <div className={TYPOGRAPHY.bodySmall}>Google Reviews</div>
               </a>
             </div>
 
@@ -100,7 +99,7 @@ export function Hero() {
                 className="text-lg px-8 py-6"
                 asChild
               >
-                <a href="tel:+18255611781" onClick={trackPhoneClick}>
+                <a href="tel:+18255611781">
                   <PhoneIcon className="mr-2 w-5 h-5" />
                   Call Now
                 </a>
@@ -138,26 +137,26 @@ export function Hero() {
               </div>
 
               {/* Secondary Images */}
-                      <div className="absolute top-20 left-0 w-56 h-64 rounded-2xl overflow-hidden shadow-xl transform -rotate-6">
-                        <Image
-                          src="/images/img-2.webp"
-                          alt="Clean kitchen after professional service"
-                          fill
-                          loading="lazy"
-                          sizes="(max-width: 768px) 100vw, 224px"
-                        />
-                      </div>
+              <div className="absolute top-20 left-0 w-56 h-64 rounded-2xl overflow-hidden shadow-xl transform -rotate-6">
+                <Image
+                  src="/images/img-2.webp"
+                  alt="Clean kitchen after professional service"
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 768px) 100vw, 224px"
+                />
+              </div>
 
-                      <div className="absolute bottom-0 left-20 w-64 h-48 rounded-2xl overflow-hidden shadow-xl transform rotate-2">
-                        <Image
-                          src="/images/img-3.webp"
-                          alt="Spotless bathroom cleaning"
-                          fill
-                          loading="lazy"
-                          className="object-cover"
-                          sizes="(max-width: 768px) 100vw, 256px"
-                        />
-                      </div>
+              <div className="absolute bottom-0 left-20 w-64 h-48 rounded-2xl overflow-hidden shadow-xl transform rotate-2">
+                <Image
+                  src="/images/img-3.webp"
+                  alt="Spotless bathroom cleaning"
+                  fill
+                  loading="lazy"
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 256px"
+                />
+              </div>
 
               {/* Floating Elements */}
               <div className="absolute top-32 right-16 w-16 h-16 bg-neon-mint-400/20 rounded-full blur-xl animate-pulse"></div>
@@ -165,19 +164,19 @@ export function Hero() {
 
               {/* Quality Badge */}
               <div className="absolute bottom-16 right-8 bg-dark-elevated rounded-2xl p-4 shadow-2xl border border-dark-border">
-              <div className="flex items-center space-x-3">
-                <div className="w-12 h-12 bg-fresh-yellow rounded-full flex items-center justify-center">
-                  <CheckIcon className="w-6 h-6 text-dark-bg" />
-                </div>
-                <div>
-                  <div className="font-semibold text-light-text">
-                    Quality Guaranteed
+                <div className="flex items-center space-x-3">
+                  <div className="w-12 h-12 bg-fresh-yellow rounded-full flex items-center justify-center">
+                    <CheckIcon className="w-6 h-6 text-dark-bg" />
                   </div>
-                  <div className="text-[15px] text-light-muted">
-                    100% Satisfaction
+                  <div>
+                    <div className="font-semibold text-light-text">
+                      Quality Guaranteed
+                    </div>
+                    <div className="text-[15px] text-light-muted">
+                      100% Satisfaction
+                    </div>
                   </div>
                 </div>
-              </div>
               </div>
             </div>
           </div>

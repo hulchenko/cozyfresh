@@ -1,4 +1,4 @@
-export interface GoogleReview {
+export interface Review {
   author: string;
   rating: number;
   text: string;
@@ -10,6 +10,5 @@ export interface GoogleReview {
 export interface ReviewsSummary {
   averageRating: number;
   totalReviews: number;
-  reviews: GoogleReview[];
+  reviews: Review[];
 }
-

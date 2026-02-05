@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { trackContactFormSubmission } from "@/lib/analytics";
 
 export function ContactForm() {
   const [status, setStatus] = useState<
@@ -33,10 +32,7 @@ export function ContactForm() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.message || "Failed to send");
-      
-      // Track contact form submission
-      trackContactFormSubmission();
-      
+
       setStatus("success");
       reset();
     } catch {
@@ -52,7 +48,10 @@ export function ContactForm() {
     >
       <div className="space-y-2">
         <Label htmlFor="name">
-          Name<span className="text-error ml-1" aria-label="required">*</span>
+          Name
+          <span className="text-error ml-1" aria-label="required">
+            *
+          </span>
         </Label>
         <Input
           id="name"
@@ -63,7 +62,11 @@ export function ContactForm() {
           {...register("name")}
         />
         {errors.name && (
-          <p id="name-error" className="text-[15px] text-destructive" role="alert">
+          <p
+            id="name-error"
+            className="text-[15px] text-destructive"
+            role="alert"
+          >
             {errors.name.message}
           </p>
         )}
@@ -71,7 +74,10 @@ export function ContactForm() {
 
       <div className="space-y-2">
         <Label htmlFor="email">
-          Email<span className="text-error ml-1" aria-label="required">*</span>
+          Email
+          <span className="text-error ml-1" aria-label="required">
+            *
+          </span>
         </Label>
         <Input
           id="email"
@@ -83,7 +89,11 @@ export function ContactForm() {
           {...register("email")}
         />
         {errors.email && (
-          <p id="email-error" className="text-[15px] text-destructive" role="alert">
+          <p
+            id="email-error"
+            className="text-[15px] text-destructive"
+            role="alert"
+          >
             {errors.email.message}
           </p>
         )}
@@ -102,7 +112,10 @@ export function ContactForm() {
 
       <div className="space-y-2">
         <Label htmlFor="message">
-          Message<span className="text-error ml-1" aria-label="required">*</span>
+          Message
+          <span className="text-error ml-1" aria-label="required">
+            *
+          </span>
         </Label>
         <Textarea
           id="message"
@@ -114,7 +127,11 @@ export function ContactForm() {
           {...register("message")}
         />
         {errors.message && (
-          <p id="message-error" className="text-[15px] text-destructive" role="alert">
+          <p
+            id="message-error"
+            className="text-[15px] text-destructive"
+            role="alert"
+          >
             {errors.message.message}
           </p>
         )}
