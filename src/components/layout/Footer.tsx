@@ -1,11 +1,20 @@
-'use client';
-
 import Image from "next/image";
 import Link from "next/link";
-import { PhoneIcon, EmailIcon } from "@/components/icons";
-import { COMPANY_NAME, COMPANY_EMAIL, COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from "@/lib/constants";
+import {
+  PhoneIcon,
+  EmailIcon,
+  InstagramIcon,
+  FacebookIcon,
+  GoogleIcon,
+} from "@/components/icons";
+import {
+  COMPANY_NAME,
+  COMPANY_EMAIL,
+  COMPANY_PHONE,
+  COMPANY_PHONE_DISPLAY,
+  SOCIAL_LINKS,
+} from "@/lib/constants";
 import { TYPOGRAPHY } from "@/lib/styles";
-import { trackPhoneClick } from "@/lib/analytics";
 
 export function Footer() {
   return (
@@ -35,10 +44,11 @@ export function Footer() {
             </div>
 
             {/* Right: Phone + Email */}
-            <div className={`flex flex-col items-end gap-2 ${TYPOGRAPHY.bodyTiny}`}>
+            <div
+              className={`flex flex-col items-end gap-2 ${TYPOGRAPHY.bodyTiny}`}
+            >
               <a
                 href={`tel:${COMPANY_PHONE}`}
-                onClick={trackPhoneClick}
                 className="flex items-center text-light-subtle hover:text-neon-mint-400 transition-colors"
               >
                 <PhoneIcon className="w-3.5 h-3.5 mr-1.5" />
@@ -54,21 +64,54 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Legal Links centered on second row */}
-          <div className="pt-3 border-t border-dark-border/50 text-center flex items-center justify-center gap-3">
-            <Link
-              href="/terms"
-              className={`${TYPOGRAPHY.bodyTiny} text-light-subtle hover:text-neon-mint-400 transition-colors`}
-            >
-              Terms
-            </Link>
-            <span className={`${TYPOGRAPHY.bodyTiny} text-light-subtle/30`}>•</span>
-            <Link
-              href="/privacy"
-              className={`${TYPOGRAPHY.bodyTiny} text-light-subtle hover:text-neon-mint-400 transition-colors`}
-            >
-              Privacy
-            </Link>
+          {/* Social Links + Legal Links on second row */}
+          <div className="pt-3 border-t border-dark-border/50 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <a
+                href={SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-light-subtle hover:text-neon-mint-400 transition-colors"
+                aria-label="Instagram"
+              >
+                <InstagramIcon className="w-4 h-4" />
+              </a>
+              <a
+                href={SOCIAL_LINKS.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-light-subtle hover:text-neon-mint-400 transition-colors"
+                aria-label="Facebook"
+              >
+                <FacebookIcon className="w-4 h-4" />
+              </a>
+              <a
+                href={SOCIAL_LINKS.google}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-light-subtle hover:text-neon-mint-400 transition-colors"
+                aria-label="Google Reviews"
+              >
+                <GoogleIcon className="w-4 h-4" />
+              </a>
+            </div>
+            <div className="flex items-center gap-3">
+              <Link
+                href="/terms"
+                className={`${TYPOGRAPHY.bodyTiny} text-light-subtle hover:text-neon-mint-400 transition-colors`}
+              >
+                Terms
+              </Link>
+              <span className={`${TYPOGRAPHY.bodyTiny} text-light-subtle/30`}>
+                •
+              </span>
+              <Link
+                href="/privacy"
+                className={`${TYPOGRAPHY.bodyTiny} text-light-subtle hover:text-neon-mint-400 transition-colors`}
+              >
+                Privacy
+              </Link>
+            </div>
           </div>
         </div>
 
@@ -94,11 +137,40 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Right: Contact + Terms */}
+          {/* Right: Social + Contact + Terms */}
           <div className={`flex items-center gap-6 ${TYPOGRAPHY.bodyTiny}`}>
+            <div className="flex items-center gap-3">
+              <a
+                href={SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-light-subtle hover:text-neon-mint-400 transition-colors"
+                aria-label="Instagram"
+              >
+                <InstagramIcon className="w-4 h-4" />
+              </a>
+              <a
+                href={SOCIAL_LINKS.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-light-subtle hover:text-neon-mint-400 transition-colors"
+                aria-label="Facebook"
+              >
+                <FacebookIcon className="w-4 h-4" />
+              </a>
+              <a
+                href={SOCIAL_LINKS.google}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-light-subtle hover:text-neon-mint-400 transition-colors"
+                aria-label="Google Reviews"
+              >
+                <GoogleIcon className="w-4 h-4" />
+              </a>
+            </div>
+            <span className="text-light-subtle/30">•</span>
             <a
               href={`tel:${COMPANY_PHONE}`}
-              onClick={trackPhoneClick}
               className="flex items-center text-light-subtle hover:text-neon-mint-400 transition-colors"
             >
               <PhoneIcon className="w-3.5 h-3.5 mr-1.5" />
