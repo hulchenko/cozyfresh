@@ -1,13 +1,13 @@
 export enum ServiceType {
-  REGULAR = 'regular',
-  DEEP_CLEAN = 'deep-clean',
+  REGULAR = "regular",
+  DEEP_CLEAN = "deep-clean",
 }
 
 export enum PetHairLevel {
-  NONE = 'none',
-  LIGHT = 'light',
-  MODERATE = 'moderate',
-  HEAVY = 'heavy',
+  NONE = "none",
+  LIGHT = "light",
+  MODERATE = "moderate",
+  HEAVY = "heavy",
 }
 
 export enum BookingStep {
@@ -42,11 +42,11 @@ export interface BookingFormData {
   hasLaundryRoom: boolean;
   staircases: number;
   bedsheetChanges: number;
-  
+
   // Deep Cleaning Options
   cleanFridge: boolean;
   cleanOven: boolean;
-  
+
   // Furniture Cleaning
   furnitureCleaning: FurnitureCleaning;
 
@@ -61,11 +61,11 @@ export interface BookingFormData {
   parking: string;
   accessDetails: string;
   additionalNotes: string;
-  
+
   // Location for travel fee calculation
   isWithinCalgary: boolean;
   requiresTravelFee: boolean;
-  
+
   // Review & Terms (Step 5)
   termsAccepted: boolean;
 }
@@ -76,6 +76,12 @@ export interface PriceLineItem {
   price: number;
 }
 
+export interface PromoDiscount {
+  code: string;
+  percent: number;
+  amount: number;
+}
+
 export interface PriceBreakdown {
   lineItems: PriceLineItem[];
   totalMinutes: number;
@@ -83,6 +89,8 @@ export interface PriceBreakdown {
   baseLabor: number;
   fixedFees: number;
   subtotal: number;
+  promo?: PromoDiscount;
+  discountedSubtotal: number;
   gst: number;
   travelFee: number;
   total: number;
@@ -91,4 +99,3 @@ export interface PriceBreakdown {
 export interface FormErrors {
   [key: string]: string;
 }
-

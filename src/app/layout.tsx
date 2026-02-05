@@ -5,6 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { PromoBanner } from "@/components/layout/PromoBanner";
 import {
   COMPANY_NAME,
   COMPANY_LEGAL_NAME,
@@ -110,6 +111,7 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
+        <PromoBanner />
         <Header />
         <main id="main-content" className="flex-1">
           {children}

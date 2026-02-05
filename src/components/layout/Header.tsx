@@ -14,13 +14,14 @@ import {
   DrawerTrigger,
 } from "@/components/ui/drawer";
 import { navItems, COMPANY_NAME } from "@/lib/constants";
+import { usePromoBannerVisible, PROMO_BANNER_HEIGHT } from "./PromoBanner";
 
 export function Header() {
   const pathname = usePathname();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const showBanner = usePromoBannerVisible();
 
   useEffect(() => {
-    // Use startTransition to mark this as a non-urgent update
     startTransition(() => {
       setIsDrawerOpen(false);
     });
@@ -34,10 +35,14 @@ export function Header() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  const topOffset = showBanner ? `${PROMO_BANNER_HEIGHT}px` : "0";
+
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-dark-surface/95 backdrop-blur-xl border-b border-dark-border shadow-lg shadow-black/20">
-
+      <header
+        className="fixed left-0 right-0 z-50 bg-dark-surface/95 backdrop-blur-xl border-b border-dark-border shadow-lg shadow-black/20 transition-[top] duration-300"
+        style={{ top: topOffset }}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 lg:h-18">
             <Link href="/" className="flex items-center space-x-3 group">
@@ -59,7 +64,7 @@ export function Header() {
               {navItems.map((item) => {
                 const isActive = pathname === item.href;
                 const isBookCTA = item.href === "/book-service";
-                
+
                 if (isBookCTA) {
                   return (
                     <Link
@@ -75,7 +80,7 @@ export function Header() {
                     </Link>
                   );
                 }
-                
+
                 return (
                   <Link
                     key={item.href}
@@ -93,9 +98,9 @@ export function Header() {
             </nav>
 
             <div className="lg:hidden">
-              <Drawer 
-                open={isDrawerOpen} 
-                onOpenChange={setIsDrawerOpen} 
+              <Drawer
+                open={isDrawerOpen}
+                onOpenChange={setIsDrawerOpen}
                 modal={false}
                 shouldScaleBackground={false}
               >
@@ -134,7 +139,7 @@ export function Header() {
                     {navItems.map((item) => {
                       const isActive = pathname === item.href;
                       const isBookCTA = item.href === "/book-service";
-                      
+
                       if (isBookCTA) {
                         return (
                           <DrawerClose asChild key={item.href}>
@@ -151,7 +156,7 @@ export function Header() {
                           </DrawerClose>
                         );
                       }
-                      
+
                       return (
                         <DrawerClose asChild key={item.href}>
                           <Link
@@ -175,7 +180,10 @@ export function Header() {
         </div>
       </header>
 
-      <div className="h-16 lg:h-18" />
+      <div
+        className="h-16 lg:h-18 transition-[margin] duration-300"
+        style={{ marginTop: showBanner ? `${PROMO_BANNER_HEIGHT}px` : "0" }}
+      />
     </>
   );
 }
