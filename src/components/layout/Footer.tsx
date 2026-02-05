@@ -66,33 +66,33 @@ export function Footer() {
 
           {/* Social Links + Legal Links on second row */}
           <div className="pt-3 border-t border-dark-border/50 flex items-center justify-between">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <a
                 href={SOCIAL_LINKS.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-light-subtle hover:text-neon-mint-400 transition-colors"
+                className="p-2.5 bg-dark-elevated rounded-full text-light-muted hover:text-neon-mint-400 hover:bg-dark-border transition-colors"
                 aria-label="Instagram"
               >
-                <InstagramIcon className="w-4 h-4" />
+                <InstagramIcon className="w-5 h-5" />
               </a>
               <a
                 href={SOCIAL_LINKS.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-light-subtle hover:text-neon-mint-400 transition-colors"
+                className="p-2.5 bg-dark-elevated rounded-full text-light-muted hover:text-neon-mint-400 hover:bg-dark-border transition-colors"
                 aria-label="Facebook"
               >
-                <FacebookIcon className="w-4 h-4" />
+                <FacebookIcon className="w-5 h-5" />
               </a>
               <a
                 href={SOCIAL_LINKS.google}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-light-subtle hover:text-neon-mint-400 transition-colors"
+                className="p-2.5 bg-dark-elevated rounded-full text-light-muted hover:text-neon-mint-400 hover:bg-dark-border transition-colors"
                 aria-label="Google Reviews"
               >
-                <GoogleIcon className="w-4 h-4" />
+                <GoogleIcon className="w-5 h-5" />
               </a>
             </div>
             <div className="flex items-center gap-3">
