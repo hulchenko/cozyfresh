@@ -13,6 +13,7 @@ import {
 } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
+import { formatEstimatedTime } from "@/lib/pricing-calculator";
 
 interface AdminBookingNotificationProps {
   booking: Booking;
@@ -223,7 +224,7 @@ export default function AdminBookingNotification({
               {/* Pricing */}
               <Text style={serviceCategory}>Pricing:</Text>
               <Text style={serviceItem}>
-                • Estimated Time: {booking.billable_hours} hours
+                • Estimated Time: {formatEstimatedTime(booking.billable_hours)}
               </Text>
               <Text style={serviceItem}>
                 • Subtotal: ${booking.estimated_subtotal} (excl. GST)

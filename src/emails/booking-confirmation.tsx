@@ -12,6 +12,7 @@ import {
 } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
+import { formatEstimatedTime } from "@/lib/pricing-calculator";
 
 interface BookingConfirmationEmailProps {
   booking: Booking;
@@ -89,6 +90,11 @@ export default function BookingConfirmationEmail({
               </Text>
 
               <Hr style={hr} />
+
+              <Text style={detailRow}>
+                <strong>Estimated Duration:</strong>{" "}
+                {formatEstimatedTime(booking.billable_hours)}
+              </Text>
 
               <Text style={priceRow}>
                 <strong>Estimated Total (excl. GST):</strong>{" "}

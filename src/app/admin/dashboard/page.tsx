@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { signOut } from "next-auth/react";
 import { Booking } from "@/types/database";
+import { formatEstimatedTime } from "@/lib/pricing-calculator";
 
 type Tab = "active" | "completed" | "cancelled";
 
@@ -518,7 +519,7 @@ export default function AdminDashboardPage() {
                             <p>
                               Estimated Time:{" "}
                               <span className="text-light-text">
-                                {booking.billable_hours} hours
+                                {formatEstimatedTime(booking.billable_hours)}
                               </span>
                             </p>
                             <p>
