@@ -14,11 +14,9 @@ export function ServicesSection() {
       <div className={SECTION.container}>
         {/* Header */}
         <div className={SECTION.header}>
-          <h2
-            id="services-heading"
-            className={TYPOGRAPHY.h2}
-          >
-            Our <span className={HIGHLIGHT.wrapper}>
+          <h2 id="services-heading" className={TYPOGRAPHY.h2}>
+            Our{" "}
+            <span className={HIGHLIGHT.wrapper}>
               Services
               <UnderlineDecoration className={HIGHLIGHT.underline} />
             </span>

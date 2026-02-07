@@ -10,25 +10,30 @@ import {
   Text,
   Hr,
   Button,
-} from '@react-email/components';
-import * as React from 'react';
-import { Booking } from '@/types/database';
+} from "@react-email/components";
+import * as React from "react";
+import { Booking } from "@/types/database";
 
 interface AdminCancellationNotificationProps {
   booking: Booking;
 }
 
-export default function AdminCancellationNotification({ booking }: AdminCancellationNotificationProps) {
-  const bookingDate = new Date(booking.booking_date).toLocaleDateString('en-US', {
-    weekday: 'long',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  });
+export default function AdminCancellationNotification({
+  booking,
+}: AdminCancellationNotificationProps) {
+  const bookingDate = new Date(booking.booking_date).toLocaleDateString(
+    "en-US",
+    {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    }
+  );
 
   const serviceTypeNames: Record<string, string> = {
-    'regular': 'Regular Clean / AirBnb',
-    'deep-clean': 'Deep Clean / Move Out',
+    regular: "Regular Clean / AirBnb",
+    "deep-clean": "Deep Clean / Move Out",
   };
 
   return (
@@ -45,7 +50,7 @@ export default function AdminCancellationNotification({ booking }: AdminCancella
           {/* Main Content */}
           <Section style={content}>
             <Heading style={h2}>A Booking Has Been Cancelled</Heading>
-            
+
             <Text style={paragraph}>
               The following booking has been cancelled:
             </Text>
@@ -53,65 +58,93 @@ export default function AdminCancellationNotification({ booking }: AdminCancella
             {/* Cancelled Booking Details */}
             <Section style={bookingBox}>
               <Heading style={h3}>Cancelled Booking</Heading>
-              
+
               <Text style={detailRow}>
                 <strong>Customer:</strong> {booking.customer_name}
               </Text>
-              
+
               <Text style={detailRow}>
                 <strong>Email:</strong>&nbsp;
                 <Link href={`mailto:${booking.customer_email}`} style={link}>
                   {booking.customer_email}
                 </Link>
               </Text>
-              
+
               <Text style={detailRow}>
                 <strong>Phone:</strong>&nbsp;
                 <Link href={`tel:${booking.customer_phone}`} style={link}>
                   {booking.customer_phone}
                 </Link>
               </Text>
-              
+
               <Text style={detailRow}>
                 <strong>Scheduled Date:</strong> {bookingDate}
               </Text>
-              
+
               <Text style={detailRow}>
                 <strong>Address:</strong> {booking.customer_address}
               </Text>
-              
+
               <Text style={detailRow}>
-                <strong>Estimated Total:</strong> ${booking.estimated_subtotal} (excl. GST)
+                <strong>Estimated Total:</strong> ${booking.estimated_subtotal}{" "}
+                (excl. GST)
               </Text>
             </Section>
 
             {/* Complete Service Details */}
             <Section style={serviceBox}>
               <Heading style={h3}>📋 Service Details</Heading>
-              
+
               {/* Property Details */}
               <Text style={serviceCategory}>Property Layout:</Text>
-              <Text style={serviceItem}>• Type: {serviceTypeNames[booking.service_type] || booking.service_type}</Text>
+              <Text style={serviceItem}>
+                • Type:{" "}
+                {serviceTypeNames[booking.service_type] || booking.service_type}
+              </Text>
               <Text style={serviceItem}>• {booking.bedrooms} Bedrooms</Text>
               <Text style={serviceItem}>• {booking.bathrooms} Bathrooms</Text>
               <Text style={serviceItem}>• {booking.kitchens} Kitchens</Text>
               <Text style={serviceItem}>• {booking.windows} Windows</Text>
               <Text style={serviceItem}>• {booking.square_footage} sq ft</Text>
-              {booking.pet_hair_level !== 'none' && (
-                <Text style={serviceItem}>• Pet Hair ({booking.pet_hair_level})</Text>
+              {booking.pet_hair_level !== "none" && (
+                <Text style={serviceItem}>
+                  • Pet Hair ({booking.pet_hair_level})
+                </Text>
               )}
-              
+
               {/* Add-Ons */}
-              {(booking.has_basement || booking.has_ceiling_fans || booking.has_laundry_room ||
-                booking.staircases > 0 || booking.blinds_windows > 0 || booking.bedsheet_changes > 0) && (
+              {(booking.has_basement ||
+                booking.has_ceiling_fans ||
+                booking.has_laundry_room ||
+                booking.staircases > 0 ||
+                booking.blinds_windows > 0 ||
+                booking.bedsheet_changes > 0) && (
                 <>
                   <Text style={serviceCategory}>Add-Ons:</Text>
-                  {booking.has_basement && <Text style={serviceItem}>• Basement</Text>}
-                  {booking.has_ceiling_fans && <Text style={serviceItem}>• Ceiling Fans</Text>}
-                  {booking.has_laundry_room && <Text style={serviceItem}>• Laundry Room</Text>}
-                  {booking.staircases > 0 && <Text style={serviceItem}>• Staircases: {booking.staircases}</Text>}
-                  {booking.blinds_windows > 0 && <Text style={serviceItem}>• Blinds/Curtains: {booking.blinds_windows} windows</Text>}
-                  {booking.bedsheet_changes > 0 && <Text style={serviceItem}>• Bed Sheet Changes: {booking.bedsheet_changes}</Text>}
+                  {booking.has_basement && (
+                    <Text style={serviceItem}>• Basement</Text>
+                  )}
+                  {booking.has_ceiling_fans && (
+                    <Text style={serviceItem}>• Ceiling Fans</Text>
+                  )}
+                  {booking.has_laundry_room && (
+                    <Text style={serviceItem}>• Laundry Room</Text>
+                  )}
+                  {booking.staircases > 0 && (
+                    <Text style={serviceItem}>
+                      • Staircases: {booking.staircases}
+                    </Text>
+                  )}
+                  {booking.blinds_windows > 0 && (
+                    <Text style={serviceItem}>
+                      • Blinds/Curtains: {booking.blinds_windows} windows
+                    </Text>
+                  )}
+                  {booking.bedsheet_changes > 0 && (
+                    <Text style={serviceItem}>
+                      • Bed Sheet Changes: {booking.bedsheet_changes}
+                    </Text>
+                  )}
                 </>
               )}
 
@@ -119,46 +152,66 @@ export default function AdminCancellationNotification({ booking }: AdminCancella
               {(booking.clean_fridge || booking.clean_oven) && (
                 <>
                   <Text style={serviceCategory}>Deep Cleaning:</Text>
-                  {booking.clean_fridge && <Text style={serviceItem}>• Inside Fridge</Text>}
-                  {booking.clean_oven && <Text style={serviceItem}>• Inside Oven</Text>}
+                  {booking.clean_fridge && (
+                    <Text style={serviceItem}>• Inside Fridge</Text>
+                  )}
+                  {booking.clean_oven && (
+                    <Text style={serviceItem}>• Inside Oven</Text>
+                  )}
                 </>
               )}
 
               {/* Furniture Cleaning */}
-              {booking.furniture_cleaning && 
-               (booking.furniture_cleaning.oneSeater > 0 || 
-                booking.furniture_cleaning.twoSeater > 0 || 
-                booking.furniture_cleaning.threeSeater > 0 || 
-                booking.furniture_cleaning.chair > 0) && (
-                <>
-                  <Text style={serviceCategory}>Upholstery Cleaning:</Text>
-                  {booking.furniture_cleaning.oneSeater > 0 && (
-                    <Text style={serviceItem}>• 1-Seater: {booking.furniture_cleaning.oneSeater}</Text>
-                  )}
-                  {booking.furniture_cleaning.twoSeater > 0 && (
-                    <Text style={serviceItem}>• 2-Seater: {booking.furniture_cleaning.twoSeater}</Text>
-                  )}
-                  {booking.furniture_cleaning.threeSeater > 0 && (
-                    <Text style={serviceItem}>• 3-Seater: {booking.furniture_cleaning.threeSeater}</Text>
-                  )}
-                  {booking.furniture_cleaning.chair > 0 && (
-                    <Text style={serviceItem}>• Chair: {booking.furniture_cleaning.chair}</Text>
-                  )}
-                </>
-              )}
+              {booking.furniture_cleaning &&
+                (booking.furniture_cleaning.oneSeater > 0 ||
+                  booking.furniture_cleaning.twoSeater > 0 ||
+                  booking.furniture_cleaning.threeSeater > 0 ||
+                  booking.furniture_cleaning.chair > 0) && (
+                  <>
+                    <Text style={serviceCategory}>Upholstery Cleaning:</Text>
+                    {booking.furniture_cleaning.oneSeater > 0 && (
+                      <Text style={serviceItem}>
+                        • 1-Seater: {booking.furniture_cleaning.oneSeater}
+                      </Text>
+                    )}
+                    {booking.furniture_cleaning.twoSeater > 0 && (
+                      <Text style={serviceItem}>
+                        • 2-Seater: {booking.furniture_cleaning.twoSeater}
+                      </Text>
+                    )}
+                    {booking.furniture_cleaning.threeSeater > 0 && (
+                      <Text style={serviceItem}>
+                        • 3-Seater: {booking.furniture_cleaning.threeSeater}
+                      </Text>
+                    )}
+                    {booking.furniture_cleaning.chair > 0 && (
+                      <Text style={serviceItem}>
+                        • Chair: {booking.furniture_cleaning.chair}
+                      </Text>
+                    )}
+                  </>
+                )}
 
               {/* Special Instructions */}
-              {(booking.parking_instructions || booking.access_details || booking.additional_notes) && (
+              {(booking.parking_instructions ||
+                booking.access_details ||
+                booking.additional_notes) && (
                 <>
                   <Text style={serviceCategory}>Special Instructions:</Text>
                   {booking.parking_instructions && (
-                    <Text style={serviceItem}>• Parking: {booking.parking_instructions}</Text>
+                    <Text style={serviceItem}>
+                      • Parking: {booking.parking_instructions}
+                    </Text>
                   )}
                   {booking.access_details && (
-                    <Text style={serviceItem}>• Access: {booking.access_details}</Text>
+                    <Text style={serviceItem}>
+                      • Access: {booking.access_details}
+                    </Text>
                   )}
                   {booking.additional_notes && (
-                    <Text style={serviceItem}>• Notes: {booking.additional_notes}</Text>
+                    <Text style={serviceItem}>
+                      • Notes: {booking.additional_notes}
+                    </Text>
                   )}
                 </>
               )}
@@ -177,9 +230,13 @@ export default function AdminCancellationNotification({ booking }: AdminCancella
             <Hr style={hr} />
 
             <Text style={footer}>
-              This is an automated notification from your CozyFresh booking system.
+              This is an automated notification from your CozyFresh booking
+              system.
               <br />
-              <Link href="https://www.cozyfresh.ca/admin/dashboard" style={link}>
+              <Link
+                href="https://www.cozyfresh.ca/admin/dashboard"
+                style={link}
+              >
                 Manage Bookings
               </Link>
             </Text>
@@ -192,126 +249,126 @@ export default function AdminCancellationNotification({ booking }: AdminCancella
 
 // Styles
 const main = {
-  backgroundColor: '#f6f9fc',
-  fontFamily: '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Ubuntu,sans-serif',
+  backgroundColor: "#f6f9fc",
+  fontFamily:
+    '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Ubuntu,sans-serif',
 };
 
 const container = {
-  backgroundColor: '#ffffff',
-  margin: '0 auto',
-  padding: '20px 0',
-  marginBottom: '64px',
+  backgroundColor: "#ffffff",
+  margin: "0 auto",
+  padding: "20px 0",
+  marginBottom: "64px",
 };
 
 const header = {
-  padding: '32px 20px',
-  backgroundColor: '#EF4444',
-  textAlign: 'center' as const,
+  padding: "32px 20px",
+  backgroundColor: "#EF4444",
+  textAlign: "center" as const,
 };
 
 const content = {
-  padding: '32px 20px',
+  padding: "32px 20px",
 };
 
 const h1 = {
-  color: '#FFFFFF',
-  fontSize: '32px',
-  fontWeight: 'bold',
-  margin: '0',
-  padding: '0',
+  color: "#FFFFFF",
+  fontSize: "32px",
+  fontWeight: "bold",
+  margin: "0",
+  padding: "0",
 };
 
 const h2 = {
-  color: '#0A0A0A',
-  fontSize: '24px',
-  fontWeight: 'bold',
-  margin: '0 0 16px',
+  color: "#0A0A0A",
+  fontSize: "24px",
+  fontWeight: "bold",
+  margin: "0 0 16px",
 };
 
 const h3 = {
-  color: '#0A0A0A',
-  fontSize: '18px',
-  fontWeight: '600',
-  margin: '0 0 12px',
+  color: "#0A0A0A",
+  fontSize: "18px",
+  fontWeight: "600",
+  margin: "0 0 12px",
 };
 
 const paragraph = {
-  color: '#525252',
-  fontSize: '16px',
-  lineHeight: '24px',
-  margin: '0 0 16px',
+  color: "#525252",
+  fontSize: "16px",
+  lineHeight: "24px",
+  margin: "0 0 16px",
 };
 
 const bookingBox = {
-  backgroundColor: '#FEF2F2',
-  border: '2px solid #EF4444',
-  borderRadius: '8px',
-  padding: '20px',
-  margin: '24px 0',
+  backgroundColor: "#FEF2F2",
+  border: "2px solid #EF4444",
+  borderRadius: "8px",
+  padding: "20px",
+  margin: "24px 0",
 };
 
 const detailRow = {
-  color: '#0A0A0A',
-  fontSize: '15px',
-  lineHeight: '24px',
-  margin: '8px 0',
+  color: "#0A0A0A",
+  fontSize: "15px",
+  lineHeight: "24px",
+  margin: "8px 0",
 };
 
 const ctaSection = {
-  textAlign: 'center' as const,
-  margin: '32px 0',
+  textAlign: "center" as const,
+  margin: "32px 0",
 };
 
 const button = {
-  backgroundColor: '#EF4444',
-  borderRadius: '6px',
-  color: '#FFFFFF',
-  fontSize: '16px',
-  fontWeight: '600',
-  textDecoration: 'none',
-  textAlign: 'center' as const,
-  display: 'inline-block',
-  padding: '12px 32px',
+  backgroundColor: "#EF4444",
+  borderRadius: "6px",
+  color: "#FFFFFF",
+  fontSize: "16px",
+  fontWeight: "600",
+  textDecoration: "none",
+  textAlign: "center" as const,
+  display: "inline-block",
+  padding: "12px 32px",
 };
 
 const hr = {
-  borderColor: '#e5e5e5',
-  margin: '20px 0',
+  borderColor: "#e5e5e5",
+  margin: "20px 0",
 };
 
 const link = {
-  color: '#EF4444',
-  textDecoration: 'underline',
+  color: "#EF4444",
+  textDecoration: "underline",
 };
 
 const footer = {
-  color: '#737373',
-  fontSize: '14px',
-  lineHeight: '24px',
-  textAlign: 'center' as const,
-  margin: '32px 0 0',
+  color: "#737373",
+  fontSize: "14px",
+  lineHeight: "24px",
+  textAlign: "center" as const,
+  margin: "32px 0 0",
 };
 
 const serviceBox = {
-  backgroundColor: '#F9FAFB',
-  border: '1px solid #E5E7EB',
-  borderRadius: '8px',
-  padding: '20px',
-  margin: '24px 0',
+  backgroundColor: "#F9FAFB",
+  border: "1px solid #E5E7EB",
+  borderRadius: "8px",
+  padding: "20px",
+  margin: "24px 0",
 };
 
 const serviceCategory = {
-  color: '#0A0A0A',
-  fontSize: '15px',
-  fontWeight: '600',
-  margin: '16px 0 8px',
+  color: "#0A0A0A",
+  fontSize: "15px",
+  fontWeight: "600",
+  margin: "16px 0 8px",
 };
 
 const serviceItem = {
-  color: '#525252',
-  fontSize: '14px',
-  lineHeight: '20px',
-  margin: '4px 0',
-  paddingLeft: '8px',
+  color: "#525252",
+  fontSize: "14px",
+  lineHeight: "20px",
+  margin: "4px 0",
+  paddingLeft: "8px",
 };
-

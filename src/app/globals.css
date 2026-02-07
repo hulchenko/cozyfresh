@@ -14,26 +14,26 @@ input[type="number"] {
 
 /* React DayPicker Base Styling */
 .rdp {
-  --rdp-accent-color: #4ADE80;
+  --rdp-accent-color: #4ade80;
   --rdp-accent-background-color: rgba(74, 222, 128, 0.2);
-  color: #F5F5F5;
+  color: #f5f5f5;
 }
 
 .rdp-day_button[aria-label*="selected"] {
   background-color: rgba(74, 222, 128, 0.2) !important;
-  border: 2px solid #4ADE80 !important;
-  color: #4ADE80 !important;
+  border: 2px solid #4ade80 !important;
+  color: #4ade80 !important;
 }
 
 .rdp-day_button[aria-label*="selected"]:hover {
   background-color: rgba(74, 222, 128, 0.3) !important;
-  border: 2px solid #4ADE80 !important;
-  color: #4ADE80 !important;
+  border: 2px solid #4ade80 !important;
+  color: #4ade80 !important;
 }
 
 .rdp-today .rdp-day_button {
   background-color: rgba(74, 222, 128, 0.1);
-  color: #4ADE80;
+  color: #4ade80;
   font-weight: bold;
 }
 
@@ -42,19 +42,19 @@ input[type="number"] {
 }
 
 .rdp-month_caption {
-  color: #F5F5F5;
+  color: #f5f5f5;
 }
 
 .rdp-weekday {
-  color: #A1A1AA;
+  color: #a1a1aa;
 }
 
 .rdp-day_button {
-  color: #F5F5F5;
+  color: #f5f5f5;
 }
 
 .rdp-day_button:hover:not(.rdp-day_disabled) {
-  background-color: #1E1E1E;
+  background-color: #1e1e1e;
 }
 
 .rdp-day_disabled {
@@ -68,12 +68,12 @@ input[type="number"] {
 }
 
 .rdp-nav button {
-  color: #4ADE80 !important;
+  color: #4ade80 !important;
 }
 
 .rdp-nav button svg {
-  color: #4ADE80 !important;
-  fill: #4ADE80 !important;
+  color: #4ade80 !important;
+  fill: #4ade80 !important;
 }
 
 .rdp-nav button:hover {
@@ -81,10 +81,9 @@ input[type="number"] {
 }
 
 .rdp-nav button:hover svg {
-  color: #4ADE80 !important;
-  fill: #4ADE80 !important;
+  color: #4ade80 !important;
+  fill: #4ade80 !important;
 }
-
 
 @layer base {
   :root {
@@ -178,7 +177,7 @@ input[type="number"] {
 /* Global Styles - Premium Dark Theme */
 html {
   height: 100%;
-  scrollbar-gutter: stable;  /* Prevent layout shift from scrollbar appearance */
+  scrollbar-gutter: stable; /* Prevent layout shift from scrollbar appearance */
 }
 
 body {

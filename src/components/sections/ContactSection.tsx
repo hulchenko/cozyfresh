@@ -10,11 +10,9 @@ export function ContactSection() {
       <div className={SECTION.container}>
         {/* Header */}
         <div className={SECTION.header}>
-          <h2
-            id="contact-heading"
-            className={TYPOGRAPHY.h2}
-          >
-            Have <span className={HIGHLIGHT.wrapper}>
+          <h2 id="contact-heading" className={TYPOGRAPHY.h2}>
+            Have{" "}
+            <span className={HIGHLIGHT.wrapper}>
               Questions?
               <UnderlineDecoration className={HIGHLIGHT.underline} />
             </span>
@@ -25,13 +23,9 @@ export function ContactSection() {
 
           {/* Book Now CTA */}
           <div className="flex flex-col sm:flex-row gap-3 items-center justify-center mb-8">
-            <p className="text-light-text">
-              Ready to book your cleaning?
-            </p>
+            <p className="text-light-text">Ready to book your cleaning?</p>
             <Button size="lg" asChild>
-              <Link href="/book-service">
-                Book Now
-              </Link>
+              <Link href="/book-service">Book Now</Link>
             </Button>
           </div>
         </div>

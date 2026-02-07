@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import { useBookingForm } from '@/hooks/useBookingForm';
-import { BookingStep } from '@/types/booking';
-import { ProgressBar } from '@/components/booking/ProgressBar';
-import { ServiceDetailsStep } from '@/components/booking/steps/ServiceDetailsStep';
-import { AddOnsStep } from '@/components/booking/steps/AddOnsStep';
-import { DateTimeStep } from '@/components/booking/steps/DateTimeStep';
-import { ContactInfoStep } from '@/components/booking/steps/ContactInfoStep';
-import { ReviewStep } from '@/components/booking/steps/ReviewStep';
-import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useBookingForm } from "@/hooks/useBookingForm";
+import { BookingStep } from "@/types/booking";
+import { ProgressBar } from "@/components/booking/ProgressBar";
+import { ServiceDetailsStep } from "@/components/booking/steps/ServiceDetailsStep";
+import { AddOnsStep } from "@/components/booking/steps/AddOnsStep";
+import { DateTimeStep } from "@/components/booking/steps/DateTimeStep";
+import { ContactInfoStep } from "@/components/booking/steps/ContactInfoStep";
+import { ReviewStep } from "@/components/booking/steps/ReviewStep";
+import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function BookServicePage() {
   const router = useRouter();
@@ -38,27 +38,27 @@ export default function BookServicePage() {
 
     setSubmitting(true);
     try {
-      const response = await fetch('/api/booking/create', {
-        method: 'POST',
+      const response = await fetch("/api/booking/create", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(formData),
       });
 
       const result = await response.json();
-      
+
       if (!response.ok) {
-        console.error('[Booking Form] API error:', result);
-        const errorMessage = result.error || 'Failed to create booking';
+        console.error("[Booking Form] API error:", result);
+        const errorMessage = result.error || "Failed to create booking";
         throw new Error(errorMessage);
       }
-      
+
       if (!result.success || !result.booking) {
-        console.error('[Booking Form] Invalid response structure:', result);
-        throw new Error('Invalid response from server');
+        console.error("[Booking Form] Invalid response structure:", result);
+        throw new Error("Invalid response from server");
       }
-      
+
       const confirmationData = {
         name: formData.name,
         email: formData.email,
@@ -68,12 +68,19 @@ export default function BookServicePage() {
         billableHours: result.billableHours,
         cancellationToken: result.booking.cancellationToken,
       };
-      
-      sessionStorage.setItem('bookingConfirmation', JSON.stringify(confirmationData));
-      router.push('/booking-confirmed');
+
+      sessionStorage.setItem(
+        "bookingConfirmation",
+        JSON.stringify(confirmationData)
+      );
+      router.push("/booking-confirmed");
     } catch (error) {
-      console.error('[Booking Form] Error:', error);
-      alert(error instanceof Error ? error.message : 'Error submitting booking. Please try again.');
+      console.error("[Booking Form] Error:", error);
+      alert(
+        error instanceof Error
+          ? error.message
+          : "Error submitting booking. Please try again."
+      );
     } finally {
       setSubmitting(false);
     }
@@ -108,7 +115,14 @@ export default function BookServicePage() {
           />
         );
       case BookingStep.REVIEW:
-        return <ReviewStep formData={formData} jumpToStep={jumpToStep} updateField={updateField} errors={errors} />;
+        return (
+          <ReviewStep
+            formData={formData}
+            jumpToStep={jumpToStep}
+            updateField={updateField}
+            errors={errors}
+          />
+        );
       default:
         return null;
     }
@@ -174,4 +188,3 @@ export default function BookServicePage() {
     </div>
   );
 }
-

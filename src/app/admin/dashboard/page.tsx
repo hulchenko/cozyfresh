@@ -1,15 +1,28 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { Loader2, CheckCircle, XCircle, LogOut, Calendar, MapPin, User, Phone, Mail, DollarSign, ChevronDown, ChevronUp } from 'lucide-react';
-import { signOut } from 'next-auth/react';
-import { Booking } from '@/types/database';
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Loader2,
+  CheckCircle,
+  XCircle,
+  LogOut,
+  Calendar,
+  MapPin,
+  User,
+  Phone,
+  Mail,
+  DollarSign,
+  ChevronDown,
+  ChevronUp,
+} from "lucide-react";
+import { signOut } from "next-auth/react";
+import { Booking } from "@/types/database";
 
-type Tab = 'active' | 'completed' | 'cancelled';
+type Tab = "active" | "completed" | "cancelled";
 
 export default function AdminDashboardPage() {
-  const [activeTab, setActiveTab] = useState<Tab>('active');
+  const [activeTab, setActiveTab] = useState<Tab>("active");
   const [allBookings, setAllBookings] = useState<{
     active: Booking[];
     completed: Booking[];
@@ -29,7 +42,7 @@ export default function AdminDashboardPage() {
   const [expandedCards, setExpandedCards] = useState<Set<string>>(new Set());
 
   const toggleExpanded = (id: string) => {
-    setExpandedCards(prev => {
+    setExpandedCards((prev) => {
       const newSet = new Set(prev);
       if (newSet.has(id)) {
         newSet.delete(id);
@@ -45,14 +58,20 @@ export default function AdminDashboardPage() {
     setLoading(true);
     try {
       const [activeRes, completedRes, cancelledRes] = await Promise.all([
-        fetch('/api/admin/bookings?status=active'),
-        fetch('/api/admin/bookings?status=completed'),
-        fetch('/api/admin/bookings?status=cancelled'),
+        fetch("/api/admin/bookings?status=active"),
+        fetch("/api/admin/bookings?status=completed"),
+        fetch("/api/admin/bookings?status=cancelled"),
       ]);
 
-      const activeData = activeRes.ok ? await activeRes.json() : { bookings: [] };
-      const completedData = completedRes.ok ? await completedRes.json() : { bookings: [] };
-      const cancelledData = cancelledRes.ok ? await cancelledRes.json() : { bookings: [] };
+      const activeData = activeRes.ok
+        ? await activeRes.json()
+        : { bookings: [] };
+      const completedData = completedRes.ok
+        ? await completedRes.json()
+        : { bookings: [] };
+      const cancelledData = cancelledRes.ok
+        ? await cancelledRes.json()
+        : { bookings: [] };
 
       const bookings = {
         active: activeData.bookings || [],
@@ -67,7 +86,7 @@ export default function AdminDashboardPage() {
         cancelled: bookings.cancelled.length,
       });
     } catch (error) {
-      console.error('Failed to fetch bookings:', error);
+      console.error("Failed to fetch bookings:", error);
     } finally {
       setLoading(false);
     }
@@ -85,9 +104,9 @@ export default function AdminDashboardPage() {
   const handleComplete = async (id: string) => {
     setActionLoading(id);
     try {
-      const response = await fetch('/api/admin/bookings/complete', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const response = await fetch("/api/admin/bookings/complete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id }),
       });
 
@@ -96,7 +115,7 @@ export default function AdminDashboardPage() {
         await fetchAllBookings();
       }
     } catch (error) {
-      console.error('Failed to complete booking:', error);
+      console.error("Failed to complete booking:", error);
     } finally {
       setActionLoading(null);
     }
@@ -104,13 +123,13 @@ export default function AdminDashboardPage() {
 
   // Cancel booking
   const handleCancel = async (id: string) => {
-    if (!confirm('Are you sure you want to cancel this booking?')) return;
-    
+    if (!confirm("Are you sure you want to cancel this booking?")) return;
+
     setActionLoading(id);
     try {
-      const response = await fetch('/api/admin/bookings/cancel', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const response = await fetch("/api/admin/bookings/cancel", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id }),
       });
 
@@ -119,18 +138,18 @@ export default function AdminDashboardPage() {
         await fetchAllBookings();
       }
     } catch (error) {
-      console.error('Failed to cancel booking:', error);
+      console.error("Failed to cancel booking:", error);
     } finally {
       setActionLoading(null);
     }
   };
 
   const formatDate = (dateStr: string) => {
-    return new Date(dateStr + 'T00:00:00').toLocaleDateString('en-US', {
-      weekday: 'short',
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
+    return new Date(dateStr + "T00:00:00").toLocaleDateString("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      year: "numeric",
     });
   };
 
@@ -141,11 +160,13 @@ export default function AdminDashboardPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header Row */}
           <div className="flex items-center justify-between py-4 border-b border-dark-border">
-            <h1 className="text-xl sm:text-2xl font-bold text-light-text">Admin Dashboard</h1>
+            <h1 className="text-xl sm:text-2xl font-bold text-light-text">
+              Admin Dashboard
+            </h1>
             <Button
               variant="outline"
               size="sm"
-              onClick={() => signOut({ callbackUrl: '/' })}
+              onClick={() => signOut({ callbackUrl: "/" })}
               className="flex items-center gap-2"
             >
               <LogOut className="w-4 h-4" />
@@ -156,11 +177,11 @@ export default function AdminDashboardPage() {
           {/* Tabs Row */}
           <div className="flex gap-2 py-4">
             <button
-              onClick={() => setActiveTab('active')}
+              onClick={() => setActiveTab("active")}
               className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors ${
-                activeTab === 'active'
-                  ? 'bg-green-600 text-white'
-                  : 'bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text'
+                activeTab === "active"
+                  ? "bg-green-600 text-white"
+                  : "bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text"
               }`}
             >
               Active
@@ -171,11 +192,11 @@ export default function AdminDashboardPage() {
               )}
             </button>
             <button
-              onClick={() => setActiveTab('completed')}
+              onClick={() => setActiveTab("completed")}
               className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors ${
-                activeTab === 'completed'
-                  ? 'bg-yellow-600 text-white'
-                  : 'bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text'
+                activeTab === "completed"
+                  ? "bg-yellow-600 text-white"
+                  : "bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text"
               }`}
             >
               Completed
@@ -186,11 +207,11 @@ export default function AdminDashboardPage() {
               )}
             </button>
             <button
-              onClick={() => setActiveTab('cancelled')}
+              onClick={() => setActiveTab("cancelled")}
               className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors ${
-                activeTab === 'cancelled'
-                  ? 'bg-red-600 text-white'
-                  : 'bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text'
+                activeTab === "cancelled"
+                  ? "bg-red-600 text-white"
+                  : "bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text"
               }`}
             >
               Cancelled
@@ -229,12 +250,19 @@ export default function AdminDashboardPage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 text-neon-mint-500 mb-1">
                         <Calendar className="w-4 h-4 flex-shrink-0" />
-                        <span className="font-semibold truncate">{formatDate(booking.booking_date)}</span>
+                        <span className="font-semibold truncate">
+                          {formatDate(booking.booking_date)}
+                        </span>
                       </div>
                       <div className="space-y-0.5 text-xs text-light-subtle">
-                        <p>Booked on {new Date(booking.created_at).toLocaleDateString()}</p>
+                        <p>
+                          Booked on{" "}
+                          {new Date(booking.created_at).toLocaleDateString()}
+                        </p>
                         {booking.square_invoice_number && (
-                          <p className="text-light-muted">Square Invoice ID: {booking.square_invoice_number}</p>
+                          <p className="text-light-muted">
+                            Square Invoice ID: {booking.square_invoice_number}
+                          </p>
                         )}
                       </div>
                     </div>
@@ -244,9 +272,11 @@ export default function AdminDashboardPage() {
                   <div className="space-y-2 text-sm">
                     <div className="flex items-start gap-2">
                       <User className="w-4 h-4 text-light-muted mt-0.5 flex-shrink-0" />
-                      <span className="text-light-text truncate">{booking.customer_name}</span>
+                      <span className="text-light-text truncate">
+                        {booking.customer_name}
+                      </span>
                     </div>
-                    
+
                     <div className="flex items-start gap-2 min-w-0">
                       <Mail className="w-4 h-4 text-light-muted mt-0.5 flex-shrink-0" />
                       <a
@@ -256,7 +286,7 @@ export default function AdminDashboardPage() {
                         {booking.customer_email}
                       </a>
                     </div>
-                    
+
                     <div className="flex items-start gap-2">
                       <Phone className="w-4 h-4 text-light-muted mt-0.5 flex-shrink-0" />
                       <a
@@ -266,12 +296,14 @@ export default function AdminDashboardPage() {
                         {booking.customer_phone}
                       </a>
                     </div>
-                    
+
                     <div className="flex items-start gap-2">
                       <MapPin className="w-4 h-4 text-light-muted mt-0.5 flex-shrink-0" />
-                      <span className="text-light-text break-words">{booking.customer_address}</span>
+                      <span className="text-light-text break-words">
+                        {booking.customer_address}
+                      </span>
                     </div>
-                    
+
                     <div className="flex items-start gap-2">
                       <DollarSign className="w-4 h-4 text-light-muted mt-0.5 flex-shrink-0" />
                       <span className="text-light-text font-semibold">
@@ -286,44 +318,105 @@ export default function AdminDashboardPage() {
                       onClick={() => toggleExpanded(booking.id)}
                       className="flex items-center justify-between w-full text-left hover:text-neon-mint-500 transition-colors"
                     >
-                      <p className="text-xs text-light-subtle font-medium">Full Service Details</p>
+                      <p className="text-xs text-light-subtle font-medium">
+                        Full Service Details
+                      </p>
                       {expandedCards.has(booking.id) ? (
                         <ChevronUp className="w-4 h-4 text-light-subtle" />
                       ) : (
                         <ChevronDown className="w-4 h-4 text-light-subtle" />
                       )}
                     </button>
-                    
+
                     {expandedCards.has(booking.id) && (
                       <div className="mt-3 text-xs space-y-3">
                         {/* Property Layout */}
                         <div>
-                          <p className="text-light-subtle font-medium mb-1">Property Layout</p>
+                          <p className="text-light-subtle font-medium mb-1">
+                            Property Layout
+                          </p>
                           <div className="text-light-muted space-y-0.5 pl-2">
-                            <p>Type: <span className="text-light-text capitalize">{booking.service_type.replace('-', ' ')}</span></p>
-                            <p>Size: <span className="text-light-text">{booking.square_footage} sq ft</span></p>
-                            <p>Bedrooms: <span className="text-light-text">{booking.bedrooms}</span></p>
-                            <p>Bathrooms: <span className="text-light-text">{booking.bathrooms}</span></p>
-                            <p>Kitchens: <span className="text-light-text">{booking.kitchens}</span></p>
-                            <p>Windows: <span className="text-light-text">{booking.windows}</span></p>
-                            {booking.pet_hair_level !== 'none' && (
-                              <p>Pet Hair: <span className="text-light-text capitalize">{booking.pet_hair_level}</span></p>
+                            <p>
+                              Type:{" "}
+                              <span className="text-light-text capitalize">
+                                {booking.service_type.replace("-", " ")}
+                              </span>
+                            </p>
+                            <p>
+                              Size:{" "}
+                              <span className="text-light-text">
+                                {booking.square_footage} sq ft
+                              </span>
+                            </p>
+                            <p>
+                              Bedrooms:{" "}
+                              <span className="text-light-text">
+                                {booking.bedrooms}
+                              </span>
+                            </p>
+                            <p>
+                              Bathrooms:{" "}
+                              <span className="text-light-text">
+                                {booking.bathrooms}
+                              </span>
+                            </p>
+                            <p>
+                              Kitchens:{" "}
+                              <span className="text-light-text">
+                                {booking.kitchens}
+                              </span>
+                            </p>
+                            <p>
+                              Windows:{" "}
+                              <span className="text-light-text">
+                                {booking.windows}
+                              </span>
+                            </p>
+                            {booking.pet_hair_level !== "none" && (
+                              <p>
+                                Pet Hair:{" "}
+                                <span className="text-light-text capitalize">
+                                  {booking.pet_hair_level}
+                                </span>
+                              </p>
                             )}
                           </div>
                         </div>
 
                         {/* Add-Ons */}
-                        {(booking.has_basement || booking.has_ceiling_fans || booking.has_laundry_room ||
-                          booking.staircases > 0 || booking.blinds_windows > 0 || booking.bedsheet_changes > 0) && (
+                        {(booking.has_basement ||
+                          booking.has_ceiling_fans ||
+                          booking.has_laundry_room ||
+                          booking.staircases > 0 ||
+                          booking.blinds_windows > 0 ||
+                          booking.bedsheet_changes > 0) && (
                           <div>
-                            <p className="text-light-subtle font-medium mb-1">Add-Ons</p>
+                            <p className="text-light-subtle font-medium mb-1">
+                              Add-Ons
+                            </p>
                             <div className="text-light-muted space-y-0.5 pl-2">
                               {booking.has_basement && <p>• Basement</p>}
-                              {booking.has_ceiling_fans && <p>• Ceiling Fans</p>}
-                              {booking.has_laundry_room && <p>• Laundry Room</p>}
-                              {booking.staircases > 0 && <p>• Staircases: {booking.staircases}</p>}
-                              {booking.blinds_windows > 0 && <p>• Blinds/Curtains: {booking.blinds_windows} windows</p>}
-                              {booking.bedsheet_changes > 0 && <p>• Bed Sheet Changes: {booking.bedsheet_changes}</p>}
+                              {booking.has_ceiling_fans && (
+                                <p>• Ceiling Fans</p>
+                              )}
+                              {booking.has_laundry_room && (
+                                <p>• Laundry Room</p>
+                              )}
+                              {booking.staircases > 0 && (
+                                <p>• Staircases: {booking.staircases}</p>
+                              )}
+                              {booking.blinds_windows > 0 && (
+                                <p>
+                                  • Blinds/Curtains: {booking.blinds_windows}{" "}
+                                  windows
+                                </p>
+                              )}
+                              {booking.bedsheet_changes > 0 && (
+                                <p>
+                                  • Bed Sheet Changes:{" "}
+                                  {booking.bedsheet_changes}
+                                </p>
+                              )}
                             </div>
                           </div>
                         )}
@@ -331,7 +424,9 @@ export default function AdminDashboardPage() {
                         {/* Deep Cleaning */}
                         {(booking.clean_fridge || booking.clean_oven) && (
                           <div>
-                            <p className="text-light-subtle font-medium mb-1">Deep Cleaning</p>
+                            <p className="text-light-subtle font-medium mb-1">
+                              Deep Cleaning
+                            </p>
                             <div className="text-light-muted space-y-0.5 pl-2">
                               {booking.clean_fridge && <p>• Inside Fridge</p>}
                               {booking.clean_oven && <p>• Inside Oven</p>}
@@ -340,40 +435,98 @@ export default function AdminDashboardPage() {
                         )}
 
                         {/* Furniture Cleaning */}
-                        {booking.furniture_cleaning && 
-                         (booking.furniture_cleaning.oneSeater > 0 || 
-                          booking.furniture_cleaning.twoSeater > 0 || 
-                          booking.furniture_cleaning.threeSeater > 0 || 
-                          booking.furniture_cleaning.chair > 0) && (
-                          <div>
-                            <p className="text-light-subtle font-medium mb-1">Upholstery Cleaning</p>
-                            <div className="text-light-muted space-y-0.5 pl-2">
-                              {booking.furniture_cleaning.oneSeater > 0 && <p>• 1-Seater: {booking.furniture_cleaning.oneSeater}</p>}
-                              {booking.furniture_cleaning.twoSeater > 0 && <p>• 2-Seater: {booking.furniture_cleaning.twoSeater}</p>}
-                              {booking.furniture_cleaning.threeSeater > 0 && <p>• 3-Seater: {booking.furniture_cleaning.threeSeater}</p>}
-                              {booking.furniture_cleaning.chair > 0 && <p>• Chair: {booking.furniture_cleaning.chair}</p>}
+                        {booking.furniture_cleaning &&
+                          (booking.furniture_cleaning.oneSeater > 0 ||
+                            booking.furniture_cleaning.twoSeater > 0 ||
+                            booking.furniture_cleaning.threeSeater > 0 ||
+                            booking.furniture_cleaning.chair > 0) && (
+                            <div>
+                              <p className="text-light-subtle font-medium mb-1">
+                                Upholstery Cleaning
+                              </p>
+                              <div className="text-light-muted space-y-0.5 pl-2">
+                                {booking.furniture_cleaning.oneSeater > 0 && (
+                                  <p>
+                                    • 1-Seater:{" "}
+                                    {booking.furniture_cleaning.oneSeater}
+                                  </p>
+                                )}
+                                {booking.furniture_cleaning.twoSeater > 0 && (
+                                  <p>
+                                    • 2-Seater:{" "}
+                                    {booking.furniture_cleaning.twoSeater}
+                                  </p>
+                                )}
+                                {booking.furniture_cleaning.threeSeater > 0 && (
+                                  <p>
+                                    • 3-Seater:{" "}
+                                    {booking.furniture_cleaning.threeSeater}
+                                  </p>
+                                )}
+                                {booking.furniture_cleaning.chair > 0 && (
+                                  <p>
+                                    • Chair: {booking.furniture_cleaning.chair}
+                                  </p>
+                                )}
+                              </div>
                             </div>
-                          </div>
-                        )}
+                          )}
 
                         {/* Special Instructions */}
-                        {(booking.parking_instructions || booking.access_details || booking.additional_notes) && (
+                        {(booking.parking_instructions ||
+                          booking.access_details ||
+                          booking.additional_notes) && (
                           <div>
-                            <p className="text-light-subtle font-medium mb-1">Special Instructions</p>
+                            <p className="text-light-subtle font-medium mb-1">
+                              Special Instructions
+                            </p>
                             <div className="text-light-muted space-y-0.5 pl-2">
-                              {booking.parking_instructions && <p>Parking: <span className="text-light-text">{booking.parking_instructions}</span></p>}
-                              {booking.access_details && <p>Access: <span className="text-light-text">{booking.access_details}</span></p>}
-                              {booking.additional_notes && <p>Notes: <span className="text-light-text">{booking.additional_notes}</span></p>}
+                              {booking.parking_instructions && (
+                                <p>
+                                  Parking:{" "}
+                                  <span className="text-light-text">
+                                    {booking.parking_instructions}
+                                  </span>
+                                </p>
+                              )}
+                              {booking.access_details && (
+                                <p>
+                                  Access:{" "}
+                                  <span className="text-light-text">
+                                    {booking.access_details}
+                                  </span>
+                                </p>
+                              )}
+                              {booking.additional_notes && (
+                                <p>
+                                  Notes:{" "}
+                                  <span className="text-light-text">
+                                    {booking.additional_notes}
+                                  </span>
+                                </p>
+                              )}
                             </div>
                           </div>
                         )}
 
                         {/* Pricing */}
                         <div>
-                          <p className="text-light-subtle font-medium mb-1">Pricing</p>
+                          <p className="text-light-subtle font-medium mb-1">
+                            Pricing
+                          </p>
                           <div className="text-light-muted space-y-0.5 pl-2">
-                            <p>Estimated Time: <span className="text-light-text">{booking.billable_hours} hours</span></p>
-                            <p>Subtotal: <span className="text-light-text">${booking.estimated_subtotal} (excl. GST)</span></p>
+                            <p>
+                              Estimated Time:{" "}
+                              <span className="text-light-text">
+                                {booking.billable_hours} hours
+                              </span>
+                            </p>
+                            <p>
+                              Subtotal:{" "}
+                              <span className="text-light-text">
+                                ${booking.estimated_subtotal} (excl. GST)
+                              </span>
+                            </p>
                           </div>
                         </div>
                       </div>
@@ -381,7 +534,7 @@ export default function AdminDashboardPage() {
                   </div>
 
                   {/* Actions */}
-                  {activeTab === 'active' && (
+                  {activeTab === "active" && (
                     <div className="flex gap-2 pt-2">
                       <Button
                         size="sm"

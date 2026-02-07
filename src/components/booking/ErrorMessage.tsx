@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { AlertCircle } from 'lucide-react';
+import { AlertCircle } from "lucide-react";
 
 interface ErrorMessageProps {
   message?: string;
@@ -16,4 +16,3 @@ export function ErrorMessage({ message }: ErrorMessageProps) {
     </div>
   );
 }
-

@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { MinusIcon, PlusIcon } from 'lucide-react';
+import { MinusIcon, PlusIcon } from "lucide-react";
 
 interface StepperProps {
   value: number;
@@ -11,13 +11,13 @@ interface StepperProps {
   disabled?: boolean;
 }
 
-export function Stepper({ 
-  value, 
-  onChange, 
-  min = 0, 
-  max = 99, 
+export function Stepper({
+  value,
+  onChange,
+  min = 0,
+  max = 99,
   label,
-  disabled = false 
+  disabled = false,
 }: StepperProps) {
   const handleDecrement = () => {
     if (value > min) {
@@ -46,11 +46,11 @@ export function Stepper({
         >
           <MinusIcon className="w-4 h-4" />
         </button>
-        
+
         <div className="w-16 h-10 flex items-center justify-center bg-dark-surface border border-dark-border rounded-lg text-light-text font-semibold">
           {value}
         </div>
-        
+
         <button
           type="button"
           onClick={handleIncrement}
@@ -64,4 +64,3 @@ export function Stepper({
     </div>
   );
 }
-

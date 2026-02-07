@@ -1,6 +1,10 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { COMPANY_NAME, COMPANY_EMAIL, COMPANY_PHONE_DISPLAY } from "@/lib/constants";
+import {
+  COMPANY_NAME,
+  COMPANY_EMAIL,
+  COMPANY_PHONE_DISPLAY,
+} from "@/lib/constants";
 import { TYPOGRAPHY, SECTION } from "@/lib/styles";
 
 export const metadata: Metadata = {
@@ -31,14 +35,14 @@ export default function PrivacyPage() {
           <div>
             <p className="leading-relaxed">
               At {COMPANY_NAME}, we are committed to protecting your privacy and
-              handling your personal information responsibly. This Privacy Policy
-              explains how we collect, use, disclose, and safeguard your information
-              when you use our website and services.
+              handling your personal information responsibly. This Privacy
+              Policy explains how we collect, use, disclose, and safeguard your
+              information when you use our website and services.
             </p>
             <p className="leading-relaxed mt-4">
-              This policy complies with Canada&apos;s Personal Information Protection
-              and Electronic Documents Act (PIPEDA) and Alberta&apos;s privacy
-              legislation.
+              This policy complies with Canada&apos;s Personal Information
+              Protection and Electronic Documents Act (PIPEDA) and
+              Alberta&apos;s privacy legislation.
             </p>
           </div>
 
@@ -58,9 +62,13 @@ export default function PrivacyPage() {
                 <li>Name</li>
                 <li>Email address</li>
                 <li>Phone number</li>
-                <li>Property address (where cleaning services will be provided)</li>
+                <li>
+                  Property address (where cleaning services will be provided)
+                </li>
                 <li>Service preferences and special requests</li>
-                <li>Payment information (processed securely, not stored by us)</li>
+                <li>
+                  Payment information (processed securely, not stored by us)
+                </li>
               </ul>
               <p>
                 <strong className="text-light-text">
@@ -76,12 +84,14 @@ export default function PrivacyPage() {
                 <li>Referring website or source</li>
               </ul>
               <p>
-                <strong className="text-light-text">Cookies and Tracking:</strong>{" "}
+                <strong className="text-light-text">
+                  Cookies and Tracking:
+                </strong>{" "}
                 We use Vercel Web Analytics to understand how visitors use our
                 website. This service collects anonymous usage data to help us
-                improve our website performance and user experience. Vercel Analytics
-                is privacy-friendly and does not use cookies or track personal
-                information.
+                improve our website performance and user experience. Vercel
+                Analytics is privacy-friendly and does not use cookies or track
+                personal information.
               </p>
             </div>
           </div>
@@ -99,11 +109,14 @@ export default function PrivacyPage() {
                   Schedule, perform, and manage your cleaning appointments
                 </li>
                 <li>
-                  <strong className="text-light-text">Communication:</strong> Send
-                  booking confirmations, reminders, updates, and respond to inquiries
+                  <strong className="text-light-text">Communication:</strong>{" "}
+                  Send booking confirmations, reminders, updates, and respond to
+                  inquiries
                 </li>
                 <li>
-                  <strong className="text-light-text">Payment Processing:</strong>{" "}
+                  <strong className="text-light-text">
+                    Payment Processing:
+                  </strong>{" "}
                   Process payments for services rendered (via secure third-party
                   processors)
                 </li>
@@ -121,7 +134,8 @@ export default function PrivacyPage() {
                   <strong className="text-light-text">
                     Marketing (with consent):
                   </strong>{" "}
-                  Send promotional offers and updates (you can opt out at any time)
+                  Send promotional offers and updates (you can opt out at any
+                  time)
                 </li>
               </ul>
             </div>
@@ -134,16 +148,17 @@ export default function PrivacyPage() {
             </h2>
             <div className="space-y-4">
               <p>
-                We do not sell, trade, or rent your personal information to third
-                parties. We may share your information only in the following
-                circumstances:
+                We do not sell, trade, or rent your personal information to
+                third parties. We may share your information only in the
+                following circumstances:
               </p>
               <ul className="list-disc list-inside space-y-2 ml-4">
                 <li>
                   <strong className="text-light-text">
                     Service Providers:
                   </strong>{" "}
-                  We use trusted third-party services to help operate our business:
+                  We use trusted third-party services to help operate our
+                  business:
                   <ul className="list-disc list-inside space-y-1 ml-8 mt-2">
                     <li>
                       <strong>Resend</strong> - Email delivery service for
@@ -153,13 +168,15 @@ export default function PrivacyPage() {
                       <strong>Vercel</strong> - Website hosting and analytics
                     </li>
                     <li>
-                      <strong>Payment processors</strong> - Secure payment handling
-                      (e-transfer, credit card processing)
+                      <strong>Payment processors</strong> - Secure payment
+                      handling (e-transfer, credit card processing)
                     </li>
                   </ul>
                 </li>
                 <li>
-                  <strong className="text-light-text">Legal Requirements:</strong>{" "}
+                  <strong className="text-light-text">
+                    Legal Requirements:
+                  </strong>{" "}
                   If required by law, court order, or government regulation
                 </li>
                 <li>
@@ -173,13 +190,14 @@ export default function PrivacyPage() {
                   <strong className="text-light-text">
                     Protection of Rights:
                   </strong>{" "}
-                  To protect our rights, property, safety, or that of our customers
-                  and staff
+                  To protect our rights, property, safety, or that of our
+                  customers and staff
                 </li>
               </ul>
               <p className="mt-4">
-                All third-party service providers are carefully selected and required
-                to maintain the confidentiality and security of your information.
+                All third-party service providers are carefully selected and
+                required to maintain the confidentiality and security of your
+                information.
               </p>
             </div>
           </div>
@@ -196,33 +214,35 @@ export default function PrivacyPage() {
               </p>
               <ul className="list-disc list-inside space-y-2 ml-4">
                 <li>
-                  <strong className="text-light-text">Encryption:</strong> All data
-                  transmitted between your browser and our website is encrypted using
-                  SSL/TLS
+                  <strong className="text-light-text">Encryption:</strong> All
+                  data transmitted between your browser and our website is
+                  encrypted using SSL/TLS
                 </li>
                 <li>
                   <strong className="text-light-text">Secure Storage:</strong>{" "}
-                  Personal information is stored on secure servers with restricted
-                  access
+                  Personal information is stored on secure servers with
+                  restricted access
                 </li>
                 <li>
-                  <strong className="text-light-text">Access Control:</strong> Only
-                  authorized personnel have access to personal information
+                  <strong className="text-light-text">Access Control:</strong>{" "}
+                  Only authorized personnel have access to personal information
                 </li>
                 <li>
-                  <strong className="text-light-text">Regular Updates:</strong> We
-                  regularly update our security practices and systems
+                  <strong className="text-light-text">Regular Updates:</strong>{" "}
+                  We regularly update our security practices and systems
                 </li>
                 <li>
-                  <strong className="text-light-text">No Credit Card Storage:</strong>{" "}
+                  <strong className="text-light-text">
+                    No Credit Card Storage:
+                  </strong>{" "}
                   We do not store credit card information on our servers
                 </li>
               </ul>
               <p className="mt-4">
-                While we strive to protect your personal information, no method of
-                transmission over the Internet or electronic storage is 100% secure.
-                We cannot guarantee absolute security but use industry-standard
-                practices to protect your data.
+                While we strive to protect your personal information, no method
+                of transmission over the Internet or electronic storage is 100%
+                secure. We cannot guarantee absolute security but use
+                industry-standard practices to protect your data.
               </p>
             </div>
           </div>
@@ -233,19 +253,21 @@ export default function PrivacyPage() {
               5. Data Retention
             </h2>
             <div className="space-y-4">
-              <p>We retain your personal information for as long as necessary to:</p>
+              <p>
+                We retain your personal information for as long as necessary to:
+              </p>
               <ul className="list-disc list-inside space-y-2 ml-4">
                 <li>Provide you with our services</li>
                 <li>
-                  Comply with legal, tax, and accounting obligations (typically 7
-                  years for business records in Canada)
+                  Comply with legal, tax, and accounting obligations (typically
+                  7 years for business records in Canada)
                 </li>
                 <li>Resolve disputes and enforce our agreements</li>
                 <li>Maintain business records and customer history</li>
               </ul>
               <p className="mt-4">
-                When personal information is no longer needed, we securely delete or
-                anonymize it.
+                When personal information is no longer needed, we securely
+                delete or anonymize it.
               </p>
             </div>
           </div>
@@ -256,22 +278,20 @@ export default function PrivacyPage() {
               6. Your Privacy Rights (Under PIPEDA)
             </h2>
             <div className="space-y-4">
-              <p>
-                Under Canadian privacy law, you have the right to:
-              </p>
+              <p>Under Canadian privacy law, you have the right to:</p>
               <ul className="list-disc list-inside space-y-2 ml-4">
                 <li>
-                  <strong className="text-light-text">Access:</strong> Request a copy
-                  of the personal information we hold about you
+                  <strong className="text-light-text">Access:</strong> Request a
+                  copy of the personal information we hold about you
                 </li>
                 <li>
-                  <strong className="text-light-text">Correction:</strong> Request
-                  corrections to inaccurate or incomplete information
+                  <strong className="text-light-text">Correction:</strong>{" "}
+                  Request corrections to inaccurate or incomplete information
                 </li>
                 <li>
                   <strong className="text-light-text">Deletion:</strong> Request
-                  deletion of your personal information (subject to legal retention
-                  requirements)
+                  deletion of your personal information (subject to legal
+                  retention requirements)
                 </li>
                 <li>
                   <strong className="text-light-text">Withdraw Consent:</strong>{" "}
@@ -279,8 +299,8 @@ export default function PrivacyPage() {
                 </li>
                 <li>
                   <strong className="text-light-text">Complaint:</strong> File a
-                  complaint with the Office of the Privacy Commissioner of Canada if
-                  you believe your privacy rights have been violated
+                  complaint with the Office of the Privacy Commissioner of
+                  Canada if you believe your privacy rights have been violated
                 </li>
               </ul>
               <p className="mt-4">
@@ -309,7 +329,8 @@ export default function PrivacyPage() {
                 </li>
               </ul>
               <p className="mt-4">
-                We will respond to your request within 30 days as required by PIPEDA.
+                We will respond to your request within 30 days as required by
+                PIPEDA.
               </p>
             </div>
           </div>
@@ -321,11 +342,11 @@ export default function PrivacyPage() {
             </h2>
             <div className="space-y-4">
               <p>
-                Our services are not directed to individuals under the age of 18. We
-                do not knowingly collect personal information from children. If you
-                are a parent or guardian and believe your child has provided us with
-                personal information, please contact us immediately, and we will
-                delete such information.
+                Our services are not directed to individuals under the age of
+                18. We do not knowingly collect personal information from
+                children. If you are a parent or guardian and believe your child
+                has provided us with personal information, please contact us
+                immediately, and we will delete such information.
               </p>
             </div>
           </div>
@@ -337,10 +358,11 @@ export default function PrivacyPage() {
             </h2>
             <div className="space-y-4">
               <p>
-                Our website may contain links to third-party websites (e.g., social
-                media, review platforms). We are not responsible for the privacy
-                practices of these websites. We encourage you to review their privacy
-                policies before providing any personal information.
+                Our website may contain links to third-party websites (e.g.,
+                social media, review platforms). We are not responsible for the
+                privacy practices of these websites. We encourage you to review
+                their privacy policies before providing any personal
+                information.
               </p>
             </div>
           </div>
@@ -352,20 +374,26 @@ export default function PrivacyPage() {
             </h2>
             <div className="space-y-4">
               <p>
-                With your consent, we may send you promotional emails about special
-                offers and updates about our services.
+                With your consent, we may send you promotional emails about
+                special offers and updates about our services.
               </p>
               <p>
-                <strong className="text-light-text">You can opt out at any time</strong> by:
+                <strong className="text-light-text">
+                  You can opt out at any time
+                </strong>{" "}
+                by:
               </p>
               <ul className="list-disc list-inside space-y-2 ml-4">
-                <li>Clicking the &quot;unsubscribe&quot; link in any promotional email</li>
+                <li>
+                  Clicking the &quot;unsubscribe&quot; link in any promotional
+                  email
+                </li>
                 <li>Contacting us directly at {COMPANY_EMAIL}</li>
               </ul>
               <p className="mt-4">
-                Note: Even if you opt out of marketing emails, we will still send you
-                transactional emails related to your bookings (confirmations,
-                reminders, receipts).
+                Note: Even if you opt out of marketing emails, we will still
+                send you transactional emails related to your bookings
+                (confirmations, reminders, receipts).
               </p>
             </div>
           </div>
@@ -377,9 +405,12 @@ export default function PrivacyPage() {
             </h2>
             <div className="space-y-4">
               <p>
-                <strong className="text-light-text">Vercel Web Analytics:</strong> We
-                use Vercel Web Analytics to understand how visitors interact with our
-                website. This is a privacy-friendly analytics service that:
+                <strong className="text-light-text">
+                  Vercel Web Analytics:
+                </strong>{" "}
+                We use Vercel Web Analytics to understand how visitors interact
+                with our website. This is a privacy-friendly analytics service
+                that:
               </p>
               <ul className="list-disc list-inside space-y-2 ml-4">
                 <li>Does not use cookies</li>
@@ -388,9 +419,10 @@ export default function PrivacyPage() {
                 <li>Collects only anonymous, aggregated usage data</li>
               </ul>
               <p>
-                <strong className="text-light-text">Essential Cookies:</strong> Our
-                website may use essential cookies required for booking functionality.
-                These cookies are necessary for the website to function properly.
+                <strong className="text-light-text">Essential Cookies:</strong>{" "}
+                Our website may use essential cookies required for booking
+                functionality. These cookies are necessary for the website to
+                function properly.
               </p>
             </div>
           </div>
@@ -402,15 +434,15 @@ export default function PrivacyPage() {
             </h2>
             <div className="space-y-4">
               <p>
-                We may update this Privacy Policy from time to time to reflect changes
-                in our practices or for legal, operational, or regulatory reasons.
-                Changes will be posted on this page with an updated &quot;Last
-                Updated&quot; date.
+                We may update this Privacy Policy from time to time to reflect
+                changes in our practices or for legal, operational, or
+                regulatory reasons. Changes will be posted on this page with an
+                updated &quot;Last Updated&quot; date.
               </p>
               <p>
-                We encourage you to review this Privacy Policy periodically. Your
-                continued use of our services after changes are posted constitutes
-                acceptance of the updated Privacy Policy.
+                We encourage you to review this Privacy Policy periodically.
+                Your continued use of our services after changes are posted
+                constitutes acceptance of the updated Privacy Policy.
               </p>
             </div>
           </div>
@@ -422,8 +454,9 @@ export default function PrivacyPage() {
             </h2>
             <div className="space-y-4">
               <p>
-                If you have questions, concerns, or requests regarding this Privacy
-                Policy or how we handle your personal information, please contact us:
+                If you have questions, concerns, or requests regarding this
+                Privacy Policy or how we handle your personal information,
+                please contact us:
               </p>
               <div className="p-6 bg-gradient-to-br from-neon-mint-400/5 to-neon-mint-400Light/5 border border-neon-mint-400/20 rounded-2xl">
                 <p className="font-semibold text-light-text mb-3">
@@ -458,8 +491,8 @@ export default function PrivacyPage() {
                   Office of the Privacy Commissioner of Canada:
                 </strong>
                 <br />
-                If you are not satisfied with our response to your privacy concern, you
-                may file a complaint with:
+                If you are not satisfied with our response to your privacy
+                concern, you may file a complaint with:
                 <br />
                 <a
                   href="https://www.priv.gc.ca"
@@ -488,4 +521,3 @@ export default function PrivacyPage() {
     </section>
   );
 }
-

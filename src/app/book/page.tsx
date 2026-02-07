@@ -1,6 +1,5 @@
-import { redirect } from 'next/navigation';
+import { redirect } from "next/navigation";
 
 export default function BookPage() {
-  redirect('/book-service');
+  redirect("/book-service");
 }
-

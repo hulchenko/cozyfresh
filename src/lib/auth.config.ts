@@ -1,12 +1,12 @@
-import type { NextAuthConfig } from 'next-auth';
-import Credentials from 'next-auth/providers/credentials';
+import type { NextAuthConfig } from "next-auth";
+import Credentials from "next-auth/providers/credentials";
 
 export const authConfig = {
   providers: [
     Credentials({
       credentials: {
-        username: { label: 'Username', type: 'text' },
-        password: { label: 'Password', type: 'password' },
+        username: { label: "Username", type: "text" },
+        password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
         const username = credentials?.username as string;
@@ -18,9 +18,9 @@ export const authConfig = {
           password === process.env.ADMIN_PASSWORD
         ) {
           return {
-            id: '1',
-            name: 'Admin',
-            email: 'madebycozyfresh@gmail.com',
+            id: "1",
+            name: "Admin",
+            email: "madebycozyfresh@gmail.com",
           };
         }
 
@@ -29,22 +29,21 @@ export const authConfig = {
     }),
   ],
   pages: {
-    signIn: '/admin/login',
+    signIn: "/admin/login",
   },
   callbacks: {
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user;
-      const isOnAdminPage = nextUrl.pathname.startsWith('/admin/dashboard');
-      
+      const isOnAdminPage = nextUrl.pathname.startsWith("/admin/dashboard");
+
       if (isOnAdminPage) {
         return isLoggedIn;
       }
-      
+
       return true;
     },
   },
   session: {
-    strategy: 'jwt',
+    strategy: "jwt",
   },
 } satisfies NextAuthConfig;
-

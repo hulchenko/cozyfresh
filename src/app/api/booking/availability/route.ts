@@ -1,15 +1,15 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { getBookingsForMonth } from '@/lib/booking-service';
+import { NextRequest, NextResponse } from "next/server";
+import { getBookingsForMonth } from "@/lib/booking-service";
 
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
-    const year = parseInt(searchParams.get('year') || '');
-    const month = parseInt(searchParams.get('month') || '');
+    const year = parseInt(searchParams.get("year") || "");
+    const month = parseInt(searchParams.get("month") || "");
 
     if (!year || !month || month < 1 || month > 12) {
       return NextResponse.json(
-        { error: 'Invalid year or month' },
+        { error: "Invalid year or month" },
         { status: 400 }
       );
     }
@@ -18,9 +18,12 @@ export async function GET(request: NextRequest) {
     const bookings = await getBookingsForMonth(year, month);
 
     // Build availability map: { "2025-11-15": { bookings: 2, available: false }, ... }
-    const availability: Record<string, { bookings: number; available: boolean }> = {};
+    const availability: Record<
+      string,
+      { bookings: number; available: boolean }
+    > = {};
 
-    bookings.forEach(booking => {
+    bookings.forEach((booking) => {
       const dateStr = booking.booking_date;
       if (!availability[dateStr]) {
         availability[dateStr] = { bookings: 0, available: true };
@@ -34,11 +37,10 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({ availability });
   } catch (error) {
-    console.error('[Availability API] Error:', error);
+    console.error("[Availability API] Error:", error);
     return NextResponse.json(
-      { error: 'Failed to fetch availability' },
+      { error: "Failed to fetch availability" },
       { status: 500 }
     );
   }
 }
-

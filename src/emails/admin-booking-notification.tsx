@@ -10,27 +10,32 @@ import {
   Text,
   Hr,
   Button,
-} from '@react-email/components';
-import * as React from 'react';
-import { Booking } from '@/types/database';
+} from "@react-email/components";
+import * as React from "react";
+import { Booking } from "@/types/database";
 
 interface AdminBookingNotificationProps {
   booking: Booking;
 }
 
-export default function AdminBookingNotification({ booking }: AdminBookingNotificationProps) {
+export default function AdminBookingNotification({
+  booking,
+}: AdminBookingNotificationProps) {
   const invoiceId = booking?.square_invoice_id || "";
 
-  const bookingDate = new Date(booking.booking_date).toLocaleDateString('en-US', {
-    weekday: 'long',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  });
+  const bookingDate = new Date(booking.booking_date).toLocaleDateString(
+    "en-US",
+    {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    }
+  );
 
   const serviceTypeNames: Record<string, string> = {
-    'regular': 'Regular Clean / AirBnb',
-    'deep-clean': 'Deep Clean / Move Out',
+    regular: "Regular Clean / AirBnb",
+    "deep-clean": "Deep Clean / Move Out",
   };
 
   return (
@@ -257,126 +262,126 @@ export default function AdminBookingNotification({ booking }: AdminBookingNotifi
 
 // Styles
 const main = {
-  backgroundColor: '#f6f9fc',
-  fontFamily: '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Ubuntu,sans-serif',
+  backgroundColor: "#f6f9fc",
+  fontFamily:
+    '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Ubuntu,sans-serif',
 };
 
 const container = {
-  backgroundColor: '#ffffff',
-  margin: '0 auto',
-  padding: '20px 0',
-  marginBottom: '64px',
+  backgroundColor: "#ffffff",
+  margin: "0 auto",
+  padding: "20px 0",
+  marginBottom: "64px",
 };
 
 const header = {
-  padding: '32px 20px',
-  backgroundColor: '#4ADE80',
-  textAlign: 'center' as const,
+  padding: "32px 20px",
+  backgroundColor: "#4ADE80",
+  textAlign: "center" as const,
 };
 
 const content = {
-  padding: '32px 20px',
+  padding: "32px 20px",
 };
 
 const h1 = {
-  color: '#0A0A0A',
-  fontSize: '32px',
-  fontWeight: 'bold',
-  margin: '0',
-  padding: '0',
+  color: "#0A0A0A",
+  fontSize: "32px",
+  fontWeight: "bold",
+  margin: "0",
+  padding: "0",
 };
 
 const h2 = {
-  color: '#0A0A0A',
-  fontSize: '24px',
-  fontWeight: 'bold',
-  margin: '0 0 16px',
+  color: "#0A0A0A",
+  fontSize: "24px",
+  fontWeight: "bold",
+  margin: "0 0 16px",
 };
 
 const h3 = {
-  color: '#0A0A0A',
-  fontSize: '18px',
-  fontWeight: '600',
-  margin: '0 0 12px',
+  color: "#0A0A0A",
+  fontSize: "18px",
+  fontWeight: "600",
+  margin: "0 0 12px",
 };
 
 const paragraph = {
-  color: '#525252',
-  fontSize: '16px',
-  lineHeight: '24px',
-  margin: '0 0 16px',
+  color: "#525252",
+  fontSize: "16px",
+  lineHeight: "24px",
+  margin: "0 0 16px",
 };
 
 const bookingBox = {
-  backgroundColor: '#F0FDF4',
-  border: '2px solid #4ADE80',
-  borderRadius: '8px',
-  padding: '20px',
-  margin: '24px 0',
+  backgroundColor: "#F0FDF4",
+  border: "2px solid #4ADE80",
+  borderRadius: "8px",
+  padding: "20px",
+  margin: "24px 0",
 };
 
 const serviceBox = {
-  backgroundColor: '#F9FAFB',
-  border: '1px solid #E5E7EB',
-  borderRadius: '8px',
-  padding: '20px',
-  margin: '24px 0',
+  backgroundColor: "#F9FAFB",
+  border: "1px solid #E5E7EB",
+  borderRadius: "8px",
+  padding: "20px",
+  margin: "24px 0",
 };
 
 const detailRow = {
-  color: '#0A0A0A',
-  fontSize: '15px',
-  lineHeight: '24px',
-  margin: '8px 0',
+  color: "#0A0A0A",
+  fontSize: "15px",
+  lineHeight: "24px",
+  margin: "8px 0",
 };
 
 const ctaSection = {
-  textAlign: 'center' as const,
-  margin: '32px 0',
+  textAlign: "center" as const,
+  margin: "32px 0",
 };
 
 const button = {
-  backgroundColor: '#4ADE80',
-  borderRadius: '6px',
-  color: '#0A0A0A',
-  fontSize: '16px',
-  fontWeight: '600',
-  textDecoration: 'none',
-  textAlign: 'center' as const,
-  display: 'inline-block',
-  padding: '12px 32px',
+  backgroundColor: "#4ADE80",
+  borderRadius: "6px",
+  color: "#0A0A0A",
+  fontSize: "16px",
+  fontWeight: "600",
+  textDecoration: "none",
+  textAlign: "center" as const,
+  display: "inline-block",
+  padding: "12px 32px",
 };
 
 const hr = {
-  borderColor: '#e5e5e5',
-  margin: '20px 0',
+  borderColor: "#e5e5e5",
+  margin: "20px 0",
 };
 
 const link = {
-  color: '#4ADE80',
-  textDecoration: 'underline',
+  color: "#4ADE80",
+  textDecoration: "underline",
 };
 
 const footer = {
-  color: '#737373',
-  fontSize: '14px',
-  lineHeight: '24px',
-  textAlign: 'center' as const,
-  margin: '32px 0 0',
+  color: "#737373",
+  fontSize: "14px",
+  lineHeight: "24px",
+  textAlign: "center" as const,
+  margin: "32px 0 0",
 };
 
 const serviceCategory = {
-  color: '#0A0A0A',
-  fontSize: '15px',
-  fontWeight: '600',
-  margin: '16px 0 8px',
+  color: "#0A0A0A",
+  fontSize: "15px",
+  fontWeight: "600",
+  margin: "16px 0 8px",
 };
 
 const serviceItem = {
-  color: '#525252',
-  fontSize: '14px',
-  lineHeight: '20px',
-  margin: '4px 0',
-  paddingLeft: '8px',
+  color: "#525252",
+  fontSize: "14px",
+  lineHeight: "20px",
+  margin: "4px 0",
+  paddingLeft: "8px",
 };
-

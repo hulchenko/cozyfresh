@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { contactSchema } from "@/lib/validation";
-import { COMPANY_NAME, COMPANY_EMAIL, COMPANY_NOREPLY_EMAIL } from "@/lib/constants";
+import {
+  COMPANY_NAME,
+  COMPANY_EMAIL,
+  COMPANY_NOREPLY_EMAIL,
+} from "@/lib/constants";
 import ContactConfirmationEmail from "@/emails/contact-confirmation";
 
 const resend = new Resend(process.env.RESEND_API_KEY);

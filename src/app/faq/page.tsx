@@ -1,10 +1,14 @@
 import { Metadata } from "next";
 import Script from "next/script";
-import { FAQSection, generateFAQSchema } from "@/components/sections/FAQSection";
+import {
+  FAQSection,
+  generateFAQSchema,
+} from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
   title: "FAQ - Frequently Asked Questions",
-  description: "Get answers to common questions about COZYFRESH cleaning services in Calgary. Learn about pricing, scheduling, services, and policies.",
+  description:
+    "Get answers to common questions about COZYFRESH cleaning services in Calgary. Learn about pricing, scheduling, services, and policies.",
   alternates: { canonical: "/faq" },
 };
 
@@ -23,10 +27,11 @@ export default function FAQPage() {
       <Script
         id="faq-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema()) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(generateFAQSchema()),
+        }}
       />
       <FAQSection />
     </>
   );
 }
-

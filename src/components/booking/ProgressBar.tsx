@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { BookingStep } from '@/types/booking';
-import { STEP_TITLES, isStepComplete } from '@/lib/booking-utils';
-import { Check } from 'lucide-react';
+import { BookingStep } from "@/types/booking";
+import { STEP_TITLES, isStepComplete } from "@/lib/booking-utils";
+import { Check } from "lucide-react";
 
 interface ProgressBarProps {
   currentStep: BookingStep;
@@ -32,10 +32,10 @@ export function ProgressBar({ currentStep }: ProgressBarProps) {
                 <div
                   className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold transition-colors ${
                     isComplete
-                      ? 'bg-neon-mint-500 text-dark-bg'
+                      ? "bg-neon-mint-500 text-dark-bg"
                       : isCurrent
-                      ? 'bg-neon-mint-500 text-dark-bg'
-                      : 'bg-dark-surface border-2 border-dark-border text-light-muted'
+                        ? "bg-neon-mint-500 text-dark-bg"
+                        : "bg-dark-surface border-2 border-dark-border text-light-muted"
                   }`}
                 >
                   {isComplete ? (
@@ -46,7 +46,9 @@ export function ProgressBar({ currentStep }: ProgressBarProps) {
                 </div>
                 <span
                   className={`text-xs mt-2 text-center hidden md:block ${
-                    isCurrent ? 'text-light-text font-medium' : 'text-light-muted'
+                    isCurrent
+                      ? "text-light-text font-medium"
+                      : "text-light-muted"
                   }`}
                 >
                   {STEP_TITLES[step]}
@@ -58,7 +60,7 @@ export function ProgressBar({ currentStep }: ProgressBarProps) {
                 <div className="flex-1 h-0.5 mx-2 bg-dark-border">
                   <div
                     className={`h-full transition-all ${
-                      isComplete ? 'bg-neon-mint-500' : 'bg-transparent'
+                      isComplete ? "bg-neon-mint-500" : "bg-transparent"
                     }`}
                   />
                 </div>
@@ -77,4 +79,3 @@ export function ProgressBar({ currentStep }: ProgressBarProps) {
     </div>
   );
 }
-

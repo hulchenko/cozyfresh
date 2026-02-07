@@ -1,20 +1,30 @@
 import Image from "next/image";
-import { QuoteIcon, CheckIcon, HeartIcon, UnderlineDecoration } from "@/components/icons";
+import {
+  QuoteIcon,
+  CheckIcon,
+  HeartIcon,
+  UnderlineDecoration,
+} from "@/components/icons";
 import { TYPOGRAPHY, SECTION, HIGHLIGHT } from "@/lib/styles";
 
-export function AboutSection({ variant = "individual" }: { variant?: "individual" | "collective" }) {
+export function AboutSection({
+  variant = "individual",
+}: {
+  variant?: "individual" | "collective";
+}) {
   return (
     <section className={SECTION.padding} aria-labelledby="about-heading">
       <div className={SECTION.container}>
         {/* Header */}
         <div className={SECTION.header}>
-          <h2
-            id="about-heading"
-            className={TYPOGRAPHY.h2}
-          >
-            About <span className={HIGHLIGHT.wrapper}>
+          <h2 id="about-heading" className={TYPOGRAPHY.h2}>
+            About{" "}
+            <span className={HIGHLIGHT.wrapper}>
               Us
-              <UnderlineDecoration className={HIGHLIGHT.underline} strokeWidth="10" />
+              <UnderlineDecoration
+                className={HIGHLIGHT.underline}
+                strokeWidth="10"
+              />
             </span>
           </h2>
           <p className={TYPOGRAPHY.subtitle}>
@@ -84,60 +94,62 @@ export function AboutSection({ variant = "individual" }: { variant?: "individual
         {/* Individual Team Members (Homepage) */}
         {variant === "individual" && (
           <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
-          {/* Natalia */}
-          <div className="text-center group">
-            <div className="relative mb-6 inline-block">
-                      <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-dark-border relative">
-                        <Image
-                          src="/images/staff-1.webp"
-                          alt="Natalia - Co-founder of COZYFRESH"
-                          fill
-                          loading="lazy"
-                          className="object-cover"
-                          sizes="192px"
-                        />
-                      </div>
-              <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-neon-mint-400 rounded-full flex items-center justify-center shadow-lg">
-                <CheckIcon className="w-6 h-6 text-dark-bg" />
+            {/* Natalia */}
+            <div className="text-center group">
+              <div className="relative mb-6 inline-block">
+                <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-dark-border relative">
+                  <Image
+                    src="/images/staff-1.webp"
+                    alt="Natalia - Co-founder of COZYFRESH"
+                    fill
+                    loading="lazy"
+                    className="object-cover"
+                    sizes="192px"
+                  />
+                </div>
+                <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-neon-mint-400 rounded-full flex items-center justify-center shadow-lg">
+                  <CheckIcon className="w-6 h-6 text-dark-bg" />
+                </div>
               </div>
+              <h3 className={`${TYPOGRAPHY.h3} text-light-text mb-2`}>
+                Natalia
+              </h3>
+              <p className={`${TYPOGRAPHY.badge} text-neon-mint-400 mb-3`}>
+                Co-Founder
+              </p>
+              <p className={TYPOGRAPHY.bodySmall}>
+                Specializes in deep cleaning and organization with meticulous
+                attention to detail.
+              </p>
             </div>
-            <h3 className={`${TYPOGRAPHY.h3} text-light-text mb-2`}>
-              Natalia
-            </h3>
-            <p className={`${TYPOGRAPHY.badge} text-neon-mint-400 mb-3`}>Co-Founder</p>
-            <p className={TYPOGRAPHY.bodySmall}>
-              Specializes in deep cleaning and organization with meticulous
-              attention to detail.
-            </p>
-          </div>
 
-          {/* Elena */}
-          <div className="text-center group">
-            <div className="relative mb-6 inline-block">
-                      <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-dark-border relative">
-                        <Image
-                          src="/images/staff-2.webp"
-                          alt="Elena - Co-founder of COZYFRESH"
-                          fill
-                          loading="lazy"
-                          className="object-cover"
-                          sizes="192px"
-                        />
-                      </div>
-              <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-neon-mint-400 rounded-full flex items-center justify-center shadow-lg">
-                <HeartIcon className="w-6 h-6 text-dark-bg" />
+            {/* Elena */}
+            <div className="text-center group">
+              <div className="relative mb-6 inline-block">
+                <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-dark-border relative">
+                  <Image
+                    src="/images/staff-2.webp"
+                    alt="Elena - Co-founder of COZYFRESH"
+                    fill
+                    loading="lazy"
+                    className="object-cover"
+                    sizes="192px"
+                  />
+                </div>
+                <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-neon-mint-400 rounded-full flex items-center justify-center shadow-lg">
+                  <HeartIcon className="w-6 h-6 text-dark-bg" />
+                </div>
               </div>
+              <h3 className={`${TYPOGRAPHY.h3} text-light-text mb-2`}>Elena</h3>
+              <p className={`${TYPOGRAPHY.badge} text-neon-mint-400 mb-3`}>
+                Co-Founder
+              </p>
+              <p className={TYPOGRAPHY.bodySmall}>
+                Focuses on client relationships and ensuring every customer
+                feels valued.
+              </p>
             </div>
-            <h3 className={`${TYPOGRAPHY.h3} text-light-text mb-2`}>
-              Elena
-            </h3>
-            <p className={`${TYPOGRAPHY.badge} text-neon-mint-400 mb-3`}>Co-Founder</p>
-            <p className={TYPOGRAPHY.bodySmall}>
-              Focuses on client relationships and ensuring every customer feels
-              valued.
-            </p>
           </div>
-        </div>
         )}
       </div>
     </section>

@@ -1,6 +1,11 @@
-import { getServerSupabaseClient } from './supabase-client';
-import { Booking, BookingInsert, BookingUpdate, BookingStatus } from '@/types/database';
-import { nanoid } from 'nanoid';
+import { getServerSupabaseClient } from "./supabase-client";
+import {
+  Booking,
+  BookingInsert,
+  BookingUpdate,
+  BookingStatus,
+} from "@/types/database";
+import { nanoid } from "nanoid";
 
 /**
  * Service layer for booking operations
@@ -21,21 +26,21 @@ export function generateCancellationToken(): string {
  */
 export async function getAvailableSlots(date: string): Promise<number> {
   const supabase = getServerSupabaseClient();
-  
+
   const { count, error } = await supabase
-    .from('bookings')
-    .select('*', { count: 'exact', head: true })
-    .eq('booking_date', date)
-    .eq('status', 'active');
+    .from("bookings")
+    .select("*", { count: "exact", head: true })
+    .eq("booking_date", date)
+    .eq("status", "active");
 
   if (error) {
-    console.error('[Booking Service] Error checking availability:', error);
-    throw new Error('Failed to check availability');
+    console.error("[Booking Service] Error checking availability:", error);
+    throw new Error("Failed to check availability");
   }
 
   const bookedSlots = count || 0;
   const maxSlots = 2;
-  
+
   return Math.max(0, maxSlots - bookedSlots);
 }
 
@@ -60,18 +65,18 @@ export async function createBooking(booking: BookingInsert): Promise<Booking> {
   // Check availability first
   const availableSlots = await getAvailableSlots(booking.booking_date);
   if (availableSlots === 0) {
-    throw new Error('No available slots for this date');
+    throw new Error("No available slots for this date");
   }
 
-  const { data, error } = await supabase
-    .from('bookings')
+  const { data, error } = (await supabase
+    .from("bookings")
     .insert(booking as never)
     .select()
-    .single() as { data: Booking | null; error: Error | null };
+    .single()) as { data: Booking | null; error: Error | null };
 
   if (error || !data) {
-    console.error('[Booking Service] Error creating booking:', error);
-    throw new Error('Failed to create booking');
+    console.error("[Booking Service] Error creating booking:", error);
+    throw new Error("Failed to create booking");
   }
 
   return data;
@@ -84,13 +89,13 @@ export async function getBookingById(id: string): Promise<Booking | null> {
   const supabase = getServerSupabaseClient();
 
   const { data, error } = await supabase
-    .from('bookings')
-    .select('*')
-    .eq('id', id)
+    .from("bookings")
+    .select("*")
+    .eq("id", id)
     .single();
 
   if (error) {
-    console.error('[Booking Service] Error fetching booking:', error);
+    console.error("[Booking Service] Error fetching booking:", error);
     return null;
   }
 
@@ -100,17 +105,19 @@ export async function getBookingById(id: string): Promise<Booking | null> {
 /**
  * Get a booking by cancellation token
  */
-export async function getBookingByToken(token: string): Promise<Booking | null> {
+export async function getBookingByToken(
+  token: string
+): Promise<Booking | null> {
   const supabase = getServerSupabaseClient();
 
   const { data, error } = await supabase
-    .from('bookings')
-    .select('*')
-    .eq('cancellation_token', token)
+    .from("bookings")
+    .select("*")
+    .eq("cancellation_token", token)
     .single();
 
   if (error) {
-    console.error('[Booking Service] Error fetching booking by token:', error);
+    console.error("[Booking Service] Error fetching booking by token:", error);
     return null;
   }
 
@@ -120,19 +127,21 @@ export async function getBookingByToken(token: string): Promise<Booking | null> 
 /**
  * Get all bookings with a specific status
  */
-export async function getBookingsByStatus(status: BookingStatus): Promise<Booking[]> {
+export async function getBookingsByStatus(
+  status: BookingStatus
+): Promise<Booking[]> {
   const supabase = getServerSupabaseClient();
 
   const { data, error } = await supabase
-    .from('bookings')
-    .select('*')
-    .eq('status', status)
-    .order('booking_date', { ascending: status === 'active' })
-    .order('created_at', { ascending: false });
+    .from("bookings")
+    .select("*")
+    .eq("status", status)
+    .order("booking_date", { ascending: status === "active" })
+    .order("created_at", { ascending: false });
 
   if (error) {
-    console.error('[Booking Service] Error fetching bookings:', error);
-    throw new Error('Failed to fetch bookings');
+    console.error("[Booking Service] Error fetching bookings:", error);
+    throw new Error("Failed to fetch bookings");
   }
 
   return data || [];
@@ -141,19 +150,22 @@ export async function getBookingsByStatus(status: BookingStatus): Promise<Bookin
 /**
  * Update a booking
  */
-export async function updateBooking(id: string, updates: BookingUpdate): Promise<Booking> {
+export async function updateBooking(
+  id: string,
+  updates: BookingUpdate
+): Promise<Booking> {
   const supabase = getServerSupabaseClient();
 
-  const { data, error } = await supabase
-    .from('bookings')
+  const { data, error } = (await supabase
+    .from("bookings")
     .update(updates as never)
-    .eq('id', id)
+    .eq("id", id)
     .select()
-    .single() as { data: Booking | null; error: Error | null };
+    .single()) as { data: Booking | null; error: Error | null };
 
   if (error || !data) {
-    console.error('[Booking Service] Error updating booking:', error);
-    throw new Error('Failed to update booking');
+    console.error("[Booking Service] Error updating booking:", error);
+    throw new Error("Failed to update booking");
   }
 
   return data;
@@ -164,7 +176,7 @@ export async function updateBooking(id: string, updates: BookingUpdate): Promise
  */
 export async function cancelBooking(id: string): Promise<Booking> {
   return updateBooking(id, {
-    status: 'cancelled',
+    status: "cancelled",
     cancelled_at: new Date().toISOString(),
   });
 }
@@ -174,7 +186,7 @@ export async function cancelBooking(id: string): Promise<Booking> {
  */
 export async function completeBooking(id: string): Promise<Booking> {
   return updateBooking(id, {
-    status: 'completed',
+    status: "completed",
     completed_at: new Date().toISOString(),
   });
 }
@@ -184,22 +196,22 @@ export async function completeBooking(id: string): Promise<Booking> {
  */
 export async function getBookingsNeedingReminders(): Promise<Booking[]> {
   const supabase = getServerSupabaseClient();
-  
+
   // Calculate tomorrow's date in Calgary timezone
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
-  const tomorrowDate = tomorrow.toISOString().split('T')[0];
+  const tomorrowDate = tomorrow.toISOString().split("T")[0];
 
   const { data, error } = await supabase
-    .from('bookings')
-    .select('*')
-    .eq('booking_date', tomorrowDate)
-    .eq('status', 'active')
-    .is('reminder_sent_at', null);
+    .from("bookings")
+    .select("*")
+    .eq("booking_date", tomorrowDate)
+    .eq("status", "active")
+    .is("reminder_sent_at", null);
 
   if (error) {
-    console.error('[Booking Service] Error fetching reminders:', error);
-    throw new Error('Failed to fetch reminders');
+    console.error("[Booking Service] Error fetching reminders:", error);
+    throw new Error("Failed to fetch reminders");
   }
 
   return data || [];
@@ -220,26 +232,32 @@ export async function markReminderSent(id: string): Promise<void> {
  * @param month - Month (1-12)
  * @returns Array of bookings for the month
  */
-export async function getBookingsForMonth(year: number, month: number): Promise<Booking[]> {
+export async function getBookingsForMonth(
+  year: number,
+  month: number
+): Promise<Booking[]> {
   const supabase = getServerSupabaseClient();
 
   // Get first and last day of month
   const firstDay = new Date(year, month - 1, 1);
   const lastDay = new Date(year, month, 0);
-  
-  const startDate = firstDay.toISOString().split('T')[0];
-  const endDate = lastDay.toISOString().split('T')[0];
+
+  const startDate = firstDay.toISOString().split("T")[0];
+  const endDate = lastDay.toISOString().split("T")[0];
 
   const { data, error } = await supabase
-    .from('bookings')
-    .select('*')
-    .gte('booking_date', startDate)
-    .lte('booking_date', endDate)
-    .eq('status', 'active');
+    .from("bookings")
+    .select("*")
+    .gte("booking_date", startDate)
+    .lte("booking_date", endDate)
+    .eq("status", "active");
 
   if (error) {
-    console.error('[Booking Service] Error fetching bookings for month:', error);
-    throw new Error('Failed to fetch bookings');
+    console.error(
+      "[Booking Service] Error fetching bookings for month:",
+      error
+    );
+    throw new Error("Failed to fetch bookings");
   }
 
   return data || [];
@@ -251,7 +269,10 @@ export async function getBookingsForMonth(year: number, month: number): Promise<
  * @param month - Month (1-12)
  * @returns Object with available and fully booked dates
  */
-export async function getMonthAvailability(year: number, month: number): Promise<{
+export async function getMonthAvailability(
+  year: number,
+  month: number
+): Promise<{
   availableDates: string[];
   fullyBookedDates: string[];
 }> {
@@ -260,26 +281,32 @@ export async function getMonthAvailability(year: number, month: number): Promise
   // Get first and last day of month
   const firstDay = new Date(year, month - 1, 1);
   const lastDay = new Date(year, month, 0);
-  
-  const startDate = firstDay.toISOString().split('T')[0];
-  const endDate = lastDay.toISOString().split('T')[0];
+
+  const startDate = firstDay.toISOString().split("T")[0];
+  const endDate = lastDay.toISOString().split("T")[0];
 
   // Query all active bookings for the month
-  const { data, error } = await supabase
-    .from('bookings')
-    .select('booking_date')
-    .gte('booking_date', startDate)
-    .lte('booking_date', endDate)
-    .eq('status', 'active') as { data: Array<{ booking_date: string }> | null; error: Error | null };
+  const { data, error } = (await supabase
+    .from("bookings")
+    .select("booking_date")
+    .gte("booking_date", startDate)
+    .lte("booking_date", endDate)
+    .eq("status", "active")) as {
+    data: Array<{ booking_date: string }> | null;
+    error: Error | null;
+  };
 
   if (error) {
-    console.error('[Booking Service] Error fetching month availability:', error);
-    throw new Error('Failed to fetch availability');
+    console.error(
+      "[Booking Service] Error fetching month availability:",
+      error
+    );
+    throw new Error("Failed to fetch availability");
   }
 
   // Count bookings per date
   const bookingCounts = new Map<string, number>();
-  data?.forEach(booking => {
+  data?.forEach((booking) => {
     const count = bookingCounts.get(booking.booking_date) || 0;
     bookingCounts.set(booking.booking_date, count + 1);
   });
@@ -307,17 +334,17 @@ export async function getTomorrowBookings(): Promise<Booking[]> {
 
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
-  const tomorrowDate = tomorrow.toISOString().split('T')[0];
+  const tomorrowDate = tomorrow.toISOString().split("T")[0];
 
   const { data, error } = await supabase
-    .from('bookings')
-    .select('*')
-    .eq('booking_date', tomorrowDate)
-    .eq('status', 'active');
+    .from("bookings")
+    .select("*")
+    .eq("booking_date", tomorrowDate)
+    .eq("status", "active");
 
   if (error) {
-    console.error('[Booking Service] Error fetching tomorrow bookings:', error);
-    throw new Error('Failed to fetch tomorrow bookings');
+    console.error("[Booking Service] Error fetching tomorrow bookings:", error);
+    throw new Error("Failed to fetch tomorrow bookings");
   }
 
   return data || [];
@@ -327,8 +354,8 @@ export async function getTomorrowBookings(): Promise<Booking[]> {
  * Update booking with Square invoice ID and invoice number
  */
 export async function updateBookingSquareInvoice(
-  bookingId: string, 
-  invoiceId: string, 
+  bookingId: string,
+  invoiceId: string,
   invoiceNumber: string | null = null
 ): Promise<void> {
   await updateBooking(bookingId, {
@@ -342,15 +369,14 @@ export async function updateBookingSquareInvoice(
  */
 export async function deleteBooking(bookingId: string): Promise<void> {
   const supabase = getServerSupabaseClient();
-  
+
   const { error } = await supabase
-    .from('bookings')
+    .from("bookings")
     .delete()
-    .eq('id', bookingId);
-  
+    .eq("id", bookingId);
+
   if (error) {
-    console.error('[Booking Service] Error deleting booking:', error);
-    throw new Error('Failed to delete booking');
+    console.error("[Booking Service] Error deleting booking:", error);
+    throw new Error("Failed to delete booking");
   }
 }
-

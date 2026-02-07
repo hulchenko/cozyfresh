@@ -1,6 +1,12 @@
-import { useState, useCallback } from 'react';
-import { BookingFormData, BookingStep, ServiceType, PetHairLevel, FormErrors } from '@/types/booking';
-import { validateStep } from '@/lib/validation';
+import { useState, useCallback } from "react";
+import {
+  BookingFormData,
+  BookingStep,
+  ServiceType,
+  PetHairLevel,
+  FormErrors,
+} from "@/types/booking";
+import { validateStep } from "@/lib/validation";
 
 const INITIAL_FORM_DATA: BookingFormData = {
   serviceType: ServiceType.REGULAR,
@@ -25,36 +31,38 @@ const INITIAL_FORM_DATA: BookingFormData = {
     chair: 0,
   },
   selectedDate: null,
-  name: '',
-  email: '',
-  phone: '',
-  address: '',
-  parking: '',
-  accessDetails: '',
-  additionalNotes: '',
+  name: "",
+  email: "",
+  phone: "",
+  address: "",
+  parking: "",
+  accessDetails: "",
+  additionalNotes: "",
   isWithinCalgary: true,
   requiresTravelFee: false,
   termsAccepted: false,
 };
 
 export function useBookingForm() {
-  const [currentStep, setCurrentStep] = useState<BookingStep>(BookingStep.SERVICE_DETAILS);
+  const [currentStep, setCurrentStep] = useState<BookingStep>(
+    BookingStep.SERVICE_DETAILS
+  );
   const [formData, setFormData] = useState<BookingFormData>(INITIAL_FORM_DATA);
   const [errors, setErrors] = useState<FormErrors>({});
 
-  const updateField = useCallback(<K extends keyof BookingFormData>(
-    field: K,
-    value: BookingFormData[K]
-  ) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
-    if (errors[field as string]) {
-      setErrors(prev => {
-        const newErrors = { ...prev };
-        delete newErrors[field as string];
-        return newErrors;
-      });
-    }
-  }, [errors]);
+  const updateField = useCallback(
+    <K extends keyof BookingFormData>(field: K, value: BookingFormData[K]) => {
+      setFormData((prev) => ({ ...prev, [field]: value }));
+      if (errors[field as string]) {
+        setErrors((prev) => {
+          const newErrors = { ...prev };
+          delete newErrors[field as string];
+          return newErrors;
+        });
+      }
+    },
+    [errors]
+  );
 
   const validateCurrentStep = useCallback((): boolean => {
     const stepErrors = validateStep(currentStep, formData);
@@ -64,12 +72,12 @@ export function useBookingForm() {
 
   const nextStep = useCallback(() => {
     if (validateCurrentStep()) {
-      setCurrentStep(prev => Math.min(prev + 1, BookingStep.REVIEW));
+      setCurrentStep((prev) => Math.min(prev + 1, BookingStep.REVIEW));
     }
   }, [validateCurrentStep]);
 
   const prevStep = useCallback(() => {
-    setCurrentStep(prev => Math.max(prev - 1, BookingStep.SERVICE_DETAILS));
+    setCurrentStep((prev) => Math.max(prev - 1, BookingStep.SERVICE_DETAILS));
     setErrors({});
   }, []);
 
@@ -96,4 +104,3 @@ export function useBookingForm() {
     validateCurrentStep,
   };
 }
-
