@@ -253,6 +253,17 @@ export async function createSquareInvoiceDraft(params: {
         });
       }
     }
+
+    if (pricing.promo && pricing.promo.amount > 0) {
+      orderLineItems.push({
+        name: `${pricing.promo.code} (${pricing.promo.percent}% Off)`,
+        quantity: '1',
+        basePriceMoney: {
+          amount: BigInt(Math.round(-pricing.promo.amount * 100)),
+          currency: Currency.Cad,
+        },
+      });
+    }
     
     const orderResponse = await client.orders.create({
       order: {

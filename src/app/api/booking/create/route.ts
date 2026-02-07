@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
       access_details: formData.accessDetails || null,
       additional_notes: formData.additionalNotes || null,
       
-      estimated_subtotal: pricing.subtotal,
+      estimated_subtotal: pricing.discountedSubtotal,
       billable_hours: pricing.billableHours,
       
       square_customer_id: squareCustomerId || null,
@@ -167,7 +167,7 @@ export async function POST(request: NextRequest) {
         date: booking.booking_date,
         cancellationToken: booking.cancellation_token,
       },
-      estimatedTotal: pricing.subtotal,
+      estimatedTotal: pricing.discountedSubtotal,
       billableHours: pricing.billableHours,
     });
   } catch (error) {
