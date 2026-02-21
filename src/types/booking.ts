@@ -76,12 +76,6 @@ export interface PriceLineItem {
   price: number;
 }
 
-export interface PromoDiscount {
-  code: string;
-  percent: number;
-  amount: number;
-}
-
 export interface PriceBreakdown {
   lineItems: PriceLineItem[];
   totalMinutes: number;
@@ -89,8 +83,6 @@ export interface PriceBreakdown {
   baseLabor: number;
   fixedFees: number;
   subtotal: number;
-  promo?: PromoDiscount;
-  discountedSubtotal: number;
   gst: number;
   travelFee: number;
   total: number;

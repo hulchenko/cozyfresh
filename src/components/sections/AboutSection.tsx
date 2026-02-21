@@ -74,20 +74,6 @@ export function AboutSection({
                 welcoming.
               </p>
             </div>
-
-            {/* Mission Statement */}
-            <div className="relative p-8 bg-gradient-to-br from-neon-mint-400/5 to-neon-mint-400Light/5 border border-neon-mint-400/20 rounded-2xl">
-              <div className="absolute top-6 left-6 text-neon-mint-400/20">
-                <QuoteIcon className="w-8 h-8" />
-              </div>
-              <p className="text-light-text leading-relaxed text-md font-light italic pl-12">
-                We&apos;re not just cleaners, we&apos;re a team that shows up
-                with heart, hustle, and an eye for detail. Whether it&apos;s
-                your home, your office, or your Airbnb, we treat your space like
-                it&apos;s our own. You&apos;ll feel the difference, not just see
-                it.
-              </p>
-            </div>
           </div>
         </div>
 

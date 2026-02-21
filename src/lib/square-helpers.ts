@@ -274,23 +274,11 @@ export async function createSquareInvoiceDraft(params: {
       }
     }
 
-    const orderDiscounts =
-      pricing.promo && pricing.promo.amount > 0
-        ? [
-            {
-              name: `${pricing.promo.code}`,
-              percentage: String(pricing.promo.percent),
-              scope: "ORDER" as const,
-            },
-          ]
-        : undefined;
-
     const orderResponse = await client.orders.create({
       order: {
         locationId: LOCATION_ID,
         customerId: customerId,
         lineItems: orderLineItems,
-        discounts: orderDiscounts,
       },
       idempotencyKey: `order-${customerId}-${Date.now()}`,
     });

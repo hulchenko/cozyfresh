@@ -1,9 +1,8 @@
-import { PRICING_CONFIG, ACTIVE_PROMO, isDeepCleaning } from "./pricing-config";
+import { PRICING_CONFIG, isDeepCleaning } from "./pricing-config";
 import type {
   BookingFormData,
   PriceBreakdown,
   PriceLineItem,
-  PromoDiscount,
   ServiceType,
 } from "@/types/booking";
 
@@ -218,25 +217,11 @@ export function calculateBookingPrice(
   const baseLabor = billableHours * PRICING_CONFIG.hourlyRate.total;
   const fixedFees = lineItems.reduce((sum, item) => sum + item.price, 0);
   const subtotal = baseLabor + fixedFees;
-
-  let promo: PromoDiscount | undefined;
-  let discountedSubtotal = subtotal;
-
-  if (ACTIVE_PROMO.enabled) {
-    const discountAmount = subtotal * (ACTIVE_PROMO.discountPercent / 100);
-    promo = {
-      code: ACTIVE_PROMO.title,
-      percent: ACTIVE_PROMO.discountPercent,
-      amount: discountAmount,
-    };
-    discountedSubtotal = subtotal - discountAmount;
-  }
-
-  const gst = discountedSubtotal * PRICING_CONFIG.tax.gst;
+  const gst = subtotal * PRICING_CONFIG.tax.gst;
   const travelFee = formData.requiresTravelFee
     ? PRICING_CONFIG.travelFees.within50km
     : 0;
-  const total = discountedSubtotal + gst + travelFee;
+  const total = subtotal + gst + travelFee;
 
   return {
     lineItems,
@@ -245,8 +230,6 @@ export function calculateBookingPrice(
     baseLabor,
     fixedFees,
     subtotal,
-    promo,
-    discountedSubtotal,
     gst,
     travelFee,
     total,

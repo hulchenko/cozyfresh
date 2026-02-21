@@ -14,7 +14,6 @@ import {
   DrawerTrigger,
 } from "@/components/ui/drawer";
 import { navItems, COMPANY_NAME } from "@/lib/constants";
-import { PROMO_BANNER_HEIGHT } from "./PromoBanner";
 
 export function Header() {
   const pathname = usePathname();
@@ -34,13 +33,10 @@ export function Header() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const topOffset = PROMO_BANNER_HEIGHT > 0 ? `${PROMO_BANNER_HEIGHT}px` : "0";
-
   return (
     <>
       <header
         className="fixed left-0 right-0 z-50 bg-dark-surface/95 backdrop-blur-xl border-b border-dark-border shadow-lg shadow-black/20"
-        style={{ top: topOffset }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 lg:h-18">
@@ -179,11 +175,6 @@ export function Header() {
           </div>
         </div>
       </header>
-
-      <div
-        className="h-16 lg:h-18"
-        style={{ marginTop: PROMO_BANNER_HEIGHT > 0 ? `${PROMO_BANNER_HEIGHT}px` : "0" }}
-      />
     </>
   );
 }
