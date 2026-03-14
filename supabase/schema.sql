@@ -120,3 +120,12 @@ COMMENT ON COLUMN bookings.furniture_cleaning IS 'JSONB object storing counts fo
 COMMENT ON COLUMN bookings.estimated_subtotal IS 'Calculated price before GST';
 COMMENT ON COLUMN bookings.reminder_sent_at IS 'Timestamp when 24h reminder email was sent';
 
+CREATE TABLE IF NOT EXISTS keepalive (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+ALTER TABLE keepalive ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Service role has full access to keepalive"
+  ON keepalive FOR ALL USING (true) WITH CHECK (true);
