@@ -248,9 +248,6 @@ export function FAQSection() {
   );
 }
 
-// Export FAQ data and schema generator for use in page metadata
-export { faqData };
-
 export function generateFAQSchema() {
   return {
     "@context": "https://schema.org",

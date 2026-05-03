@@ -240,14 +240,6 @@ export function formatCurrency(amount: number): string {
   return `$${amount.toFixed(2)}`;
 }
 
-export function formatTime(minutes: number): string {
-  const hours = Math.floor(minutes / 60);
-  const mins = minutes % 60;
-  if (hours === 0) return `${mins}min`;
-  if (mins === 0) return `${hours}hr`;
-  return `${hours}hr ${mins}min`;
-}
-
 export function formatEstimatedTime(billableHours: number): string {
   const totalMinutes = billableHours * 60;
   const roundedMinutes = Math.round(totalMinutes / 15) * 15;

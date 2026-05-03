@@ -62,7 +62,7 @@ function capitalizeAddress(address: string): string {
     .join(" ");
 }
 
-export function parseName(fullName: string): {
+function parseName(fullName: string): {
   givenName: string;
   familyName: string;
 } {

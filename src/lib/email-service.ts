@@ -1,7 +1,6 @@
 import { Resend } from "resend";
 import { Booking } from "@/types/database";
 import BookingConfirmationEmail from "@/emails/booking-confirmation";
-import ReminderEmail from "@/emails/reminder";
 import CancellationEmail from "@/emails/cancellation";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -34,25 +33,6 @@ export async function sendBookingConfirmation(booking: Booking): Promise<void> {
   }
 }
 
-export async function send24hReminder(booking: Booking): Promise<void> {
-  const cancellationUrl = `${BASE_URL}/cancel/${booking.cancellation_token}`;
-
-  try {
-    await resend.emails.send({
-      from: FROM_EMAIL,
-      to: booking.customer_email,
-      subject: "Reminder: Your CozyFresh Cleaning Tomorrow",
-      react: ReminderEmail({
-        booking,
-        cancellationUrl,
-      }),
-    });
-  } catch (error) {
-    console.error("[Email] Failed to send reminder:", error);
-    throw new Error("Failed to send reminder email");
-  }
-}
-
 export async function sendCancellationEmail(booking: Booking): Promise<void> {
   try {
     await resend.emails.send({
@@ -67,19 +47,6 @@ export async function sendCancellationEmail(booking: Booking): Promise<void> {
     console.error("[Email] Failed to send cancellation:", error);
     throw new Error("Failed to send cancellation email");
   }
-}
-
-export function formatBookingDate(date: string): string {
-  return new Date(date).toLocaleDateString("en-US", {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
-
-export function formatCurrency(amount: number): string {
-  return `$${amount.toFixed(2)}`;
 }
 
 export async function sendReminderEmail(booking: Booking): Promise<void> {

@@ -1,6 +1,6 @@
 export type BookingStatus = "active" | "completed" | "cancelled";
 
-export interface FurnitureCleaningData {
+interface FurnitureCleaningData {
   oneSeater: number;
   twoSeater: number;
   threeSeater: number;

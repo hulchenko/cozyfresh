@@ -1,4 +1,3 @@
-export type { IconProps } from "./Icon";
 export { QuoteIcon } from "./QuoteIcon";
 export { CheckIcon } from "./CheckIcon";
 export { StarIcon } from "./StarIcon";

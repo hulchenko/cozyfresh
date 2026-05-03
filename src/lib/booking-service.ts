@@ -24,7 +24,7 @@ export function generateCancellationToken(): string {
  * @param date - ISO date string (YYYY-MM-DD)
  * @returns Number of available slots (0-2)
  */
-export async function getAvailableSlots(date: string): Promise<number> {
+async function getAvailableSlots(date: string): Promise<number> {
   const supabase = getServerSupabaseClient();
 
   const { count, error } = await supabase
@@ -150,7 +150,7 @@ export async function getBookingsByStatus(
 /**
  * Update a booking
  */
-export async function updateBooking(
+async function updateBooking(
   id: string,
   updates: BookingUpdate
 ): Promise<Booking> {
@@ -192,41 +192,6 @@ export async function completeBooking(id: string): Promise<Booking> {
 }
 
 /**
- * Get bookings that need reminders (tomorrow's active bookings that haven't been reminded)
- */
-export async function getBookingsNeedingReminders(): Promise<Booking[]> {
-  const supabase = getServerSupabaseClient();
-
-  // Calculate tomorrow's date in Calgary timezone
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  const tomorrowDate = tomorrow.toISOString().split("T")[0];
-
-  const { data, error } = await supabase
-    .from("bookings")
-    .select("*")
-    .eq("booking_date", tomorrowDate)
-    .eq("status", "active")
-    .is("reminder_sent_at", null);
-
-  if (error) {
-    console.error("[Booking Service] Error fetching reminders:", error);
-    throw new Error("Failed to fetch reminders");
-  }
-
-  return data || [];
-}
-
-/**
- * Mark reminder as sent
- */
-export async function markReminderSent(id: string): Promise<void> {
-  await updateBooking(id, {
-    reminder_sent_at: new Date().toISOString(),
-  });
-}
-
-/**
  * Get all bookings for a specific month
  * @param year - Year (e.g., 2025)
  * @param month - Month (1-12)
@@ -261,69 +226,6 @@ export async function getBookingsForMonth(
   }
 
   return data || [];
-}
-
-/**
- * Get available dates for a month
- * @param year - Year (e.g., 2025)
- * @param month - Month (1-12)
- * @returns Object with available and fully booked dates
- */
-export async function getMonthAvailability(
-  year: number,
-  month: number
-): Promise<{
-  availableDates: string[];
-  fullyBookedDates: string[];
-}> {
-  const supabase = getServerSupabaseClient();
-
-  // Get first and last day of month
-  const firstDay = new Date(year, month - 1, 1);
-  const lastDay = new Date(year, month, 0);
-
-  const startDate = firstDay.toISOString().split("T")[0];
-  const endDate = lastDay.toISOString().split("T")[0];
-
-  // Query all active bookings for the month
-  const { data, error } = (await supabase
-    .from("bookings")
-    .select("booking_date")
-    .gte("booking_date", startDate)
-    .lte("booking_date", endDate)
-    .eq("status", "active")) as {
-    data: Array<{ booking_date: string }> | null;
-    error: Error | null;
-  };
-
-  if (error) {
-    console.error(
-      "[Booking Service] Error fetching month availability:",
-      error
-    );
-    throw new Error("Failed to fetch availability");
-  }
-
-  // Count bookings per date
-  const bookingCounts = new Map<string, number>();
-  data?.forEach((booking) => {
-    const count = bookingCounts.get(booking.booking_date) || 0;
-    bookingCounts.set(booking.booking_date, count + 1);
-  });
-
-  // Categorize dates
-  const availableDates: string[] = [];
-  const fullyBookedDates: string[] = [];
-
-  bookingCounts.forEach((count, date) => {
-    if (count >= 2) {
-      fullyBookedDates.push(date);
-    } else {
-      availableDates.push(date);
-    }
-  });
-
-  return { availableDates, fullyBookedDates };
 }
 
 /**

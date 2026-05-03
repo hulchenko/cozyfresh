@@ -18,7 +18,7 @@ export enum BookingStep {
   REVIEW = 4,
 }
 
-export interface FurnitureCleaning {
+interface FurnitureCleaning {
   oneSeater: number;
   twoSeater: number;
   threeSeater: number;

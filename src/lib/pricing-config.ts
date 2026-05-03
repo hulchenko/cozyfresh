@@ -72,7 +72,7 @@ export const PRICING_DISPLAY = {
   typicalRangeHigh: `$${PRICING_CONFIG.minimums.charge * 2}`,
 };
 
-export type ServiceType = "regular" | "deep-clean";
+type ServiceType = "regular" | "deep-clean";
 
 export const isDeepCleaning = (serviceType: ServiceType): boolean => {
   return serviceType === "deep-clean";

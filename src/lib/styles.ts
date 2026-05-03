@@ -96,9 +96,3 @@ export const HIGHLIGHT = {
   // Underline decoration
   underline: "text-neon-mint-400/40 -bottom-3",
 } as const;
-
-// Button styles
-export const BUTTON = {
-  // Primary CTA button
-  primary: "text-lg px-8 py-6",
-} as const;
