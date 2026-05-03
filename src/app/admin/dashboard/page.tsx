@@ -166,12 +166,12 @@ export default function AdminDashboardPage() {
             </h1>
             <Button
               variant="outline"
-              size="sm"
+              size="lg"
               onClick={() => signOut({ callbackUrl: "/" })}
               className="flex items-center gap-2"
             >
               <LogOut className="w-4 h-4" />
-              <span className="hidden sm:inline">Sign Out</span>
+              <span className="sm:inline">Sign Out</span>
             </Button>
           </div>
 
@@ -538,7 +538,7 @@ export default function AdminDashboardPage() {
                   {activeTab === "active" && (
                     <div className="flex gap-2 pt-2">
                       <Button
-                        size="sm"
+                        size="lg"
                         onClick={() => handleComplete(booking.id)}
                         disabled={actionLoading === booking.id}
                         className="flex-1"
@@ -547,13 +547,13 @@ export default function AdminDashboardPage() {
                           <Loader2 className="w-4 h-4 animate-spin" />
                         ) : (
                           <>
-                            <CheckCircle className="w-4 h-4" />
-                            <span className="hidden sm:inline">Complete</span>
+                            <CheckCircle className="hidden w-4 h-4 sm:block" />
+                            <span className="sm:inline">Complete</span>
                           </>
                         )}
                       </Button>
                       <Button
-                        size="sm"
+                        size="lg"
                         variant="destructive"
                         onClick={() => handleCancel(booking.id)}
                         disabled={actionLoading === booking.id}
@@ -563,8 +563,8 @@ export default function AdminDashboardPage() {
                           <Loader2 className="w-4 h-4 animate-spin" />
                         ) : (
                           <>
-                            <XCircle className="w-4 h-4" />
-                            <span className="hidden sm:inline">Cancel</span>
+                            <XCircle className="hidden w-4 h-4 sm:block" />
+                            <span className="sm:inline">Cancel</span>
                           </>
                         )}
                       </Button>
