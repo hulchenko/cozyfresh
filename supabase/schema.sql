@@ -129,3 +129,30 @@ ALTER TABLE keepalive ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY "Service role has full access to keepalive"
   ON keepalive FOR ALL USING (true) WITH CHECK (true);
+
+-- Whole days blocked for website booking (e.g. phone / Instagram jobs not in bookings)
+CREATE TABLE IF NOT EXISTS manual_day_blocks (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  booking_date DATE NOT NULL UNIQUE,
+  note TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_manual_day_blocks_booking_date ON manual_day_blocks(booking_date);
+
+ALTER TABLE manual_day_blocks ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Service role has full access to manual_day_blocks"
+  ON manual_day_blocks
+  FOR ALL
+  USING (true)
+  WITH CHECK (true);
+
+CREATE POLICY "Authenticated users have full access to manual_day_blocks"
+  ON manual_day_blocks
+  FOR ALL
+  TO authenticated
+  USING (true)
+  WITH CHECK (true);
+
+COMMENT ON TABLE manual_day_blocks IS 'Dates closed for new online bookings; presence of a row blocks the entire day on the website';

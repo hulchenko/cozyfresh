@@ -73,15 +73,15 @@ export function DateTimeStep({
     fetchAvailability(new Date());
   }, []);
 
-  const isDateFullyBooked = (date: Date): boolean => {
+  const isDateUnavailable = (date: Date): boolean => {
     const dateStr = date.toISOString().split("T")[0];
-    return availability[dateStr]?.bookings >= 2;
+    return availability[dateStr]?.available === false;
   };
 
   const disabledDates = (date: Date) => {
     const isPast = date < getMinDate();
     const isTooFar = date > getMaxDate();
-    const isFullyBooked = isDateFullyBooked(date);
+    const isFullyBooked = isDateUnavailable(date);
     const isSunday = date.getDay() === 0;
     return isPast || isTooFar || isFullyBooked || isSunday;
   };

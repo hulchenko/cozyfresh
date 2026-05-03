@@ -15,15 +15,20 @@ import {
   DollarSign,
   ChevronDown,
   ChevronUp,
+  Ban,
 } from "lucide-react";
 import { signOut } from "next-auth/react";
-import { Booking } from "@/types/database";
+import { Booking, ManualDayBlock } from "@/types/database";
 import { formatEstimatedTime } from "@/lib/pricing-calculator";
+import { Input } from "@/components/ui/input";
 
-type Tab = "active" | "completed" | "cancelled";
+type AdminSection = "bookings" | "calendar";
+type BookingStatusTab = "active" | "completed" | "cancelled";
 
 export default function AdminDashboardPage() {
-  const [activeTab, setActiveTab] = useState<Tab>("active");
+  const [section, setSection] = useState<AdminSection>("bookings");
+  const [bookingStatusTab, setBookingStatusTab] =
+    useState<BookingStatusTab>("active");
   const [allBookings, setAllBookings] = useState<{
     active: Booking[];
     completed: Booking[];
@@ -41,6 +46,11 @@ export default function AdminDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const [expandedCards, setExpandedCards] = useState<Set<string>>(new Set());
+  const [manualBlocks, setManualBlocks] = useState<ManualDayBlock[]>([]);
+  const [manualBlocksLoading, setManualBlocksLoading] = useState(true);
+  const [newBlockDate, setNewBlockDate] = useState("");
+  const [newBlockNote, setNewBlockNote] = useState("");
+  const [manualBlockError, setManualBlockError] = useState<string | null>(null);
 
   const toggleExpanded = (id: string) => {
     setExpandedCards((prev) => {
@@ -52,6 +62,88 @@ export default function AdminDashboardPage() {
       }
       return newSet;
     });
+  };
+
+  const fetchManualBlocks = async () => {
+    setManualBlocksLoading(true);
+    setManualBlockError(null);
+    try {
+      const merged = new Map<string, ManualDayBlock>();
+      const now = new Date();
+      for (let i = 0; i < 3; i++) {
+        const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+        const year = d.getFullYear();
+        const month = d.getMonth() + 1;
+        const res = await fetch(
+          `/api/admin/manual-day-blocks?year=${year}&month=${month}`
+        );
+        if (!res.ok) continue;
+        const data = await res.json();
+        for (const b of data.blocks as ManualDayBlock[]) {
+          merged.set(b.id, b);
+        }
+      }
+      setManualBlocks(
+        Array.from(merged.values()).sort((a, b) =>
+          a.booking_date.localeCompare(b.booking_date)
+        )
+      );
+    } catch (e) {
+      console.error("Failed to fetch manual day blocks:", e);
+    } finally {
+      setManualBlocksLoading(false);
+    }
+  };
+
+  const handleAddManualBlock = async () => {
+    if (!newBlockDate) {
+      setManualBlockError("Pick a date first.");
+      return;
+    }
+    setManualBlockError(null);
+    setActionLoading("manual-add");
+    try {
+      const res = await fetch("/api/admin/manual-day-blocks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          booking_date: newBlockDate,
+          note: newBlockNote.trim() || null,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setManualBlockError(
+          (data.error as string) || "Could not add busy day."
+        );
+        return;
+      }
+      setNewBlockDate("");
+      setNewBlockNote("");
+      await fetchManualBlocks();
+    } catch (e) {
+      console.error(e);
+      setManualBlockError("Could not add busy day.");
+    } finally {
+      setActionLoading(null);
+    }
+  };
+
+  const handleRemoveManualBlock = async (id: string) => {
+    if (!confirm("Remove this busy day? Website customers will be able to book it again."))
+      return;
+    setActionLoading(id);
+    setManualBlockError(null);
+    try {
+      const res = await fetch(`/api/admin/manual-day-blocks?id=${id}`, {
+        method: "DELETE",
+      });
+      if (res.ok) await fetchManualBlocks();
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setActionLoading(null);
+    }
   };
 
   // Fetch all bookings once on initial load
@@ -93,13 +185,12 @@ export default function AdminDashboardPage() {
     }
   };
 
-  // Fetch all bookings on initial load
   useEffect(() => {
     fetchAllBookings();
+    fetchManualBlocks();
   }, []);
 
-  // Get current tab's bookings
-  const bookings = allBookings[activeTab];
+  const bookings = allBookings[bookingStatusTab];
 
   // Complete booking
   const handleComplete = async (id: string) => {
@@ -175,12 +266,45 @@ export default function AdminDashboardPage() {
             </Button>
           </div>
 
-          {/* Tabs Row */}
-          <div className="flex gap-2 py-4">
+          {/* Primary: Bookings vs Calendar */}
+          <div className="flex flex-wrap gap-2 py-3 border-b border-dark-border">
             <button
-              onClick={() => setActiveTab("active")}
+              type="button"
+              onClick={() => setSection("bookings")}
+              className={`flex-1 sm:flex-none sm:min-w-[140px] py-2.5 px-4 rounded-md font-semibold text-sm sm:text-base transition-colors ${
+                section === "bookings"
+                  ? "bg-neon-mint-500/20 text-neon-mint-400 ring-1 ring-neon-mint-500/40"
+                  : "bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text"
+              }`}
+            >
+              Bookings
+            </button>
+            <button
+              type="button"
+              onClick={() => setSection("calendar")}
+              className={`flex-1 sm:flex-none sm:min-w-[140px] py-2.5 px-4 rounded-md font-semibold text-sm sm:text-base transition-colors ${
+                section === "calendar"
+                  ? "bg-amber-500/20 text-amber-400 ring-1 ring-amber-500/40"
+                  : "bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text"
+              }`}
+            >
+              Adjust Calendar
+              {manualBlocks.length > 0 && (
+                <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-white/15">
+                  {manualBlocks.length}
+                </span>
+              )}
+            </button>
+          </div>
+
+          {/* Secondary: booking status (only under Bookings) */}
+          {section === "bookings" && (
+            <div className="flex flex-wrap gap-2 py-3">
+            <button
+              type="button"
+              onClick={() => setBookingStatusTab("active")}
               className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors ${
-                activeTab === "active"
+                bookingStatusTab === "active"
                   ? "bg-green-600 text-white"
                   : "bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text"
               }`}
@@ -193,9 +317,10 @@ export default function AdminDashboardPage() {
               )}
             </button>
             <button
-              onClick={() => setActiveTab("completed")}
+              type="button"
+              onClick={() => setBookingStatusTab("completed")}
               className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors ${
-                activeTab === "completed"
+                bookingStatusTab === "completed"
                   ? "bg-yellow-600 text-white"
                   : "bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text"
               }`}
@@ -208,9 +333,10 @@ export default function AdminDashboardPage() {
               )}
             </button>
             <button
-              onClick={() => setActiveTab("cancelled")}
+              type="button"
+              onClick={() => setBookingStatusTab("cancelled")}
               className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors ${
-                activeTab === "cancelled"
+                bookingStatusTab === "cancelled"
                   ? "bg-red-600 text-white"
                   : "bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text"
               }`}
@@ -222,22 +348,123 @@ export default function AdminDashboardPage() {
                 </span>
               )}
             </button>
-          </div>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Content - Add padding for fixed headers (global nav 73px + admin header ~137px) */}
-      <div className="pt-[240px] pb-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Bookings List */}
-          {loading ? (
+      {/* Content — clears fixed global nav (73px) + admin header (two tab rows when Bookings); generous pt avoids clipping on small screens */}
+      <div
+        className={
+          section === "bookings" ? "pt-[380px] pb-8" : "pt-[260px] pb-8"
+        }
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-2">
+          {section === "calendar" ? (
+            <div className="bg-dark-elevated border border-dark-border rounded-lg p-4 sm:p-6">
+              <div className="flex items-center gap-2 text-light-text mb-4">
+                <Ban className="w-5 h-5 text-amber-500 flex-shrink-0" />
+                <h2 className="text-lg font-semibold">Mark busy days</h2>
+              </div>
+              <p className="text-sm text-light-muted mb-4">You cannot mark a date busy if
+                it already has any active website booking—check the Bookings tab
+                first.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-3 sm:items-end mb-6">
+                <div className="flex-1 min-w-0">
+                  <label className="block text-xs text-light-subtle mb-1">
+                    Date
+                  </label>
+                  <Input
+                    type="date"
+                    value={newBlockDate}
+                    onChange={(e) => setNewBlockDate(e.target.value)}
+                    className="bg-dark-surface border-dark-border text-light-text"
+                  />
+                </div>
+                <div className="flex-[2] min-w-0">
+                  <label className="block text-xs text-light-subtle mb-1">
+                    Note (optional)
+                  </label>
+                  <Input
+                    type="text"
+                    placeholder="e.g. Instagram"
+                    value={newBlockNote}
+                    onChange={(e) => setNewBlockNote(e.target.value)}
+                    className="bg-dark-surface border-dark-border text-light-text"
+                  />
+                </div>
+                <Button
+                  type="button"
+                  size="lg"
+                  onClick={handleAddManualBlock}
+                  disabled={actionLoading === "manual-add"}
+                  className="w-full sm:w-auto shrink-0"
+                >
+                  {actionLoading === "manual-add" ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    "Mark day busy"
+                  )}
+                </Button>
+              </div>
+              {manualBlockError && (
+                <p className="text-sm text-red-400 mb-4">{manualBlockError}</p>
+              )}
+
+              {manualBlocksLoading ? (
+                <div className="flex justify-center py-6">
+                  <Loader2 className="w-6 h-6 animate-spin text-neon-mint-500" />
+                </div>
+              ) : manualBlocks.length === 0 ? (
+                <p className="text-sm text-light-muted">No days marked busy.</p>
+              ) : (
+                <ul className="divide-y divide-dark-border border border-dark-border rounded-md overflow-hidden">
+                  {manualBlocks.map((block) => (
+                    <li
+                      key={block.id}
+                      className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-3 py-3 bg-dark-surface/50"
+                    >
+                      <div className="min-w-0">
+                        <p className="font-medium text-light-text">
+                          {formatDate(block.booking_date)}
+                        </p>
+                        {block.note && (
+                          <p className="text-sm text-light-muted truncate">
+                            {block.note}
+                          </p>
+                        )}
+                      </div>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => handleRemoveManualBlock(block.id)}
+                        disabled={actionLoading === block.id}
+                        className="shrink-0 self-start sm:self-center"
+                      >
+                        {actionLoading === block.id ? (
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                        ) : (
+                          "Remove"
+                        )}
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ) : loading ? (
             <div className="flex justify-center items-center py-12">
               <Loader2 className="w-8 h-8 animate-spin text-neon-mint-500" />
             </div>
           ) : bookings.length === 0 ? (
             <div className="text-center py-12">
               <Calendar className="w-16 h-16 text-light-subtle mx-auto mb-4" />
-              <p className="text-light-muted">No {activeTab} bookings found</p>
+              <p className="text-light-muted">
+                No {bookingStatusTab} bookings found
+              </p>
             </div>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 items-start">
@@ -535,7 +762,7 @@ export default function AdminDashboardPage() {
                   </div>
 
                   {/* Actions */}
-                  {activeTab === "active" && (
+                  {bookingStatusTab === "active" && (
                     <div className="flex gap-2 pt-2">
                       <Button
                         size="lg"

@@ -4,6 +4,8 @@ import {
   BookingInsert,
   BookingUpdate,
   BookingStatus,
+  ManualDayBlock,
+  ManualDayBlockInsert,
 } from "@/types/database";
 import { nanoid } from "nanoid";
 
@@ -19,12 +21,146 @@ export function generateCancellationToken(): string {
   return nanoid(32); // 32-character unique token
 }
 
+export async function isBookingDateManuallyBlocked(
+  date: string
+): Promise<boolean> {
+  const supabase = getServerSupabaseClient();
+
+  const { data, error } = await supabase
+    .from("manual_day_blocks")
+    .select("id")
+    .eq("booking_date", date)
+    .maybeSingle();
+
+  if (error) {
+    console.error("[Booking Service] Error checking manual day block:", error);
+    throw new Error("Failed to check manual day block");
+  }
+
+  return !!data;
+}
+
+/**
+ * Manual whole-day blocks for a calendar month (same date range as getBookingsForMonth)
+ */
+export async function getManualDayBlocksForMonth(
+  year: number,
+  month: number
+): Promise<ManualDayBlock[]> {
+  const supabase = getServerSupabaseClient();
+
+  const firstDay = new Date(year, month - 1, 1);
+  const lastDay = new Date(year, month, 0);
+  const startDate = firstDay.toISOString().split("T")[0];
+  const endDate = lastDay.toISOString().split("T")[0];
+
+  const { data, error } = await supabase
+    .from("manual_day_blocks")
+    .select("*")
+    .gte("booking_date", startDate)
+    .lte("booking_date", endDate)
+    .order("booking_date", { ascending: true });
+
+  if (error) {
+    console.error(
+      "[Booking Service] Error fetching manual day blocks for month:",
+      error
+    );
+    throw new Error("Failed to fetch manual day blocks");
+  }
+
+  return data || [];
+}
+
+/** Count active (upcoming) website bookings on a calendar date */
+export async function countActiveBookingsOnDate(
+  date: string
+): Promise<number> {
+  const supabase = getServerSupabaseClient();
+
+  const { count, error } = await supabase
+    .from("bookings")
+    .select("*", { count: "exact", head: true })
+    .eq("booking_date", date)
+    .eq("status", "active");
+
+  if (error) {
+    console.error(
+      "[Booking Service] Error counting active bookings on date:",
+      error
+    );
+    throw new Error("Failed to check existing bookings");
+  }
+
+  return count ?? 0;
+}
+
+export async function createManualDayBlock(
+  bookingDate: string,
+  note: string | null = null
+): Promise<ManualDayBlock> {
+  const activeCount = await countActiveBookingsOnDate(bookingDate);
+  if (activeCount > 0) {
+    const err = new Error(
+      "That day already has active website booking(s). Check the Bookings tab for that date before marking it busy here."
+    ) as Error & { code: string };
+    err.code = "ACTIVE_BOOKINGS_EXIST";
+    throw err;
+  }
+
+  const supabase = getServerSupabaseClient();
+
+  const insert: ManualDayBlockInsert = {
+    booking_date: bookingDate,
+    note: note?.trim() || null,
+  };
+
+  const { data, error } = await supabase
+    .from("manual_day_blocks")
+    .insert(insert as never)
+    .select()
+    .single();
+
+  if (error || !data) {
+    console.error("[Booking Service] Error creating manual day block:", error);
+    const err = new Error("Failed to create manual day block") as Error & {
+      code?: string;
+    };
+    if (
+      error &&
+      typeof error === "object" &&
+      "code" in error &&
+      typeof (error as { code: unknown }).code === "string"
+    ) {
+      err.code = (error as { code: string }).code;
+    }
+    throw err;
+  }
+
+  return data as ManualDayBlock;
+}
+
+export async function deleteManualDayBlock(id: string): Promise<void> {
+  const supabase = getServerSupabaseClient();
+
+  const { error } = await supabase.from("manual_day_blocks").delete().eq("id", id);
+
+  if (error) {
+    console.error("[Booking Service] Error deleting manual day block:", error);
+    throw new Error("Failed to delete manual day block");
+  }
+}
+
 /**
  * Check how many slots are available for a given date
  * @param date - ISO date string (YYYY-MM-DD)
  * @returns Number of available slots (0-2)
  */
 async function getAvailableSlots(date: string): Promise<number> {
+  if (await isBookingDateManuallyBlocked(date)) {
+    return 0;
+  }
+
   const supabase = getServerSupabaseClient();
 
   const { count, error } = await supabase

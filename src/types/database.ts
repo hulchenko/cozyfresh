@@ -96,6 +96,23 @@ export interface Database {
         Insert: { id?: string; created_at?: string };
         Update: { created_at?: string };
       };
+      manual_day_blocks: {
+        Row: {
+          id: string;
+          booking_date: string;
+          note: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          booking_date: string;
+          note?: string | null;
+          created_at?: string;
+        };
+        Update: Partial<
+          Database["public"]["Tables"]["manual_day_blocks"]["Insert"]
+        >;
+      };
     };
   };
 }
@@ -103,3 +120,7 @@ export interface Database {
 export type Booking = Database["public"]["Tables"]["bookings"]["Row"];
 export type BookingInsert = Database["public"]["Tables"]["bookings"]["Insert"];
 export type BookingUpdate = Database["public"]["Tables"]["bookings"]["Update"];
+export type ManualDayBlock =
+  Database["public"]["Tables"]["manual_day_blocks"]["Row"];
+export type ManualDayBlockInsert =
+  Database["public"]["Tables"]["manual_day_blocks"]["Insert"];

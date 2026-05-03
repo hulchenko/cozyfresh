@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getBookingsForMonth } from "@/lib/booking-service";
+import {
+  getBookingsForMonth,
+  getManualDayBlocksForMonth,
+} from "@/lib/booking-service";
 
 export async function GET(request: NextRequest) {
   try {
@@ -14,8 +17,10 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Get all bookings for the month
-    const bookings = await getBookingsForMonth(year, month);
+    const [bookings, manualBlocks] = await Promise.all([
+      getBookingsForMonth(year, month),
+      getManualDayBlocksForMonth(year, month),
+    ]);
 
     // Build availability map: { "2025-11-15": { bookings: 2, available: false }, ... }
     const availability: Record<
@@ -29,10 +34,17 @@ export async function GET(request: NextRequest) {
         availability[dateStr] = { bookings: 0, available: true };
       }
       availability[dateStr].bookings += 1;
-      // Mark as unavailable if 2 or more bookings
       if (availability[dateStr].bookings >= 2) {
         availability[dateStr].available = false;
       }
+    });
+
+    manualBlocks.forEach((block) => {
+      const dateStr = block.booking_date;
+      if (!availability[dateStr]) {
+        availability[dateStr] = { bookings: 0, available: true };
+      }
+      availability[dateStr].available = false;
     });
 
     return NextResponse.json({ availability });
