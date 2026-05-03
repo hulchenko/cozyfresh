@@ -73,9 +73,7 @@ export async function getManualDayBlocksForMonth(
 }
 
 /** Count active (upcoming) website bookings on a calendar date */
-export async function countActiveBookingsOnDate(
-  date: string
-): Promise<number> {
+export async function countActiveBookingsOnDate(date: string): Promise<number> {
   const supabase = getServerSupabaseClient();
 
   const { count, error } = await supabase
@@ -143,7 +141,10 @@ export async function createManualDayBlock(
 export async function deleteManualDayBlock(id: string): Promise<void> {
   const supabase = getServerSupabaseClient();
 
-  const { error } = await supabase.from("manual_day_blocks").delete().eq("id", id);
+  const { error } = await supabase
+    .from("manual_day_blocks")
+    .delete()
+    .eq("id", id);
 
   if (error) {
     console.error("[Booking Service] Error deleting manual day block:", error);

@@ -130,7 +130,11 @@ export default function AdminDashboardPage() {
   };
 
   const handleRemoveManualBlock = async (id: string) => {
-    if (!confirm("Remove this busy day? Website customers will be able to book it again."))
+    if (
+      !confirm(
+        "Remove this busy day? Website customers will be able to book it again."
+      )
+    )
       return;
     setActionLoading(id);
     setManualBlockError(null);
@@ -300,54 +304,54 @@ export default function AdminDashboardPage() {
           {/* Secondary: booking status (only under Bookings) */}
           {section === "bookings" && (
             <div className="flex flex-wrap gap-2 py-3">
-            <button
-              type="button"
-              onClick={() => setBookingStatusTab("active")}
-              className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors ${
-                bookingStatusTab === "active"
-                  ? "bg-green-600 text-white"
-                  : "bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text"
-              }`}
-            >
-              Active
-              {tabCounts.active > 0 && (
-                <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-white/20">
-                  {tabCounts.active}
-                </span>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => setBookingStatusTab("completed")}
-              className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors ${
-                bookingStatusTab === "completed"
-                  ? "bg-yellow-600 text-white"
-                  : "bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text"
-              }`}
-            >
-              Completed
-              {tabCounts.completed > 0 && (
-                <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-white/20">
-                  {tabCounts.completed}
-                </span>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => setBookingStatusTab("cancelled")}
-              className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors ${
-                bookingStatusTab === "cancelled"
-                  ? "bg-red-600 text-white"
-                  : "bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text"
-              }`}
-            >
-              Cancelled
-              {tabCounts.cancelled > 0 && (
-                <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-white/20">
-                  {tabCounts.cancelled}
-                </span>
-              )}
-            </button>
+              <button
+                type="button"
+                onClick={() => setBookingStatusTab("active")}
+                className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors ${
+                  bookingStatusTab === "active"
+                    ? "bg-green-600 text-white"
+                    : "bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text"
+                }`}
+              >
+                Active
+                {tabCounts.active > 0 && (
+                  <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-white/20">
+                    {tabCounts.active}
+                  </span>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => setBookingStatusTab("completed")}
+                className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors ${
+                  bookingStatusTab === "completed"
+                    ? "bg-yellow-600 text-white"
+                    : "bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text"
+                }`}
+              >
+                Completed
+                {tabCounts.completed > 0 && (
+                  <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-white/20">
+                    {tabCounts.completed}
+                  </span>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => setBookingStatusTab("cancelled")}
+                className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors ${
+                  bookingStatusTab === "cancelled"
+                    ? "bg-red-600 text-white"
+                    : "bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text"
+                }`}
+              >
+                Cancelled
+                {tabCounts.cancelled > 0 && (
+                  <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-white/20">
+                    {tabCounts.cancelled}
+                  </span>
+                )}
+              </button>
             </div>
           )}
         </div>
@@ -366,9 +370,9 @@ export default function AdminDashboardPage() {
                 <Ban className="w-5 h-5 text-amber-500 flex-shrink-0" />
                 <h2 className="text-lg font-semibold">Mark busy days</h2>
               </div>
-              <p className="text-sm text-light-muted mb-4">You cannot mark a date busy if
-                it already has any active website booking—check the Bookings tab
-                first.
+              <p className="text-sm text-light-muted mb-4">
+                You cannot mark a date busy if it already has any active website
+                booking—check the Bookings tab first.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 sm:items-end mb-6">
