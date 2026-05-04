@@ -292,7 +292,7 @@ export default function AdminDashboardPage() {
                   : "bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text"
               }`}
             >
-              Adjust Calendar
+              Calendar
               {manualBlocks.length > 0 && (
                 <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-white/15">
                   {manualBlocks.length}
@@ -384,7 +384,7 @@ export default function AdminDashboardPage() {
                     type="date"
                     value={newBlockDate}
                     onChange={(e) => setNewBlockDate(e.target.value)}
-                    className="bg-dark-surface border-dark-border text-light-text"
+                    className="min-w-0 max-w-full bg-dark-surface border-dark-border text-light-text"
                   />
                 </div>
                 <div className="flex-[2] min-w-0">
@@ -393,7 +393,7 @@ export default function AdminDashboardPage() {
                   </label>
                   <Input
                     type="text"
-                    placeholder="e.g. Instagram"
+                    placeholder="e.g. Instagram, Facebook Messenger, Phone"
                     value={newBlockNote}
                     onChange={(e) => setNewBlockNote(e.target.value)}
                     className="bg-dark-surface border-dark-border text-light-text"
