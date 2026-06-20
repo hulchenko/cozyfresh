@@ -382,14 +382,12 @@ export default function AdminDashboardPage() {
                   <label className="block text-xs text-light-subtle mb-1">
                     Date
                   </label>
-                  <Input
+                  <input
                     type="date"
                     value={newBlockDate}
                     onChange={(e) => setNewBlockDate(e.target.value)}
-                    className="block w-full min-w-0 bg-dark-surface border-dark-border text-light-text [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-100 [&::-webkit-date-and-time-value]:text-left"
-                    style={{
-                      colorScheme: "dark",
-                    }}
+                    className="h-9 w-full rounded-md border border-dark-border bg-dark-surface px-3 py-1 text-base text-light-text shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    style={{ colorScheme: "dark" }}
                   />
                 </div>
                 <div className="w-full sm:flex-[2] sm:min-w-0">
