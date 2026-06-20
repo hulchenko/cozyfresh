@@ -378,7 +378,7 @@ export default function AdminDashboardPage() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 sm:items-end mb-6">
-                <div className="flex-1 min-w-0 w-full sm:w-auto">
+                <div className="w-full sm:flex-1 sm:min-w-0">
                   <label className="block text-xs text-light-subtle mb-1">
                     Date
                   </label>
@@ -386,13 +386,13 @@ export default function AdminDashboardPage() {
                     type="date"
                     value={newBlockDate}
                     onChange={(e) => setNewBlockDate(e.target.value)}
-                    className="w-full bg-dark-surface border-dark-border text-light-text [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-100 [&::-webkit-date-and-time-value]:text-left"
+                    className="w-full max-w-full bg-dark-surface border-dark-border text-light-text [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-100 [&::-webkit-date-and-time-value]:text-left"
                     style={{
                       colorScheme: "dark",
                     }}
                   />
                 </div>
-                <div className="flex-[2] min-w-0 w-full sm:w-auto">
+                <div className="w-full sm:flex-[2] sm:min-w-0">
                   <label className="block text-xs text-light-subtle mb-1">
                     Note (optional)
                   </label>
@@ -401,7 +401,7 @@ export default function AdminDashboardPage() {
                     placeholder="e.g. Instagram, Facebook Messenger, Phone"
                     value={newBlockNote}
                     onChange={(e) => setNewBlockNote(e.target.value)}
-                    className="w-full bg-dark-surface border-dark-border text-light-text"
+                    className="w-full max-w-full bg-dark-surface border-dark-border text-light-text"
                   />
                 </div>
                 <Button
