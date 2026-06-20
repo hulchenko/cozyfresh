@@ -387,7 +387,7 @@ export default function AdminDashboardPage() {
                     value={newBlockDate}
                     onChange={(e) => setNewBlockDate(e.target.value)}
                     className="block h-9 w-full rounded-md border border-dark-border bg-dark-surface px-3 py-1 text-base text-light-text shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring [&::-webkit-datetime-edit]:p-0 [&::-webkit-datetime-edit-fields-wrapper]:p-0"
-                    style={{ colorScheme: "dark" }}
+                    style={{ colorScheme: "dark", outline: "4px solid red" }}
                   />
                 </div>
                 <div className="w-full sm:flex-[2] sm:min-w-0">
