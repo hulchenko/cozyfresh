@@ -378,7 +378,7 @@ export default function AdminDashboardPage() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 sm:items-end mb-6">
-                <div className="w-full sm:flex-1 sm:min-w-0">
+                <div className="w-full sm:flex-1 sm:min-w-0" style={{ outline: "4px solid blue" }}>
                   <label className="block text-xs text-light-subtle mb-1">
                     Date
                   </label>
@@ -386,8 +386,7 @@ export default function AdminDashboardPage() {
                     type="date"
                     value={newBlockDate}
                     onChange={(e) => setNewBlockDate(e.target.value)}
-                    className="block h-9 w-full rounded-md border border-dark-border bg-dark-surface px-3 py-1 text-base text-light-text shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring [&::-webkit-datetime-edit]:p-0 [&::-webkit-datetime-edit-fields-wrapper]:p-0"
-                    style={{ colorScheme: "dark", outline: "4px solid red" }}
+                    style={{ outline: "4px solid red" }}
                   />
                 </div>
                 <div className="w-full sm:flex-[2] sm:min-w-0">
