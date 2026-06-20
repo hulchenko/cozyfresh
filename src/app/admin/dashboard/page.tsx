@@ -387,7 +387,6 @@ export default function AdminDashboardPage() {
                     value={newBlockDate}
                     onChange={(e) => setNewBlockDate(e.target.value)}
                     className="border border-dark-border bg-dark-surface text-light-text rounded-md"
-                    style={{ outline: "4px solid red" }}
                   />
                 </div>
                 <div className="w-full sm:flex-[2] sm:min-w-0">
