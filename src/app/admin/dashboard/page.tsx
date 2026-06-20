@@ -252,7 +252,7 @@ export default function AdminDashboardPage() {
   return (
     <div className="min-h-screen bg-dark-bg">
       {/* Fixed Admin Header - Below Global Nav */}
-      <div className="fixed top-[73px] left-0 right-0 z-40 bg-dark-elevated border-b border-dark-border">
+      <div className="fixed top-16 lg:top-[72px] left-0 right-0 z-40 bg-dark-elevated border-b border-dark-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header Row */}
           <div className="flex items-center justify-between py-4 border-b border-dark-border">
@@ -357,10 +357,12 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* Content — clears fixed global nav (73px) + admin header (two tab rows when Bookings); generous pt avoids clipping on small screens */}
+      {/* Content — clears fixed global nav (64px on mobile, 72px on desktop) + admin header (two tab rows when Bookings); generous pt avoids clipping on small screens */}
       <div
         className={
-          section === "bookings" ? "pt-[380px] pb-8" : "pt-[260px] pb-8"
+          section === "bookings"
+            ? "pt-[360px] lg:pt-[380px] pb-8"
+            : "pt-[240px] lg:pt-[260px] pb-8"
         }
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-2">
@@ -376,7 +378,7 @@ export default function AdminDashboardPage() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 sm:items-end mb-6">
-                <div className="flex-1 min-w-0">
+                <div className="flex-1 min-w-0 w-full sm:w-auto">
                   <label className="block text-xs text-light-subtle mb-1">
                     Date
                   </label>
@@ -384,10 +386,13 @@ export default function AdminDashboardPage() {
                     type="date"
                     value={newBlockDate}
                     onChange={(e) => setNewBlockDate(e.target.value)}
-                    className="min-w-0 max-w-full bg-dark-surface border-dark-border text-light-text"
+                    className="w-full bg-dark-surface border-dark-border text-light-text [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-100 [&::-webkit-date-and-time-value]:text-left"
+                    style={{
+                      colorScheme: "dark",
+                    }}
                   />
                 </div>
-                <div className="flex-[2] min-w-0">
+                <div className="flex-[2] min-w-0 w-full sm:w-auto">
                   <label className="block text-xs text-light-subtle mb-1">
                     Note (optional)
                   </label>
@@ -396,7 +401,7 @@ export default function AdminDashboardPage() {
                     placeholder="e.g. Instagram, Facebook Messenger, Phone"
                     value={newBlockNote}
                     onChange={(e) => setNewBlockNote(e.target.value)}
-                    className="bg-dark-surface border-dark-border text-light-text"
+                    className="w-full bg-dark-surface border-dark-border text-light-text"
                   />
                 </div>
                 <Button
