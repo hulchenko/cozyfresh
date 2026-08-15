@@ -14,7 +14,7 @@
     "push:prod": "git switch prod && git merge origin dev && git push && git switch dev"
   },
   "engines": {
-    "node": ">=22.0.0",
+    "node": "24.x",
     "pnpm": ">=10.0.0"
   },
   "dependencies": {
