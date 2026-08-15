@@ -16,6 +16,7 @@ import {
   createSquareCustomer,
   createSquareInvoiceDraft,
 } from "@/lib/square-helpers";
+import { bookingFormSchema } from "@/lib/validation";
 
 export type BookingSuccess = {
   success: true;
@@ -44,8 +45,14 @@ function toBookingDate(selectedDate: BookingFormData["selectedDate"]): string {
 export async function createBooking(
   formData: BookingFormData
 ): Promise<BookingResult> {
-  if (!formData.selectedDate) {
-    return { success: false, status: 400, error: "Date is required" };
+  const parsed = bookingFormSchema.safeParse(formData);
+  if (!parsed.success) {
+    return {
+      success: false,
+      status: 400,
+      error: "Invalid booking details.",
+      details: parsed.error.issues.map((issue) => issue.message).join("; "),
+    };
   }
 
   const bookingDate = toBookingDate(formData.selectedDate);

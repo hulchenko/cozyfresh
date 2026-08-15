@@ -6,7 +6,7 @@ import {
   PetHairLevel,
   FormErrors,
 } from "@/types/booking";
-import { validateStep } from "@/lib/validation";
+import { stepSchemas, zodErrorsToFormErrors } from "@/lib/validation";
 
 const INITIAL_FORM_DATA: BookingFormData = {
   serviceType: ServiceType.REGULAR,
@@ -65,9 +65,13 @@ export function useBookingForm() {
   );
 
   const validateCurrentStep = useCallback((): boolean => {
-    const stepErrors = validateStep(currentStep, formData);
-    setErrors(stepErrors);
-    return Object.keys(stepErrors).length === 0;
+    const result = stepSchemas[currentStep].safeParse(formData);
+    if (result.success) {
+      setErrors({});
+      return true;
+    }
+    setErrors(zodErrorsToFormErrors(result.error));
+    return false;
   }, [currentStep, formData]);
 
   const nextStep = useCallback(() => {
