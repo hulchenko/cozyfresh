@@ -199,12 +199,6 @@ export async function isDateFullyBooked(date: string): Promise<boolean> {
 export async function createBooking(booking: BookingInsert): Promise<Booking> {
   const supabase = getServerSupabaseClient();
 
-  // Check availability first
-  const availableSlots = await getAvailableSlots(booking.booking_date);
-  if (availableSlots === 0) {
-    throw new Error("No available slots for this date");
-  }
-
   const { data, error } = (await supabase
     .from("bookings")
     .insert(booking as never)
