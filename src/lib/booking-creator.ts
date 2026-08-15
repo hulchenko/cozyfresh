@@ -179,7 +179,9 @@ export async function createBooking(
       error
     );
     const invoiceMessage =
-      error instanceof Error ? error.message : "Failed to create Square invoice";
+      error instanceof Error
+        ? error.message
+        : "Failed to create Square invoice";
 
     try {
       await deleteBooking(booking.id);
@@ -213,13 +215,19 @@ export async function createBooking(
   try {
     await sendBookingConfirmation(booking);
   } catch (error) {
-    console.error("[Booking Creator] Failed to send confirmation email:", error);
+    console.error(
+      "[Booking Creator] Failed to send confirmation email:",
+      error
+    );
   }
 
   try {
     await sendAdminBookingNotification(booking);
   } catch (error) {
-    console.error("[Booking Creator] Failed to send admin notification:", error);
+    console.error(
+      "[Booking Creator] Failed to send admin notification:",
+      error
+    );
   }
 
   return {
