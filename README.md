@@ -161,7 +161,7 @@ Private project for COZYFRESH CLEANING CORP.
 ## 🤝 Contact
 
 - **Email:** madebycozyfresh@gmail.com
-- **Phone:** 825-561-1781
+- **Phone:** 825-561-2558
 - **Website:** https://www.cozyfresh.ca
 
 ---

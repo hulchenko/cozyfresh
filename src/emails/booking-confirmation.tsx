@@ -13,6 +13,7 @@ import {
 import * as React from "react";
 import { Booking } from "@/types/database";
 import { formatEstimatedTime } from "@/lib/pricing-calculator";
+import { COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 
 interface BookingConfirmationEmailProps {
   booking: Booking;
@@ -261,7 +262,7 @@ export default function BookingConfirmationEmail({
             <Hr style={hr} />
 
             <Text style={paragraph}>
-              Questions? Call us at <strong>(825) 561-1781</strong> or reply to
+              Questions? Call us at <strong>{COMPANY_PHONE_DISPLAY}</strong> or reply to
               this email.
             </Text>
 

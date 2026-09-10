@@ -11,7 +11,11 @@ import {
   UnderlineDecoration,
 } from "@/components/icons";
 import { TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
-import { GOOGLE_BUSINESS_URL, REVIEWS_DEFAULT_RATING } from "@/lib/constants";
+import {
+  COMPANY_PHONE,
+  GOOGLE_BUSINESS_URL,
+  REVIEWS_DEFAULT_RATING,
+} from "@/lib/constants";
 import type { ReviewsSummary } from "@/types/reviews";
 
 export function Hero() {
@@ -99,7 +103,7 @@ export function Hero() {
                 className="text-lg px-8 py-6"
                 asChild
               >
-                <a href="tel:+18255611781">
+                <a href={`tel:${COMPANY_PHONE}`}>
                   <PhoneIcon className="mr-2 w-5 h-5" />
                   Call Now
                 </a>

@@ -12,6 +12,7 @@ import {
 } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
+import { COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 
 interface CancellationEmailProps {
   booking: Booking;
@@ -80,7 +81,7 @@ export default function CancellationEmail({ booking }: CancellationEmailProps) {
             <Hr style={hr} />
 
             <Text style={paragraph}>
-              Questions? Call us at <strong>(825) 561-1781</strong> or reply to
+              Questions? Call us at <strong>{COMPANY_PHONE_DISPLAY}</strong> or reply to
               this email.
             </Text>
 

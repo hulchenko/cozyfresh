@@ -12,6 +12,7 @@ import {
 } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
+import { COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 
 interface ReminderEmailProps {
   booking: Booking;
@@ -87,7 +88,7 @@ export default function ReminderEmail({
             <Text style={paragraph}>
               We&apos;re looking forward to making your space sparkle! If you
               have any questions or special requests, please don&apos;t hesitate
-              to call us at <strong>(825) 561-1781</strong>.
+              to call us at <strong>{COMPANY_PHONE_DISPLAY}</strong>.
             </Text>
 
             {/* Cancellation */}
