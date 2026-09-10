@@ -10,8 +10,8 @@ import {
 import {
   COMPANY_NAME,
   COMPANY_EMAIL,
-  COMPANY_PHONE,
   COMPANY_PHONE_DISPLAY,
+  COMPANY_SMS_HREF,
   SOCIAL_LINKS,
 } from "@/lib/constants";
 import { TYPOGRAPHY } from "@/lib/styles";
@@ -48,7 +48,8 @@ export function Footer() {
               className={`flex flex-col items-end gap-2 ${TYPOGRAPHY.bodyTiny}`}
             >
               <a
-                href={`tel:${COMPANY_PHONE}`}
+                href={COMPANY_SMS_HREF}
+                aria-label={`Text ${COMPANY_PHONE_DISPLAY}`}
                 className="flex items-center text-light-subtle hover:text-neon-mint-400 transition-colors"
               >
                 <PhoneIcon className="w-3.5 h-3.5 mr-1.5" />
@@ -170,7 +171,8 @@ export function Footer() {
             </div>
             <span className="text-light-subtle/30">•</span>
             <a
-              href={`tel:${COMPANY_PHONE}`}
+              href={COMPANY_SMS_HREF}
+              aria-label={`Text ${COMPANY_PHONE_DISPLAY}`}
               className="flex items-center text-light-subtle hover:text-neon-mint-400 transition-colors"
             >
               <PhoneIcon className="w-3.5 h-3.5 mr-1.5" />

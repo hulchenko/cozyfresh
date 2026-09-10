@@ -262,7 +262,7 @@ export default function BookingConfirmationEmail({
             <Hr style={hr} />
 
             <Text style={paragraph}>
-              Questions? Call us at <strong>{COMPANY_PHONE_DISPLAY}</strong> or reply to
+              Questions? Text us at <strong>{COMPANY_PHONE_DISPLAY}</strong> or reply to
               this email.
             </Text>
 

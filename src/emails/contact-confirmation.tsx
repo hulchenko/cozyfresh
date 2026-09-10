@@ -10,7 +10,7 @@ import {
   Section,
   Text,
 } from "@react-email/components";
-import { COMPANY_PHONE, COMPANY_PHONE_DISPLAY } from "@/lib/constants";
+import { COMPANY_PHONE_DISPLAY, COMPANY_SMS_HREF } from "@/lib/constants";
 
 interface ContactConfirmationEmailProps {
   name: string;
@@ -47,8 +47,8 @@ export default function ContactConfirmationEmail({
 
             <Text style={paragraph}>
               If you have any urgent questions or need immediate assistance,
-              feel free to give us a call at{" "}
-              <Link href={`tel:${COMPANY_PHONE}`} style={link}>
+              feel free to text us at{" "}
+              <Link href={COMPANY_SMS_HREF} style={link}>
                 {COMPANY_PHONE_DISPLAY}
               </Link>
               .

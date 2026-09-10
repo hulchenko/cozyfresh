@@ -88,7 +88,7 @@ export default function ReminderEmail({
             <Text style={paragraph}>
               We&apos;re looking forward to making your space sparkle! If you
               have any questions or special requests, please don&apos;t hesitate
-              to call us at <strong>{COMPANY_PHONE_DISPLAY}</strong>.
+              to text us at <strong>{COMPANY_PHONE_DISPLAY}</strong>.
             </Text>
 
             {/* Cancellation */}

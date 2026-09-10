@@ -62,7 +62,7 @@ const faqData: Record<string, FAQItem[]> = {
   booking: [
     {
       q: "How do I book a cleaning?",
-      a: `You can book in three ways:\n\n1. Online - Fill out our contact form\n\n2. Phone - Call us at ${COMPANY_PHONE_DISPLAY}\n\n3. Email - Send us a message at ${COMPANY_EMAIL}\n\nWe'll provide a free quote within 24 hours and schedule your appointment.`,
+      a: `You can book in three ways:\n\n1. Online - Fill out our contact form\n\n2. Phone - Text us at ${COMPANY_PHONE_DISPLAY}\n\n3. Email - Send us a message at ${COMPANY_EMAIL}\n\nWe'll provide a free quote within 24 hours and schedule your appointment.`,
       link: "/contact",
       email: COMPANY_EMAIL,
     },

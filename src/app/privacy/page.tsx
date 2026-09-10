@@ -4,6 +4,7 @@ import {
   COMPANY_NAME,
   COMPANY_EMAIL,
   COMPANY_PHONE_DISPLAY,
+  COMPANY_SMS_HREF,
 } from "@/lib/constants";
 import { TYPOGRAPHY, SECTION } from "@/lib/styles";
 
@@ -321,7 +322,7 @@ export default function PrivacyPage() {
                 <li>
                   Phone:{" "}
                   <a
-                    href={`tel:${COMPANY_PHONE_DISPLAY.replace(/[^0-9]/g, "")}`}
+                    href={COMPANY_SMS_HREF}
                     className="text-neon-mint-400 hover:underline"
                   >
                     {COMPANY_PHONE_DISPLAY}
@@ -475,7 +476,7 @@ export default function PrivacyPage() {
                   <li>
                     <strong className="text-light-text">Phone:</strong>{" "}
                     <a
-                      href={`tel:${COMPANY_PHONE_DISPLAY.replace(/[^0-9]/g, "")}`}
+                      href={COMPANY_SMS_HREF}
                       className="text-neon-mint-400 hover:underline"
                     >
                       {COMPANY_PHONE_DISPLAY}
