@@ -1,6 +1,5 @@
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { ContactForm } from "@/components/sections/ContactForm";
+import { MessengerCta } from "@/components/MessengerCta";
 import { UnderlineDecoration } from "@/components/icons";
 import { TYPOGRAPHY, SECTION, HIGHLIGHT } from "@/lib/styles";
 
@@ -20,13 +19,8 @@ export function ContactSection() {
           <p className={`${TYPOGRAPHY.subtitle} mb-6`}>
             Need help or have questions before booking? We&apos;re here to help!
           </p>
-
-          {/* Book Now CTA */}
-          <div className="flex flex-col sm:flex-row gap-3 items-center justify-center mb-8">
-            <p className="text-light-text">Ready to book your cleaning?</p>
-            <Button size="lg" asChild>
-              <Link href="/book-service">Book Now</Link>
-            </Button>
+          <div className="flex justify-center">
+            <MessengerCta />
           </div>
         </div>
 

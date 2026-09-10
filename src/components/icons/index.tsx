@@ -9,3 +9,4 @@ export { UnderlineDecoration } from "./UnderlineDecoration";
 export { InstagramIcon } from "./InstagramIcon";
 export { FacebookIcon } from "./FacebookIcon";
 export { GoogleIcon } from "./GoogleIcon";
+export { MessengerIcon } from "./MessengerIcon";

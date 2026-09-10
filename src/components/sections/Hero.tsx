@@ -7,12 +7,11 @@ import { Button } from "@/components/ui/button";
 import {
   CheckIcon,
   ArrowRightIcon,
-  PhoneIcon,
   UnderlineDecoration,
 } from "@/components/icons";
+import { MessengerCta } from "@/components/MessengerCta";
 import { TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
 import {
-  COMPANY_PHONE,
   GOOGLE_BUSINESS_URL,
   REVIEWS_DEFAULT_RATING,
 } from "@/lib/constants";
@@ -90,24 +89,18 @@ export function Hero() {
             </div>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <Button size="lg" className="text-lg px-8 py-6 shadow-lg" asChild>
-                <Link href="/book-service">
-                  Book Your Cleaning
-                  <ArrowRightIcon className="ml-2 w-5 h-5" />
-                </Link>
-              </Button>
+            <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center justify-center lg:justify-start">
               <Button
-                variant="outline"
                 size="lg"
-                className="text-lg px-8 py-6"
+                className="h-14 w-full sm:w-64 text-lg px-8 shadow-lg"
                 asChild
               >
-                <a href={`tel:${COMPANY_PHONE}`}>
-                  <PhoneIcon className="mr-2 w-5 h-5" />
-                  Call Now
-                </a>
+                <Link href="/book-service">
+                  Book Your Cleaning
+                  <ArrowRightIcon className="ml-2" />
+                </Link>
               </Button>
+              <MessengerCta />
             </div>
 
             {/* Trust Indicators */}

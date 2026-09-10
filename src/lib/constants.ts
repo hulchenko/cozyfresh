@@ -13,6 +13,7 @@ export const GOOGLE_BUSINESS_URL =
 
 export const SOCIAL_LINKS = {
   facebook: "https://www.facebook.com/profile.php?id=61582799495733",
+  messenger: "https://m.me/61582799495733",
   instagram: "https://www.instagram.com/cozyfresh.cleaning",
   google: GOOGLE_BUSINESS_URL,
 } as const;
