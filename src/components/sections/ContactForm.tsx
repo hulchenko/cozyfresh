@@ -48,7 +48,7 @@ export function ContactForm() {
     >
       <div className="space-y-2">
         <Label htmlFor="name">
-          Name
+          Full name
           <span className="text-error ml-1" aria-label="required">
             *
           </span>
@@ -56,6 +56,8 @@ export function ContactForm() {
         <Input
           id="name"
           autoComplete="name"
+          spellCheck={false}
+          placeholder="e.g. Alex Taylor"
           aria-required="true"
           aria-invalid={errors.name ? "true" : "false"}
           aria-describedby={errors.name ? "name-error" : undefined}
@@ -83,6 +85,8 @@ export function ContactForm() {
           id="email"
           type="email"
           autoComplete="email"
+          spellCheck={false}
+          placeholder="e.g. alex@example.com"
           aria-required="true"
           aria-invalid={errors.email ? "true" : "false"}
           aria-describedby={errors.email ? "email-error" : undefined}

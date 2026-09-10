@@ -45,7 +45,9 @@ export function ContactInfoStep({
           type="text"
           value={formData.name}
           onChange={(e) => updateField("name", e.target.value)}
-          placeholder="John Doe"
+          placeholder="e.g. Alex Taylor"
+          autoComplete="name"
+          spellCheck={false}
           className="w-full px-4 py-3 text-base bg-dark-surface border border-dark-border rounded-lg text-light-text placeholder-light-subtle focus:border-neon-mint-500 focus:outline-none transition-colors"
         />
         <ErrorMessage message={errors.name} />
@@ -64,7 +66,9 @@ export function ContactInfoStep({
           type="email"
           value={formData.email}
           onChange={(e) => updateField("email", e.target.value)}
-          placeholder="john@example.com"
+          placeholder="e.g. alex@example.com"
+          autoComplete="email"
+          spellCheck={false}
           className="w-full px-4 py-3 text-base bg-dark-surface border border-dark-border rounded-lg text-light-text placeholder-light-subtle focus:border-neon-mint-500 focus:outline-none transition-colors"
         />
         <ErrorMessage message={errors.email} />
