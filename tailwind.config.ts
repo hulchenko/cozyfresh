@@ -1,7 +1,6 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  darkMode: ["class"],
   content: [
     "./src/app/**/*.{ts,tsx}",
     "./src/components/**/*.{ts,tsx}",
@@ -10,37 +9,6 @@ const config: Config = {
   theme: {
   	extend: {
   		colors: {
-  			'dark-bg': '#0A0A0A',
-  			'dark-surface': '#121212',
-  			'dark-elevated': '#1E1E1E',
-  			'dark-border': '#2A2A2A',
-  			'light-text': '#F5F5F5',
-  			'light-muted': '#A1A1A1',
-  			'light-subtle': '#A3A3A3', // Improved contrast for WCAG AA compliance
-  			'fresh-yellow': '#FFD700',
-  			'bright-gold': '#FFC107',
-  			'neon-mint': {
-  				'400': '#4ADE80',
-  				'500': '#22C55E',
-  				'600': '#16A34A'
-  			},
-  			'bright-sage': {
-  				'300': '#86EFAC',
-  				'400': '#4ADE80',
-  				'500': '#22C55E'
-  			},
-  			'dark-gray': {
-  				'50': '#FAFAFA',
-  				'100': '#F5F5F5',
-  				'200': '#E5E5E5',
-  				'300': '#D4D4D4',
-  				'400': '#A3A3A3',
-  				'500': '#737373',
-  				'600': '#525252',
-  				'700': '#404040',
-  				'800': '#262626',
-  				'900': '#171717'
-  			},
   			success: '#4ADE80',
   			error: '#F87171',
   			warning: '#FBBF24',
@@ -52,7 +20,9 @@ const config: Config = {
   			foreground: 'hsl(var(--foreground))',
   			primary: {
   				DEFAULT: 'hsl(var(--primary))',
-  				foreground: 'hsl(var(--primary-foreground))'
+  				foreground: 'hsl(var(--primary-foreground))',
+  				hover: 'hsl(var(--primary-hover))',
+  				light: 'hsl(var(--primary-light))'
   			},
   			secondary: {
   				DEFAULT: 'hsl(var(--secondary))',
@@ -88,8 +58,6 @@ const config: Config = {
   		},
   		fontFamily: {
 			headline: ['var(--font-manrope)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-			heading: ['var(--font-manrope)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-			body: ['var(--font-manrope)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
   		},
   		boxShadow: {
   			soft: '0 10px 30px rgba(0,0,0,0.06)'
