@@ -74,10 +74,10 @@ export default function CancelBookingPage() {
   // Loading state
   if (loading) {
     return (
-      <div className="min-h-screen bg-dark-bg flex items-center justify-center px-4">
+      <div className="min-h-screen bg-background flex items-center justify-center px-4">
         <div className="text-center">
-          <Loader2 className="w-12 h-12 animate-spin text-neon-mint-500 mx-auto mb-4" />
-          <p className="text-light-muted">Loading booking details...</p>
+          <Loader2 className="w-12 h-12 animate-spin text-primary mx-auto mb-4" />
+          <p className="text-muted-foreground">Loading booking details...</p>
         </div>
       </div>
     );
@@ -86,13 +86,13 @@ export default function CancelBookingPage() {
   // Error state
   if (error || !booking) {
     return (
-      <div className="min-h-screen bg-dark-bg flex items-center justify-center px-4">
-        <div className="max-w-md w-full bg-dark-elevated border border-dark-border rounded-lg p-8 text-center">
+      <div className="min-h-screen bg-background flex items-center justify-center px-4">
+        <div className="max-w-md w-full bg-popover border border-border rounded-lg p-8 text-center">
           <XCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-light-text mb-2">
+          <h1 className="text-2xl font-bold text-foreground mb-2">
             Booking Not Found
           </h1>
-          <p className="text-light-muted mb-6">
+          <p className="text-muted-foreground mb-6">
             {error ||
               "This booking could not be found or has already been cancelled."}
           </p>
@@ -107,13 +107,13 @@ export default function CancelBookingPage() {
   // Already cancelled
   if (booking.status === "cancelled") {
     return (
-      <div className="min-h-screen bg-dark-bg flex items-center justify-center px-4">
-        <div className="max-w-md w-full bg-dark-elevated border border-dark-border rounded-lg p-8 text-center">
+      <div className="min-h-screen bg-background flex items-center justify-center px-4">
+        <div className="max-w-md w-full bg-popover border border-border rounded-lg p-8 text-center">
           <XCircle className="w-16 h-16 text-yellow-500 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-light-text mb-2">
+          <h1 className="text-2xl font-bold text-foreground mb-2">
             Already Cancelled
           </h1>
-          <p className="text-light-muted mb-6">
+          <p className="text-muted-foreground mb-6">
             This booking has already been cancelled.
           </p>
           <Button asChild>
@@ -127,13 +127,13 @@ export default function CancelBookingPage() {
   // Successfully cancelled
   if (cancelled) {
     return (
-      <div className="min-h-screen bg-dark-bg flex items-center justify-center px-4">
-        <div className="max-w-md w-full bg-dark-elevated border border-dark-border rounded-lg p-8 text-center">
-          <CheckCircle className="w-16 h-16 text-neon-mint-500 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-light-text mb-2">
+      <div className="min-h-screen bg-background flex items-center justify-center px-4">
+        <div className="max-w-md w-full bg-popover border border-border rounded-lg p-8 text-center">
+          <CheckCircle className="w-16 h-16 text-primary mx-auto mb-4" />
+          <h1 className="text-2xl font-bold text-foreground mb-2">
             Booking Cancelled
           </h1>
-          <p className="text-light-muted mb-6">
+          <p className="text-muted-foreground mb-6">
             Your booking for{" "}
             {new Date(booking.booking_date).toLocaleDateString("en-US", {
               weekday: "long",
@@ -143,7 +143,7 @@ export default function CancelBookingPage() {
             })}{" "}
             has been cancelled successfully.
           </p>
-          <p className="text-sm text-light-subtle mb-6">
+          <p className="text-sm text-muted-foreground mb-6">
             You should receive a confirmation email shortly.
           </p>
           <Button asChild>
@@ -167,36 +167,36 @@ export default function CancelBookingPage() {
 
   // Confirm cancellation
   return (
-    <div className="min-h-screen bg-dark-bg flex items-center justify-center px-4 py-12">
-      <div className="max-w-md w-full bg-dark-elevated border border-dark-border rounded-lg p-8">
-        <h1 className="text-2xl font-bold text-light-text mb-4 text-center">
+    <div className="min-h-screen bg-background flex items-center justify-center px-4 py-12">
+      <div className="max-w-md w-full bg-popover border border-border rounded-lg p-8">
+        <h1 className="text-2xl font-bold text-foreground mb-4 text-center">
           Cancel Booking
         </h1>
 
-        <div className="bg-dark-surface border border-dark-border rounded-lg p-6 mb-6">
-          <h2 className="text-sm font-semibold text-light-muted mb-3">
+        <div className="bg-card border border-border rounded-lg p-6 mb-6">
+          <h2 className="text-sm font-semibold text-muted-foreground mb-3">
             Booking Details
           </h2>
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
-              <span className="text-light-muted">Date:</span>
-              <span className="text-light-text font-medium">{bookingDate}</span>
+              <span className="text-muted-foreground">Date:</span>
+              <span className="text-foreground font-medium">{bookingDate}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-light-muted">Name:</span>
-              <span className="text-light-text font-medium">
+              <span className="text-muted-foreground">Name:</span>
+              <span className="text-foreground font-medium">
                 {booking.customer_name}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-light-muted">Address:</span>
-              <span className="text-light-text font-medium">
+              <span className="text-muted-foreground">Address:</span>
+              <span className="text-foreground font-medium">
                 {booking.customer_address}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-light-muted">Est. Total:</span>
-              <span className="text-light-text font-medium">
+              <span className="text-muted-foreground">Est. Total:</span>
+              <span className="text-foreground font-medium">
                 ${booking.estimated_subtotal}
               </span>
             </div>

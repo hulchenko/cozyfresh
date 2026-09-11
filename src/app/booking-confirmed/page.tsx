@@ -110,12 +110,12 @@ function BookingConfirmedContent() {
   const cancelUrl = cancellationToken ? `/cancel/${cancellationToken}` : null;
 
   return (
-    <section className="relative bg-gradient-to-b from-dark-bg via-dark-surface to-dark-bg min-h-screen pt-28 pb-16">
+    <section className="relative bg-gradient-to-b from-background via-card to-background min-h-screen pt-28 pb-16">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Success Icon */}
         <div className="mb-6 flex justify-center">
-          <div className="w-16 h-16 rounded-full bg-neon-mint-400/10 border-2 border-neon-mint-400 flex items-center justify-center">
-            <CheckIcon className="w-8 h-8 text-neon-mint-400" />
+          <div className="w-16 h-16 rounded-full bg-primary/10 border-2 border-primary flex items-center justify-center">
+            <CheckIcon className="w-8 h-8 text-primary" />
           </div>
         </div>
 
@@ -128,82 +128,82 @@ function BookingConfirmedContent() {
           </span>
         </h1>
 
-        <p className="text-base text-light-muted mb-6">
+        <p className="text-base text-muted-foreground mb-6">
           Thank you,{" "}
-          <span className="text-neon-mint-400 font-semibold">
+          <span className="text-primary font-semibold">
             {attendeeName}
           </span>
           !
         </p>
 
         {usingFallback ? (
-          <div className="bg-neon-mint-400/10 border border-neon-mint-400/30 rounded-lg p-4 mb-6 text-sm text-light-text">
+          <div className="bg-primary/10 border border-primary/30 rounded-lg p-4 mb-6 text-sm text-foreground">
             <p className="font-semibold mb-1">
               ✅ Your booking has been confirmed!
             </p>
-            <p className="text-light-muted">
+            <p className="text-muted-foreground">
               We&apos;ve received your booking request. You&apos;ll receive a
               confirmation email shortly with all the details.
             </p>
           </div>
         ) : (
-          <div className="bg-dark-elevated border border-neon-mint-400/20 rounded-2xl p-6 mb-6 text-left">
-            <h2 className="text-base font-semibold text-light-text mb-3">
+          <div className="bg-popover border border-primary/20 rounded-2xl p-6 mb-6 text-left">
+            <h2 className="text-base font-semibold text-foreground mb-3">
               📅&nbsp;&nbsp;Your Booking Details
             </h2>
 
             <div className="space-y-3">
               {formattedDate && (
-                <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
-                  <p className="text-xs text-light-muted mb-1">Booking Date</p>
-                  <p className="text-[15px] text-light-text font-semibold">
+                <div className="p-3 bg-primary/5 rounded-xl border border-primary/10">
+                  <p className="text-xs text-muted-foreground mb-1">Booking Date</p>
+                  <p className="text-base text-foreground font-semibold">
                     {formattedDate}
                   </p>
-                  <p className="text-xs text-light-muted mt-1">
+                  <p className="text-xs text-muted-foreground mt-1">
                     We&apos;ll contact you to confirm the exact time
                   </p>
                 </div>
               )}
 
               {location && (
-                <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
-                  <p className="text-xs text-light-muted mb-1">
+                <div className="p-3 bg-primary/5 rounded-xl border border-primary/10">
+                  <p className="text-xs text-muted-foreground mb-1">
                     Property Address
                   </p>
-                  <p className="text-[15px] text-light-text font-semibold">
+                  <p className="text-base text-foreground font-semibold">
                     {location}
                   </p>
                 </div>
               )}
 
               {email && (
-                <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
-                  <p className="text-xs text-light-muted mb-1">
+                <div className="p-3 bg-primary/5 rounded-xl border border-primary/10">
+                  <p className="text-xs text-muted-foreground mb-1">
                     Confirmation Email Sent To
                   </p>
-                  <p className="text-[15px] text-light-text font-semibold">
+                  <p className="text-base text-foreground font-semibold">
                     {email}
                   </p>
                 </div>
               )}
 
               {estimatedTotal > 0 && (
-                <div className="p-3 bg-neon-mint-400/5 rounded-xl border border-neon-mint-400/10">
-                  <p className="text-xs text-light-muted mb-1">
+                <div className="p-3 bg-primary/5 rounded-xl border border-primary/10">
+                  <p className="text-xs text-muted-foreground mb-1">
                     Estimated Total (excl. GST)
                   </p>
-                  <p className="text-[15px] text-light-text font-semibold">
+                  <p className="text-base text-foreground font-semibold">
                     ${estimatedTotal.toFixed(2)}
                   </p>
                   {billableHours > 0 && (
-                    <p className="text-xs text-light-muted mt-1">
+                    <p className="text-xs text-muted-foreground mt-1">
                       Estimated duration with 2 cleaners:{" "}
-                      <span className="font-semibold text-light-text">
+                      <span className="font-semibold text-foreground">
                         {formatEstimatedTime(billableHours)}
                       </span>
                     </p>
                   )}
-                  <p className="text-xs text-light-muted mt-1">
+                  <p className="text-xs text-muted-foreground mt-1">
                     Price and duration are estimates and may vary based on
                     actual conditions
                   </p>
@@ -214,33 +214,33 @@ function BookingConfirmedContent() {
         )}
 
         {/* What Happens Next */}
-        <div className="bg-dark-elevated border border-dark-border rounded-2xl p-6 mb-6 text-left">
-          <h2 className="text-base font-semibold text-light-text mb-3">
+        <div className="bg-popover border border-border rounded-2xl p-6 mb-6 text-left">
+          <h2 className="text-base font-semibold text-foreground mb-3">
             What Happens Next:
           </h2>
-          <ul className="space-y-2 text-[15px] text-light-muted">
+          <ul className="space-y-2 text-base text-muted-foreground">
             <li className="flex items-start">
-              <span className="text-neon-mint-400 mr-2 mt-0.5">•</span>
+              <span className="text-primary mr-2 mt-0.5">•</span>
               <span>
-                <strong className="text-light-text">
+                <strong className="text-foreground">
                   We&apos;ll review your request
                 </strong>{" "}
                 within 24 hours
               </span>
             </li>
             <li className="flex items-start">
-              <span className="text-neon-mint-400 mr-2 mt-0.5">•</span>
+              <span className="text-primary mr-2 mt-0.5">•</span>
               <span>
-                <strong className="text-light-text">
+                <strong className="text-foreground">
                   We&apos;ll contact you
                 </strong>{" "}
                 to confirm the exact time after your booking
               </span>
             </li>
             <li className="flex items-start">
-              <span className="text-neon-mint-400 mr-2 mt-0.5">•</span>
+              <span className="text-primary mr-2 mt-0.5">•</span>
               <span>
-                <strong className="text-light-text">
+                <strong className="text-foreground">
                   You&apos;ll receive a reminder email
                 </strong>{" "}
                 24 hours before your service
@@ -268,8 +268,8 @@ function BookingConfirmedContent() {
 
           {/* Cancel Booking */}
           {cancelUrl && (
-            <div className="flex flex-col sm:flex-row gap-2 justify-center items-center text-[15px]">
-              <span className="text-light-muted">Need to cancel?</span>
+            <div className="flex flex-col sm:flex-row gap-2 justify-center items-center text-base">
+              <span className="text-muted-foreground">Need to cancel?</span>
               <Button
                 size="sm"
                 variant="ghost"
@@ -283,7 +283,7 @@ function BookingConfirmedContent() {
         </div>
 
         {/* Footer Message */}
-        <p className="mt-6 text-[15px] text-light-muted">
+        <p className="mt-6 text-base text-muted-foreground">
           We look forward to making your space sparkle! ✨
         </p>
       </div>
@@ -296,12 +296,12 @@ export default function BookingConfirmedPage() {
   return (
     <Suspense
       fallback={
-        <section className="relative bg-gradient-to-b from-dark-bg via-dark-surface to-dark-bg min-h-screen pt-28 pb-16">
+        <section className="relative bg-gradient-to-b from-background via-card to-background min-h-screen pt-28 pb-16">
           <div className="max-w-2xl mx-auto px-4 text-center">
             <div className="animate-pulse">
-              <div className="w-16 h-16 mx-auto rounded-full bg-neon-mint-400/10 mb-6"></div>
-              <div className="h-10 bg-dark-elevated rounded mb-4 max-w-md mx-auto"></div>
-              <div className="h-5 bg-dark-elevated rounded w-48 mx-auto"></div>
+              <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 mb-6"></div>
+              <div className="h-10 bg-popover rounded mb-4 max-w-md mx-auto"></div>
+              <div className="h-5 bg-popover rounded w-48 mx-auto"></div>
             </div>
           </div>
         </section>

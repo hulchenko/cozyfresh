@@ -21,7 +21,7 @@ export default function TermsPage() {
         {/* Header */}
         <div className="mb-12">
           <h1 className={TYPOGRAPHY.h2}>Terms of Service</h1>
-          <p className="text-light-muted mt-4">
+          <p className="text-muted-foreground mt-4">
             Last Updated:{" "}
             {new Date().toLocaleDateString("en-CA", {
               year: "numeric",
@@ -32,7 +32,7 @@ export default function TermsPage() {
         </div>
 
         {/* Content */}
-        <div className="space-y-8 text-light-muted">
+        <div className="space-y-8 text-muted-foreground">
           {/* Introduction */}
           <div>
             <p className="leading-relaxed">
@@ -44,7 +44,7 @@ export default function TermsPage() {
 
           {/* 1. Service Agreement */}
           <div>
-            <h2 className="text-2xl font-semibold text-light-text mb-4">
+            <h2 className="text-2xl font-semibold text-foreground mb-4">
               1. Service Agreement
             </h2>
             <div className="space-y-4">
@@ -64,12 +64,12 @@ export default function TermsPage() {
 
           {/* 2. Pricing & Quotes */}
           <div>
-            <h2 className="text-2xl font-semibold text-light-text mb-4">
+            <h2 className="text-2xl font-semibold text-foreground mb-4">
               2. Pricing & Adjustments
             </h2>
             <div className="space-y-4">
               <p>
-                <strong className="text-light-text">Standard Rates:</strong> Our
+                <strong className="text-foreground">Standard Rates:</strong> Our
                 standard rate is {PRICING_DISPLAY.perCleaner} per hour per
                 cleaner, with a 2-cleaner minimum (total{" "}
                 {PRICING_DISPLAY.totalHourly}/hour). A{" "}
@@ -78,7 +78,7 @@ export default function TermsPage() {
                 {PRICING_DISPLAY.minimumCharge}.
               </p>
               <p>
-                <strong className="text-light-text">Quote Accuracy:</strong>{" "}
+                <strong className="text-foreground">Quote Accuracy:</strong>{" "}
                 Quotes provided remotely (via phone, email, or website) are
                 estimates based on the information you provide. Final pricing
                 depends on:
@@ -94,7 +94,7 @@ export default function TermsPage() {
                 <li>Any additional services or special requests</li>
               </ul>
               <p>
-                <strong className="text-light-text">
+                <strong className="text-foreground">
                   On-Site Adjustments:
                 </strong>{" "}
                 If the property size, condition, or scope of work differs
@@ -122,20 +122,20 @@ export default function TermsPage() {
 
           {/* 3. Travel Fees */}
           <div>
-            <h2 className="text-2xl font-semibold text-light-text mb-4">
+            <h2 className="text-2xl font-semibold text-foreground mb-4">
               3. Travel Fees
             </h2>
             <div className="space-y-4">
               <p>Travel fees depend on your location:</p>
               <ul className="list-disc list-inside space-y-2 ml-4">
                 <li>
-                  <strong className="text-light-text">
+                  <strong className="text-foreground">
                     Within Calgary city limits:
                   </strong>{" "}
                   No travel fee
                 </li>
                 <li>
-                  <strong className="text-light-text">
+                  <strong className="text-foreground">
                     Within 50km radius (Airdrie, Cochrane, Okotoks, or
                     Chestermere):
                   </strong>{" "}
@@ -151,33 +151,33 @@ export default function TermsPage() {
 
           {/* 4. Payment Terms */}
           <div>
-            <h2 className="text-2xl font-semibold text-light-text mb-4">
+            <h2 className="text-2xl font-semibold text-foreground mb-4">
               4. Payment Terms
             </h2>
             <div className="space-y-4">
               <p>
-                <strong className="text-light-text">Payment Due:</strong>{" "}
+                <strong className="text-foreground">Payment Due:</strong>{" "}
                 Payment is due immediately upon completion of service.
               </p>
               <p>
-                <strong className="text-light-text">Accepted Methods:</strong>{" "}
+                <strong className="text-foreground">Accepted Methods:</strong>{" "}
                 We accept e-transfer (Interac), credit card, and cash. Payment
                 is collected in-person after the service is completed.
               </p>
               <p>
-                <strong className="text-light-text">
+                <strong className="text-foreground">
                   No Deposit Required:
                 </strong>{" "}
                 We do not require deposits or advance payment.
               </p>
               <p>
-                <strong className="text-light-text">Late Payment:</strong> If
+                <strong className="text-foreground">Late Payment:</strong> If
                 payment is not received at the time of service completion, a
                 late payment fee of $25 per week may be applied. Outstanding
                 balances over 30 days may be sent to collections.
               </p>
               <p>
-                <strong className="text-light-text">Disputed Charges:</strong>{" "}
+                <strong className="text-foreground">Disputed Charges:</strong>{" "}
                 If you dispute any charges, please contact us within 24 hours of
                 service completion so we can resolve the issue promptly.
               </p>
@@ -186,23 +186,23 @@ export default function TermsPage() {
 
           {/* 5. Booking & Scheduling */}
           <div>
-            <h2 className="text-2xl font-semibold text-light-text mb-4">
+            <h2 className="text-2xl font-semibold text-foreground mb-4">
               5. Booking & Scheduling
             </h2>
             <div className="space-y-4">
               <p>
-                <strong className="text-light-text">Hours of Operation:</strong>{" "}
+                <strong className="text-foreground">Hours of Operation:</strong>{" "}
                 We accept bookings Monday through Saturday, 9:00 AM to 5:00 PM.
                 We are closed on Sundays.
               </p>
               <p>
-                <strong className="text-light-text">Advance Booking:</strong> We
+                <strong className="text-foreground">Advance Booking:</strong> We
                 recommend booking at least 3-7 days in advance for best
                 availability. Same-day service may be available based on
                 schedule.
               </p>
               <p>
-                <strong className="text-light-text">Maximum Daily Jobs:</strong>{" "}
+                <strong className="text-foreground">Maximum Daily Jobs:</strong>{" "}
                 We handle a maximum of 4 jobs per day (up to 12 hours total) to
                 ensure quality service.
               </p>
@@ -211,7 +211,7 @@ export default function TermsPage() {
 
           {/* 6. Cancellations & Rescheduling */}
           <div>
-            <h2 className="text-2xl font-semibold text-light-text mb-4">
+            <h2 className="text-2xl font-semibold text-foreground mb-4">
               6. Cancellations & Rescheduling
             </h2>
             <div className="space-y-4">
@@ -221,7 +221,7 @@ export default function TermsPage() {
                 at least 24 hours&apos; notice when possible.
               </p>
               <p>
-                <strong className="text-light-text">
+                <strong className="text-foreground">
                   Cancellation by Customer:
                 </strong>{" "}
                 No cancellation fee if you provide at least 24 hours&apos;
@@ -231,7 +231,7 @@ export default function TermsPage() {
                 {PRICING_DISPLAY.minimumCharge}).
               </p>
               <p>
-                <strong className="text-light-text">
+                <strong className="text-foreground">
                   Cancellation by Company:
                 </strong>{" "}
                 In rare cases, we may need to cancel or reschedule due to
@@ -243,44 +243,44 @@ export default function TermsPage() {
 
           {/* 7. Access & Safety */}
           <div>
-            <h2 className="text-2xl font-semibold text-light-text mb-4">
+            <h2 className="text-2xl font-semibold text-foreground mb-4">
               7. Access & Safety
             </h2>
             <div className="space-y-4">
               <p>
-                <strong className="text-light-text">Property Access:</strong>{" "}
+                <strong className="text-foreground">Property Access:</strong>{" "}
                 You must provide safe and legal access to your property at the
                 scheduled time. This includes providing keys, access codes, or
                 being present to let our team in.
               </p>
               <p>
-                <strong className="text-light-text">
+                <strong className="text-foreground">
                   You Do Not Need to Be Home:
                 </strong>{" "}
                 Many customers provide access and go about their day. We just
                 need a way to reach you if questions arise.
               </p>
               <p>
-                <strong className="text-light-text">Pets:</strong> Please secure
+                <strong className="text-foreground">Pets:</strong> Please secure
                 pets in a safe area away from the cleaning team. We love
                 animals, but for safety and efficiency, pets should not be in
                 areas being cleaned.
               </p>
               <p>
-                <strong className="text-light-text">Hazards:</strong> You must
+                <strong className="text-foreground">Hazards:</strong> You must
                 disclose any known hazards, including but not limited to: mold,
                 asbestos, biohazards, pest infestations, or structural issues.
                 We reserve the right to decline or stop work if unsafe
                 conditions are discovered.
               </p>
               <p>
-                <strong className="text-light-text">Valuables:</strong> We
+                <strong className="text-foreground">Valuables:</strong> We
                 recommend securing jewelry, cash, important documents, and other
                 valuables before our arrival. While we are bonded and insured,
                 we are not responsible for items left unsecured.
               </p>
               <p>
-                <strong className="text-light-text">Important:</strong> We do
+                <strong className="text-foreground">Important:</strong> We do
                 not provide cleaning services in spaces containing human/animal
                 feces, dead animals, or signs of infestation. See Section 10
                 (Scope of Service) for complete biohazard exclusion policy.
@@ -290,7 +290,7 @@ export default function TermsPage() {
 
           {/* 8. Cleaning Supplies */}
           <div>
-            <h2 className="text-2xl font-semibold text-light-text mb-4">
+            <h2 className="text-2xl font-semibold text-foreground mb-4">
               8. Cleaning Supplies
             </h2>
             <div className="space-y-4">
@@ -300,7 +300,7 @@ export default function TermsPage() {
                 effective, reliable, and selected with care.
               </p>
               <p>
-                <strong className="text-light-text">Special Requests:</strong>{" "}
+                <strong className="text-foreground">Special Requests:</strong>{" "}
                 We can accommodate eco-conscious or allergy-sensitive
                 preferences upon request. Please inform us at the time of
                 booking.
@@ -310,12 +310,12 @@ export default function TermsPage() {
 
           {/* 9. Scope of Service */}
           <div>
-            <h2 className="text-2xl font-semibold text-light-text mb-4">
+            <h2 className="text-2xl font-semibold text-foreground mb-4">
               9. Scope of Service
             </h2>
             <div className="space-y-4">
               <p>
-                <strong className="text-light-text">
+                <strong className="text-foreground">
                   What&apos;s Included:
                 </strong>{" "}
                 Our cleaning services cover standard residential cleaning as
@@ -324,7 +324,7 @@ export default function TermsPage() {
                 general tidying.
               </p>
               <p>
-                <strong className="text-light-text">
+                <strong className="text-foreground">
                   What&apos;s Not Included (Unless Requested):
                 </strong>
               </p>
@@ -351,7 +351,7 @@ export default function TermsPage() {
               </p>
 
               <p className="mt-6">
-                <strong className="text-light-text">
+                <strong className="text-foreground">
                   Biohazard & Hazardous Conditions Exclusion:
                 </strong>{" "}
                 Our company does not provide cleaning services in spaces that
@@ -385,23 +385,23 @@ export default function TermsPage() {
 
           {/* 10. Liability & Insurance */}
           <div>
-            <h2 className="text-2xl font-semibold text-light-text mb-4">
+            <h2 className="text-2xl font-semibold text-foreground mb-4">
               10. Liability & Insurance
             </h2>
             <div className="space-y-4">
               <p>
-                <strong className="text-light-text">Insurance Coverage:</strong>{" "}
+                <strong className="text-foreground">Insurance Coverage:</strong>{" "}
                 {COMPANY_NAME} carries general liability insurance for your
                 protection and peace of mind.
               </p>
               <p>
-                <strong className="text-light-text">Damage Claims:</strong> In
+                <strong className="text-foreground">Damage Claims:</strong> In
                 the unlikely event that damage occurs during our service, please
                 notify us within 24 hours. We will investigate the claim and
                 work with our insurance provider to resolve it promptly.
               </p>
               <p>
-                <strong className="text-light-text">Limitations:</strong> We are
+                <strong className="text-foreground">Limitations:</strong> We are
                 not liable for:
               </p>
               <ul className="list-disc list-inside space-y-2 ml-4">
@@ -422,7 +422,7 @@ export default function TermsPage() {
 
           {/* 11. Satisfaction Guarantee */}
           <div>
-            <h2 className="text-2xl font-semibold text-light-text mb-4">
+            <h2 className="text-2xl font-semibold text-foreground mb-4">
               11. Satisfaction Guarantee
             </h2>
             <div className="space-y-4">
@@ -447,7 +447,7 @@ export default function TermsPage() {
 
           {/* 12. Dispute Resolution */}
           <div>
-            <h2 className="text-2xl font-semibold text-light-text mb-4">
+            <h2 className="text-2xl font-semibold text-foreground mb-4">
               12. Dispute Resolution
             </h2>
             <div className="space-y-4">
@@ -456,11 +456,11 @@ export default function TermsPage() {
                 make every effort to resolve issues amicably and in good faith.
               </p>
               <p>
-                <strong className="text-light-text">Reporting Window:</strong>{" "}
+                <strong className="text-foreground">Reporting Window:</strong>{" "}
                 Claims must be reported within 24 hours of service completion.
               </p>
               <p>
-                <strong className="text-light-text">Legal Jurisdiction:</strong>{" "}
+                <strong className="text-foreground">Legal Jurisdiction:</strong>{" "}
                 These Terms are governed by the laws of Alberta, Canada. Any
                 disputes that cannot be resolved through negotiation may be
                 brought before the Provincial Court of Alberta (Small Claims
@@ -472,7 +472,7 @@ export default function TermsPage() {
 
           {/* 13. Privacy & Data Protection */}
           <div>
-            <h2 className="text-2xl font-semibold text-light-text mb-4">
+            <h2 className="text-2xl font-semibold text-foreground mb-4">
               13. Privacy & Data Protection
             </h2>
             <div className="space-y-4">
@@ -493,7 +493,7 @@ export default function TermsPage() {
 
           {/* 14. Changes to These Terms */}
           <div>
-            <h2 className="text-2xl font-semibold text-light-text mb-4">
+            <h2 className="text-2xl font-semibold text-foreground mb-4">
               14. Changes to These Terms
             </h2>
             <div className="space-y-4">
@@ -507,8 +507,8 @@ export default function TermsPage() {
           </div>
 
           {/* Contact Information */}
-          <div className="mt-12 p-6 bg-gradient-to-br from-neon-mint-400/5 to-neon-mint-400Light/5 border border-neon-mint-400/20 rounded-2xl">
-            <h2 className="text-xl font-semibold text-light-text mb-4">
+          <div className="mt-12 p-6 bg-gradient-to-br from-primary/5 to-primaryLight/5 border border-primary/20 rounded-2xl">
+            <h2 className="text-xl font-semibold text-foreground mb-4">
               Questions About Our Terms?
             </h2>
             <p className="mb-4">
@@ -517,19 +517,19 @@ export default function TermsPage() {
             </p>
             <ul className="space-y-2">
               <li>
-                <strong className="text-light-text">Email:</strong>{" "}
+                <strong className="text-foreground">Email:</strong>{" "}
                 <a
                   href={`mailto:${COMPANY_EMAIL}`}
-                  className="text-neon-mint-400 hover:underline"
+                  className="text-primary hover:underline"
                 >
                   {COMPANY_EMAIL}
                 </a>
               </li>
               <li>
-                <strong className="text-light-text">Phone:</strong>{" "}
+                <strong className="text-foreground">Phone:</strong>{" "}
                 <a
                   href={COMPANY_SMS_HREF}
-                  className="text-neon-mint-400 hover:underline"
+                  className="text-primary hover:underline"
                 >
                   {COMPANY_PHONE_DISPLAY}
                 </a>
@@ -541,7 +541,7 @@ export default function TermsPage() {
           <div className="text-center pt-8">
             <Link
               href="/"
-              className="inline-block px-8 py-3 bg-neon-mint-400 text-dark-bg font-medium rounded-full hover:bg-fresh-yellow transition-colors"
+              className="inline-block px-8 py-3 bg-primary text-primary-foreground font-medium rounded-full hover:bg-accent transition-colors"
             >
               Back to Home
             </Link>

@@ -29,7 +29,7 @@ export function Hero() {
 
   const rating = reviews?.averageRating || REVIEWS_DEFAULT_RATING;
   return (
-    <section className="relative min-h-screen bg-gradient-to-br from-dark-bg via-dark-surface to-dark-elevated overflow-hidden">
+    <section className="relative min-h-screen bg-gradient-to-br from-background via-card to-popover overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(74,222,128,0.12),transparent_70%)]"></div>
 
@@ -39,7 +39,7 @@ export function Hero() {
           <div className="space-y-6 lg:max-w-none max-w-4xl mx-auto lg:mx-0 text-center lg:text-left">
             {/* Badge */}
             <div
-              className={`inline-flex items-center px-4 py-2 bg-neon-mint-400/10 border border-neon-mint-400/30 rounded-full text-neon-mint-400 ${TYPOGRAPHY.badge}`}
+              className={`inline-flex items-center px-4 py-2 bg-primary/10 border border-primary/30 rounded-full text-primary ${TYPOGRAPHY.badge}`}
             >
               <CheckIcon className="w-4 h-4 mr-2" />
               Calgary&apos;s Trusted Cleaning Service
@@ -47,11 +47,11 @@ export function Hero() {
 
             {/* Main Heading */}
             <div className="space-y-3">
-              <h1 className={`${TYPOGRAPHY.h1} text-light-text`}>
+              <h1 className={`${TYPOGRAPHY.h1} text-foreground`}>
                 Luxury Cleaning
                 <br />
                 for Your{" "}
-                <span className={`${HIGHLIGHT.wrapper} text-neon-mint-400`}>
+                <span className={`${HIGHLIGHT.wrapper} text-primary`}>
                   Home
                   <UnderlineDecoration className={HIGHLIGHT.underline} />
                 </span>
@@ -71,12 +71,12 @@ export function Hero() {
                 <div className={TYPOGRAPHY.stat}>100%</div>
                 <div className={TYPOGRAPHY.bodySmall}>Woman-Owned</div>
               </div>
-              <div className="w-px h-12 bg-dark-border"></div>
+              <div className="w-px h-12 bg-border"></div>
               <div className="text-center">
                 <div className={TYPOGRAPHY.stat}>500+</div>
                 <div className={TYPOGRAPHY.bodySmall}>Homes Cleaned</div>
               </div>
-              <div className="w-px h-12 bg-dark-border"></div>
+              <div className="w-px h-12 bg-border"></div>
               <a
                 href={GOOGLE_BUSINESS_URL}
                 target="_blank"
@@ -105,12 +105,12 @@ export function Hero() {
 
             {/* Trust Indicators */}
             <div className="flex items-center justify-center lg:justify-start space-x-4 pt-2">
-              <div className="flex items-center text-[15px] text-light-muted">
-                <CheckIcon className="w-4 h-4 mr-2 text-neon-mint-400" />
+              <div className="flex items-center text-base text-muted-foreground">
+                <CheckIcon className="w-4 h-4 mr-2 text-primary" />
                 Insured & Bonded
               </div>
-              <div className="flex items-center text-[15px] text-light-muted">
-                <CheckIcon className="w-4 h-4 mr-2 text-neon-mint-400" />
+              <div className="flex items-center text-base text-muted-foreground">
+                <CheckIcon className="w-4 h-4 mr-2 text-primary" />
                 Professional Equipment
               </div>
             </div>
@@ -156,20 +156,20 @@ export function Hero() {
               </div>
 
               {/* Floating Elements */}
-              <div className="absolute top-32 right-16 w-16 h-16 bg-neon-mint-400/20 rounded-full blur-xl animate-pulse"></div>
-              <div className="absolute bottom-32 left-8 w-12 h-12 bg-bright-sage-300/20 rounded-full blur-lg animate-pulse delay-1000"></div>
+              <div className="absolute top-32 right-16 w-16 h-16 bg-primary/20 rounded-full blur-xl animate-pulse"></div>
+              <div className="absolute bottom-32 left-8 w-12 h-12 bg-primary-light/20 rounded-full blur-lg animate-pulse delay-1000"></div>
 
               {/* Quality Badge */}
-              <div className="absolute bottom-16 right-8 bg-dark-elevated rounded-2xl p-4 shadow-2xl border border-dark-border">
+              <div className="absolute bottom-16 right-8 bg-popover rounded-2xl p-4 shadow-2xl border border-border">
                 <div className="flex items-center space-x-3">
-                  <div className="w-12 h-12 bg-fresh-yellow rounded-full flex items-center justify-center">
-                    <CheckIcon className="w-6 h-6 text-dark-bg" />
+                  <div className="w-12 h-12 bg-accent rounded-full flex items-center justify-center">
+                    <CheckIcon className="w-6 h-6 text-accent-foreground" />
                   </div>
                   <div>
-                    <div className="font-semibold text-light-text">
+                    <div className="font-semibold text-foreground">
                       Quality Guaranteed
                     </div>
-                    <div className="text-[15px] text-light-muted">
+                    <div className="text-base text-muted-foreground">
                       100% Satisfaction
                     </div>
                   </div>

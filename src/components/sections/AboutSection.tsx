@@ -35,7 +35,7 @@ export function AboutSection({
         {/* Team Members */}
         {variant === "collective" ? (
           <div className="max-w-2xl mx-auto mb-16">
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl ring-1 ring-dark-border">
+            <div className="relative rounded-2xl overflow-hidden shadow-2xl ring-1 ring-border">
               <div className="relative sm:h-[400px] h-[200px] w-full">
                 <Image
                   src="/images/staff-3.webp"
@@ -46,12 +46,12 @@ export function AboutSection({
                   sizes="(max-width: 768px) 100vw, 672px"
                 />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-dark-bg/90 via-dark-bg/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-6 text-center">
-                <h3 className={`${TYPOGRAPHY.h3} text-light-text mb-2`}>
+                <h3 className={`${TYPOGRAPHY.h3} text-foreground mb-2`}>
                   Elena & Natalia
                 </h3>
-                <p className={`${TYPOGRAPHY.badge} text-neon-mint-400 mb-2`}>
+                <p className={`${TYPOGRAPHY.badge} text-primary mb-2`}>
                   Co-Founders
                 </p>
               </div>
@@ -64,7 +64,7 @@ export function AboutSection({
           <div className="space-y-8">
             {/* Story Content */}
             <div className="space-y-6">
-              <p className="text-light-text leading-relaxed text-xl font-light">
+              <p className="text-foreground leading-relaxed text-xl font-light">
                 Hi, we&apos;re Elena and Natalia. After years of helping Calgary
                 families maintain beautiful homes, we founded our own cleaning
                 service. Our clients know us for being reliable,
@@ -83,7 +83,7 @@ export function AboutSection({
             {/* Natalia */}
             <div className="text-center group">
               <div className="relative mb-6 inline-block">
-                <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-dark-border relative">
+                <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-border relative">
                   <Image
                     src="/images/staff-1.webp"
                     alt="Natalia - Co-founder of COZYFRESH"
@@ -93,14 +93,14 @@ export function AboutSection({
                     sizes="192px"
                   />
                 </div>
-                <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-neon-mint-400 rounded-full flex items-center justify-center shadow-lg">
-                  <CheckIcon className="w-6 h-6 text-dark-bg" />
+                <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg">
+                  <CheckIcon className="w-6 h-6 text-primary-foreground" />
                 </div>
               </div>
-              <h3 className={`${TYPOGRAPHY.h3} text-light-text mb-2`}>
+              <h3 className={`${TYPOGRAPHY.h3} text-foreground mb-2`}>
                 Natalia
               </h3>
-              <p className={`${TYPOGRAPHY.badge} text-neon-mint-400 mb-3`}>
+              <p className={`${TYPOGRAPHY.badge} text-primary mb-3`}>
                 Co-Founder
               </p>
               <p className={TYPOGRAPHY.bodySmall}>
@@ -112,7 +112,7 @@ export function AboutSection({
             {/* Elena */}
             <div className="text-center group">
               <div className="relative mb-6 inline-block">
-                <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-dark-border relative">
+                <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-border relative">
                   <Image
                     src="/images/staff-2.webp"
                     alt="Elena - Co-founder of COZYFRESH"
@@ -122,12 +122,12 @@ export function AboutSection({
                     sizes="192px"
                   />
                 </div>
-                <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-neon-mint-400 rounded-full flex items-center justify-center shadow-lg">
-                  <HeartIcon className="w-6 h-6 text-dark-bg" />
+                <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg">
+                  <HeartIcon className="w-6 h-6 text-primary-foreground" />
                 </div>
               </div>
-              <h3 className={`${TYPOGRAPHY.h3} text-light-text mb-2`}>Elena</h3>
-              <p className={`${TYPOGRAPHY.badge} text-neon-mint-400 mb-3`}>
+              <h3 className={`${TYPOGRAPHY.h3} text-foreground mb-2`}>Elena</h3>
+              <p className={`${TYPOGRAPHY.badge} text-primary mb-3`}>
                 Co-Founder
               </p>
               <p className={TYPOGRAPHY.bodySmall}>

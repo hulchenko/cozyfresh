@@ -35,7 +35,7 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed left-0 right-0 z-50 bg-dark-surface/95 backdrop-blur-xl border-b border-dark-border shadow-lg shadow-black/20">
+      <header className="fixed left-0 right-0 z-50 bg-card/95 backdrop-blur-xl border-b border-border shadow-lg shadow-black/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 lg:h-18">
             <Link href="/" className="flex items-center space-x-3 group">
@@ -48,7 +48,7 @@ export function Header() {
                   priority
                 />
               </div>
-              <div className="font-headline text-xl lg:text-2xl font-bold text-light-text group-hover:text-fresh-yellow transition-colors duration-300">
+              <div className="font-headline text-xl lg:text-2xl font-bold text-foreground group-hover:text-accent transition-colors duration-300">
                 {COMPANY_NAME}
               </div>
             </Link>
@@ -63,10 +63,10 @@ export function Header() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`ml-2 px-5 py-2 text-[15px] font-semibold rounded-full transition-colors ${
+                      className={`ml-2 px-5 py-2 text-base font-semibold rounded-full transition-colors ${
                         isActive
-                          ? "bg-fresh-yellow text-dark-bg"
-                          : "bg-neon-mint-400 text-dark-bg hover:bg-fresh-yellow"
+                          ? "bg-accent text-accent-foreground"
+                          : "bg-primary text-primary-foreground hover:bg-accent"
                       }`}
                     >
                       {item.label}
@@ -78,10 +78,10 @@ export function Header() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`relative px-4 py-2 text-[15px] font-medium rounded-full transition-all duration-300 group ${
+                    className={`relative px-4 py-2 text-base font-medium rounded-full transition-all duration-300 group ${
                       isActive
-                        ? "text-fresh-yellow bg-fresh-yellow/10"
-                        : "text-light-text hover:text-fresh-yellow hover:bg-dark-elevated"
+                        ? "text-accent bg-accent/10"
+                        : "text-foreground hover:text-accent hover:bg-popover"
                     }`}
                   >
                     {item.label}
@@ -123,9 +123,9 @@ export function Header() {
                     </div>
                   </Button>
                 </DrawerTrigger>
-                <DrawerContent className="bg-dark-elevated border-dark-border">
-                  <DrawerHeader className="border-b border-dark-border">
-                    <DrawerTitle className="text-light-text font-headline text-2xl">
+                <DrawerContent className="bg-popover border-border">
+                  <DrawerHeader className="border-b border-border">
+                    <DrawerTitle className="text-foreground font-headline text-2xl">
                       Menu
                     </DrawerTitle>
                   </DrawerHeader>
@@ -141,8 +141,8 @@ export function Header() {
                               href={item.href}
                               className={`block mx-6 mb-2 px-6 py-3 text-base font-semibold rounded-full text-center transition-colors duration-200 ${
                                 isActive
-                                  ? "bg-fresh-yellow text-dark-bg"
-                                  : "bg-neon-mint-400 text-dark-bg hover:bg-fresh-yellow"
+                                  ? "bg-accent text-accent-foreground"
+                                  : "bg-primary text-primary-foreground hover:bg-accent"
                               }`}
                             >
                               {item.label}
@@ -157,8 +157,8 @@ export function Header() {
                             href={item.href}
                             className={`block px-6 py-4 text-base font-medium transition-colors duration-200 ${
                               isActive
-                                ? "text-fresh-yellow bg-fresh-yellow/5 border-l-4 border-fresh-yellow"
-                                : "text-light-text hover:text-fresh-yellow hover:bg-dark-surface"
+                                ? "text-accent bg-accent/5 border-l-4 border-accent"
+                                : "text-foreground hover:text-accent hover:bg-card"
                             }`}
                           >
                             {item.label}

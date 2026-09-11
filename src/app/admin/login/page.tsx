@@ -41,12 +41,12 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-dark-bg flex items-center justify-center px-4">
-      <div className="max-w-md w-full bg-dark-elevated border border-dark-border rounded-lg p-8">
-        <h1 className="text-3xl font-bold text-light-text mb-2 text-center">
+    <div className="min-h-screen bg-background flex items-center justify-center px-4">
+      <div className="max-w-md w-full bg-popover border border-border rounded-lg p-8">
+        <h1 className="text-3xl font-bold text-foreground mb-2 text-center">
           CozyFresh Admin
         </h1>
-        <p className="text-light-muted mb-8 text-center">
+        <p className="text-muted-foreground mb-8 text-center">
           Sign in to manage bookings
         </p>
 
@@ -58,7 +58,7 @@ export default function AdminLoginPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <Label htmlFor="username" className="text-light-text">
+            <Label htmlFor="username" className="text-foreground">
               Username
             </Label>
             <Input
@@ -67,13 +67,13 @@ export default function AdminLoginPage() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               required
-              className="mt-1 bg-dark-bg border-dark-border text-light-text"
+              className="mt-1 bg-background border-border text-foreground"
               autoComplete="username"
             />
           </div>
 
           <div>
-            <Label htmlFor="password" className="text-light-text">
+            <Label htmlFor="password" className="text-foreground">
               Password
             </Label>
             <Input
@@ -82,7 +82,7 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="mt-1 bg-dark-bg border-dark-border text-light-text"
+              className="mt-1 bg-background border-border text-foreground"
               autoComplete="current-password"
             />
           </div>
@@ -90,7 +90,7 @@ export default function AdminLoginPage() {
           <Button
             type="submit"
             disabled={loading}
-            className="w-full bg-neon-mint-500 hover:bg-neon-mint-400 text-dark-bg"
+            className="w-full bg-primary hover:bg-primary text-primary-foreground"
           >
             {loading ? (
               <>
