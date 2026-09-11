@@ -6,7 +6,7 @@ import {
   COMPANY_PHONE_DISPLAY,
   COMPANY_SMS_HREF,
 } from "@/lib/constants";
-import { TYPOGRAPHY, SECTION } from "@/lib/styles";
+import { TYPOGRAPHY, SECTION, CTA_LINK } from "@/lib/styles";
 
 export const metadata: Metadata = {
   title: `Privacy Policy - ${COMPANY_NAME}`,
@@ -512,7 +512,7 @@ export default function PrivacyPage() {
           <div className="text-center pt-8">
             <Link
               href="/"
-              className="inline-block px-8 py-3 bg-primary text-primary-foreground font-medium rounded-full hover:bg-accent transition-colors"
+              className={CTA_LINK}
             >
               Back to Home
             </Link>

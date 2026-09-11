@@ -1,16 +1,12 @@
 import { Metadata } from "next";
 import Script from "next/script";
 import Link from "next/link";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { Accordion } from "@/components/ui/accordion";
+import { AccordionCard } from "@/components/ui/accordion-card";
 import { COMPANY_EMAIL, COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";
 import { UnderlineDecoration } from "@/components/icons";
-import { TYPOGRAPHY, SECTION, HIGHLIGHT } from "@/lib/styles";
+import { TYPOGRAPHY, SECTION, HIGHLIGHT, CTA_LINK } from "@/lib/styles";
 
 export const metadata: Metadata = {
   title: "FAQ - Frequently Asked Questions",
@@ -188,18 +184,14 @@ export default function FAQPage() {
             </h2>
             <Accordion type="single" collapsible className="space-y-4">
               {faqData.pricing.map((faq, index) => (
-                <AccordionItem
+                <AccordionCard
                   key={index}
                   value={`pricing-${index}`}
-                  className="border border-primary/20 rounded-2xl px-6 bg-gradient-to-br from-popover to-card overflow-hidden"
+                  trigger={faq.q}
+                  contentClassName="text-muted-foreground leading-relaxed whitespace-pre-line"
                 >
-                  <AccordionTrigger className="hover:no-underline text-left text-foreground hover:text-primary transition-colors py-6">
-                    {faq.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground leading-relaxed pb-6 pt-2 whitespace-pre-line">
-                    {faq.a}
-                  </AccordionContent>
-                </AccordionItem>
+                  {faq.a}
+                </AccordionCard>
               ))}
             </Accordion>
           </div>
@@ -211,29 +203,25 @@ export default function FAQPage() {
             </h2>
             <Accordion type="single" collapsible className="space-y-4">
               {faqData.services.map((faq, index) => (
-                <AccordionItem
+                <AccordionCard
                   key={index}
                   value={`services-${index}`}
-                  className="border border-primary/20 rounded-2xl px-6 bg-gradient-to-br from-popover to-card overflow-hidden"
+                  trigger={faq.q}
+                  contentClassName="text-muted-foreground leading-relaxed whitespace-pre-line"
                 >
-                  <AccordionTrigger className="hover:no-underline text-left text-foreground hover:text-primary transition-colors py-6">
-                    {faq.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground leading-relaxed pb-6 pt-2 whitespace-pre-line">
-                    {faq.a}
-                    {faq.link && (
-                      <>
-                        &nbsp;
-                        <Link
-                          href={faq.link}
-                          className="inline-block mt-4 text-primary hover:text-primary underline"
-                        >
-                          View our services →
-                        </Link>
-                      </>
-                    )}
-                  </AccordionContent>
-                </AccordionItem>
+                  {faq.a}
+                  {faq.link && (
+                    <>
+                      &nbsp;
+                      <Link
+                        href={faq.link}
+                        className="inline-block mt-4 text-primary hover:text-primary underline"
+                      >
+                        View our services →
+                      </Link>
+                    </>
+                  )}
+                </AccordionCard>
               ))}
             </Accordion>
           </div>
@@ -245,29 +233,25 @@ export default function FAQPage() {
             </h2>
             <Accordion type="single" collapsible className="space-y-4">
               {faqData.booking.map((faq, index) => (
-                <AccordionItem
+                <AccordionCard
                   key={index}
                   value={`booking-${index}`}
-                  className="border border-primary/20 rounded-2xl px-6 bg-gradient-to-br from-popover to-card overflow-hidden"
+                  trigger={faq.q}
+                  contentClassName="text-muted-foreground leading-relaxed whitespace-pre-line"
                 >
-                  <AccordionTrigger className="hover:no-underline text-left text-foreground hover:text-primary transition-colors py-6">
-                    {faq.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground leading-relaxed pb-6 pt-2 whitespace-pre-line">
-                    {faq.a}
-                    {faq.link && (
-                      <>
-                        &nbsp;
-                        <Link
-                          href={faq.link}
-                          className="inline-block mt-4 text-primary hover:text-primary underline"
-                        >
-                          Visit contact page →
-                        </Link>
-                      </>
-                    )}
-                  </AccordionContent>
-                </AccordionItem>
+                  {faq.a}
+                  {faq.link && (
+                    <>
+                      &nbsp;
+                      <Link
+                        href={faq.link}
+                        className="inline-block mt-4 text-primary hover:text-primary underline"
+                      >
+                        Visit contact page →
+                      </Link>
+                    </>
+                  )}
+                </AccordionCard>
               ))}
             </Accordion>
           </div>
@@ -279,18 +263,14 @@ export default function FAQPage() {
             </h2>
             <Accordion type="single" collapsible className="space-y-4">
               {faqData.quality.map((faq, index) => (
-                <AccordionItem
+                <AccordionCard
                   key={index}
                   value={`quality-${index}`}
-                  className="border border-primary/20 rounded-2xl px-6 bg-gradient-to-br from-popover to-card overflow-hidden"
+                  trigger={faq.q}
+                  contentClassName="text-muted-foreground leading-relaxed whitespace-pre-line"
                 >
-                  <AccordionTrigger className="hover:no-underline text-left text-foreground hover:text-primary transition-colors py-6">
-                    {faq.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground leading-relaxed pb-6 pt-2 whitespace-pre-line">
-                    {faq.a}
-                  </AccordionContent>
-                </AccordionItem>
+                  {faq.a}
+                </AccordionCard>
               ))}
             </Accordion>
           </div>
@@ -306,7 +286,7 @@ export default function FAQPage() {
             </p>
             <Link
               href="/contact"
-              className="inline-block px-8 py-3 bg-primary text-primary-foreground font-medium rounded-full hover:bg-accent transition-colors"
+              className={CTA_LINK}
             >
               Contact Us
             </Link>

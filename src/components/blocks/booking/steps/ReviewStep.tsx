@@ -1,9 +1,12 @@
 "use client";
 
+import { ReactNode } from "react";
 import { BookingFormData, BookingStep, FormErrors } from "@/types/booking";
 import { calculateBookingPrice } from "@/lib/pricing-calculator";
 import { PriceBreakdown } from "../PriceBreakdown";
 import { ErrorMessage } from "../ErrorMessage";
+import { SurfaceCard } from "@/components/ui/surface-card";
+import { SummaryRow } from "@/components/ui/summary-row";
 import { Edit2 } from "lucide-react";
 
 interface ReviewStepProps {
@@ -14,6 +17,35 @@ interface ReviewStepProps {
     value: BookingFormData[K]
   ) => void;
   errors: FormErrors;
+}
+
+function ReviewSection({
+  title,
+  editStep,
+  jumpToStep,
+  children,
+}: {
+  title: string;
+  editStep: BookingStep;
+  jumpToStep: (step: BookingStep) => void;
+  children: ReactNode;
+}) {
+  return (
+    <SurfaceCard className="p-5">
+      <div className="flex justify-between items-center mb-3">
+        <h3 className="text-lg font-semibold text-foreground">{title}</h3>
+        <button
+          type="button"
+          onClick={() => jumpToStep(editStep)}
+          className="flex items-center gap-2 text-primary hover:text-primary transition-colors"
+        >
+          <Edit2 className="w-4 h-4" />
+          Edit
+        </button>
+      </div>
+      {children}
+    </SurfaceCard>
+  );
 }
 
 export function ReviewStep({
@@ -77,125 +109,73 @@ export function ReviewStep({
       </div>
 
       {/* Service Details */}
-      <div className="bg-card border border-border rounded-lg p-5">
-        <div className="flex justify-between items-center mb-3">
-          <h3 className="text-lg font-semibold text-foreground">
-            Service Details
-          </h3>
-          <button
-            type="button"
-            onClick={() => jumpToStep(BookingStep.SERVICE_DETAILS)}
-            className="flex items-center gap-2 text-primary hover:text-primary transition-colors"
-          >
-            <Edit2 className="w-4 h-4" />
-            Edit
-          </button>
-        </div>
+      <ReviewSection
+        title="Service Details"
+        editStep={BookingStep.SERVICE_DETAILS}
+        jumpToStep={jumpToStep}
+      >
         <dl className="space-y-2">
-          <div className="flex justify-between">
-            <dt className="text-muted-foreground">Service Type:</dt>
-            <dd className="text-foreground font-medium">
-              {getServiceTypeName(formData.serviceType)}
-            </dd>
-          </div>
-          <div className="flex justify-between">
-            <dt className="text-muted-foreground">Square Footage:</dt>
-            <dd className="text-foreground font-medium">
-              {formData.squareFootage} sq ft
-            </dd>
-          </div>
-          <div className="flex justify-between">
-            <dt className="text-muted-foreground">Bedrooms:</dt>
-            <dd className="text-foreground font-medium">{formData.bedrooms}</dd>
-          </div>
-          <div className="flex justify-between">
-            <dt className="text-muted-foreground">Bathrooms:</dt>
-            <dd className="text-foreground font-medium">
-              {formData.bathrooms}
-            </dd>
-          </div>
-          <div className="flex justify-between">
-            <dt className="text-muted-foreground">Kitchens:</dt>
-            <dd className="text-foreground font-medium">{formData.kitchens}</dd>
-          </div>
+          <SummaryRow
+            label="Service Type:"
+            value={getServiceTypeName(formData.serviceType)}
+          />
+          <SummaryRow
+            label="Square Footage:"
+            value={`${formData.squareFootage} sq ft`}
+          />
+          <SummaryRow label="Bedrooms:" value={formData.bedrooms} />
+          <SummaryRow label="Bathrooms:" value={formData.bathrooms} />
+          <SummaryRow label="Kitchens:" value={formData.kitchens} />
           {formData.windows > 0 && (
-            <div className="flex justify-between">
-              <dt className="text-muted-foreground">Windows:</dt>
-              <dd className="text-foreground font-medium">
-                {formData.windows}
-              </dd>
-            </div>
+            <SummaryRow label="Windows:" value={formData.windows} />
           )}
-          <div className="flex justify-between">
-            <dt className="text-muted-foreground">Pet Hair Level:</dt>
-            <dd className="text-foreground font-medium capitalize">
-              {formData.petHairLevel}
-            </dd>
-          </div>
+          <SummaryRow
+            label="Pet Hair Level:"
+            value={
+              <span className="capitalize">{formData.petHairLevel}</span>
+            }
+          />
         </dl>
-      </div>
+      </ReviewSection>
 
       {hasAnyAddOns && (
-        <div className="bg-card border border-border rounded-lg p-5">
-          <div className="flex justify-between items-center mb-3">
-            <h3 className="text-lg font-semibold text-foreground">
-              Add-Ons & Extras
-            </h3>
-            <button
-              type="button"
-              onClick={() => jumpToStep(BookingStep.ADD_ONS)}
-              className="flex items-center gap-2 text-primary hover:text-primary transition-colors"
-            >
-              <Edit2 className="w-4 h-4" />
-              Edit
-            </button>
-          </div>
+        <ReviewSection
+          title="Add-Ons & Extras"
+          editStep={BookingStep.ADD_ONS}
+          jumpToStep={jumpToStep}
+        >
           <dl className="space-y-2">
             {hasAdditionalAreas && (
               <>
                 {formData.hasBasement && (
-                  <div className="flex justify-between">
-                    <dt className="text-muted-foreground">Basement:</dt>
-                    <dd className="text-foreground font-medium">✓ Included</dd>
-                  </div>
+                  <SummaryRow label="Basement:" value="✓ Included" />
                 )}
                 {formData.hasLaundryRoom && (
-                  <div className="flex justify-between">
-                    <dt className="text-muted-foreground">Laundry Room:</dt>
-                    <dd className="text-foreground font-medium">✓ Included</dd>
-                  </div>
+                  <SummaryRow label="Laundry Room:" value="✓ Included" />
                 )}
                 {formData.staircases > 0 && (
-                  <div className="flex justify-between">
-                    <dt className="text-muted-foreground">Staircases:</dt>
-                    <dd className="text-foreground font-medium">
-                      {formData.staircases}
-                    </dd>
-                  </div>
+                  <SummaryRow
+                    label="Staircases:"
+                    value={formData.staircases}
+                  />
                 )}
               </>
             )}
 
             {hasCheckboxAddOns && (
-              <div className="flex justify-between">
-                <dt className="text-muted-foreground">Ceiling Fans:</dt>
-                <dd className="text-foreground font-medium">✓ Included</dd>
-              </div>
+              <SummaryRow label="Ceiling Fans:" value="✓ Included" />
             )}
 
             {hasApplianceCleaning && (
               <>
                 {formData.cleanFridge && (
-                  <div className="flex justify-between">
-                    <dt className="text-muted-foreground">Fridge Deep Clean:</dt>
-                    <dd className="text-foreground font-medium">✓ Included</dd>
-                  </div>
+                  <SummaryRow
+                    label="Fridge Deep Clean:"
+                    value="✓ Included"
+                  />
                 )}
                 {formData.cleanOven && (
-                  <div className="flex justify-between">
-                    <dt className="text-muted-foreground">Oven Deep Clean:</dt>
-                    <dd className="text-foreground font-medium">✓ Included</dd>
-                  </div>
+                  <SummaryRow label="Oven Deep Clean:" value="✓ Included" />
                 )}
               </>
             )}
@@ -203,20 +183,16 @@ export function ReviewStep({
             {hasOtherServices && (
               <>
                 {formData.blindsWindows > 0 && (
-                  <div className="flex justify-between">
-                    <dt className="text-muted-foreground">Blinds/Curtains:</dt>
-                    <dd className="text-foreground font-medium">
-                      {formData.blindsWindows}
-                    </dd>
-                  </div>
+                  <SummaryRow
+                    label="Blinds/Curtains:"
+                    value={formData.blindsWindows}
+                  />
                 )}
                 {formData.bedsheetChanges > 0 && (
-                  <div className="flex justify-between">
-                    <dt className="text-muted-foreground">Bedsheet Changes:</dt>
-                    <dd className="text-foreground font-medium">
-                      {formData.bedsheetChanges}
-                    </dd>
-                  </div>
+                  <SummaryRow
+                    label="Bedsheet Changes:"
+                    value={formData.bedsheetChanges}
+                  />
                 )}
               </>
             )}
@@ -224,119 +200,67 @@ export function ReviewStep({
             {hasUpholsteryCleaning && (
               <>
                 {formData.furnitureCleaning.oneSeater > 0 && (
-                  <div className="flex justify-between">
-                    <dt className="text-muted-foreground">1-Seater:</dt>
-                    <dd className="text-foreground font-medium">
-                      {formData.furnitureCleaning.oneSeater}
-                    </dd>
-                  </div>
+                  <SummaryRow
+                    label="1-Seater:"
+                    value={formData.furnitureCleaning.oneSeater}
+                  />
                 )}
                 {formData.furnitureCleaning.twoSeater > 0 && (
-                  <div className="flex justify-between">
-                    <dt className="text-muted-foreground">2-Seater:</dt>
-                    <dd className="text-foreground font-medium">
-                      {formData.furnitureCleaning.twoSeater}
-                    </dd>
-                  </div>
+                  <SummaryRow
+                    label="2-Seater:"
+                    value={formData.furnitureCleaning.twoSeater}
+                  />
                 )}
                 {formData.furnitureCleaning.threeSeater > 0 && (
-                  <div className="flex justify-between">
-                    <dt className="text-muted-foreground">3-Seater:</dt>
-                    <dd className="text-foreground font-medium">
-                      {formData.furnitureCleaning.threeSeater}
-                    </dd>
-                  </div>
+                  <SummaryRow
+                    label="3-Seater:"
+                    value={formData.furnitureCleaning.threeSeater}
+                  />
                 )}
                 {formData.furnitureCleaning.chair > 0 && (
-                  <div className="flex justify-between">
-                    <dt className="text-muted-foreground">Chair:</dt>
-                    <dd className="text-foreground font-medium">
-                      {formData.furnitureCleaning.chair}
-                    </dd>
-                  </div>
+                  <SummaryRow
+                    label="Chair:"
+                    value={formData.furnitureCleaning.chair}
+                  />
                 )}
               </>
             )}
           </dl>
-        </div>
+        </ReviewSection>
       )}
 
-      <div className="bg-card border border-border rounded-lg p-5">
-        <div className="flex justify-between items-center mb-3">
-          <h3 className="text-lg font-semibold text-foreground">
-            Booking Date
-          </h3>
-          <button
-            type="button"
-            onClick={() => jumpToStep(BookingStep.DATE_TIME)}
-            className="flex items-center gap-2 text-primary hover:text-primary transition-colors"
-          >
-            <Edit2 className="w-4 h-4" />
-            Edit
-          </button>
-        </div>
+      <ReviewSection
+        title="Booking Date"
+        editStep={BookingStep.DATE_TIME}
+        jumpToStep={jumpToStep}
+      >
         <dl className="space-y-2">
-          <div className="flex justify-between">
-            <dt className="text-muted-foreground">Date:</dt>
-            <dd className="text-foreground font-medium">
-              {formatDate(formData.selectedDate)}
-            </dd>
-          </div>
+          <SummaryRow label="Date:" value={formatDate(formData.selectedDate)} />
         </dl>
         <p className="text-muted-foreground text-xs mt-3 pt-3 border-t border-border">
           We&apos;ll contact you to confirm the exact time after your booking.
         </p>
-      </div>
+      </ReviewSection>
 
-      <div className="bg-card border border-border rounded-lg p-5">
-        <div className="flex justify-between items-center mb-3">
-          <h3 className="text-lg font-semibold text-foreground">
-            Contact Information
-          </h3>
-          <button
-            type="button"
-            onClick={() => jumpToStep(BookingStep.CONTACT)}
-            className="flex items-center gap-2 text-primary hover:text-primary transition-colors"
-          >
-            <Edit2 className="w-4 h-4" />
-            Edit
-          </button>
-        </div>
+      <ReviewSection
+        title="Contact Information"
+        editStep={BookingStep.CONTACT}
+        jumpToStep={jumpToStep}
+      >
         <dl className="space-y-2">
-          <div className="flex justify-between">
-            <dt className="text-muted-foreground">Name:</dt>
-            <dd className="text-foreground font-medium">{formData.name}</dd>
-          </div>
-          <div className="flex justify-between">
-            <dt className="text-muted-foreground">Email:</dt>
-            <dd className="text-foreground font-medium">{formData.email}</dd>
-          </div>
-          <div className="flex justify-between">
-            <dt className="text-muted-foreground">Phone:</dt>
-            <dd className="text-foreground font-medium">{formData.phone}</dd>
-          </div>
-          <div className="flex justify-between">
-            <dt className="text-muted-foreground">Address:</dt>
-            <dd className="text-foreground font-medium">{formData.address}</dd>
-          </div>
+          <SummaryRow label="Name:" value={formData.name} />
+          <SummaryRow label="Email:" value={formData.email} />
+          <SummaryRow label="Phone:" value={formData.phone} />
+          <SummaryRow label="Address:" value={formData.address} />
         </dl>
-      </div>
+      </ReviewSection>
 
       {hasAdditionalDetails && (
-        <div className="bg-card border border-border rounded-lg p-5">
-          <div className="flex justify-between items-center mb-3">
-            <h3 className="text-lg font-semibold text-foreground">
-              Additional Details
-            </h3>
-            <button
-              type="button"
-              onClick={() => jumpToStep(BookingStep.CONTACT)}
-              className="flex items-center gap-2 text-primary hover:text-primary transition-colors"
-            >
-              <Edit2 className="w-4 h-4" />
-              Edit
-            </button>
-          </div>
+        <ReviewSection
+          title="Additional Details"
+          editStep={BookingStep.CONTACT}
+          jumpToStep={jumpToStep}
+        >
           <dl className="space-y-3">
             {formData.parking && (
               <div>
@@ -359,11 +283,13 @@ export function ReviewStep({
                 <dt className="text-muted-foreground text-sm mb-1">
                   Additional Notes:
                 </dt>
-                <dd className="text-foreground">{formData.additionalNotes}</dd>
+                <dd className="text-foreground">
+                  {formData.additionalNotes}
+                </dd>
               </div>
             )}
           </dl>
-        </div>
+        </ReviewSection>
       )}
 
       <PriceBreakdown breakdown={pricing} />

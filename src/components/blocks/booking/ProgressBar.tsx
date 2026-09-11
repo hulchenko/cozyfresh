@@ -3,6 +3,7 @@
 import { BookingStep } from "@/types/booking";
 import { STEP_TITLES, isStepComplete } from "@/lib/booking-utils";
 import { Check } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface ProgressBarProps {
   currentStep: BookingStep;
@@ -30,13 +31,12 @@ export function ProgressBar({ currentStep }: ProgressBarProps) {
               {/* Step Circle */}
               <div className="flex flex-col items-center">
                 <div
-                  className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold transition-colors ${
-                    isComplete
+                  className={cn(
+                    "w-10 h-10 rounded-full flex items-center justify-center font-semibold transition-colors",
+                    isComplete || isCurrent
                       ? "bg-primary text-primary-foreground"
-                      : isCurrent
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-card border-2 border-border text-muted-foreground"
-                  }`}
+                      : "bg-card border-2 border-border text-muted-foreground"
+                  )}
                 >
                   {isComplete ? (
                     <Check className="w-5 h-5" />
@@ -45,11 +45,12 @@ export function ProgressBar({ currentStep }: ProgressBarProps) {
                   )}
                 </div>
                 <span
-                  className={`text-xs mt-2 text-center hidden md:block ${
+                  className={cn(
+                    "text-xs mt-2 text-center hidden md:block",
                     isCurrent
                       ? "text-foreground font-medium"
                       : "text-muted-foreground"
-                  }`}
+                  )}
                 >
                   {STEP_TITLES[step]}
                 </span>
@@ -59,9 +60,10 @@ export function ProgressBar({ currentStep }: ProgressBarProps) {
               {!isLast && (
                 <div className="flex-1 h-0.5 mx-2 bg-border">
                   <div
-                    className={`h-full transition-all ${
+                    className={cn(
+                      "h-full transition-all",
                       isComplete ? "bg-primary" : "bg-transparent"
-                    }`}
+                    )}
                   />
                 </div>
               )}

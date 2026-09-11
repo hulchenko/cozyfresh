@@ -30,47 +30,47 @@ export const TYPOGRAPHY = {
 
   // H1: Hero/Landing page - Maximum impact
   // Size: 48px → 56px → 72px | Weight: 600 | Line: 1.2 | Tracking: -0.02em
-  h1: "font-heading text-5xl sm:text-6xl lg:text-7xl font-semibold leading-tight tracking-tight",
+  h1: "font-headline text-5xl sm:text-6xl lg:text-7xl font-semibold leading-tight tracking-tight",
 
   // H2: Page section titles - Clear hierarchy
   // Size: 36px → 48px | Weight: 600 | Line: 1.2 | Tracking: -0.02em
-  h2: "font-heading text-4xl sm:text-5xl font-semibold leading-tight tracking-tight mb-4",
+  h2: "font-headline text-4xl sm:text-5xl font-semibold leading-tight tracking-tight mb-4",
 
   // H3: Subsection headings - Organized content
   // Size: 24px → 30px | Weight: 600 | Line: 1.2 | Tracking: -0.02em
-  h3: "font-heading text-2xl sm:text-3xl font-semibold leading-tight tracking-tight",
+  h3: "font-headline text-2xl sm:text-3xl font-semibold leading-tight tracking-tight",
 
   // ===== BODY TEXT (Manrope) =====
 
   // Body Large: Subtitles, lead paragraphs - Emphasis
   // Size: 18px | Weight: 400 | Line: 1.6 | Tracking: 0
-  bodyLarge: "font-body text-lg text-light-muted leading-relaxed",
+  bodyLarge: "font-headline text-lg text-muted-foreground leading-relaxed",
 
   // Body Regular: Main content - Optimal readability
   // Size: 16px | Weight: 400 | Line: 1.6 | Tracking: 0
-  body: "font-body text-base text-light-muted leading-relaxed",
+  body: "font-headline text-base text-muted-foreground leading-relaxed",
 
   // Body Small: Secondary content, captions - Accessible minimum
   // Size: 15px | Weight: 400 | Line: 1.5 | Tracking: 0
-  bodySmall: "font-body text-[15px] text-light-muted leading-normal",
+  bodySmall: "font-headline text-base text-muted-foreground leading-normal",
 
   // Body Tiny: Footer, legal text - Truly small text
   // Size: 13px | Weight: 400 | Line: 1.5 | Tracking: 0
-  bodyTiny: "font-body text-[13px] text-light-muted leading-normal",
+  bodyTiny: "font-headline text-[13px] text-muted-foreground leading-normal",
 
   // ===== SPECIALIZED =====
 
   // Subtitle: Centered descriptive text under titles
   subtitle:
-    "font-body text-lg text-light-muted leading-relaxed max-w-2xl mx-auto",
+    "font-headline text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto",
 
   // Stat: Numbers, metrics - Attention-grabbing
   // Size: 24px | Weight: 600 | Manrope for consistency
-  stat: "font-heading text-2xl font-semibold text-light-text",
+  stat: "font-headline text-2xl font-semibold text-foreground",
 
   // Badge: Labels, tags - Compact emphasis
   // Size: 14px | Weight: 500 | Manrope for clarity
-  badge: "font-body text-sm font-medium",
+  badge: "font-headline text-sm font-medium",
 } as const;
 
 // Section layout styles
@@ -88,11 +88,29 @@ export const SECTION = {
   container: "container mx-auto px-4 sm:px-6 lg:px-8",
 } as const;
 
+// Shared booking-wizard form field styles (native input/select/textarea —
+// kept as plain elements rather than the shadcn Input/Select primitives,
+// which default to a different height, border color, and focus ring)
+export const FORM_FIELD = {
+  input:
+    "w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none transition-colors",
+
+  textarea:
+    "w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none resize-none transition-colors",
+
+  select:
+    "w-full pl-4 pr-12 py-3 bg-card border border-border rounded-lg text-foreground focus:border-primary focus:outline-none appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%3E%3cpath%20d%3D%22M7%207l3%203%203-3%22%20stroke%3D%22%239CA3AF%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3c%2Fsvg%3E')] bg-[length:1.25rem] bg-[right_0.75rem_center] bg-no-repeat",
+} as const;
+
+// Shared CTA link style (privacy/terms/faq closing "Contact Us" links)
+export const CTA_LINK =
+  "inline-block px-8 py-3 bg-primary text-primary-foreground font-medium rounded-full hover:bg-accent transition-colors";
+
 // Highlighted word styles (colored text with underline)
 export const HIGHLIGHT = {
   // Base wrapper for highlighted words
-  wrapper: "text-neon-mint-400 relative inline-block",
+  wrapper: "text-primary relative inline-block",
 
   // Underline decoration
-  underline: "text-neon-mint-400/40 -bottom-3",
+  underline: "text-primary/40 -bottom-3",
 } as const;

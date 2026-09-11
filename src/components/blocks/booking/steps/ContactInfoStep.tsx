@@ -3,6 +3,7 @@
 import { BookingFormData, FormErrors } from "@/types/booking";
 import { ErrorMessage } from "../ErrorMessage";
 import { formatPhoneNumber } from "@/lib/validation";
+import { FORM_FIELD } from "@/lib/styles";
 
 interface ContactInfoStepProps {
   formData: BookingFormData;
@@ -48,7 +49,7 @@ export function ContactInfoStep({
           placeholder="e.g. Alex Taylor"
           autoComplete="name"
           spellCheck={false}
-          className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none transition-colors"
+          className={FORM_FIELD.input}
         />
         <ErrorMessage message={errors.name} />
       </div>
@@ -69,7 +70,7 @@ export function ContactInfoStep({
           placeholder="e.g. alex@example.com"
           autoComplete="email"
           spellCheck={false}
-          className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none transition-colors"
+          className={FORM_FIELD.input}
         />
         <ErrorMessage message={errors.email} />
       </div>
@@ -88,7 +89,7 @@ export function ContactInfoStep({
           value={formData.phone}
           onChange={handlePhoneChange}
           placeholder="(403) 555-0123"
-          className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none transition-colors"
+          className={FORM_FIELD.input}
         />
         <ErrorMessage message={errors.phone} />
       </div>
@@ -107,7 +108,7 @@ export function ContactInfoStep({
           value={formData.address}
           onChange={(e) => updateField("address", e.target.value)}
           placeholder="123 Main St NE, Calgary, AB T2E 1A1"
-          className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none transition-colors"
+          className={FORM_FIELD.input}
         />
         <ErrorMessage message={errors.address} />
       </div>
@@ -132,7 +133,7 @@ export function ContactInfoStep({
             onChange={(e) => updateField("parking", e.target.value)}
             placeholder="e.g., Visitor parking in front, stall #5, street parking available"
             rows={3}
-            className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none resize-none transition-colors"
+            className={FORM_FIELD.textarea}
           />
         </div>
 
@@ -150,7 +151,7 @@ export function ContactInfoStep({
             onChange={(e) => updateField("accessDetails", e.target.value)}
             placeholder="e.g., Door code 1234, key under mat, buzzer #5"
             rows={3}
-            className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none resize-none transition-colors"
+            className={FORM_FIELD.textarea}
           />
         </div>
 
@@ -168,7 +169,7 @@ export function ContactInfoStep({
             onChange={(e) => updateField("additionalNotes", e.target.value)}
             placeholder="e.g., Allergies, special requests, areas that need extra attention"
             rows={4}
-            className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none resize-none transition-colors"
+            className={FORM_FIELD.textarea}
           />
         </div>
       </div>

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { BookingFormData, FormErrors } from "@/types/booking";
 import { ErrorMessage } from "../ErrorMessage";
+import { SurfaceCard } from "@/components/ui/surface-card";
 import { DayPicker } from "react-day-picker";
 import { Loader2 } from "lucide-react";
 import "react-day-picker/style.css";
@@ -110,7 +111,7 @@ export function DateTimeStep({
           Select a Date *
         </label>
 
-        <div className="bg-card border border-border rounded-lg p-6 min-h-[400px] flex items-center justify-center relative">
+        <SurfaceCard className="p-6 min-h-[400px] flex items-center justify-center relative">
           {loading && (
             <div className="absolute inset-0 bg-card/80 backdrop-blur-sm flex items-center justify-center z-10 rounded-lg">
               <div className="flex flex-col items-center justify-center gap-3">
@@ -132,7 +133,7 @@ export function DateTimeStep({
             fromDate={getMinDate()}
             toDate={getMaxDate()}
           />
-        </div>
+        </SurfaceCard>
 
         <ErrorMessage message={errors.selectedDate} />
       </div>

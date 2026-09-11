@@ -1,6 +1,7 @@
 "use client";
 
 import { MinusIcon, PlusIcon } from "lucide-react";
+import { SurfaceCard } from "@/components/ui/surface-card";
 
 interface StepperProps {
   value: number;
@@ -47,9 +48,9 @@ export function Stepper({
           <MinusIcon className="w-4 h-4" />
         </button>
 
-        <div className="w-16 h-10 flex items-center justify-center bg-card border border-border rounded-lg text-foreground font-semibold">
+        <SurfaceCard className="w-16 h-10 flex items-center justify-center text-foreground font-semibold">
           {value}
-        </div>
+        </SurfaceCard>
 
         <button
           type="button"

@@ -1,6 +1,7 @@
 import { LogOut } from "lucide-react";
 import { signOut } from "next-auth/react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 type AdminSection = "bookings" | "calendar";
 type BookingStatusTab = "active" | "completed" | "cancelled";
@@ -46,22 +47,24 @@ export function AdminHeader({
           <button
             type="button"
             onClick={() => onSectionChange("bookings")}
-            className={`flex-1 sm:flex-none sm:min-w-[140px] py-2.5 px-4 rounded-md font-semibold text-sm sm:text-base transition-colors ${
+            className={cn(
+              "flex-1 sm:flex-none sm:min-w-[140px] py-2.5 px-4 rounded-md font-semibold text-sm sm:text-base transition-colors",
               section === "bookings"
                 ? "bg-primary/20 text-primary ring-1 ring-primary/40"
                 : "bg-card text-muted-foreground hover:bg-background hover:text-foreground"
-            }`}
+            )}
           >
             Bookings
           </button>
           <button
             type="button"
             onClick={() => onSectionChange("calendar")}
-            className={`flex-1 sm:flex-none sm:min-w-[140px] py-2.5 px-4 rounded-md font-semibold text-sm sm:text-base transition-colors ${
+            className={cn(
+              "flex-1 sm:flex-none sm:min-w-[140px] py-2.5 px-4 rounded-md font-semibold text-sm sm:text-base transition-colors",
               section === "calendar"
                 ? "bg-amber-500/20 text-amber-400 ring-1 ring-amber-500/40"
                 : "bg-card text-muted-foreground hover:bg-background hover:text-foreground"
-            }`}
+            )}
           >
             Calendar
             {manualBlockCount > 0 && (
@@ -78,11 +81,12 @@ export function AdminHeader({
             <button
               type="button"
               onClick={() => onBookingStatusTabChange("active")}
-              className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors ${
+              className={cn(
+                "flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors",
                 bookingStatusTab === "active"
                   ? "bg-green-600 text-white"
                   : "bg-card text-muted-foreground hover:bg-background hover:text-foreground"
-              }`}
+              )}
             >
               Active
               {tabCounts.active > 0 && (
@@ -94,11 +98,12 @@ export function AdminHeader({
             <button
               type="button"
               onClick={() => onBookingStatusTabChange("completed")}
-              className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors ${
+              className={cn(
+                "flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors",
                 bookingStatusTab === "completed"
                   ? "bg-yellow-600 text-white"
                   : "bg-card text-muted-foreground hover:bg-background hover:text-foreground"
-              }`}
+              )}
             >
               Completed
               {tabCounts.completed > 0 && (
@@ -110,11 +115,12 @@ export function AdminHeader({
             <button
               type="button"
               onClick={() => onBookingStatusTabChange("cancelled")}
-              className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors ${
+              className={cn(
+                "flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors",
                 bookingStatusTab === "cancelled"
                   ? "bg-red-600 text-white"
                   : "bg-card text-muted-foreground hover:bg-background hover:text-foreground"
-              }`}
+              )}
             >
               Cancelled
               {tabCounts.cancelled > 0 && (

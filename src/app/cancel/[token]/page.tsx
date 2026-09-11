@@ -5,6 +5,8 @@ import { useParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Loader2, XCircle, CheckCircle } from "lucide-react";
+import { SurfaceCard } from "@/components/ui/surface-card";
+import { SummaryRow } from "@/components/ui/summary-row";
 
 export default function CancelBookingPage() {
   const params = useParams();
@@ -173,35 +175,20 @@ export default function CancelBookingPage() {
           Cancel Booking
         </h1>
 
-        <div className="bg-card border border-border rounded-lg p-6 mb-6">
+        <SurfaceCard className="p-6 mb-6">
           <h2 className="text-sm font-semibold text-muted-foreground mb-3">
             Booking Details
           </h2>
-          <div className="space-y-2 text-sm">
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">Date:</span>
-              <span className="text-foreground font-medium">{bookingDate}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">Name:</span>
-              <span className="text-foreground font-medium">
-                {booking.customer_name}
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">Address:</span>
-              <span className="text-foreground font-medium">
-                {booking.customer_address}
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">Est. Total:</span>
-              <span className="text-foreground font-medium">
-                ${booking.estimated_subtotal}
-              </span>
-            </div>
-          </div>
-        </div>
+          <dl className="space-y-2 text-sm">
+            <SummaryRow label="Date:" value={bookingDate} />
+            <SummaryRow label="Name:" value={booking.customer_name} />
+            <SummaryRow label="Address:" value={booking.customer_address} />
+            <SummaryRow
+              label="Est. Total:"
+              value={`$${booking.estimated_subtotal}`}
+            />
+          </dl>
+        </SurfaceCard>
 
         <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4 mb-6">
           <p className="text-sm text-yellow-200">

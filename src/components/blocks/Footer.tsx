@@ -15,6 +15,7 @@ import {
   SOCIAL_LINKS,
 } from "@/lib/constants";
 import { TYPOGRAPHY } from "@/lib/styles";
+import { SocialIconLink } from "@/components/ui/social-icon-link";
 
 export function Footer() {
   return (
@@ -68,33 +69,27 @@ export function Footer() {
           {/* Social Links + Legal Links on second row */}
           <div className="pt-3 border-t border-border/50 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <a
+              <SocialIconLink
                 href={SOCIAL_LINKS.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 bg-popover rounded-full text-muted-foreground hover:text-primary hover:bg-muted transition-colors"
-                aria-label="Instagram"
-              >
-                <InstagramIcon className="w-5 h-5" />
-              </a>
-              <a
+                label="Instagram"
+                icon={InstagramIcon}
+                className="p-2.5 bg-popover rounded-full hover:bg-muted"
+                iconClassName="w-5 h-5"
+              />
+              <SocialIconLink
                 href={SOCIAL_LINKS.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 bg-popover rounded-full text-muted-foreground hover:text-primary hover:bg-muted transition-colors"
-                aria-label="Facebook"
-              >
-                <FacebookIcon className="w-5 h-5" />
-              </a>
-              <a
+                label="Facebook"
+                icon={FacebookIcon}
+                className="p-2.5 bg-popover rounded-full hover:bg-muted"
+                iconClassName="w-5 h-5"
+              />
+              <SocialIconLink
                 href={SOCIAL_LINKS.google}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 bg-popover rounded-full text-muted-foreground hover:text-primary hover:bg-muted transition-colors"
-                aria-label="Google Reviews"
-              >
-                <GoogleIcon className="w-5 h-5" />
-              </a>
+                label="Google Reviews"
+                icon={GoogleIcon}
+                className="p-2.5 bg-popover rounded-full hover:bg-muted"
+                iconClassName="w-5 h-5"
+              />
             </div>
             <div className="flex items-center gap-3">
               <Link
@@ -141,33 +136,24 @@ export function Footer() {
           {/* Right: Social + Contact + Terms */}
           <div className={`flex items-center gap-6 ${TYPOGRAPHY.bodyTiny}`}>
             <div className="flex items-center gap-3">
-              <a
+              <SocialIconLink
                 href={SOCIAL_LINKS.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="Instagram"
-              >
-                <InstagramIcon className="w-4 h-4" />
-              </a>
-              <a
+                label="Instagram"
+                icon={InstagramIcon}
+                iconClassName="w-4 h-4"
+              />
+              <SocialIconLink
                 href={SOCIAL_LINKS.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="Facebook"
-              >
-                <FacebookIcon className="w-4 h-4" />
-              </a>
-              <a
+                label="Facebook"
+                icon={FacebookIcon}
+                iconClassName="w-4 h-4"
+              />
+              <SocialIconLink
                 href={SOCIAL_LINKS.google}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="Google Reviews"
-              >
-                <GoogleIcon className="w-4 h-4" />
-              </a>
+                label="Google Reviews"
+                icon={GoogleIcon}
+                iconClassName="w-4 h-4"
+              />
             </div>
             <span className="text-muted-foreground/30">•</span>
             <a

@@ -8,6 +8,7 @@ import {
 } from "@/types/booking";
 import { Stepper } from "../Stepper";
 import { ErrorMessage } from "../ErrorMessage";
+import { FORM_FIELD } from "@/lib/styles";
 
 interface ServiceDetailsStepProps {
   formData: BookingFormData;
@@ -48,7 +49,7 @@ export function ServiceDetailsStep({
           onChange={(e) =>
             updateField("serviceType", e.target.value as ServiceType)
           }
-          className="w-full pl-4 pr-12 py-3 bg-card border border-border rounded-lg text-foreground focus:border-primary focus:outline-none appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%3E%3cpath%20d%3D%22M7%207l3%203%203-3%22%20stroke%3D%22%239CA3AF%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3c%2Fsvg%3E')] bg-[length:1.25rem] bg-[right_0.75rem_center] bg-no-repeat"
+          className={FORM_FIELD.select}
         >
           <option value={ServiceType.REGULAR}>Regular Clean / AirBnb</option>
           <option value={ServiceType.DEEP_CLEAN}>Deep Clean / Move Out</option>
@@ -73,7 +74,7 @@ export function ServiceDetailsStep({
           }
           placeholder="e.g., 1500"
           min="0"
-          className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none transition-colors"
+          className={FORM_FIELD.input}
         />
         <ErrorMessage message={errors.squareFootage} />
       </div>
@@ -143,7 +144,7 @@ export function ServiceDetailsStep({
           onChange={(e) =>
             updateField("petHairLevel", e.target.value as PetHairLevel)
           }
-          className="w-full pl-4 pr-12 py-3 bg-card border border-border rounded-lg text-foreground focus:border-primary focus:outline-none appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%3E%3cpath%20d%3D%22M7%207l3%203%203-3%22%20stroke%3D%22%239CA3AF%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3c%2Fsvg%3E')] bg-[length:1.25rem] bg-[right_0.75rem_center] bg-no-repeat"
+          className={FORM_FIELD.select}
         >
           <option value={PetHairLevel.NONE}>No pets</option>
           <option value={PetHairLevel.LIGHT}>Light pet hair</option>

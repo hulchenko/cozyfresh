@@ -14,6 +14,7 @@ import {
   DrawerTrigger,
 } from "@/components/ui/drawer";
 import { navItems, COMPANY_NAME } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 
 export function Header() {
   const pathname = usePathname();
@@ -63,11 +64,12 @@ export function Header() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`ml-2 px-5 py-2 text-base font-semibold rounded-full transition-colors ${
+                      className={cn(
+                        "ml-2 px-5 py-2 text-base font-semibold rounded-full transition-colors",
                         isActive
                           ? "bg-accent text-accent-foreground"
                           : "bg-primary text-primary-foreground hover:bg-accent"
-                      }`}
+                      )}
                     >
                       {item.label}
                     </Link>
@@ -78,11 +80,12 @@ export function Header() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`relative px-4 py-2 text-base font-medium rounded-full transition-all duration-300 group ${
+                    className={cn(
+                      "relative px-4 py-2 text-base font-medium rounded-full transition-all duration-300 group",
                       isActive
                         ? "text-accent bg-accent/10"
                         : "text-foreground hover:text-accent hover:bg-popover"
-                    }`}
+                    )}
                   >
                     {item.label}
                   </Link>
@@ -106,19 +109,22 @@ export function Header() {
                   >
                     <div className="w-5 h-5 relative flex items-center justify-center">
                       <span
-                        className={`absolute block w-5 h-0.5 bg-current transform transition-all duration-300 ${
+                        className={cn(
+                          "absolute block w-5 h-0.5 bg-current transform transition-all duration-300",
                           isDrawerOpen ? "rotate-45" : "-translate-y-1.5"
-                        }`}
+                        )}
                       />
                       <span
-                        className={`absolute block w-5 h-0.5 bg-current transition-all duration-300 ${
+                        className={cn(
+                          "absolute block w-5 h-0.5 bg-current transition-all duration-300",
                           isDrawerOpen ? "opacity-0" : "opacity-100"
-                        }`}
+                        )}
                       />
                       <span
-                        className={`absolute block w-5 h-0.5 bg-current transform transition-all duration-300 ${
+                        className={cn(
+                          "absolute block w-5 h-0.5 bg-current transform transition-all duration-300",
                           isDrawerOpen ? "-rotate-45" : "translate-y-1.5"
-                        }`}
+                        )}
                       />
                     </div>
                   </Button>
@@ -139,11 +145,12 @@ export function Header() {
                           <DrawerClose asChild key={item.href}>
                             <Link
                               href={item.href}
-                              className={`block mx-6 mb-2 px-6 py-3 text-base font-semibold rounded-full text-center transition-colors duration-200 ${
+                              className={cn(
+                                "block mx-6 mb-2 px-6 py-3 text-base font-semibold rounded-full text-center transition-colors duration-200",
                                 isActive
                                   ? "bg-accent text-accent-foreground"
                                   : "bg-primary text-primary-foreground hover:bg-accent"
-                              }`}
+                              )}
                             >
                               {item.label}
                             </Link>
@@ -155,11 +162,12 @@ export function Header() {
                         <DrawerClose asChild key={item.href}>
                           <Link
                             href={item.href}
-                            className={`block px-6 py-4 text-base font-medium transition-colors duration-200 ${
+                            className={cn(
+                              "block px-6 py-4 text-base font-medium transition-colors duration-200",
                               isActive
                                 ? "text-accent bg-accent/5 border-l-4 border-accent"
                                 : "text-foreground hover:text-accent hover:bg-card"
-                            }`}
+                            )}
                           >
                             {item.label}
                           </Link>
