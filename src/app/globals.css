@@ -157,7 +157,7 @@ html {
 
 body {
   height: 100%;
-  @apply text-foreground font-headline antialiased bg-background;
+  @apply bg-background font-headline text-foreground antialiased;
 }
 
 /* Prevent drawer from manipulating body position */
@@ -174,7 +174,7 @@ header {
 }
 
 a {
-  @apply underline-offset-4 decoration-transparent hover:decoration-primary transition-colors duration-300;
+  @apply decoration-transparent underline-offset-4 transition-colors duration-300 hover:decoration-primary;
 }
 
 /* Enhanced focus indicators for accessibility */

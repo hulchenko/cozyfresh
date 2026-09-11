@@ -9,8 +9,8 @@ interface PriceBreakdownProps {
 
 export function PriceBreakdown({ breakdown }: PriceBreakdownProps) {
   return (
-    <div className="bg-gradient-to-br from-card to-popover border border-primary/30 rounded-lg p-8 space-y-4 shadow-lg">
-      <div className="text-center space-y-2">
+    <div className="space-y-4 rounded-lg border border-primary/30 bg-gradient-to-br from-card to-popover p-8 shadow-lg">
+      <div className="space-y-2 text-center">
         <h3 className="text-lg font-medium text-muted-foreground">
           Estimated Total
         </h3>
@@ -18,8 +18,8 @@ export function PriceBreakdown({ breakdown }: PriceBreakdownProps) {
           {formatCurrency(breakdown.subtotal)}
         </div>
 
-        <p className="text-muted-foreground text-sm">GST not included</p>
-        <p className="text-muted-foreground text-sm mt-2">
+        <p className="text-sm text-muted-foreground">GST not included</p>
+        <p className="mt-2 text-sm text-muted-foreground">
           Estimated duration with 2 cleaners:{" "}
           <span className="font-semibold text-foreground">
             {formatEstimatedTime(breakdown.billableHours)}
@@ -28,7 +28,7 @@ export function PriceBreakdown({ breakdown }: PriceBreakdownProps) {
       </div>
 
       <div className="border-t border-border pt-4">
-        <p className="text-muted-foreground text-sm text-center">
+        <p className="text-center text-sm text-muted-foreground">
           Price and duration are estimates and may vary based on actual
           conditions
         </p>

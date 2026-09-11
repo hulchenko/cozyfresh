@@ -102,11 +102,11 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="text-brand-dark min-h-screen flex flex-col">
+      <body className="text-brand-dark flex min-h-screen flex-col">
         {/* Skip to main content link for screen readers */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md focus:font-medium focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:font-medium focus:text-primary-foreground focus:shadow-lg"
         >
           Skip to main content
         </a>

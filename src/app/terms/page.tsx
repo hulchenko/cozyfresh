@@ -21,7 +21,7 @@ export default function TermsPage() {
         {/* Header */}
         <div className="mb-12">
           <h1 className={TYPOGRAPHY.h2}>Terms of Service</h1>
-          <p className="text-muted-foreground mt-4">
+          <p className="mt-4 text-muted-foreground">
             Last Updated:{" "}
             {new Date().toLocaleDateString("en-CA", {
               year: "numeric",
@@ -44,7 +44,7 @@ export default function TermsPage() {
 
           {/* 1. Service Agreement */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               1. Service Agreement
             </h2>
             <div className="space-y-4">
@@ -64,7 +64,7 @@ export default function TermsPage() {
 
           {/* 2. Pricing & Quotes */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               2. Pricing & Adjustments
             </h2>
             <div className="space-y-4">
@@ -83,7 +83,7 @@ export default function TermsPage() {
                 estimates based on the information you provide. Final pricing
                 depends on:
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <ul className="ml-4 list-inside list-disc space-y-2">
                 <li>Actual property size and layout</li>
                 <li>Number of rooms, bathrooms, and levels</li>
                 <li>Property condition and cleaning requirements</li>
@@ -101,7 +101,7 @@ export default function TermsPage() {
                 substantially from what was described at booking, we reserve the
                 right to:
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <ul className="ml-4 list-inside list-disc space-y-2">
                 <li>Provide a revised quote before starting work</li>
                 <li>
                   Reschedule the service if additional time/resources are needed
@@ -122,12 +122,12 @@ export default function TermsPage() {
 
           {/* 3. Travel Fees */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               3. Travel Fees
             </h2>
             <div className="space-y-4">
               <p>Travel fees depend on your location:</p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <ul className="ml-4 list-inside list-disc space-y-2">
                 <li>
                   <strong className="text-foreground">
                     Within Calgary city limits:
@@ -151,7 +151,7 @@ export default function TermsPage() {
 
           {/* 4. Payment Terms */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               4. Payment Terms
             </h2>
             <div className="space-y-4">
@@ -186,7 +186,7 @@ export default function TermsPage() {
 
           {/* 5. Booking & Scheduling */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               5. Booking & Scheduling
             </h2>
             <div className="space-y-4">
@@ -211,7 +211,7 @@ export default function TermsPage() {
 
           {/* 6. Cancellations & Rescheduling */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               6. Cancellations & Rescheduling
             </h2>
             <div className="space-y-4">
@@ -243,7 +243,7 @@ export default function TermsPage() {
 
           {/* 7. Access & Safety */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               7. Access & Safety
             </h2>
             <div className="space-y-4">
@@ -290,7 +290,7 @@ export default function TermsPage() {
 
           {/* 8. Cleaning Supplies */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               8. Cleaning Supplies
             </h2>
             <div className="space-y-4">
@@ -310,7 +310,7 @@ export default function TermsPage() {
 
           {/* 9. Scope of Service */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               9. Scope of Service
             </h2>
             <div className="space-y-4">
@@ -328,7 +328,7 @@ export default function TermsPage() {
                   What&apos;s Not Included (Unless Requested):
                 </strong>
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <ul className="ml-4 list-inside list-disc space-y-2">
                 <li>Basement cleaning</li>
                 <li>
                   Deep appliance cleaning (interior of oven, fridge, dishwasher,
@@ -357,7 +357,7 @@ export default function TermsPage() {
                 Our company does not provide cleaning services in spaces that
                 contain:
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <ul className="ml-4 list-inside list-disc space-y-2">
                 <li>Human or animal feces</li>
                 <li>Dead animals or rodents</li>
                 <li>
@@ -385,7 +385,7 @@ export default function TermsPage() {
 
           {/* 10. Liability & Insurance */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               10. Liability & Insurance
             </h2>
             <div className="space-y-4">
@@ -404,7 +404,7 @@ export default function TermsPage() {
                 <strong className="text-foreground">Limitations:</strong> We are
                 not liable for:
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <ul className="ml-4 list-inside list-disc space-y-2">
                 <li>Pre-existing damage or wear and tear</li>
                 <li>
                   Damage resulting from improper manufacturer instructions or
@@ -422,7 +422,7 @@ export default function TermsPage() {
 
           {/* 11. Satisfaction Guarantee */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               11. Satisfaction Guarantee
             </h2>
             <div className="space-y-4">
@@ -430,7 +430,7 @@ export default function TermsPage() {
                 Your satisfaction is our priority. If you&apos;re not completely
                 happy with any aspect of our service:
               </p>
-              <ol className="list-decimal list-inside space-y-2 ml-4">
+              <ol className="ml-4 list-inside list-decimal space-y-2">
                 <li>Contact us within 24 hours of service completion</li>
                 <li>
                   We&apos;ll return to address any concerns at no additional
@@ -447,7 +447,7 @@ export default function TermsPage() {
 
           {/* 12. Dispute Resolution */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               12. Dispute Resolution
             </h2>
             <div className="space-y-4">
@@ -472,7 +472,7 @@ export default function TermsPage() {
 
           {/* 13. Privacy & Data Protection */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               13. Privacy & Data Protection
             </h2>
             <div className="space-y-4">
@@ -493,7 +493,7 @@ export default function TermsPage() {
 
           {/* 14. Changes to These Terms */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               14. Changes to These Terms
             </h2>
             <div className="space-y-4">
@@ -507,8 +507,8 @@ export default function TermsPage() {
           </div>
 
           {/* Contact Information */}
-          <div className="mt-12 p-6 bg-gradient-to-br from-primary/5 to-primary-light/5 border border-primary/20 rounded-2xl">
-            <h2 className="text-xl font-semibold text-foreground mb-4">
+          <div className="mt-12 rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/5 to-primary-light/5 p-6">
+            <h2 className="mb-4 text-xl font-semibold text-foreground">
               Questions About Our Terms?
             </h2>
             <p className="mb-4">
@@ -538,11 +538,8 @@ export default function TermsPage() {
           </div>
 
           {/* Back to Home */}
-          <div className="text-center pt-8">
-            <Link
-              href="/"
-              className={CTA_LINK}
-            >
+          <div className="pt-8 text-center">
+            <Link href="/" className={CTA_LINK}>
               Back to Home
             </Link>
           </div>

@@ -27,10 +27,10 @@ export function ServiceDetailsStep({
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-2xl font-bold text-foreground mb-1">
+        <h2 className="mb-1 text-2xl font-bold text-foreground">
           Property & Service Details
         </h2>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-sm text-muted-foreground">
           Tell us about your property and cleaning needs
         </p>
       </div>
@@ -39,7 +39,7 @@ export function ServiceDetailsStep({
       <div>
         <label
           htmlFor="serviceType"
-          className="block text-foreground font-medium text-sm mb-2"
+          className="mb-2 block text-sm font-medium text-foreground"
         >
           Service Type *
         </label>
@@ -61,7 +61,7 @@ export function ServiceDetailsStep({
       <div>
         <label
           htmlFor="squareFootage"
-          className="block text-foreground font-medium text-sm mb-2"
+          className="mb-2 block text-sm font-medium text-foreground"
         >
           Approximate Square Footage *
         </label>
@@ -80,11 +80,11 @@ export function ServiceDetailsStep({
       </div>
 
       {/* Property Layout */}
-      <div className="bg-card/50 border border-border rounded-xl p-5">
-        <h3 className="text-lg font-semibold text-foreground mb-3">
+      <div className="rounded-xl border border-border bg-card/50 p-5">
+        <h3 className="mb-3 text-lg font-semibold text-foreground">
           Property Layout
         </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div>
             <Stepper
               label="Bedrooms *"
@@ -134,7 +134,7 @@ export function ServiceDetailsStep({
       <div>
         <label
           htmlFor="petHairLevel"
-          className="block text-foreground font-medium text-sm mb-2"
+          className="mb-2 block text-sm font-medium text-foreground"
         >
           Pet Hair Level *
         </label>

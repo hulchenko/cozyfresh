@@ -20,7 +20,7 @@ export default function PrivacyPage() {
         {/* Header */}
         <div className="mb-12">
           <h1 className={TYPOGRAPHY.h2}>Privacy Policy</h1>
-          <p className="text-muted-foreground mt-4">
+          <p className="mt-4 text-muted-foreground">
             Last Updated:{" "}
             {new Date().toLocaleDateString("en-CA", {
               year: "numeric",
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
               Policy explains how we collect, use, disclose, and safeguard your
               information when you use our website and services.
             </p>
-            <p className="leading-relaxed mt-4">
+            <p className="mt-4 leading-relaxed">
               This policy complies with Canada&apos;s Personal Information
               Protection and Electronic Documents Act (PIPEDA) and
               Alberta&apos;s privacy legislation.
@@ -49,7 +49,7 @@ export default function PrivacyPage() {
 
           {/* 1. Information We Collect */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               1. Information We Collect
             </h2>
             <div className="space-y-4">
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
                 </strong>{" "}
                 When you book our services or contact us, we collect:
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <ul className="ml-4 list-inside list-disc space-y-2">
                 <li>Name</li>
                 <li>Email address</li>
                 <li>Phone number</li>
@@ -77,7 +77,7 @@ export default function PrivacyPage() {
                 </strong>{" "}
                 When you visit our website, we automatically collect:
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <ul className="ml-4 list-inside list-disc space-y-2">
                 <li>Browser type and version</li>
                 <li>Device information (type, operating system)</li>
                 <li>IP address and general location (city/region)</li>
@@ -99,12 +99,12 @@ export default function PrivacyPage() {
 
           {/* 2. How We Use Your Information */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               2. How We Use Your Information
             </h2>
             <div className="space-y-4">
               <p>We use the information we collect to:</p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <ul className="ml-4 list-inside list-disc space-y-2">
                 <li>
                   <strong className="text-foreground">Provide Services:</strong>{" "}
                   Schedule, perform, and manage your cleaning appointments
@@ -144,7 +144,7 @@ export default function PrivacyPage() {
 
           {/* 3. How We Share Your Information */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               3. How We Share Your Information
             </h2>
             <div className="space-y-4">
@@ -153,14 +153,14 @@ export default function PrivacyPage() {
                 third parties. We may share your information only in the
                 following circumstances:
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <ul className="ml-4 list-inside list-disc space-y-2">
                 <li>
                   <strong className="text-foreground">
                     Service Providers:
                   </strong>{" "}
                   We use trusted third-party services to help operate our
                   business:
-                  <ul className="list-disc list-inside space-y-1 ml-8 mt-2">
+                  <ul className="ml-8 mt-2 list-inside list-disc space-y-1">
                     <li>
                       <strong>Resend</strong> - Email delivery service for
                       confirmations and communications
@@ -205,7 +205,7 @@ export default function PrivacyPage() {
 
           {/* 4. How We Protect Your Information */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               4. How We Protect Your Information
             </h2>
             <div className="space-y-4">
@@ -213,7 +213,7 @@ export default function PrivacyPage() {
                 We implement appropriate technical and organizational security
                 measures to protect your personal information:
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <ul className="ml-4 list-inside list-disc space-y-2">
                 <li>
                   <strong className="text-foreground">Encryption:</strong> All
                   data transmitted between your browser and our website is
@@ -250,14 +250,14 @@ export default function PrivacyPage() {
 
           {/* 5. Data Retention */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               5. Data Retention
             </h2>
             <div className="space-y-4">
               <p>
                 We retain your personal information for as long as necessary to:
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <ul className="ml-4 list-inside list-disc space-y-2">
                 <li>Provide you with our services</li>
                 <li>
                   Comply with legal, tax, and accounting obligations (typically
@@ -275,12 +275,12 @@ export default function PrivacyPage() {
 
           {/* 6. Your Privacy Rights */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               6. Your Privacy Rights (Under PIPEDA)
             </h2>
             <div className="space-y-4">
               <p>Under Canadian privacy law, you have the right to:</p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <ul className="ml-4 list-inside list-disc space-y-2">
                 <li>
                   <strong className="text-foreground">Access:</strong> Request a
                   copy of the personal information we hold about you
@@ -309,7 +309,7 @@ export default function PrivacyPage() {
                   To exercise your rights, contact us:
                 </strong>
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <ul className="ml-4 list-inside list-disc space-y-2">
                 <li>
                   Email:{" "}
                   <a
@@ -338,7 +338,7 @@ export default function PrivacyPage() {
 
           {/* 7. Children's Privacy */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               7. Children&apos;s Privacy
             </h2>
             <div className="space-y-4">
@@ -354,7 +354,7 @@ export default function PrivacyPage() {
 
           {/* 8. Third-Party Links */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               8. Third-Party Links
             </h2>
             <div className="space-y-4">
@@ -370,7 +370,7 @@ export default function PrivacyPage() {
 
           {/* 9. Marketing Communications */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               9. Marketing Communications
             </h2>
             <div className="space-y-4">
@@ -384,7 +384,7 @@ export default function PrivacyPage() {
                 </strong>{" "}
                 by:
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <ul className="ml-4 list-inside list-disc space-y-2">
                 <li>
                   Clicking the &quot;unsubscribe&quot; link in any promotional
                   email
@@ -401,7 +401,7 @@ export default function PrivacyPage() {
 
           {/* 10. Analytics and Cookies */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               10. Analytics and Tracking
             </h2>
             <div className="space-y-4">
@@ -413,7 +413,7 @@ export default function PrivacyPage() {
                 with our website. This is a privacy-friendly analytics service
                 that:
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <ul className="ml-4 list-inside list-disc space-y-2">
                 <li>Does not use cookies</li>
                 <li>Does not track personal information</li>
                 <li>Does not track you across other websites</li>
@@ -430,7 +430,7 @@ export default function PrivacyPage() {
 
           {/* 11. Changes to This Privacy Policy */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               11. Changes to This Privacy Policy
             </h2>
             <div className="space-y-4">
@@ -450,7 +450,7 @@ export default function PrivacyPage() {
 
           {/* 12. Contact Us */}
           <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
               12. Contact Us About Privacy
             </h2>
             <div className="space-y-4">
@@ -459,8 +459,8 @@ export default function PrivacyPage() {
                 Privacy Policy or how we handle your personal information,
                 please contact us:
               </p>
-              <div className="p-6 bg-gradient-to-br from-primary/5 to-primary-light/5 border border-primary/20 rounded-2xl">
-                <p className="font-semibold text-foreground mb-3">
+              <div className="rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/5 to-primary-light/5 p-6">
+                <p className="mb-3 font-semibold text-foreground">
                   {COMPANY_NAME} - Privacy Officer
                 </p>
                 <ul className="space-y-2">
@@ -509,11 +509,8 @@ export default function PrivacyPage() {
           </div>
 
           {/* Back to Home */}
-          <div className="text-center pt-8">
-            <Link
-              href="/"
-              className={CTA_LINK}
-            >
+          <div className="pt-8 text-center">
+            <Link href="/" className={CTA_LINK}>
               Back to Home
             </Link>
           </div>

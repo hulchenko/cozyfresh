@@ -59,6 +59,7 @@
     "eslint-plugin-prettier": "^5.5.4",
     "postcss": "8.5.6",
     "prettier": "^3.6.2",
+    "prettier-plugin-tailwindcss": "0.6.11",
     "tailwindcss": "^3.3.3",
     "tailwindcss-animate": "^1.0.7",
     "typescript": "^5"

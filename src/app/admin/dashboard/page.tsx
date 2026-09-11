@@ -250,36 +250,36 @@ export default function AdminDashboardPage() {
       <div
         className={
           section === "bookings"
-            ? "pt-[360px] lg:pt-[380px] pb-8"
-            : "pt-[240px] lg:pt-[260px] pb-8"
+            ? "pb-8 pt-[360px] lg:pt-[380px]"
+            : "pb-8 pt-[240px] lg:pt-[260px]"
         }
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-2">
+        <div className="mx-auto mt-2 max-w-7xl px-4 sm:px-6 lg:px-8">
           {section === "calendar" ? (
-            <div className="bg-popover border border-border rounded-lg p-4 sm:p-6">
-              <div className="flex items-center gap-2 text-foreground mb-4">
-                <Ban className="w-5 h-5 text-amber-500 flex-shrink-0" />
+            <div className="rounded-lg border border-border bg-popover p-4 sm:p-6">
+              <div className="mb-4 flex items-center gap-2 text-foreground">
+                <Ban className="h-5 w-5 flex-shrink-0 text-amber-500" />
                 <h2 className="text-lg font-semibold">Mark busy days</h2>
               </div>
-              <p className="text-sm text-muted-foreground mb-4">
+              <p className="mb-4 text-sm text-muted-foreground">
                 You cannot mark a date busy if it already has any active website
                 booking—check the Bookings tab first.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-3 sm:items-end mb-6">
-                <div className="w-full sm:flex-1 sm:min-w-0">
-                  <label className="block text-xs text-muted-foreground mb-1">
+              <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end">
+                <div className="w-full sm:min-w-0 sm:flex-1">
+                  <label className="mb-1 block text-xs text-muted-foreground">
                     Date
                   </label>
                   <input
                     type="date"
                     value={newBlockDate}
                     onChange={(e) => setNewBlockDate(e.target.value)}
-                    className="border border-border bg-card text-foreground rounded-md"
+                    className="rounded-md border border-border bg-card text-foreground"
                   />
                 </div>
-                <div className="w-full sm:flex-[2] sm:min-w-0">
-                  <label className="block text-xs text-muted-foreground mb-1">
+                <div className="w-full sm:min-w-0 sm:flex-[2]">
+                  <label className="mb-1 block text-xs text-muted-foreground">
                     Note (optional)
                   </label>
                   <Input
@@ -287,7 +287,7 @@ export default function AdminDashboardPage() {
                     placeholder="e.g. Instagram, Facebook Messenger, Phone"
                     value={newBlockNote}
                     onChange={(e) => setNewBlockNote(e.target.value)}
-                    className="w-full max-w-full bg-card border-border text-foreground"
+                    className="w-full max-w-full border-border bg-card text-foreground"
                   />
                 </div>
                 <Button
@@ -295,38 +295,40 @@ export default function AdminDashboardPage() {
                   size="lg"
                   onClick={handleAddManualBlock}
                   disabled={actionLoading === "manual-add"}
-                  className="w-full sm:w-auto shrink-0"
+                  className="w-full shrink-0 sm:w-auto"
                 >
                   {actionLoading === "manual-add" ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
                     "Mark day busy"
                   )}
                 </Button>
               </div>
               {manualBlockError && (
-                <p className="text-sm text-red-400 mb-4">{manualBlockError}</p>
+                <p className="mb-4 text-sm text-red-400">{manualBlockError}</p>
               )}
 
               {manualBlocksLoading ? (
                 <div className="flex justify-center py-6">
-                  <Loader2 className="w-6 h-6 animate-spin text-primary" />
+                  <Loader2 className="h-6 w-6 animate-spin text-primary" />
                 </div>
               ) : manualBlocks.length === 0 ? (
-                <p className="text-sm text-muted-foreground">No days marked busy.</p>
+                <p className="text-sm text-muted-foreground">
+                  No days marked busy.
+                </p>
               ) : (
-                <ul className="divide-y divide-border border border-border rounded-md overflow-hidden">
+                <ul className="divide-y divide-border overflow-hidden rounded-md border border-border">
                   {manualBlocks.map((block) => (
                     <li
                       key={block.id}
-                      className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-3 py-3 bg-card/50"
+                      className="flex flex-col gap-2 bg-card/50 px-3 py-3 sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="min-w-0">
                         <p className="font-medium text-foreground">
                           {formatDate(block.booking_date)}
                         </p>
                         {block.note && (
-                          <p className="text-sm text-muted-foreground truncate">
+                          <p className="truncate text-sm text-muted-foreground">
                             {block.note}
                           </p>
                         )}
@@ -340,7 +342,7 @@ export default function AdminDashboardPage() {
                         className="shrink-0 self-start sm:self-center"
                       >
                         {actionLoading === block.id ? (
-                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <Loader2 className="h-4 w-4 animate-spin" />
                         ) : (
                           "Remove"
                         )}
@@ -351,18 +353,18 @@ export default function AdminDashboardPage() {
               )}
             </div>
           ) : loading ? (
-            <div className="flex justify-center items-center py-12">
-              <Loader2 className="w-8 h-8 animate-spin text-primary" />
+            <div className="flex items-center justify-center py-12">
+              <Loader2 className="h-8 w-8 animate-spin text-primary" />
             </div>
           ) : bookings.length === 0 ? (
-            <div className="text-center py-12">
-              <Calendar className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+            <div className="py-12 text-center">
+              <Calendar className="mx-auto mb-4 h-16 w-16 text-muted-foreground" />
               <p className="text-muted-foreground">
                 No {bookingStatusTab} bookings found
               </p>
             </div>
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 items-start">
+            <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {bookings.map((booking) => (
                 <BookingCard
                   key={booking.id}

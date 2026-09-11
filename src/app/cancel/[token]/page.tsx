@@ -76,9 +76,9 @@ export default function CancelBookingPage() {
   // Loading state
   if (loading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center px-4">
+      <div className="flex min-h-screen items-center justify-center bg-background px-4">
         <div className="text-center">
-          <Loader2 className="w-12 h-12 animate-spin text-primary mx-auto mb-4" />
+          <Loader2 className="mx-auto mb-4 h-12 w-12 animate-spin text-primary" />
           <p className="text-muted-foreground">Loading booking details...</p>
         </div>
       </div>
@@ -88,13 +88,13 @@ export default function CancelBookingPage() {
   // Error state
   if (error || !booking) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center px-4">
-        <div className="max-w-md w-full bg-popover border border-border rounded-lg p-8 text-center">
-          <XCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-foreground mb-2">
+      <div className="flex min-h-screen items-center justify-center bg-background px-4">
+        <div className="w-full max-w-md rounded-lg border border-border bg-popover p-8 text-center">
+          <XCircle className="mx-auto mb-4 h-16 w-16 text-red-500" />
+          <h1 className="mb-2 text-2xl font-bold text-foreground">
             Booking Not Found
           </h1>
-          <p className="text-muted-foreground mb-6">
+          <p className="mb-6 text-muted-foreground">
             {error ||
               "This booking could not be found or has already been cancelled."}
           </p>
@@ -109,13 +109,13 @@ export default function CancelBookingPage() {
   // Already cancelled
   if (booking.status === "cancelled") {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center px-4">
-        <div className="max-w-md w-full bg-popover border border-border rounded-lg p-8 text-center">
-          <XCircle className="w-16 h-16 text-yellow-500 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-foreground mb-2">
+      <div className="flex min-h-screen items-center justify-center bg-background px-4">
+        <div className="w-full max-w-md rounded-lg border border-border bg-popover p-8 text-center">
+          <XCircle className="mx-auto mb-4 h-16 w-16 text-yellow-500" />
+          <h1 className="mb-2 text-2xl font-bold text-foreground">
             Already Cancelled
           </h1>
-          <p className="text-muted-foreground mb-6">
+          <p className="mb-6 text-muted-foreground">
             This booking has already been cancelled.
           </p>
           <Button asChild>
@@ -129,13 +129,13 @@ export default function CancelBookingPage() {
   // Successfully cancelled
   if (cancelled) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center px-4">
-        <div className="max-w-md w-full bg-popover border border-border rounded-lg p-8 text-center">
-          <CheckCircle className="w-16 h-16 text-primary mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-foreground mb-2">
+      <div className="flex min-h-screen items-center justify-center bg-background px-4">
+        <div className="w-full max-w-md rounded-lg border border-border bg-popover p-8 text-center">
+          <CheckCircle className="mx-auto mb-4 h-16 w-16 text-primary" />
+          <h1 className="mb-2 text-2xl font-bold text-foreground">
             Booking Cancelled
           </h1>
-          <p className="text-muted-foreground mb-6">
+          <p className="mb-6 text-muted-foreground">
             Your booking for{" "}
             {new Date(booking.booking_date).toLocaleDateString("en-US", {
               weekday: "long",
@@ -145,7 +145,7 @@ export default function CancelBookingPage() {
             })}{" "}
             has been cancelled successfully.
           </p>
-          <p className="text-sm text-muted-foreground mb-6">
+          <p className="mb-6 text-sm text-muted-foreground">
             You should receive a confirmation email shortly.
           </p>
           <Button asChild>
@@ -169,14 +169,14 @@ export default function CancelBookingPage() {
 
   // Confirm cancellation
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-4 py-12">
-      <div className="max-w-md w-full bg-popover border border-border rounded-lg p-8">
-        <h1 className="text-2xl font-bold text-foreground mb-4 text-center">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-12">
+      <div className="w-full max-w-md rounded-lg border border-border bg-popover p-8">
+        <h1 className="mb-4 text-center text-2xl font-bold text-foreground">
           Cancel Booking
         </h1>
 
-        <SurfaceCard className="p-6 mb-6">
-          <h2 className="text-sm font-semibold text-muted-foreground mb-3">
+        <SurfaceCard className="mb-6 p-6">
+          <h2 className="mb-3 text-sm font-semibold text-muted-foreground">
             Booking Details
           </h2>
           <dl className="space-y-2 text-sm">
@@ -190,7 +190,7 @@ export default function CancelBookingPage() {
           </dl>
         </SurfaceCard>
 
-        <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4 mb-6">
+        <div className="mb-6 rounded-lg border border-yellow-500/30 bg-yellow-500/10 p-4">
           <p className="text-sm text-yellow-200">
             <strong>Note:</strong> Cancelling this booking cannot be undone. If
             you need to reschedule, please book a new appointment after
@@ -207,7 +207,7 @@ export default function CancelBookingPage() {
           >
             {cancelling ? (
               <>
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 Cancelling...
               </>
             ) : (

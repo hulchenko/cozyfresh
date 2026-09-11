@@ -100,23 +100,23 @@ export function DateTimeStep({
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-2xl font-bold text-foreground mb-1">Select Date</h2>
-        <p className="text-muted-foreground text-sm">
+        <h2 className="mb-1 text-2xl font-bold text-foreground">Select Date</h2>
+        <p className="text-sm text-muted-foreground">
           Choose when you&apos;d like us to clean
         </p>
       </div>
 
       <div>
-        <label className="block text-foreground font-medium text-sm mb-2">
+        <label className="mb-2 block text-sm font-medium text-foreground">
           Select a Date *
         </label>
 
-        <SurfaceCard className="p-6 min-h-[400px] flex items-center justify-center relative">
+        <SurfaceCard className="relative flex min-h-[400px] items-center justify-center p-6">
           {loading && (
-            <div className="absolute inset-0 bg-card/80 backdrop-blur-sm flex items-center justify-center z-10 rounded-lg">
+            <div className="absolute inset-0 z-10 flex items-center justify-center rounded-lg bg-card/80 backdrop-blur-sm">
               <div className="flex flex-col items-center justify-center gap-3">
-                <Loader2 className="w-8 h-8 animate-spin text-primary" />
-                <p className="text-muted-foreground text-sm">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                <p className="text-sm text-muted-foreground">
                   Loading availability...
                 </p>
               </div>

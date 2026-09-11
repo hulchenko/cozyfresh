@@ -172,14 +172,13 @@ export default function FAQPage() {
               </span>
             </h1>
             <p className={TYPOGRAPHY.subtitle}>
-              Everything you need to know about our cleaning services in
-              Calgary
+              Everything you need to know about our cleaning services in Calgary
             </p>
           </div>
 
           {/* Pricing & Billing */}
           <div className="mb-12">
-            <h2 className="text-xl font-semibold text-foreground mb-6">
+            <h2 className="mb-6 text-xl font-semibold text-foreground">
               Pricing & <span className="text-primary">Billing</span>
             </h2>
             <Accordion type="single" collapsible className="space-y-4">
@@ -198,7 +197,7 @@ export default function FAQPage() {
 
           {/* Services & Scheduling */}
           <div className="mb-12">
-            <h2 className="text-xl font-semibold text-foreground mb-6">
+            <h2 className="mb-6 text-xl font-semibold text-foreground">
               Services & <span className="text-accent">Scheduling</span>
             </h2>
             <Accordion type="single" collapsible className="space-y-4">
@@ -215,7 +214,7 @@ export default function FAQPage() {
                       &nbsp;
                       <Link
                         href={faq.link}
-                        className="inline-block mt-4 text-primary hover:text-primary underline"
+                        className="mt-4 inline-block text-primary underline hover:text-primary"
                       >
                         View our services →
                       </Link>
@@ -228,7 +227,7 @@ export default function FAQPage() {
 
           {/* Booking & Policies */}
           <div className="mb-12">
-            <h2 className="text-xl font-semibold text-foreground mb-6">
+            <h2 className="mb-6 text-xl font-semibold text-foreground">
               Booking & <span className="text-primary">Policies</span>
             </h2>
             <Accordion type="single" collapsible className="space-y-4">
@@ -245,7 +244,7 @@ export default function FAQPage() {
                       &nbsp;
                       <Link
                         href={faq.link}
-                        className="inline-block mt-4 text-primary hover:text-primary underline"
+                        className="mt-4 inline-block text-primary underline hover:text-primary"
                       >
                         Visit contact page →
                       </Link>
@@ -258,7 +257,7 @@ export default function FAQPage() {
 
           {/* Quality & Trust */}
           <div className="mb-12">
-            <h2 className="text-xl font-semibold text-foreground mb-6">
+            <h2 className="mb-6 text-xl font-semibold text-foreground">
               Quality & <span className="text-accent">Trust</span>
             </h2>
             <Accordion type="single" collapsible className="space-y-4">
@@ -276,18 +275,15 @@ export default function FAQPage() {
           </div>
 
           {/* CTA */}
-          <div className="mt-16 text-center p-8 bg-gradient-to-br from-primary/5 to-primary-light/5 border border-primary/20 rounded-2xl">
-            <h3 className="text-2xl font-semibold text-foreground mb-4">
+          <div className="mt-16 rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/5 to-primary-light/5 p-8 text-center">
+            <h3 className="mb-4 text-2xl font-semibold text-foreground">
               Still have questions?
             </h3>
-            <p className="text-muted-foreground mb-6">
-              We&apos;re here to help! Contact us and we&apos;ll get back to
-              you within 24 hours.
+            <p className="mb-6 text-muted-foreground">
+              We&apos;re here to help! Contact us and we&apos;ll get back to you
+              within 24 hours.
             </p>
-            <Link
-              href="/contact"
-              className={CTA_LINK}
-            >
+            <Link href="/contact" className={CTA_LINK}>
               Contact Us
             </Link>
           </div>

@@ -22,9 +22,9 @@ export function AccordionCard({
   return (
     <AccordionItem
       value={value}
-      className="border border-primary/20 rounded-2xl px-6 bg-gradient-to-br from-popover to-card overflow-hidden"
+      className="overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-popover to-card px-6"
     >
-      <AccordionTrigger className="hover:no-underline text-left text-foreground hover:text-primary transition-colors py-6">
+      <AccordionTrigger className="py-6 text-left text-foreground transition-colors hover:text-primary hover:no-underline">
         {trigger}
       </AccordionTrigger>
       <AccordionContent className={cn("pb-6 pt-2", contentClassName)}>

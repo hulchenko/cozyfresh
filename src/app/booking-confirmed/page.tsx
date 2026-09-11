@@ -110,12 +110,12 @@ function BookingConfirmedContent() {
   const cancelUrl = cancellationToken ? `/cancel/${cancellationToken}` : null;
 
   return (
-    <section className="relative bg-gradient-to-b from-background via-card to-background min-h-screen pt-28 pb-16">
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <section className="relative min-h-screen bg-gradient-to-b from-background via-card to-background pb-16 pt-28">
+      <div className="mx-auto max-w-2xl px-4 text-center sm:px-6 lg:px-8">
         {/* Success Icon */}
         <div className="mb-6 flex justify-center">
-          <div className="w-16 h-16 rounded-full bg-primary/10 border-2 border-primary flex items-center justify-center">
-            <CheckIcon className="w-8 h-8 text-primary" />
+          <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-primary bg-primary/10">
+            <CheckIcon className="h-8 w-8 text-primary" />
           </div>
         </div>
 
@@ -128,17 +128,14 @@ function BookingConfirmedContent() {
           </span>
         </h1>
 
-        <p className="text-base text-muted-foreground mb-6">
+        <p className="mb-6 text-base text-muted-foreground">
           Thank you,{" "}
-          <span className="text-primary font-semibold">
-            {attendeeName}
-          </span>
-          !
+          <span className="font-semibold text-primary">{attendeeName}</span>!
         </p>
 
         {usingFallback ? (
-          <div className="bg-primary/10 border border-primary/30 rounded-lg p-4 mb-6 text-sm text-foreground">
-            <p className="font-semibold mb-1">
+          <div className="mb-6 rounded-lg border border-primary/30 bg-primary/10 p-4 text-sm text-foreground">
+            <p className="mb-1 font-semibold">
               ✅ Your booking has been confirmed!
             </p>
             <p className="text-muted-foreground">
@@ -147,63 +144,65 @@ function BookingConfirmedContent() {
             </p>
           </div>
         ) : (
-          <div className="bg-popover border border-primary/20 rounded-2xl p-6 mb-6 text-left">
-            <h2 className="text-base font-semibold text-foreground mb-3">
+          <div className="mb-6 rounded-2xl border border-primary/20 bg-popover p-6 text-left">
+            <h2 className="mb-3 text-base font-semibold text-foreground">
               📅&nbsp;&nbsp;Your Booking Details
             </h2>
 
             <div className="space-y-3">
               {formattedDate && (
-                <div className="p-3 bg-primary/5 rounded-xl border border-primary/10">
-                  <p className="text-xs text-muted-foreground mb-1">Booking Date</p>
-                  <p className="text-base text-foreground font-semibold">
+                <div className="rounded-xl border border-primary/10 bg-primary/5 p-3">
+                  <p className="mb-1 text-xs text-muted-foreground">
+                    Booking Date
+                  </p>
+                  <p className="text-base font-semibold text-foreground">
                     {formattedDate}
                   </p>
-                  <p className="text-xs text-muted-foreground mt-1">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     We&apos;ll contact you to confirm the exact time
                   </p>
                 </div>
               )}
 
               {location && (
-                <div className="p-3 bg-primary/5 rounded-xl border border-primary/10">
-                  <p className="text-xs text-muted-foreground mb-1">
+                <div className="rounded-xl border border-primary/10 bg-primary/5 p-3">
+                  <p className="mb-1 text-xs text-muted-foreground">
                     Property Address
                   </p>
-                  <p className="text-base text-foreground font-semibold">
+                  <p className="text-base font-semibold text-foreground">
                     {location}
                   </p>
                 </div>
               )}
 
               {email && (
-                <div className="p-3 bg-primary/5 rounded-xl border border-primary/10">
-                  <p className="text-xs text-muted-foreground mb-1">
+                <div className="rounded-xl border border-primary/10 bg-primary/5 p-3">
+                  <p className="mb-1 text-xs text-muted-foreground">
                     Confirmation Email Sent To
                   </p>
-                  <p className="text-base text-foreground font-semibold">
+                  <p className="text-base font-semibold text-foreground">
                     {email}
                   </p>
                 </div>
               )}
 
               {estimatedTotal > 0 && (
-                <div className="p-3 bg-primary/5 rounded-xl border border-primary/10">
-                  <p className="text-xs text-muted-foreground mb-1">
+                <div className="rounded-xl border border-primary/10 bg-primary/5 p-3">
+                  <p className="mb-1 text-xs text-muted-foreground">
                     Estimated Total (excl. GST)
                   </p>
-                  <p className="text-base text-foreground font-semibold">
+                  <p className="text-base font-semibold text-foreground">
                     ${estimatedTotal.toFixed(2)}
                   </p>
                   {billableHours > 0 && (
-                    <p className="text-xs text-muted-foreground mt-1">
+                    <p className="mt-1 text-xs text-muted-foreground">
                       Estimated duration with 2 cleaners:{" "}
                       <span className="font-semibold text-foreground">
                         {formatEstimatedTime(billableHours)}
                       </span>
                     </p>
                   )}
-                  <p className="text-xs text-muted-foreground mt-1">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     Price and duration are estimates and may vary based on
                     actual conditions
                   </p>
@@ -214,13 +213,13 @@ function BookingConfirmedContent() {
         )}
 
         {/* What Happens Next */}
-        <div className="bg-popover border border-border rounded-2xl p-6 mb-6 text-left">
-          <h2 className="text-base font-semibold text-foreground mb-3">
+        <div className="mb-6 rounded-2xl border border-border bg-popover p-6 text-left">
+          <h2 className="mb-3 text-base font-semibold text-foreground">
             What Happens Next:
           </h2>
           <ul className="space-y-2 text-base text-muted-foreground">
             <li className="flex items-start">
-              <span className="text-primary mr-2 mt-0.5">•</span>
+              <span className="mr-2 mt-0.5 text-primary">•</span>
               <span>
                 <strong className="text-foreground">
                   We&apos;ll review your request
@@ -229,7 +228,7 @@ function BookingConfirmedContent() {
               </span>
             </li>
             <li className="flex items-start">
-              <span className="text-primary mr-2 mt-0.5">•</span>
+              <span className="mr-2 mt-0.5 text-primary">•</span>
               <span>
                 <strong className="text-foreground">
                   We&apos;ll contact you
@@ -238,7 +237,7 @@ function BookingConfirmedContent() {
               </span>
             </li>
             <li className="flex items-start">
-              <span className="text-primary mr-2 mt-0.5">•</span>
+              <span className="mr-2 mt-0.5 text-primary">•</span>
               <span>
                 <strong className="text-foreground">
                   You&apos;ll receive a reminder email
@@ -252,14 +251,14 @@ function BookingConfirmedContent() {
         {/* CTAs */}
         <div className="space-y-4">
           {/* Primary CTAs */}
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button size="lg" className="text-lg px-8" asChild>
+          <div className="flex flex-col justify-center gap-3 sm:flex-row">
+            <Button size="lg" className="px-8 text-lg" asChild>
               <Link href="/">Back to Home</Link>
             </Button>
             <Button
               size="lg"
               variant="outline"
-              className="text-lg px-8"
+              className="px-8 text-lg"
               asChild
             >
               <Link href="/faq">View FAQ</Link>
@@ -268,12 +267,12 @@ function BookingConfirmedContent() {
 
           {/* Cancel Booking */}
           {cancelUrl && (
-            <div className="flex flex-col sm:flex-row gap-2 justify-center items-center text-base">
+            <div className="flex flex-col items-center justify-center gap-2 text-base sm:flex-row">
               <span className="text-muted-foreground">Need to cancel?</span>
               <Button
                 size="sm"
                 variant="ghost"
-                className="text-error hover:bg-error hover:text-white px-3 transition-colors"
+                className="px-3 text-error transition-colors hover:bg-error hover:text-white"
                 asChild
               >
                 <a href={cancelUrl}>Cancel Booking</a>
@@ -296,12 +295,12 @@ export default function BookingConfirmedPage() {
   return (
     <Suspense
       fallback={
-        <section className="relative bg-gradient-to-b from-background via-card to-background min-h-screen pt-28 pb-16">
-          <div className="max-w-2xl mx-auto px-4 text-center">
+        <section className="relative min-h-screen bg-gradient-to-b from-background via-card to-background pb-16 pt-28">
+          <div className="mx-auto max-w-2xl px-4 text-center">
             <div className="animate-pulse">
-              <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 mb-6"></div>
-              <div className="h-10 bg-popover rounded mb-4 max-w-md mx-auto"></div>
-              <div className="h-5 bg-popover rounded w-48 mx-auto"></div>
+              <div className="mx-auto mb-6 h-16 w-16 rounded-full bg-primary/10"></div>
+              <div className="mx-auto mb-4 h-10 max-w-md rounded bg-popover"></div>
+              <div className="mx-auto h-5 w-48 rounded bg-popover"></div>
             </div>
           </div>
         </section>

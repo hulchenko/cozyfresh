@@ -32,14 +32,14 @@ function ReviewSection({
 }) {
   return (
     <SurfaceCard className="p-5">
-      <div className="flex justify-between items-center mb-3">
+      <div className="mb-3 flex items-center justify-between">
         <h3 className="text-lg font-semibold text-foreground">{title}</h3>
         <button
           type="button"
           onClick={() => jumpToStep(editStep)}
-          className="flex items-center gap-2 text-primary hover:text-primary transition-colors"
+          className="flex items-center gap-2 text-primary transition-colors hover:text-primary"
         >
-          <Edit2 className="w-4 h-4" />
+          <Edit2 className="h-4 w-4" />
           Edit
         </button>
       </div>
@@ -100,7 +100,7 @@ export function ReviewStep({
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-2xl font-bold text-foreground mb-1">
+        <h2 className="mb-1 text-2xl font-bold text-foreground">
           Review Your Booking
         </h2>
         <p className="text-muted-foreground">
@@ -131,9 +131,7 @@ export function ReviewStep({
           )}
           <SummaryRow
             label="Pet Hair Level:"
-            value={
-              <span className="capitalize">{formData.petHairLevel}</span>
-            }
+            value={<span className="capitalize">{formData.petHairLevel}</span>}
           />
         </dl>
       </ReviewSection>
@@ -154,10 +152,7 @@ export function ReviewStep({
                   <SummaryRow label="Laundry Room:" value="✓ Included" />
                 )}
                 {formData.staircases > 0 && (
-                  <SummaryRow
-                    label="Staircases:"
-                    value={formData.staircases}
-                  />
+                  <SummaryRow label="Staircases:" value={formData.staircases} />
                 )}
               </>
             )}
@@ -169,10 +164,7 @@ export function ReviewStep({
             {hasApplianceCleaning && (
               <>
                 {formData.cleanFridge && (
-                  <SummaryRow
-                    label="Fridge Deep Clean:"
-                    value="✓ Included"
-                  />
+                  <SummaryRow label="Fridge Deep Clean:" value="✓ Included" />
                 )}
                 {formData.cleanOven && (
                   <SummaryRow label="Oven Deep Clean:" value="✓ Included" />
@@ -237,7 +229,7 @@ export function ReviewStep({
         <dl className="space-y-2">
           <SummaryRow label="Date:" value={formatDate(formData.selectedDate)} />
         </dl>
-        <p className="text-muted-foreground text-xs mt-3 pt-3 border-t border-border">
+        <p className="mt-3 border-t border-border pt-3 text-xs text-muted-foreground">
           We&apos;ll contact you to confirm the exact time after your booking.
         </p>
       </ReviewSection>
@@ -264,7 +256,7 @@ export function ReviewStep({
           <dl className="space-y-3">
             {formData.parking && (
               <div>
-                <dt className="text-muted-foreground text-sm mb-1">
+                <dt className="mb-1 text-sm text-muted-foreground">
                   Parking Instructions:
                 </dt>
                 <dd className="text-foreground">{formData.parking}</dd>
@@ -272,7 +264,7 @@ export function ReviewStep({
             )}
             {formData.accessDetails && (
               <div>
-                <dt className="text-muted-foreground text-sm mb-1">
+                <dt className="mb-1 text-sm text-muted-foreground">
                   Access Details:
                 </dt>
                 <dd className="text-foreground">{formData.accessDetails}</dd>
@@ -280,12 +272,10 @@ export function ReviewStep({
             )}
             {formData.additionalNotes && (
               <div>
-                <dt className="text-muted-foreground text-sm mb-1">
+                <dt className="mb-1 text-sm text-muted-foreground">
                   Additional Notes:
                 </dt>
-                <dd className="text-foreground">
-                  {formData.additionalNotes}
-                </dd>
+                <dd className="text-foreground">{formData.additionalNotes}</dd>
               </div>
             )}
           </dl>
@@ -294,14 +284,14 @@ export function ReviewStep({
 
       <PriceBreakdown breakdown={pricing} />
 
-      <label className="flex items-start gap-3 p-3 bg-card border border-border rounded-lg cursor-pointer">
+      <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border bg-card p-3">
         <input
           type="checkbox"
           checked={formData.termsAccepted}
           onChange={(e) => updateField("termsAccepted", e.target.checked)}
-          className="w-5 h-5 mt-0.5 rounded border-border bg-popover text-primary focus:ring-primary focus:ring-offset-0"
+          className="mt-0.5 h-5 w-5 rounded border-border bg-popover text-primary focus:ring-primary focus:ring-offset-0"
         />
-        <span className="text-foreground text-sm">
+        <span className="text-sm text-foreground">
           I agree to the&nbsp;
           <a
             href="/terms"

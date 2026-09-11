@@ -23,7 +23,7 @@ export function ServicesSection() {
         </div>
 
         {/* Services Accordion */}
-        <div className="max-w-3xl mx-auto mb-16">
+        <div className="mx-auto mb-16 max-w-3xl">
           <Accordion type="single" collapsible className="w-full space-y-4">
             {services.map((service, idx) => (
               <AccordionCard
@@ -31,7 +31,7 @@ export function ServicesSection() {
                 value={`item-${idx}`}
                 trigger={service.title}
               >
-                <p className="text-muted-foreground leading-relaxed">
+                <p className="leading-relaxed text-muted-foreground">
                   {service.description}
                 </p>
               </AccordionCard>

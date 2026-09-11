@@ -8,7 +8,7 @@ const SurfaceCard = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("bg-card border border-border rounded-lg", className)}
+    className={cn("rounded-lg border border-border bg-card", className)}
     {...props}
   />
 ));

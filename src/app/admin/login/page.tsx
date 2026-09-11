@@ -41,17 +41,17 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-4">
-      <div className="max-w-md w-full bg-popover border border-border rounded-lg p-8">
-        <h1 className="text-3xl font-bold text-foreground mb-2 text-center">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <div className="w-full max-w-md rounded-lg border border-border bg-popover p-8">
+        <h1 className="mb-2 text-center text-3xl font-bold text-foreground">
           CozyFresh Admin
         </h1>
-        <p className="text-muted-foreground mb-8 text-center">
+        <p className="mb-8 text-center text-muted-foreground">
           Sign in to manage bookings
         </p>
 
         {error && (
-          <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-3 mb-6">
+          <div className="mb-6 rounded-lg border border-red-500/30 bg-red-500/10 p-3">
             <p className="text-sm text-red-200">{error}</p>
           </div>
         )}
@@ -67,7 +67,7 @@ export default function AdminLoginPage() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               required
-              className="mt-1 bg-background border-border text-foreground"
+              className="mt-1 border-border bg-background text-foreground"
               autoComplete="username"
             />
           </div>
@@ -82,7 +82,7 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="mt-1 bg-background border-border text-foreground"
+              className="mt-1 border-border bg-background text-foreground"
               autoComplete="current-password"
             />
           </div>
@@ -90,11 +90,11 @@ export default function AdminLoginPage() {
           <Button
             type="submit"
             disabled={loading}
-            className="w-full bg-primary hover:bg-primary text-primary-foreground"
+            className="w-full bg-primary text-primary-foreground hover:bg-primary"
           >
             {loading ? (
               <>
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 Signing in...
               </>
             ) : (

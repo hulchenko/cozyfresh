@@ -15,65 +15,65 @@ export function AddOnsStep({ formData, updateField }: AddOnsStepProps) {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-2xl font-bold text-foreground mb-1">
+        <h2 className="mb-1 text-2xl font-bold text-foreground">
           Add-Ons & Extras
         </h2>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-sm text-muted-foreground">
           Select any additional services you&apos;d like
         </p>
       </div>
 
       {/* Checkboxes - Additional Areas & Appliances */}
       <div className="space-y-2">
-        <label className="flex items-center gap-3 p-3 bg-card border border-border rounded-lg cursor-pointer hover:border-primary transition-colors">
+        <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-card p-3 transition-colors hover:border-primary">
           <input
             type="checkbox"
             checked={formData.hasBasement}
             onChange={(e) => updateField("hasBasement", e.target.checked)}
-            className="w-5 h-5 rounded border-border bg-popover text-primary focus:ring-primary focus:ring-offset-0"
+            className="h-5 w-5 rounded border-border bg-popover text-primary focus:ring-primary focus:ring-offset-0"
           />
-          <span className="text-foreground font-medium">Basement</span>
+          <span className="font-medium text-foreground">Basement</span>
         </label>
 
-        <label className="flex items-center gap-3 p-3 bg-card border border-border rounded-lg cursor-pointer hover:border-primary transition-colors">
+        <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-card p-3 transition-colors hover:border-primary">
           <input
             type="checkbox"
             checked={formData.hasLaundryRoom}
             onChange={(e) => updateField("hasLaundryRoom", e.target.checked)}
-            className="w-5 h-5 rounded border-border bg-popover text-primary focus:ring-primary focus:ring-offset-0"
+            className="h-5 w-5 rounded border-border bg-popover text-primary focus:ring-primary focus:ring-offset-0"
           />
-          <span className="text-foreground font-medium">Laundry Room</span>
+          <span className="font-medium text-foreground">Laundry Room</span>
         </label>
 
-        <label className="flex items-center gap-3 p-3 bg-card border border-border rounded-lg cursor-pointer hover:border-primary transition-colors">
+        <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-card p-3 transition-colors hover:border-primary">
           <input
             type="checkbox"
             checked={formData.cleanFridge}
             onChange={(e) => updateField("cleanFridge", e.target.checked)}
-            className="w-5 h-5 rounded border-border bg-popover text-primary focus:ring-primary focus:ring-offset-0"
+            className="h-5 w-5 rounded border-border bg-popover text-primary focus:ring-primary focus:ring-offset-0"
           />
-          <span className="text-foreground font-medium">
+          <span className="font-medium text-foreground">
             Refrigerator (deep clean)
           </span>
         </label>
 
-        <label className="flex items-center gap-3 p-3 bg-card border border-border rounded-lg cursor-pointer hover:border-primary transition-colors">
+        <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-card p-3 transition-colors hover:border-primary">
           <input
             type="checkbox"
             checked={formData.cleanOven}
             onChange={(e) => updateField("cleanOven", e.target.checked)}
-            className="w-5 h-5 rounded border-border bg-popover text-primary focus:ring-primary focus:ring-offset-0"
+            className="h-5 w-5 rounded border-border bg-popover text-primary focus:ring-primary focus:ring-offset-0"
           />
-          <span className="text-foreground font-medium">Oven (deep clean)</span>
+          <span className="font-medium text-foreground">Oven (deep clean)</span>
         </label>
       </div>
 
       {/* Two Column Layout */}
-      <div className="bg-card/50 border border-border rounded-xl p-5">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:divide-x md:divide-border">
+      <div className="rounded-xl border border-border bg-card/50 p-5">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:divide-x md:divide-border">
           {/* Left Column: Upholstery Cleaning */}
           <div className="md:pr-6">
-            <h3 className="text-lg font-semibold text-foreground mb-3">
+            <h3 className="mb-3 text-lg font-semibold text-foreground">
               Upholstery Cleaning
             </h3>
             <div className="space-y-3">
@@ -133,7 +133,7 @@ export function AddOnsStep({ formData, updateField }: AddOnsStepProps) {
 
           {/* Right Column: Other Services */}
           <div className="md:pl-6">
-            <h3 className="text-lg font-semibold text-foreground mb-3">
+            <h3 className="mb-3 text-lg font-semibold text-foreground">
               Other Services
             </h3>
             <div className="space-y-3">

@@ -36,11 +36,11 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed left-0 right-0 z-50 bg-card/95 backdrop-blur-xl border-b border-border shadow-lg shadow-black/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 lg:h-18">
-            <Link href="/" className="flex items-center space-x-3 group">
-              <div className="relative w-10 h-10 lg:w-12 lg:h-12">
+      <header className="fixed left-0 right-0 z-50 border-b border-border bg-card/95 shadow-lg shadow-black/20 backdrop-blur-xl">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="lg:h-18 flex h-16 items-center justify-between">
+            <Link href="/" className="group flex items-center space-x-3">
+              <div className="relative h-10 w-10 lg:h-12 lg:w-12">
                 <Image
                   src="/icons/dandelion-logo.svg"
                   alt={`${COMPANY_NAME} Logo`}
@@ -49,12 +49,12 @@ export function Header() {
                   priority
                 />
               </div>
-              <div className="font-headline text-xl lg:text-2xl font-bold text-foreground group-hover:text-accent transition-colors duration-300">
+              <div className="font-headline text-xl font-bold text-foreground transition-colors duration-300 group-hover:text-accent lg:text-2xl">
                 {COMPANY_NAME}
               </div>
             </Link>
 
-            <nav className="hidden lg:flex items-center space-x-1">
+            <nav className="hidden items-center space-x-1 lg:flex">
               {navItems.map((item) => {
                 const isActive = pathname === item.href;
                 const isBookCTA = item.href === "/book-service";
@@ -65,7 +65,7 @@ export function Header() {
                       key={item.href}
                       href={item.href}
                       className={cn(
-                        "ml-2 px-5 py-2 text-base font-semibold rounded-full transition-colors",
+                        "ml-2 rounded-full px-5 py-2 text-base font-semibold transition-colors",
                         isActive
                           ? "bg-accent text-accent-foreground"
                           : "bg-primary text-primary-foreground hover:bg-accent"
@@ -81,10 +81,10 @@ export function Header() {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "relative px-4 py-2 text-base font-medium rounded-full transition-all duration-300 group",
+                      "group relative rounded-full px-4 py-2 text-base font-medium transition-all duration-300",
                       isActive
-                        ? "text-accent bg-accent/10"
-                        : "text-foreground hover:text-accent hover:bg-popover"
+                        ? "bg-accent/10 text-accent"
+                        : "text-foreground hover:bg-popover hover:text-accent"
                     )}
                   >
                     {item.label}
@@ -105,33 +105,33 @@ export function Header() {
                     variant="ghost"
                     size="icon"
                     aria-label="Toggle navigation menu"
-                    className="hover:bg-transparent focus:bg-transparent target:bg-transparent hover:text-white"
+                    className="target:bg-transparent hover:bg-transparent hover:text-white focus:bg-transparent"
                   >
-                    <div className="w-5 h-5 relative flex items-center justify-center">
+                    <div className="relative flex h-5 w-5 items-center justify-center">
                       <span
                         className={cn(
-                          "absolute block w-5 h-0.5 bg-current transform transition-all duration-300",
+                          "absolute block h-0.5 w-5 transform bg-current transition-all duration-300",
                           isDrawerOpen ? "rotate-45" : "-translate-y-1.5"
                         )}
                       />
                       <span
                         className={cn(
-                          "absolute block w-5 h-0.5 bg-current transition-all duration-300",
+                          "absolute block h-0.5 w-5 bg-current transition-all duration-300",
                           isDrawerOpen ? "opacity-0" : "opacity-100"
                         )}
                       />
                       <span
                         className={cn(
-                          "absolute block w-5 h-0.5 bg-current transform transition-all duration-300",
+                          "absolute block h-0.5 w-5 transform bg-current transition-all duration-300",
                           isDrawerOpen ? "-rotate-45" : "translate-y-1.5"
                         )}
                       />
                     </div>
                   </Button>
                 </DrawerTrigger>
-                <DrawerContent className="bg-popover border-border">
+                <DrawerContent className="border-border bg-popover">
                   <DrawerHeader className="border-b border-border">
-                    <DrawerTitle className="text-foreground font-headline text-2xl">
+                    <DrawerTitle className="font-headline text-2xl text-foreground">
                       Menu
                     </DrawerTitle>
                   </DrawerHeader>
@@ -146,7 +146,7 @@ export function Header() {
                             <Link
                               href={item.href}
                               className={cn(
-                                "block mx-6 mb-2 px-6 py-3 text-base font-semibold rounded-full text-center transition-colors duration-200",
+                                "mx-6 mb-2 block rounded-full px-6 py-3 text-center text-base font-semibold transition-colors duration-200",
                                 isActive
                                   ? "bg-accent text-accent-foreground"
                                   : "bg-primary text-primary-foreground hover:bg-accent"
@@ -165,8 +165,8 @@ export function Header() {
                             className={cn(
                               "block px-6 py-4 text-base font-medium transition-colors duration-200",
                               isActive
-                                ? "text-accent bg-accent/5 border-l-4 border-accent"
-                                : "text-foreground hover:text-accent hover:bg-card"
+                                ? "border-l-4 border-accent bg-accent/5 text-accent"
+                                : "text-foreground hover:bg-card hover:text-accent"
                             )}
                           >
                             {item.label}

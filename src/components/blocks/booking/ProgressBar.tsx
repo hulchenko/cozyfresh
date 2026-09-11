@@ -20,35 +20,35 @@ export function ProgressBar({ currentStep }: ProgressBarProps) {
 
   return (
     <div className="w-full py-6">
-      <div className="flex items-center justify-between max-w-4xl mx-auto">
+      <div className="mx-auto flex max-w-4xl items-center justify-between">
         {steps.map((step, index) => {
           const isComplete = isStepComplete(step, currentStep);
           const isCurrent = step === currentStep;
           const isLast = index === steps.length - 1;
 
           return (
-            <div key={step} className="flex items-center flex-1">
+            <div key={step} className="flex flex-1 items-center">
               {/* Step Circle */}
               <div className="flex flex-col items-center">
                 <div
                   className={cn(
-                    "w-10 h-10 rounded-full flex items-center justify-center font-semibold transition-colors",
+                    "flex h-10 w-10 items-center justify-center rounded-full font-semibold transition-colors",
                     isComplete || isCurrent
                       ? "bg-primary text-primary-foreground"
-                      : "bg-card border-2 border-border text-muted-foreground"
+                      : "border-2 border-border bg-card text-muted-foreground"
                   )}
                 >
                   {isComplete ? (
-                    <Check className="w-5 h-5" />
+                    <Check className="h-5 w-5" />
                   ) : (
                     <span>{index + 1}</span>
                   )}
                 </div>
                 <span
                   className={cn(
-                    "text-xs mt-2 text-center hidden md:block",
+                    "mt-2 hidden text-center text-xs md:block",
                     isCurrent
-                      ? "text-foreground font-medium"
+                      ? "font-medium text-foreground"
                       : "text-muted-foreground"
                   )}
                 >
@@ -58,7 +58,7 @@ export function ProgressBar({ currentStep }: ProgressBarProps) {
 
               {/* Line */}
               {!isLast && (
-                <div className="flex-1 h-0.5 mx-2 bg-border">
+                <div className="mx-2 h-0.5 flex-1 bg-border">
                   <div
                     className={cn(
                       "h-full transition-all",
@@ -73,8 +73,8 @@ export function ProgressBar({ currentStep }: ProgressBarProps) {
       </div>
 
       {/* Mobile Step Title */}
-      <div className="text-center mt-3 md:hidden">
-        <span className="text-foreground font-medium">
+      <div className="mt-3 text-center md:hidden">
+        <span className="font-medium text-foreground">
           {STEP_TITLES[currentStep]}
         </span>
       </div>

@@ -5,7 +5,7 @@ export const UnderlineDecoration = ({
   strokeWidth = "3",
 }: IconProps & { strokeWidth?: string }) => (
   <svg
-    className={`absolute -bottom-2 left-0 w-full h-3 ${className}`}
+    className={`absolute -bottom-2 left-0 h-3 w-full ${className}`}
     viewBox="0 0 200 12"
     fill="none"
   >

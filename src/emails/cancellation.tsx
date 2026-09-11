@@ -81,8 +81,8 @@ export default function CancellationEmail({ booking }: CancellationEmailProps) {
             <Hr style={hr} />
 
             <Text style={paragraph}>
-              Questions? Text us at <strong>{COMPANY_PHONE_DISPLAY}</strong> or reply to
-              this email.
+              Questions? Text us at <strong>{COMPANY_PHONE_DISPLAY}</strong> or
+              reply to this email.
             </Text>
 
             <Text style={footer}>

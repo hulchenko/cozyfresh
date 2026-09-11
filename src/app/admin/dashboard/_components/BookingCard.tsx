@@ -37,20 +37,18 @@ export function BookingCard({
   formatDate,
 }: BookingCardProps) {
   return (
-    <div className="bg-popover border border-border rounded-lg p-4 sm:p-6 space-y-4 h-fit">
+    <div className="h-fit space-y-4 rounded-lg border border-border bg-popover p-4 sm:p-6">
       {/* Date */}
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2 text-primary mb-1">
-            <Calendar className="w-4 h-4 flex-shrink-0" />
-            <span className="font-semibold truncate">
+          <div className="mb-1 flex items-center gap-2 text-primary">
+            <Calendar className="h-4 w-4 flex-shrink-0" />
+            <span className="truncate font-semibold">
               {formatDate(booking.booking_date)}
             </span>
           </div>
           <div className="space-y-0.5 text-xs text-muted-foreground">
-            <p>
-              Booked on {new Date(booking.created_at).toLocaleDateString()}
-            </p>
+            <p>Booked on {new Date(booking.created_at).toLocaleDateString()}</p>
             {booking.square_invoice_number && (
               <p className="text-muted-foreground">
                 Square Invoice ID: {booking.square_invoice_number}
@@ -63,24 +61,24 @@ export function BookingCard({
       {/* Customer Info */}
       <div className="space-y-2 text-sm">
         <div className="flex items-start gap-2">
-          <User className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
-          <span className="text-foreground truncate">
+          <User className="mt-0.5 h-4 w-4 flex-shrink-0 text-muted-foreground" />
+          <span className="truncate text-foreground">
             {booking.customer_name}
           </span>
         </div>
 
-        <div className="flex items-start gap-2 min-w-0">
-          <Mail className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
+        <div className="flex min-w-0 items-start gap-2">
+          <Mail className="mt-0.5 h-4 w-4 flex-shrink-0 text-muted-foreground" />
           <a
             href={`mailto:${booking.customer_email}`}
-            className="text-primary hover:underline truncate block"
+            className="block truncate text-primary hover:underline"
           >
             {booking.customer_email}
           </a>
         </div>
 
         <div className="flex items-start gap-2">
-          <Phone className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
+          <Phone className="mt-0.5 h-4 w-4 flex-shrink-0 text-muted-foreground" />
           <a
             href={`tel:${booking.customer_phone}`}
             className="text-primary hover:underline"
@@ -90,47 +88,47 @@ export function BookingCard({
         </div>
 
         <div className="flex items-start gap-2">
-          <MapPin className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
-          <span className="text-foreground break-words">
+          <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-muted-foreground" />
+          <span className="break-words text-foreground">
             {booking.customer_address}
           </span>
         </div>
 
         <div className="flex items-start gap-2">
-          <DollarSign className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
-          <span className="text-foreground font-semibold">
+          <DollarSign className="mt-0.5 h-4 w-4 flex-shrink-0 text-muted-foreground" />
+          <span className="font-semibold text-foreground">
             ${booking.estimated_subtotal} (excl. GST)
           </span>
         </div>
       </div>
 
       {/* Service Details - Expandable */}
-      <div className="pt-3 border-t border-border">
+      <div className="border-t border-border pt-3">
         <button
           onClick={onToggleExpand}
-          className="flex items-center justify-between w-full text-left hover:text-primary transition-colors"
+          className="flex w-full items-center justify-between text-left transition-colors hover:text-primary"
         >
-          <p className="text-xs text-muted-foreground font-medium">
+          <p className="text-xs font-medium text-muted-foreground">
             Full Service Details
           </p>
           {expanded ? (
-            <ChevronUp className="w-4 h-4 text-muted-foreground" />
+            <ChevronUp className="h-4 w-4 text-muted-foreground" />
           ) : (
-            <ChevronDown className="w-4 h-4 text-muted-foreground" />
+            <ChevronDown className="h-4 w-4 text-muted-foreground" />
           )}
         </button>
 
         {expanded && (
-          <div className="mt-3 text-xs space-y-3">
+          <div className="mt-3 space-y-3 text-xs">
             {/* Property Layout */}
             <div>
-              <p className="text-muted-foreground font-medium mb-1">
+              <p className="mb-1 font-medium text-muted-foreground">
                 Property Layout
               </p>
-              <div className="text-muted-foreground space-y-0.5 pl-2">
+              <div className="space-y-0.5 pl-2 text-muted-foreground">
                 <p>
                   Type:{" "}
-                  <span className="text-foreground capitalize">
+                  <span className="capitalize text-foreground">
                     {booking.service_type.replace("-", " ")}
                   </span>
                 </p>
@@ -159,7 +157,7 @@ export function BookingCard({
                 {booking.pet_hair_level !== "none" && (
                   <p>
                     Pet Hair:{" "}
-                    <span className="text-foreground capitalize">
+                    <span className="capitalize text-foreground">
                       {booking.pet_hair_level}
                     </span>
                   </p>
@@ -175,10 +173,10 @@ export function BookingCard({
               booking.blinds_windows > 0 ||
               booking.bedsheet_changes > 0) && (
               <div>
-                <p className="text-muted-foreground font-medium mb-1">
+                <p className="mb-1 font-medium text-muted-foreground">
                   Add-Ons
                 </p>
-                <div className="text-muted-foreground space-y-0.5 pl-2">
+                <div className="space-y-0.5 pl-2 text-muted-foreground">
                   {booking.has_basement && <p>• Basement</p>}
                   {booking.has_ceiling_fans && <p>• Ceiling Fans</p>}
                   {booking.has_laundry_room && <p>• Laundry Room</p>}
@@ -186,9 +184,7 @@ export function BookingCard({
                     <p>• Staircases: {booking.staircases}</p>
                   )}
                   {booking.blinds_windows > 0 && (
-                    <p>
-                      • Blinds/Curtains: {booking.blinds_windows} windows
-                    </p>
+                    <p>• Blinds/Curtains: {booking.blinds_windows} windows</p>
                   )}
                   {booking.bedsheet_changes > 0 && (
                     <p>• Bed Sheet Changes: {booking.bedsheet_changes}</p>
@@ -200,10 +196,10 @@ export function BookingCard({
             {/* Deep Cleaning */}
             {(booking.clean_fridge || booking.clean_oven) && (
               <div>
-                <p className="text-muted-foreground font-medium mb-1">
+                <p className="mb-1 font-medium text-muted-foreground">
                   Deep Cleaning
                 </p>
-                <div className="text-muted-foreground space-y-0.5 pl-2">
+                <div className="space-y-0.5 pl-2 text-muted-foreground">
                   {booking.clean_fridge && <p>• Inside Fridge</p>}
                   {booking.clean_oven && <p>• Inside Oven</p>}
                 </div>
@@ -217,10 +213,10 @@ export function BookingCard({
                 booking.furniture_cleaning.threeSeater > 0 ||
                 booking.furniture_cleaning.chair > 0) && (
                 <div>
-                  <p className="text-muted-foreground font-medium mb-1">
+                  <p className="mb-1 font-medium text-muted-foreground">
                     Upholstery Cleaning
                   </p>
-                  <div className="text-muted-foreground space-y-0.5 pl-2">
+                  <div className="space-y-0.5 pl-2 text-muted-foreground">
                     {booking.furniture_cleaning.oneSeater > 0 && (
                       <p>• 1-Seater: {booking.furniture_cleaning.oneSeater}</p>
                     )}
@@ -244,10 +240,10 @@ export function BookingCard({
               booking.access_details ||
               booking.additional_notes) && (
               <div>
-                <p className="text-muted-foreground font-medium mb-1">
+                <p className="mb-1 font-medium text-muted-foreground">
                   Special Instructions
                 </p>
-                <div className="text-muted-foreground space-y-0.5 pl-2">
+                <div className="space-y-0.5 pl-2 text-muted-foreground">
                   {booking.parking_instructions && (
                     <p>
                       Parking:{" "}
@@ -278,10 +274,8 @@ export function BookingCard({
 
             {/* Pricing */}
             <div>
-              <p className="text-muted-foreground font-medium mb-1">
-                Pricing
-              </p>
-              <div className="text-muted-foreground space-y-0.5 pl-2">
+              <p className="mb-1 font-medium text-muted-foreground">Pricing</p>
+              <div className="space-y-0.5 pl-2 text-muted-foreground">
                 <p>
                   Estimated Time:{" "}
                   <span className="text-foreground">
@@ -310,10 +304,10 @@ export function BookingCard({
             className="flex-1"
           >
             {isActionLoading ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
               <>
-                <CheckCircle className="hidden w-4 h-4 sm:block" />
+                <CheckCircle className="hidden h-4 w-4 sm:block" />
                 <span className="sm:inline">Complete</span>
               </>
             )}
@@ -326,10 +320,10 @@ export function BookingCard({
             className="flex-1"
           >
             {isActionLoading ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
               <>
-                <XCircle className="hidden w-4 h-4 sm:block" />
+                <XCircle className="hidden h-4 w-4 sm:block" />
                 <span className="sm:inline">Cancel</span>
               </>
             )}

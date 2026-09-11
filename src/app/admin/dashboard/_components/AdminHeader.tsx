@@ -24,11 +24,11 @@ export function AdminHeader({
   tabCounts,
 }: AdminHeaderProps) {
   return (
-    <div className="fixed top-16 lg:top-[72px] left-0 right-0 z-40 bg-popover border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="fixed left-0 right-0 top-16 z-40 border-b border-border bg-popover lg:top-[72px]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header Row */}
-        <div className="flex items-center justify-between py-4 border-b border-border">
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground">
+        <div className="flex items-center justify-between border-b border-border py-4">
+          <h1 className="text-xl font-bold text-foreground sm:text-2xl">
             Admin Dashboard
           </h1>
           <Button
@@ -37,18 +37,18 @@ export function AdminHeader({
             onClick={() => signOut({ callbackUrl: "/" })}
             className="flex items-center gap-2"
           >
-            <LogOut className="w-4 h-4" />
+            <LogOut className="h-4 w-4" />
             <span className="sm:inline">Sign Out</span>
           </Button>
         </div>
 
         {/* Primary: Bookings vs Calendar */}
-        <div className="flex flex-wrap gap-2 py-3 border-b border-border">
+        <div className="flex flex-wrap gap-2 border-b border-border py-3">
           <button
             type="button"
             onClick={() => onSectionChange("bookings")}
             className={cn(
-              "flex-1 sm:flex-none sm:min-w-[140px] py-2.5 px-4 rounded-md font-semibold text-sm sm:text-base transition-colors",
+              "flex-1 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors sm:min-w-[140px] sm:flex-none sm:text-base",
               section === "bookings"
                 ? "bg-primary/20 text-primary ring-1 ring-primary/40"
                 : "bg-card text-muted-foreground hover:bg-background hover:text-foreground"
@@ -60,7 +60,7 @@ export function AdminHeader({
             type="button"
             onClick={() => onSectionChange("calendar")}
             className={cn(
-              "flex-1 sm:flex-none sm:min-w-[140px] py-2.5 px-4 rounded-md font-semibold text-sm sm:text-base transition-colors",
+              "flex-1 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors sm:min-w-[140px] sm:flex-none sm:text-base",
               section === "calendar"
                 ? "bg-amber-500/20 text-amber-400 ring-1 ring-amber-500/40"
                 : "bg-card text-muted-foreground hover:bg-background hover:text-foreground"
@@ -68,7 +68,7 @@ export function AdminHeader({
           >
             Calendar
             {manualBlockCount > 0 && (
-              <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-white/15">
+              <span className="ml-2 rounded-full bg-white/15 px-2 py-0.5 text-xs">
                 {manualBlockCount}
               </span>
             )}
@@ -82,7 +82,7 @@ export function AdminHeader({
               type="button"
               onClick={() => onBookingStatusTabChange("active")}
               className={cn(
-                "flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors",
+                "flex-1 rounded-md px-4 py-2.5 font-medium transition-colors sm:min-w-[120px] sm:flex-none",
                 bookingStatusTab === "active"
                   ? "bg-green-600 text-white"
                   : "bg-card text-muted-foreground hover:bg-background hover:text-foreground"
@@ -90,7 +90,7 @@ export function AdminHeader({
             >
               Active
               {tabCounts.active > 0 && (
-                <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-white/20">
+                <span className="ml-2 rounded-full bg-white/20 px-2 py-0.5 text-xs">
                   {tabCounts.active}
                 </span>
               )}
@@ -99,7 +99,7 @@ export function AdminHeader({
               type="button"
               onClick={() => onBookingStatusTabChange("completed")}
               className={cn(
-                "flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors",
+                "flex-1 rounded-md px-4 py-2.5 font-medium transition-colors sm:min-w-[120px] sm:flex-none",
                 bookingStatusTab === "completed"
                   ? "bg-yellow-600 text-white"
                   : "bg-card text-muted-foreground hover:bg-background hover:text-foreground"
@@ -107,7 +107,7 @@ export function AdminHeader({
             >
               Completed
               {tabCounts.completed > 0 && (
-                <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-white/20">
+                <span className="ml-2 rounded-full bg-white/20 px-2 py-0.5 text-xs">
                   {tabCounts.completed}
                 </span>
               )}
@@ -116,7 +116,7 @@ export function AdminHeader({
               type="button"
               onClick={() => onBookingStatusTabChange("cancelled")}
               className={cn(
-                "flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors",
+                "flex-1 rounded-md px-4 py-2.5 font-medium transition-colors sm:min-w-[120px] sm:flex-none",
                 bookingStatusTab === "cancelled"
                   ? "bg-red-600 text-white"
                   : "bg-card text-muted-foreground hover:bg-background hover:text-foreground"
@@ -124,7 +124,7 @@ export function AdminHeader({
             >
               Cancelled
               {tabCounts.cancelled > 0 && (
-                <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-white/20">
+                <span className="ml-2 rounded-full bg-white/20 px-2 py-0.5 text-xs">
                   {tabCounts.cancelled}
                 </span>
               )}

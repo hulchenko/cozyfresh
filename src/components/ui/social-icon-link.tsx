@@ -23,7 +23,7 @@ export function SocialIconLink({
       rel="noopener noreferrer"
       aria-label={label}
       className={cn(
-        "text-muted-foreground hover:text-primary transition-colors",
+        "text-muted-foreground transition-colors hover:text-primary",
         className
       )}
     >

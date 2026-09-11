@@ -14,17 +14,17 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-4">
-      <div className="max-w-md w-full text-center">
-        <h2 className="text-2xl font-bold text-foreground mb-4">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <div className="w-full max-w-md text-center">
+        <h2 className="mb-4 text-2xl font-bold text-foreground">
           Something went wrong
         </h2>
-        <p className="text-muted-foreground mb-6">
+        <p className="mb-6 text-muted-foreground">
           We encountered an error loading the booking form.
         </p>
         <button
           onClick={reset}
-          className="px-6 py-3 bg-primary text-primary-foreground font-semibold rounded-lg hover:bg-primary transition-colors"
+          className="rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition-colors hover:bg-primary"
         >
           Try again
         </button>

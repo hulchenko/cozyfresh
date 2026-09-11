@@ -27,17 +27,19 @@ export function ContactInfoStep({
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-2xl font-bold text-foreground mb-1">
+        <h2 className="mb-1 text-2xl font-bold text-foreground">
           Contact Information
         </h2>
-        <p className="text-muted-foreground text-sm">How should we reach you?</p>
+        <p className="text-sm text-muted-foreground">
+          How should we reach you?
+        </p>
       </div>
 
       {/* Name */}
       <div>
         <label
           htmlFor="name"
-          className="block text-foreground font-medium text-sm mb-2"
+          className="mb-2 block text-sm font-medium text-foreground"
         >
           Full Name *
         </label>
@@ -58,7 +60,7 @@ export function ContactInfoStep({
       <div>
         <label
           htmlFor="email"
-          className="block text-foreground font-medium text-sm mb-2"
+          className="mb-2 block text-sm font-medium text-foreground"
         >
           Email Address *
         </label>
@@ -79,7 +81,7 @@ export function ContactInfoStep({
       <div>
         <label
           htmlFor="phone"
-          className="block text-foreground font-medium text-sm mb-2"
+          className="mb-2 block text-sm font-medium text-foreground"
         >
           Phone Number *
         </label>
@@ -98,7 +100,7 @@ export function ContactInfoStep({
       <div>
         <label
           htmlFor="address"
-          className="block text-foreground font-medium text-sm mb-2"
+          className="mb-2 block text-sm font-medium text-foreground"
         >
           Property Address *
         </label>
@@ -114,7 +116,7 @@ export function ContactInfoStep({
       </div>
 
       {/* Optional Details Card */}
-      <div className="bg-card/50 border border-border rounded-xl p-5 space-y-4">
+      <div className="space-y-4 rounded-xl border border-border bg-card/50 p-5">
         <h3 className="text-lg font-semibold text-foreground">
           Additional Details (Optional)
         </h3>
@@ -123,7 +125,7 @@ export function ContactInfoStep({
         <div>
           <label
             htmlFor="parking"
-            className="block text-foreground font-medium mb-3"
+            className="mb-3 block font-medium text-foreground"
           >
             Parking Instructions
           </label>
@@ -141,7 +143,7 @@ export function ContactInfoStep({
         <div>
           <label
             htmlFor="accessDetails"
-            className="block text-foreground font-medium mb-3"
+            className="mb-3 block font-medium text-foreground"
           >
             Access Details
           </label>
@@ -159,7 +161,7 @@ export function ContactInfoStep({
         <div>
           <label
             htmlFor="additionalNotes"
-            className="block text-foreground font-medium mb-3"
+            className="mb-3 block font-medium text-foreground"
           >
             Additional Notes
           </label>

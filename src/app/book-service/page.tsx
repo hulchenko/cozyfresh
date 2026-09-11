@@ -132,24 +132,24 @@ export default function BookServicePage() {
   const isFirstStep = currentStep === BookingStep.SERVICE_DETAILS;
 
   return (
-    <div className="min-h-screen bg-background pt-24 pb-12 px-4">
-      <div className="max-w-4xl mx-auto">
+    <div className="min-h-screen bg-background px-4 pb-12 pt-24">
+      <div className="mx-auto max-w-4xl">
         {/* Progress Bar */}
         <ProgressBar currentStep={currentStep} />
 
         {/* Form Content */}
-        <div className="bg-popover rounded-lg p-5 md:p-6 shadow-soft">
+        <div className="rounded-lg bg-popover p-5 shadow-soft md:p-6">
           {renderStep()}
 
           {/* Navigation Buttons */}
-          <div className="flex justify-between mt-6 pt-5 border-t border-border">
+          <div className="mt-6 flex justify-between border-t border-border pt-5">
             <button
               type="button"
               onClick={prevStep}
               disabled={isFirstStep}
-              className="flex items-center gap-2 px-6 py-3 rounded-lg border border-border text-foreground hover:border-primary disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="flex items-center gap-2 rounded-lg border border-border px-6 py-3 text-foreground transition-colors hover:border-primary disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <ArrowLeft className="w-5 h-5" />
+              <ArrowLeft className="h-5 w-5" />
               Back
             </button>
 
@@ -158,17 +158,17 @@ export default function BookServicePage() {
                 type="button"
                 onClick={handleSubmit}
                 disabled={submitting}
-                className="flex items-center gap-2 px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-accent hover:text-accent-foreground disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="flex items-center gap-2 rounded-lg bg-primary px-8 py-3 font-semibold text-primary-foreground transition-colors hover:bg-accent hover:text-accent-foreground disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {submitting ? (
                   <>
-                    <Loader2 className="w-5 h-5 animate-spin" />
+                    <Loader2 className="h-5 w-5 animate-spin" />
                     Submitting...
                   </>
                 ) : (
                   <>
                     Confirm Booking
-                    <ArrowRight className="w-5 h-5" />
+                    <ArrowRight className="h-5 w-5" />
                   </>
                 )}
               </button>
@@ -176,10 +176,10 @@ export default function BookServicePage() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="flex items-center gap-2 px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-accent hover:text-accent-foreground transition-colors"
+                className="flex items-center gap-2 rounded-lg bg-primary px-8 py-3 font-semibold text-primary-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
               >
                 Continue
-                <ArrowRight className="w-5 h-5" />
+                <ArrowRight className="h-5 w-5" />
               </button>
             )}
           </div>

@@ -47,7 +47,7 @@ export function TestimonialsSection() {
     <section className="py-12" aria-labelledby="testimonials-heading">
       <div className={SECTION.container}>
         {/* Header */}
-        <div className="text-center mb-10">
+        <div className="mb-10 text-center">
           <h2 id="testimonials-heading" className={TYPOGRAPHY.h2}>
             Happy{" "}
             <span className={HIGHLIGHT.wrapper}>
@@ -73,20 +73,20 @@ export function TestimonialsSection() {
                 delay: 4000,
               }),
             ]}
-            className="w-full max-w-5xl rounded-lg overflow-hidden"
+            className="w-full max-w-5xl overflow-hidden rounded-lg"
             aria-label="Customer testimonials carousel"
           >
             <CarouselContent className="-ml-4 px-px">
               {reviews.map((review, index) => (
                 <CarouselItem
                   key={index}
-                  className="pl-4 basis-full md:basis-1/2 lg:basis-1/3"
+                  className="basis-full pl-4 md:basis-1/2 lg:basis-1/3"
                 >
-                  <Card className="w-full h-[420px] bg-gradient-to-br from-popover to-card border-primary/20">
-                    <CardContent className="flex flex-col h-full p-6 space-y-4">
+                  <Card className="h-[420px] w-full border-primary/20 bg-gradient-to-br from-popover to-card">
+                    <CardContent className="flex h-full flex-col space-y-4 p-6">
                       {/* Quote Icon */}
                       <div className="text-primary/30">
-                        <QuoteIcon className="w-6 h-6" />
+                        <QuoteIcon className="h-6 w-6" />
                       </div>
 
                       {/* Stars */}
@@ -98,7 +98,7 @@ export function TestimonialsSection() {
 
                       {/* Review Text */}
                       <blockquote
-                        className="flex-1 text-foreground italic leading-relaxed"
+                        className="flex-1 italic leading-relaxed text-foreground"
                         aria-label={`Review from ${review.author}`}
                       >
                         {truncateReviewText(
@@ -108,8 +108,8 @@ export function TestimonialsSection() {
                       </blockquote>
 
                       {/* Author Info */}
-                      <div className="flex items-center gap-4 pt-4 border-t border-border">
-                        <div className="flex-shrink-0 w-12 h-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-semibold shadow-md">
+                      <div className="flex items-center gap-4 border-t border-border pt-4">
+                        <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground shadow-md">
                           {getInitials(review.author)}
                         </div>
                         <div className="flex-1">

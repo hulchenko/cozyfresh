@@ -52,7 +52,7 @@ function ContactForm() {
       <div className="space-y-2">
         <Label htmlFor="name">
           Full name
-          <span className="text-error ml-1" aria-label="required">
+          <span className="ml-1 text-error" aria-label="required">
             *
           </span>
         </Label>
@@ -80,7 +80,7 @@ function ContactForm() {
       <div className="space-y-2">
         <Label htmlFor="email">
           Email
-          <span className="text-error ml-1" aria-label="required">
+          <span className="ml-1 text-error" aria-label="required">
             *
           </span>
         </Label>
@@ -120,7 +120,7 @@ function ContactForm() {
       <div className="space-y-2">
         <Label htmlFor="message">
           Message
-          <span className="text-error ml-1" aria-label="required">
+          <span className="ml-1 text-error" aria-label="required">
             *
           </span>
         </Label>
@@ -157,12 +157,12 @@ function ContactForm() {
       {/* Status messages with aria-live for screen readers */}
       <div aria-live="polite" aria-atomic="true">
         {status === "success" && (
-          <p className="text-base text-success font-medium" role="status">
+          <p className="text-base font-medium text-success" role="status">
             Thanks! Your message was sent.
           </p>
         )}
         {status === "error" && (
-          <p className="text-base text-destructive font-medium" role="alert">
+          <p className="text-base font-medium text-destructive" role="alert">
             Something went wrong. Please try again or call us.
           </p>
         )}
@@ -193,7 +193,7 @@ export function ContactSection() {
         </div>
 
         {/* Contact Form */}
-        <div className="max-w-2xl mx-auto mb-12">
+        <div className="mx-auto mb-12 max-w-2xl">
           <ContactForm />
         </div>
       </div>
