@@ -1,10 +1,10 @@
 import dynamic from "next/dynamic";
-import { Hero } from "@/components/sections/Hero";
+import { Hero } from "@/components/blocks/Hero";
 
 // Lazy load below-the-fold sections to improve initial load performance
 const AboutSection = dynamic(
   () =>
-    import("@/components/sections/AboutSection").then((mod) => ({
+    import("@/components/blocks/AboutSection").then((mod) => ({
       default: mod.AboutSection,
     })),
   {
@@ -14,7 +14,7 @@ const AboutSection = dynamic(
 
 const ServicesSection = dynamic(
   () =>
-    import("@/components/sections/ServicesSection").then((mod) => ({
+    import("@/components/blocks/ServicesSection").then((mod) => ({
       default: mod.ServicesSection,
     })),
   {
@@ -24,7 +24,7 @@ const ServicesSection = dynamic(
 
 const TestimonialsSection = dynamic(
   () =>
-    import("@/components/sections/TestimonialsSection").then((mod) => ({
+    import("@/components/blocks/TestimonialsSection").then((mod) => ({
       default: mod.TestimonialsSection,
     })),
   {
@@ -34,7 +34,7 @@ const TestimonialsSection = dynamic(
 
 const ContactSection = dynamic(
   () =>
-    import("@/components/sections/ContactSection").then((mod) => ({
+    import("@/components/blocks/ContactSection").then((mod) => ({
       default: mod.ContactSection,
     })),
   {

@@ -1,4 +1,4 @@
-import { ServicesSection } from "@/components/sections/ServicesSection";
+import { ServicesSection } from "@/components/blocks/ServicesSection";
 
 export default function ServicesPage() {
   return <ServicesSection />;

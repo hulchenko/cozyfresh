@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { ContactSection } from "@/components/sections/ContactSection";
+import { ContactSection } from "@/components/blocks/ContactSection";
 
 export const metadata: Metadata = {
   title: "Contact",

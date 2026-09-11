@@ -459,7 +459,7 @@ export default function PrivacyPage() {
                 Privacy Policy or how we handle your personal information,
                 please contact us:
               </p>
-              <div className="p-6 bg-gradient-to-br from-primary/5 to-primaryLight/5 border border-primary/20 rounded-2xl">
+              <div className="p-6 bg-gradient-to-br from-primary/5 to-primary-light/5 border border-primary/20 rounded-2xl">
                 <p className="font-semibold text-foreground mb-3">
                   {COMPANY_NAME} - Privacy Officer
                 </p>

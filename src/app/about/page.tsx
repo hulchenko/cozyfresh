@@ -1,4 +1,4 @@
-import { AboutSection } from "@/components/sections/AboutSection";
+import { AboutSection } from "@/components/blocks/AboutSection";
 
 export default function AboutPage() {
   return <AboutSection variant="collective" />;

@@ -2,12 +2,12 @@
 
 import { useBookingForm } from "@/hooks/useBookingForm";
 import { BookingStep } from "@/types/booking";
-import { ProgressBar } from "@/components/booking/ProgressBar";
-import { ServiceDetailsStep } from "@/components/booking/steps/ServiceDetailsStep";
-import { AddOnsStep } from "@/components/booking/steps/AddOnsStep";
-import { DateTimeStep } from "@/components/booking/steps/DateTimeStep";
-import { ContactInfoStep } from "@/components/booking/steps/ContactInfoStep";
-import { ReviewStep } from "@/components/booking/steps/ReviewStep";
+import { ProgressBar } from "@/components/blocks/booking/ProgressBar";
+import { ServiceDetailsStep } from "@/components/blocks/booking/steps/ServiceDetailsStep";
+import { AddOnsStep } from "@/components/blocks/booking/steps/AddOnsStep";
+import { DateTimeStep } from "@/components/blocks/booking/steps/DateTimeStep";
+import { ContactInfoStep } from "@/components/blocks/booking/steps/ContactInfoStep";
+import { ReviewStep } from "@/components/blocks/booking/steps/ReviewStep";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";

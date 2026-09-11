@@ -9,7 +9,7 @@ import {
   ArrowRightIcon,
   UnderlineDecoration,
 } from "@/components/icons";
-import { MessengerCta } from "@/components/MessengerCta";
+import { MessengerCta } from "@/components/ui/MessengerCta";
 import { TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
 import {
   GOOGLE_BUSINESS_URL,
