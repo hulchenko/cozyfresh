@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   CheckIcon,
@@ -10,22 +9,12 @@ import {
   UnderlineDecoration,
 } from "@/components/icons";
 import { MessengerCta } from "@/components/MessengerCta";
+import { useReviews } from "@/hooks/useReviews";
 import { TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
-import {
-  GOOGLE_BUSINESS_URL,
-  REVIEWS_DEFAULT_RATING,
-} from "@/lib/constants";
-import type { ReviewsSummary } from "@/types/reviews";
+import { GOOGLE_BUSINESS_URL, REVIEWS_DEFAULT_RATING } from "@/lib/constants";
 
 export function Hero() {
-  const [reviews, setReviews] = useState<ReviewsSummary | null>(null);
-
-  useEffect(() => {
-    fetch("/api/reviews")
-      .then((res) => res.json())
-      .then((data) => setReviews(data))
-      .catch((err) => console.error("Failed to fetch reviews:", err));
-  }, []);
+  const reviews = useReviews();
 
   const rating = reviews?.averageRating || REVIEWS_DEFAULT_RATING;
   return (

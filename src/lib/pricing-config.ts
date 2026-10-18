@@ -1,12 +1,12 @@
 export const PRICING_CONFIG = {
   hourlyRate: {
-    perCleaner: 40,
-    total: 80,
+    perCleaner: 45,
+    total: 90,
   },
 
   minimums: {
     hours: 2,
-    charge: 160,
+    charge: 180,
   },
 
   billingIncrement: 15, // minutes

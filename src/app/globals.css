@@ -165,6 +165,24 @@ input[type="number"] {
   }
 }
 
+/* Light surface for pages that opt out of the dark theme (ad landing page) */
+@layer base {
+  .theme-light {
+    --background: 0 0% 100%;
+    --foreground: 150 30% 8%;
+    --card: 150 15% 96%;
+    --card-foreground: 150 30% 8%;
+    --primary: 142 72% 29%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 150 30% 8%;
+    --secondary-foreground: 0 0% 100%;
+    --muted-foreground: 150 8% 38%;
+    --border: 150 14% 89%;
+    --input: 150 14% 89%;
+    color-scheme: light;
+  }
+}
+
 @layer base {
   * {
     @apply border-border;

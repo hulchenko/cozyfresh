@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { QuoteIcon, StarIcon, UnderlineDecoration } from "@/components/icons";
+import { QuoteIcon, UnderlineDecoration } from "@/components/icons";
+import { StarRating } from "@/components/StarRating";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
@@ -10,39 +10,14 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import { useReviews } from "@/hooks/useReviews";
+import { getInitials, truncateReviewText } from "@/lib/reviews";
 import { SECTION, TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
 import { REVIEW_TEXT_MAX_LENGTH } from "@/lib/constants";
 import Autoplay from "embla-carousel-autoplay";
-import type { ReviewsSummary } from "@/types/reviews";
-
-function getInitials(authorName: string): string {
-  return authorName
-    .split(" ")
-    .map((n) => n[0])
-    .filter((char) => char && char !== ".")
-    .join("")
-    .toUpperCase()
-    .slice(0, 2);
-}
-
-function truncateReviewText(text: string, maxLength: number): string {
-  if (text.length <= maxLength) {
-    return text;
-  }
-  return text.slice(0, maxLength).trim() + "...";
-}
 
 export function TestimonialsSection() {
-  const [reviewsData, setReviewsData] = useState<ReviewsSummary | null>(null);
-
-  useEffect(() => {
-    fetch("/api/reviews")
-      .then((res) => res.json())
-      .then((data) => setReviewsData(data))
-      .catch((err) => console.error("Failed to fetch reviews:", err));
-  }, []);
-
-  const reviews = reviewsData?.reviews || [];
+  const reviews = useReviews()?.reviews ?? [];
   return (
     <section className="py-12" aria-labelledby="testimonials-heading">
       <div className={SECTION.container}>
@@ -90,11 +65,7 @@ export function TestimonialsSection() {
                       </div>
 
                       {/* Stars */}
-                      <div className="flex gap-1 text-yellow-400">
-                        {[...Array(review.rating)].map((_, i) => (
-                          <StarIcon key={i} />
-                        ))}
-                      </div>
+                      <StarRating rating={review.rating} />
 
                       {/* Review Text */}
                       <blockquote

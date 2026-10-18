@@ -88,6 +88,12 @@ export const SECTION = {
   container: "container mx-auto px-4 sm:px-6 lg:px-8",
 } as const;
 
+// Ad landing page layout
+export const LANDING = {
+  // Narrow single column, mobile-first
+  column: "mx-auto w-full max-w-xl px-4",
+} as const;
+
 // Highlighted word styles (colored text with underline)
 export const HIGHLIGHT = {
   // Base wrapper for highlighted words
