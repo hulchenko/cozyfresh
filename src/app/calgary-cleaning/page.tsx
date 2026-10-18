@@ -19,9 +19,8 @@ export default function CalgaryCleaningPage() {
   return (
     <div className="bg-background text-foreground">
       <div className={cn(LANDING.column, "space-y-6 pb-8 pt-24")}>
-        <h1 className="text-[27px] font-bold leading-tight tracking-tight sm:text-4xl">
-          <span className="block">Calgary home cleaning,</span>
-          <span className="block text-primary">priced upfront</span>
+        <h1 className="whitespace-nowrap text-[clamp(1.125rem,6.2vw,2.25rem)] font-bold leading-tight tracking-tight">
+          Home cleaning, <span className="text-primary">priced upfront</span>
         </h1>
         <PriceCard />
         <TeamIntro />

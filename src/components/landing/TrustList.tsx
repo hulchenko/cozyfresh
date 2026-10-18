@@ -2,7 +2,7 @@ import { CheckIcon } from "@/components/icons";
 
 const TRUST_POINTS = [
   "Insured & bonded",
-  "Same fixed rate, no surprises",
+  "Clear pricing, no surprises",
   "Calgary + within 50 km",
 ];
 
