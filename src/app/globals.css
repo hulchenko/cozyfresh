@@ -14,47 +14,47 @@ input[type="number"] {
 
 /* React DayPicker Base Styling */
 .rdp {
-  --rdp-accent-color: #4ade80;
-  --rdp-accent-background-color: rgba(74, 222, 128, 0.2);
-  color: #f5f5f5;
+  --rdp-accent-color: hsl(var(--primary));
+  --rdp-accent-background-color: hsl(var(--primary) / 0.2);
+  color: hsl(var(--foreground));
 }
 
 .rdp-day_button[aria-label*="selected"] {
-  background-color: rgba(74, 222, 128, 0.2) !important;
-  border: 2px solid #4ade80 !important;
-  color: #4ade80 !important;
+  background-color: hsl(var(--primary) / 0.2) !important;
+  border: 2px solid hsl(var(--primary)) !important;
+  color: hsl(var(--primary)) !important;
 }
 
 .rdp-day_button[aria-label*="selected"]:hover {
-  background-color: rgba(74, 222, 128, 0.3) !important;
-  border: 2px solid #4ade80 !important;
-  color: #4ade80 !important;
+  background-color: hsl(var(--primary) / 0.3) !important;
+  border: 2px solid hsl(var(--primary)) !important;
+  color: hsl(var(--primary)) !important;
 }
 
 .rdp-today .rdp-day_button {
-  background-color: rgba(74, 222, 128, 0.1);
-  color: #4ade80;
+  background-color: hsl(var(--primary) / 0.1);
+  color: hsl(var(--primary));
   font-weight: bold;
 }
 
 .rdp-today .rdp-day_button:hover:not(:disabled) {
-  background-color: rgba(74, 222, 128, 0.2);
+  background-color: hsl(var(--primary) / 0.2);
 }
 
 .rdp-month_caption {
-  color: #f5f5f5;
+  color: hsl(var(--foreground));
 }
 
 .rdp-weekday {
-  color: #a1a1aa;
+  color: hsl(var(--muted-foreground));
 }
 
 .rdp-day_button {
-  color: #f5f5f5;
+  color: hsl(var(--foreground));
 }
 
 .rdp-day_button:hover:not(.rdp-day_disabled) {
-  background-color: #1e1e1e;
+  background-color: hsl(var(--muted));
 }
 
 .rdp-day_disabled {
@@ -68,73 +68,63 @@ input[type="number"] {
 }
 
 .rdp-nav button {
-  color: #4ade80 !important;
+  color: hsl(var(--primary)) !important;
 }
 
 .rdp-nav button svg {
-  color: #4ade80 !important;
-  fill: #4ade80 !important;
+  color: hsl(var(--primary)) !important;
+  fill: hsl(var(--primary)) !important;
 }
 
 .rdp-nav button:hover {
-  background-color: rgba(74, 222, 128, 0.1);
+  background-color: hsl(var(--primary) / 0.1);
 }
 
 .rdp-nav button:hover svg {
-  color: #4ade80 !important;
-  fill: #4ade80 !important;
+  color: hsl(var(--primary)) !important;
+  fill: hsl(var(--primary)) !important;
 }
 
 @layer base {
   :root {
-    /* Dark Backgrounds (Premium Business Card Style) */
-    --background: 0 0% 4%; /* Dark BG #0A0A0A */
-    --foreground: 0 0% 96%; /* Light Text #F5F5F5 */
+    /* Warm cream palette */
+    --background: 48 33% 97%; /* #FAF9F5 */
+    --foreground: 215 28% 17%; /* #1F2937 */
 
-    /* Cards (Elevated surfaces) */
-    --card: 0 0% 7%; /* Dark Surface #121212 */
-    --card-foreground: 0 0% 96%; /* Light Text */
+    --card: 0 0% 100%; /* #FFFFFF */
+    --card-foreground: 215 28% 17%;
 
-    /* Popovers */
-    --popover: 0 0% 12%; /* Dark Elevated #1E1E1E */
-    --popover-foreground: 0 0% 96%; /* Light Text */
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 28% 17%;
 
-    /* Primary - Bright Green (WCAG AAA on dark) */
-    --primary: 142 71% 62%; /* Neon Mint 400 #4ADE80 */
-    --primary-foreground: 0 0% 4%; /* Dark BG */
+    --primary: 142 72% 29%; /* Green #15803D */
+    --primary-foreground: 0 0% 100%;
 
-    /* Secondary - Darker Surface */
-    --secondary: 0 0% 12%; /* Dark Elevated */
-    --secondary-foreground: 0 0% 96%; /* Light Text */
+    --secondary: 215 28% 17%;
+    --secondary-foreground: 0 0% 100%;
 
-    /* Muted - Subtle Surface */
-    --muted: 0 0% 16%; /* Dark Border */
-    --muted-foreground: 0 0% 63%; /* Light Muted */
+    --muted: 47 24% 93%; /* Subtle cream surface #F1EFE8 */
+    --muted-foreground: 33 5% 32%; /* #57534E */
 
-    /* Accent - Fresh Yellow */
-    --accent: 51 100% 50%; /* Fresh Yellow #FFD700 */
-    --accent-foreground: 0 0% 4%; /* Dark BG */
+    --accent: 108 35% 83%; /* Soft sage #C9E2C3 */
+    --accent-foreground: 144 61% 20%; /* Deep green #14532D */
 
-    /* Destructive - Bright Red */
-    --destructive: 0 70% 71%; /* Error #F87171 */
-    --destructive-foreground: 0 0% 4%; /* Dark BG */
+    --destructive: 0 74% 42%; /* #B91C1C */
+    --destructive-foreground: 0 0% 100%;
 
-    /* Borders & Inputs */
-    --border: 0 0% 16%; /* Dark Border #2A2A2A */
-    --input: 0 0% 16%; /* Dark Border */
-    --ring: 142 71% 62%; /* Neon Mint 400 */
+    --border: 45 14% 89%; /* #E7E5DF */
+    --input: 45 14% 89%;
+    --ring: 142 72% 29%;
 
-    /* Border Radius */
     --radius: 0.5rem;
 
-    /* Charts */
-    --chart-1: 142 71% 62%; /* Neon Mint 400 */
-    --chart-2: 51 100% 50%; /* Fresh Yellow */
-    --chart-3: 142 77% 73%; /* Bright Sage 300 */
-    --chart-4: 45 96% 59%; /* Warning */
-    --chart-5: 0 70% 71%; /* Error */
+    --chart-1: 142 72% 29%;
+    --chart-2: 108 35% 83%;
+    --chart-3: 142 77% 73%;
+    --chart-4: 45 96% 59%;
+    --chart-5: 0 74% 42%;
 
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   .dark {
@@ -165,24 +155,6 @@ input[type="number"] {
   }
 }
 
-/* Light surface for pages that opt out of the dark theme (ad landing page) */
-@layer base {
-  .theme-light {
-    --background: 0 0% 100%;
-    --foreground: 150 30% 8%;
-    --card: 150 15% 96%;
-    --card-foreground: 150 30% 8%;
-    --primary: 142 72% 29%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 150 30% 8%;
-    --secondary-foreground: 0 0% 100%;
-    --muted-foreground: 150 8% 38%;
-    --border: 150 14% 89%;
-    --input: 150 14% 89%;
-    color-scheme: light;
-  }
-}
-
 @layer base {
   * {
     @apply border-border;
@@ -192,15 +164,16 @@ input[type="number"] {
   }
 }
 
-/* Global Styles - Premium Dark Theme */
+/* Global Styles */
 html {
   height: 100%;
+  accent-color: hsl(var(--primary)); /* native checkboxes, radios, ranges */
   scrollbar-gutter: stable; /* Prevent layout shift from scrollbar appearance */
 }
 
 body {
   height: 100%;
-  @apply text-light-text font-body antialiased bg-dark-bg;
+  @apply font-body antialiased;
 }
 
 /* Prevent drawer from manipulating body position */
@@ -217,12 +190,12 @@ header {
 }
 
 a {
-  @apply underline-offset-4 decoration-transparent hover:decoration-neon-mint-400 transition-colors duration-300;
+  @apply underline-offset-4 decoration-transparent hover:decoration-primary transition-colors duration-300;
 }
 
 /* Enhanced focus indicators for accessibility */
 *:focus-visible {
-  @apply outline-2 outline-offset-2 outline-neon-mint-400;
+  @apply outline-2 outline-offset-2 outline-primary;
 }
 
 /* Screen reader only utility */
@@ -244,9 +217,9 @@ a {
 }
 
 .section-gradient {
-  @apply bg-gradient-to-br from-dark-bg via-dark-surface to-dark-elevated;
+  @apply bg-gradient-to-br from-background via-card to-muted;
 }
 
 .section-heading {
-  @apply text-3xl sm:text-4xl font-headline font-bold text-light-text mb-4;
+  @apply text-3xl sm:text-4xl font-headline font-bold text-foreground mb-4;
 }

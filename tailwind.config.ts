@@ -1,5 +1,8 @@
 import type { Config } from "tailwindcss";
 
+// Lets utilities like bg-primary/10 work with HSL CSS variables
+const withAlpha = (name: string) => `hsl(var(--${name}) / <alpha-value>)`;
+
 const config: Config = {
   darkMode: ["class"],
   content: [
@@ -10,73 +13,42 @@ const config: Config = {
   theme: {
   	extend: {
   		colors: {
-  			'dark-bg': '#0A0A0A',
-  			'dark-surface': '#121212',
-  			'dark-elevated': '#1E1E1E',
-  			'dark-border': '#2A2A2A',
-  			'light-text': '#F5F5F5',
-  			'light-muted': '#A1A1A1',
-  			'light-subtle': '#A3A3A3', // Improved contrast for WCAG AA compliance
-  			'fresh-yellow': '#FFD700',
-  			'bright-gold': '#FFC107',
-  			'neon-mint': {
-  				'400': '#4ADE80',
-  				'500': '#22C55E',
-  				'600': '#16A34A'
-  			},
-  			'bright-sage': {
-  				'300': '#86EFAC',
-  				'400': '#4ADE80',
-  				'500': '#22C55E'
-  			},
-  			'dark-gray': {
-  				'50': '#FAFAFA',
-  				'100': '#F5F5F5',
-  				'200': '#E5E5E5',
-  				'300': '#D4D4D4',
-  				'400': '#A3A3A3',
-  				'500': '#737373',
-  				'600': '#525252',
-  				'700': '#404040',
-  				'800': '#262626',
-  				'900': '#171717'
-  			},
-  			success: '#4ADE80',
-  			error: '#F87171',
-  			warning: '#FBBF24',
-  			info: '#22D3EE',
-  			border: 'hsl(var(--border))',
-  			input: 'hsl(var(--input))',
-  			ring: 'hsl(var(--ring))',
-  			background: 'hsl(var(--background))',
-  			foreground: 'hsl(var(--foreground))',
+  			success: '#15803D',
+  			error: '#B91C1C',
+  			warning: '#B45309',
+  			info: '#0E7490',
+  			border: withAlpha('border'),
+  			input: withAlpha('input'),
+  			ring: withAlpha('ring'),
+  			background: withAlpha('background'),
+  			foreground: withAlpha('foreground'),
   			primary: {
-  				DEFAULT: 'hsl(var(--primary))',
-  				foreground: 'hsl(var(--primary-foreground))'
+  				DEFAULT: withAlpha('primary'),
+  				foreground: withAlpha('primary-foreground')
   			},
   			secondary: {
-  				DEFAULT: 'hsl(var(--secondary))',
-  				foreground: 'hsl(var(--secondary-foreground))'
+  				DEFAULT: withAlpha('secondary'),
+  				foreground: withAlpha('secondary-foreground')
   			},
   			destructive: {
-  				DEFAULT: 'hsl(var(--destructive))',
-  				foreground: 'hsl(var(--destructive-foreground))'
+  				DEFAULT: withAlpha('destructive'),
+  				foreground: withAlpha('destructive-foreground')
   			},
   			muted: {
-  				DEFAULT: 'hsl(var(--muted))',
-  				foreground: 'hsl(var(--muted-foreground))'
+  				DEFAULT: withAlpha('muted'),
+  				foreground: withAlpha('muted-foreground')
   			},
   			accent: {
-  				DEFAULT: 'hsl(var(--accent))',
-  				foreground: 'hsl(var(--accent-foreground))'
+  				DEFAULT: withAlpha('accent'),
+  				foreground: withAlpha('accent-foreground')
   			},
   			popover: {
-  				DEFAULT: 'hsl(var(--popover))',
-  				foreground: 'hsl(var(--popover-foreground))'
+  				DEFAULT: withAlpha('popover'),
+  				foreground: withAlpha('popover-foreground')
   			},
   			card: {
-  				DEFAULT: 'hsl(var(--card))',
-  				foreground: 'hsl(var(--card-foreground))'
+  				DEFAULT: withAlpha('card'),
+  				foreground: withAlpha('card-foreground')
   			},
   			chart: {
   				'1': 'hsl(var(--chart-1))',

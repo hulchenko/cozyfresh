@@ -26,17 +26,17 @@ export function ContactInfoStep({
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-2xl font-bold text-light-text mb-1">
+        <h2 className="text-2xl font-bold text-foreground mb-1">
           Contact Information
         </h2>
-        <p className="text-light-muted text-sm">How should we reach you?</p>
+        <p className="text-muted-foreground text-sm">How should we reach you?</p>
       </div>
 
       {/* Name */}
       <div>
         <label
           htmlFor="name"
-          className="block text-light-text font-medium text-sm mb-2"
+          className="block text-foreground font-medium text-sm mb-2"
         >
           Full Name *
         </label>
@@ -48,7 +48,7 @@ export function ContactInfoStep({
           placeholder="e.g. Alex Taylor"
           autoComplete="name"
           spellCheck={false}
-          className="w-full px-4 py-3 text-base bg-dark-surface border border-dark-border rounded-lg text-light-text placeholder-light-subtle focus:border-neon-mint-500 focus:outline-none transition-colors"
+          className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none transition-colors"
         />
         <ErrorMessage message={errors.name} />
       </div>
@@ -57,7 +57,7 @@ export function ContactInfoStep({
       <div>
         <label
           htmlFor="email"
-          className="block text-light-text font-medium text-sm mb-2"
+          className="block text-foreground font-medium text-sm mb-2"
         >
           Email Address *
         </label>
@@ -69,7 +69,7 @@ export function ContactInfoStep({
           placeholder="e.g. alex@example.com"
           autoComplete="email"
           spellCheck={false}
-          className="w-full px-4 py-3 text-base bg-dark-surface border border-dark-border rounded-lg text-light-text placeholder-light-subtle focus:border-neon-mint-500 focus:outline-none transition-colors"
+          className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none transition-colors"
         />
         <ErrorMessage message={errors.email} />
       </div>
@@ -78,7 +78,7 @@ export function ContactInfoStep({
       <div>
         <label
           htmlFor="phone"
-          className="block text-light-text font-medium text-sm mb-2"
+          className="block text-foreground font-medium text-sm mb-2"
         >
           Phone Number *
         </label>
@@ -88,7 +88,7 @@ export function ContactInfoStep({
           value={formData.phone}
           onChange={handlePhoneChange}
           placeholder="(403) 555-0123"
-          className="w-full px-4 py-3 text-base bg-dark-surface border border-dark-border rounded-lg text-light-text placeholder-light-subtle focus:border-neon-mint-500 focus:outline-none transition-colors"
+          className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none transition-colors"
         />
         <ErrorMessage message={errors.phone} />
       </div>
@@ -97,7 +97,7 @@ export function ContactInfoStep({
       <div>
         <label
           htmlFor="address"
-          className="block text-light-text font-medium text-sm mb-2"
+          className="block text-foreground font-medium text-sm mb-2"
         >
           Property Address *
         </label>
@@ -107,14 +107,14 @@ export function ContactInfoStep({
           value={formData.address}
           onChange={(e) => updateField("address", e.target.value)}
           placeholder="123 Main St NE, Calgary, AB T2E 1A1"
-          className="w-full px-4 py-3 text-base bg-dark-surface border border-dark-border rounded-lg text-light-text placeholder-light-subtle focus:border-neon-mint-500 focus:outline-none transition-colors"
+          className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none transition-colors"
         />
         <ErrorMessage message={errors.address} />
       </div>
 
       {/* Optional Details Card */}
-      <div className="bg-dark-surface/50 border border-dark-border rounded-xl p-5 space-y-4">
-        <h3 className="text-lg font-semibold text-light-text">
+      <div className="bg-card/50 border border-border rounded-xl p-5 space-y-4">
+        <h3 className="text-lg font-semibold text-foreground">
           Additional Details (Optional)
         </h3>
 
@@ -122,7 +122,7 @@ export function ContactInfoStep({
         <div>
           <label
             htmlFor="parking"
-            className="block text-light-text font-medium mb-3"
+            className="block text-foreground font-medium mb-3"
           >
             Parking Instructions
           </label>
@@ -132,7 +132,7 @@ export function ContactInfoStep({
             onChange={(e) => updateField("parking", e.target.value)}
             placeholder="e.g., Visitor parking in front, stall #5, street parking available"
             rows={3}
-            className="w-full px-4 py-3 text-base bg-dark-surface border border-dark-border rounded-lg text-light-text placeholder-light-subtle focus:border-neon-mint-500 focus:outline-none resize-none transition-colors"
+            className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none resize-none transition-colors"
           />
         </div>
 
@@ -140,7 +140,7 @@ export function ContactInfoStep({
         <div>
           <label
             htmlFor="accessDetails"
-            className="block text-light-text font-medium mb-3"
+            className="block text-foreground font-medium mb-3"
           >
             Access Details
           </label>
@@ -150,7 +150,7 @@ export function ContactInfoStep({
             onChange={(e) => updateField("accessDetails", e.target.value)}
             placeholder="e.g., Door code 1234, key under mat, buzzer #5"
             rows={3}
-            className="w-full px-4 py-3 text-base bg-dark-surface border border-dark-border rounded-lg text-light-text placeholder-light-subtle focus:border-neon-mint-500 focus:outline-none resize-none transition-colors"
+            className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none resize-none transition-colors"
           />
         </div>
 
@@ -158,7 +158,7 @@ export function ContactInfoStep({
         <div>
           <label
             htmlFor="additionalNotes"
-            className="block text-light-text font-medium mb-3"
+            className="block text-foreground font-medium mb-3"
           >
             Additional Notes
           </label>
@@ -168,7 +168,7 @@ export function ContactInfoStep({
             onChange={(e) => updateField("additionalNotes", e.target.value)}
             placeholder="e.g., Allergies, special requests, areas that need extra attention"
             rows={4}
-            className="w-full px-4 py-3 text-base bg-dark-surface border border-dark-border rounded-lg text-light-text placeholder-light-subtle focus:border-neon-mint-500 focus:outline-none resize-none transition-colors"
+            className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none resize-none transition-colors"
           />
         </div>
       </div>

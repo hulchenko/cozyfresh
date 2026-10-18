@@ -57,10 +57,10 @@ export function TestimonialsSection() {
                   key={index}
                   className="pl-4 basis-full md:basis-1/2 lg:basis-1/3"
                 >
-                  <Card className="w-full h-[420px] bg-gradient-to-br from-dark-elevated to-dark-surface border-neon-mint-400/20">
+                  <Card className="w-full h-[420px] bg-gradient-to-br from-muted to-card border-primary/20">
                     <CardContent className="flex flex-col h-full p-6 space-y-4">
                       {/* Quote Icon */}
-                      <div className="text-neon-mint-400/30">
+                      <div className="text-primary/30">
                         <QuoteIcon className="w-6 h-6" />
                       </div>
 
@@ -69,7 +69,7 @@ export function TestimonialsSection() {
 
                       {/* Review Text */}
                       <blockquote
-                        className="flex-1 text-light-text italic leading-relaxed"
+                        className="flex-1 text-foreground italic leading-relaxed"
                         aria-label={`Review from ${review.author}`}
                       >
                         {truncateReviewText(
@@ -79,12 +79,12 @@ export function TestimonialsSection() {
                       </blockquote>
 
                       {/* Author Info */}
-                      <div className="flex items-center gap-4 pt-4 border-t border-dark-border">
-                        <div className="flex-shrink-0 w-12 h-12 rounded-full bg-neon-mint-400 flex items-center justify-center text-dark-bg font-semibold shadow-md">
+                      <div className="flex items-center gap-4 pt-4 border-t border-border">
+                        <div className="flex-shrink-0 w-12 h-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-semibold shadow-md">
                           {getInitials(review.author)}
                         </div>
                         <div className="flex-1">
-                          <div className="font-semibold text-light-muted">
+                          <div className="font-semibold text-muted-foreground">
                             {review.author}
                           </div>
                         </div>

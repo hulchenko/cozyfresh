@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function CalgaryCleaningPage() {
   return (
-    <div className="theme-light bg-background text-foreground">
+    <div className="bg-background text-foreground">
       <div className={cn(LANDING.column, "space-y-6 pb-8 pt-24")}>
         <h1 className="text-[27px] font-bold leading-tight tracking-tight sm:text-4xl">
           <span className="block">Calgary home cleaning,</span>

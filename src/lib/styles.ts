@@ -44,29 +44,29 @@ export const TYPOGRAPHY = {
 
   // Body Large: Subtitles, lead paragraphs - Emphasis
   // Size: 18px | Weight: 400 | Line: 1.6 | Tracking: 0
-  bodyLarge: "font-body text-lg text-light-muted leading-relaxed",
+  bodyLarge: "font-body text-lg text-muted-foreground leading-relaxed",
 
   // Body Regular: Main content - Optimal readability
   // Size: 16px | Weight: 400 | Line: 1.6 | Tracking: 0
-  body: "font-body text-base text-light-muted leading-relaxed",
+  body: "font-body text-base text-muted-foreground leading-relaxed",
 
   // Body Small: Secondary content, captions - Accessible minimum
   // Size: 15px | Weight: 400 | Line: 1.5 | Tracking: 0
-  bodySmall: "font-body text-[15px] text-light-muted leading-normal",
+  bodySmall: "font-body text-[15px] text-muted-foreground leading-normal",
 
   // Body Tiny: Footer, legal text - Truly small text
   // Size: 13px | Weight: 400 | Line: 1.5 | Tracking: 0
-  bodyTiny: "font-body text-[13px] text-light-muted leading-normal",
+  bodyTiny: "font-body text-[13px] text-muted-foreground leading-normal",
 
   // ===== SPECIALIZED =====
 
   // Subtitle: Centered descriptive text under titles
   subtitle:
-    "font-body text-lg text-light-muted leading-relaxed max-w-2xl mx-auto",
+    "font-body text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto",
 
   // Stat: Numbers, metrics - Attention-grabbing
   // Size: 24px | Weight: 600 | Manrope for consistency
-  stat: "font-heading text-2xl font-semibold text-light-text",
+  stat: "font-heading text-2xl font-semibold text-foreground",
 
   // Badge: Labels, tags - Compact emphasis
   // Size: 14px | Weight: 500 | Manrope for clarity
@@ -97,8 +97,8 @@ export const LANDING = {
 // Highlighted word styles (colored text with underline)
 export const HIGHLIGHT = {
   // Base wrapper for highlighted words
-  wrapper: "text-neon-mint-400 relative inline-block",
+  wrapper: "text-primary relative inline-block",
 
   // Underline decoration
-  underline: "text-neon-mint-400/40 -bottom-3",
+  underline: "text-primary/40 -bottom-3",
 } as const;

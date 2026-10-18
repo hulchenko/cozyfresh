@@ -115,20 +115,20 @@ export function FAQSection() {
 
         {/* Pricing & Billing */}
         <div className="mb-12">
-          <h2 className="text-xl font-semibold text-light-text mb-6">
-            Pricing & <span className="text-neon-mint-400">Billing</span>
+          <h2 className="text-xl font-semibold text-foreground mb-6">
+            Pricing & <span className="text-primary">Billing</span>
           </h2>
           <Accordion type="single" collapsible className="space-y-4">
             {faqData.pricing.map((faq, index) => (
               <AccordionItem
                 key={index}
                 value={`pricing-${index}`}
-                className="border border-neon-mint-400/20 rounded-2xl px-6 bg-gradient-to-br from-dark-elevated to-dark-surface overflow-hidden"
+                className="border border-primary/20 rounded-2xl px-6 bg-gradient-to-br from-muted to-card overflow-hidden"
               >
-                <AccordionTrigger className="hover:no-underline text-left text-light-text hover:text-neon-mint-400 transition-colors py-6">
+                <AccordionTrigger className="hover:no-underline text-left text-foreground hover:text-primary transition-colors py-6">
                   {faq.q}
                 </AccordionTrigger>
-                <AccordionContent className="text-light-muted leading-relaxed pb-6 pt-2 whitespace-pre-line">
+                <AccordionContent className="text-muted-foreground leading-relaxed pb-6 pt-2 whitespace-pre-line">
                   {faq.a}
                 </AccordionContent>
               </AccordionItem>
@@ -138,27 +138,27 @@ export function FAQSection() {
 
         {/* Services & Scheduling */}
         <div className="mb-12">
-          <h2 className="text-xl font-semibold text-light-text mb-6">
-            Services & <span className="text-fresh-yellow">Scheduling</span>
+          <h2 className="text-xl font-semibold text-foreground mb-6">
+            Services & <span className="text-primary">Scheduling</span>
           </h2>
           <Accordion type="single" collapsible className="space-y-4">
             {faqData.services.map((faq, index) => (
               <AccordionItem
                 key={index}
                 value={`services-${index}`}
-                className="border border-neon-mint-400/20 rounded-2xl px-6 bg-gradient-to-br from-dark-elevated to-dark-surface overflow-hidden"
+                className="border border-primary/20 rounded-2xl px-6 bg-gradient-to-br from-muted to-card overflow-hidden"
               >
-                <AccordionTrigger className="hover:no-underline text-left text-light-text hover:text-neon-mint-400 transition-colors py-6">
+                <AccordionTrigger className="hover:no-underline text-left text-foreground hover:text-primary transition-colors py-6">
                   {faq.q}
                 </AccordionTrigger>
-                <AccordionContent className="text-light-muted leading-relaxed pb-6 pt-2 whitespace-pre-line">
+                <AccordionContent className="text-muted-foreground leading-relaxed pb-6 pt-2 whitespace-pre-line">
                   {faq.a}
                   {faq.link && (
                     <>
                       &nbsp;
                       <Link
                         href={faq.link}
-                        className="inline-block mt-4 text-neon-mint-400 hover:text-neon-mint-500 underline"
+                        className="inline-block mt-4 text-primary hover:text-primary/80 underline"
                       >
                         View our services →
                       </Link>
@@ -172,27 +172,27 @@ export function FAQSection() {
 
         {/* Booking & Policies */}
         <div className="mb-12">
-          <h2 className="text-xl font-semibold text-light-text mb-6">
-            Booking & <span className="text-neon-mint-400">Policies</span>
+          <h2 className="text-xl font-semibold text-foreground mb-6">
+            Booking & <span className="text-primary">Policies</span>
           </h2>
           <Accordion type="single" collapsible className="space-y-4">
             {faqData.booking.map((faq, index) => (
               <AccordionItem
                 key={index}
                 value={`booking-${index}`}
-                className="border border-neon-mint-400/20 rounded-2xl px-6 bg-gradient-to-br from-dark-elevated to-dark-surface overflow-hidden"
+                className="border border-primary/20 rounded-2xl px-6 bg-gradient-to-br from-muted to-card overflow-hidden"
               >
-                <AccordionTrigger className="hover:no-underline text-left text-light-text hover:text-neon-mint-400 transition-colors py-6">
+                <AccordionTrigger className="hover:no-underline text-left text-foreground hover:text-primary transition-colors py-6">
                   {faq.q}
                 </AccordionTrigger>
-                <AccordionContent className="text-light-muted leading-relaxed pb-6 pt-2 whitespace-pre-line">
+                <AccordionContent className="text-muted-foreground leading-relaxed pb-6 pt-2 whitespace-pre-line">
                   {faq.a}
                   {faq.link && (
                     <>
                       &nbsp;
                       <Link
                         href={faq.link}
-                        className="inline-block mt-4 text-neon-mint-400 hover:text-neon-mint-500 underline"
+                        className="inline-block mt-4 text-primary hover:text-primary/80 underline"
                       >
                         Visit contact page →
                       </Link>
@@ -206,20 +206,20 @@ export function FAQSection() {
 
         {/* Quality & Trust */}
         <div className="mb-12">
-          <h2 className="text-xl font-semibold text-light-text mb-6">
-            Quality & <span className="text-fresh-yellow">Trust</span>
+          <h2 className="text-xl font-semibold text-foreground mb-6">
+            Quality & <span className="text-primary">Trust</span>
           </h2>
           <Accordion type="single" collapsible className="space-y-4">
             {faqData.quality.map((faq, index) => (
               <AccordionItem
                 key={index}
                 value={`quality-${index}`}
-                className="border border-neon-mint-400/20 rounded-2xl px-6 bg-gradient-to-br from-dark-elevated to-dark-surface overflow-hidden"
+                className="border border-primary/20 rounded-2xl px-6 bg-gradient-to-br from-muted to-card overflow-hidden"
               >
-                <AccordionTrigger className="hover:no-underline text-left text-light-text hover:text-neon-mint-400 transition-colors py-6">
+                <AccordionTrigger className="hover:no-underline text-left text-foreground hover:text-primary transition-colors py-6">
                   {faq.q}
                 </AccordionTrigger>
-                <AccordionContent className="text-light-muted leading-relaxed pb-6 pt-2 whitespace-pre-line">
+                <AccordionContent className="text-muted-foreground leading-relaxed pb-6 pt-2 whitespace-pre-line">
                   {faq.a}
                 </AccordionContent>
               </AccordionItem>
@@ -228,17 +228,17 @@ export function FAQSection() {
         </div>
 
         {/* CTA */}
-        <div className="mt-16 text-center p-8 bg-gradient-to-br from-neon-mint-400/5 to-neon-mint-400Light/5 border border-neon-mint-400/20 rounded-2xl">
-          <h3 className="text-2xl font-semibold text-light-text mb-4">
+        <div className="mt-16 text-center p-8 bg-gradient-to-br from-primary/5 to-primary/10 border border-primary/20 rounded-2xl">
+          <h3 className="text-2xl font-semibold text-foreground mb-4">
             Still have questions?
           </h3>
-          <p className="text-light-muted mb-6">
+          <p className="text-muted-foreground mb-6">
             We&apos;re here to help! Contact us and we&apos;ll get back to you
             within 24 hours.
           </p>
           <Link
             href="/contact"
-            className="inline-block px-8 py-3 bg-neon-mint-400 text-dark-bg font-medium rounded-full hover:bg-fresh-yellow transition-colors"
+            className="inline-block px-8 py-3 bg-primary text-primary-foreground font-medium rounded-full hover:bg-primary/90 transition-colors"
           >
             Contact Us
           </Link>

@@ -34,20 +34,20 @@ export function Stepper({
   return (
     <div className="flex items-center justify-between">
       {label && (
-        <label className="text-light-text font-medium text-sm">{label}</label>
+        <label className="text-foreground font-medium text-sm">{label}</label>
       )}
       <div className="flex items-center gap-2">
         <button
           type="button"
           onClick={handleDecrement}
           disabled={disabled || value <= min}
-          className="flex items-center justify-center w-10 h-10 rounded-lg bg-dark-elevated border border-dark-border text-light-text hover:border-neon-mint-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="flex items-center justify-center w-10 h-10 rounded-lg bg-muted border border-border text-foreground hover:border-primary disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           aria-label="Decrease"
         >
           <MinusIcon className="w-4 h-4" />
         </button>
 
-        <div className="w-16 h-10 flex items-center justify-center bg-dark-surface border border-dark-border rounded-lg text-light-text font-semibold">
+        <div className="w-16 h-10 flex items-center justify-center bg-card border border-border rounded-lg text-foreground font-semibold">
           {value}
         </div>
 
@@ -55,7 +55,7 @@ export function Stepper({
           type="button"
           onClick={handleIncrement}
           disabled={disabled || value >= max}
-          className="flex items-center justify-center w-10 h-10 rounded-lg bg-dark-elevated border border-dark-border text-light-text hover:border-neon-mint-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="flex items-center justify-center w-10 h-10 rounded-lg bg-muted border border-border text-foreground hover:border-primary disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           aria-label="Increase"
         >
           <PlusIcon className="w-4 h-4" />

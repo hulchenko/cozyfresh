@@ -9,26 +9,26 @@ interface PriceBreakdownProps {
 
 export function PriceBreakdown({ breakdown }: PriceBreakdownProps) {
   return (
-    <div className="bg-gradient-to-br from-dark-surface to-dark-elevated border border-neon-mint-500/30 rounded-lg p-8 space-y-4 shadow-lg">
+    <div className="bg-gradient-to-br from-card to-muted border border-primary/30 rounded-lg p-8 space-y-4 shadow-lg">
       <div className="text-center space-y-2">
-        <h3 className="text-lg font-medium text-light-muted">
+        <h3 className="text-lg font-medium text-muted-foreground">
           Estimated Total
         </h3>
-        <div className="text-5xl font-bold text-neon-mint-500">
+        <div className="text-5xl font-bold text-primary">
           {formatCurrency(breakdown.subtotal)}
         </div>
 
-        <p className="text-light-subtle text-sm">GST not included</p>
-        <p className="text-light-muted text-sm mt-2">
+        <p className="text-muted-foreground text-sm">GST not included</p>
+        <p className="text-muted-foreground text-sm mt-2">
           Estimated duration with 2 cleaners:{" "}
-          <span className="font-semibold text-light-text">
+          <span className="font-semibold text-foreground">
             {formatEstimatedTime(breakdown.billableHours)}
           </span>
         </p>
       </div>
 
-      <div className="border-t border-dark-border pt-4">
-        <p className="text-light-muted text-sm text-center">
+      <div className="border-t border-border pt-4">
+        <p className="text-muted-foreground text-sm text-center">
           Price and duration are estimates and may vary based on actual
           conditions
         </p>

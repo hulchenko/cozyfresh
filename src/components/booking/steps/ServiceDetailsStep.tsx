@@ -26,10 +26,10 @@ export function ServiceDetailsStep({
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-2xl font-bold text-light-text mb-1">
+        <h2 className="text-2xl font-bold text-foreground mb-1">
           Property & Service Details
         </h2>
-        <p className="text-light-muted text-sm">
+        <p className="text-muted-foreground text-sm">
           Tell us about your property and cleaning needs
         </p>
       </div>
@@ -38,7 +38,7 @@ export function ServiceDetailsStep({
       <div>
         <label
           htmlFor="serviceType"
-          className="block text-light-text font-medium text-sm mb-2"
+          className="block text-foreground font-medium text-sm mb-2"
         >
           Service Type *
         </label>
@@ -48,7 +48,7 @@ export function ServiceDetailsStep({
           onChange={(e) =>
             updateField("serviceType", e.target.value as ServiceType)
           }
-          className="w-full pl-4 pr-12 py-3 bg-dark-surface border border-dark-border rounded-lg text-light-text focus:border-neon-mint-500 focus:outline-none appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%3E%3cpath%20d%3D%22M7%207l3%203%203-3%22%20stroke%3D%22%239CA3AF%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3c%2Fsvg%3E')] bg-[length:1.25rem] bg-[right_0.75rem_center] bg-no-repeat"
+          className="w-full pl-4 pr-12 py-3 bg-card border border-border rounded-lg text-foreground focus:border-primary focus:outline-none appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%3E%3cpath%20d%3D%22M7%207l3%203%203-3%22%20stroke%3D%22%239CA3AF%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3c%2Fsvg%3E')] bg-[length:1.25rem] bg-[right_0.75rem_center] bg-no-repeat"
         >
           <option value={ServiceType.REGULAR}>Regular Clean / AirBnb</option>
           <option value={ServiceType.DEEP_CLEAN}>Deep Clean / Move Out</option>
@@ -60,7 +60,7 @@ export function ServiceDetailsStep({
       <div>
         <label
           htmlFor="squareFootage"
-          className="block text-light-text font-medium text-sm mb-2"
+          className="block text-foreground font-medium text-sm mb-2"
         >
           Approximate Square Footage *
         </label>
@@ -73,14 +73,14 @@ export function ServiceDetailsStep({
           }
           placeholder="e.g., 1500"
           min="0"
-          className="w-full px-4 py-3 text-base bg-dark-surface border border-dark-border rounded-lg text-light-text placeholder-light-subtle focus:border-neon-mint-500 focus:outline-none transition-colors"
+          className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none transition-colors"
         />
         <ErrorMessage message={errors.squareFootage} />
       </div>
 
       {/* Property Layout */}
-      <div className="bg-dark-surface/50 border border-dark-border rounded-xl p-5">
-        <h3 className="text-lg font-semibold text-light-text mb-3">
+      <div className="bg-card/50 border border-border rounded-xl p-5">
+        <h3 className="text-lg font-semibold text-foreground mb-3">
           Property Layout
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -133,7 +133,7 @@ export function ServiceDetailsStep({
       <div>
         <label
           htmlFor="petHairLevel"
-          className="block text-light-text font-medium text-sm mb-2"
+          className="block text-foreground font-medium text-sm mb-2"
         >
           Pet Hair Level *
         </label>
@@ -143,7 +143,7 @@ export function ServiceDetailsStep({
           onChange={(e) =>
             updateField("petHairLevel", e.target.value as PetHairLevel)
           }
-          className="w-full pl-4 pr-12 py-3 bg-dark-surface border border-dark-border rounded-lg text-light-text focus:border-neon-mint-500 focus:outline-none appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%3E%3cpath%20d%3D%22M7%207l3%203%203-3%22%20stroke%3D%22%239CA3AF%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3c%2Fsvg%3E')] bg-[length:1.25rem] bg-[right_0.75rem_center] bg-no-repeat"
+          className="w-full pl-4 pr-12 py-3 bg-card border border-border rounded-lg text-foreground focus:border-primary focus:outline-none appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%3E%3cpath%20d%3D%22M7%207l3%203%203-3%22%20stroke%3D%22%239CA3AF%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3c%2Fsvg%3E')] bg-[length:1.25rem] bg-[right_0.75rem_center] bg-no-repeat"
         >
           <option value={PetHairLevel.NONE}>No pets</option>
           <option value={PetHairLevel.LIGHT}>Light pet hair</option>

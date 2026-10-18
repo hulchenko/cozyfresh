@@ -32,10 +32,10 @@ export function ProgressBar({ currentStep }: ProgressBarProps) {
                 <div
                   className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold transition-colors ${
                     isComplete
-                      ? "bg-neon-mint-500 text-dark-bg"
+                      ? "bg-primary text-primary-foreground"
                       : isCurrent
-                        ? "bg-neon-mint-500 text-dark-bg"
-                        : "bg-dark-surface border-2 border-dark-border text-light-muted"
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-card border-2 border-border text-muted-foreground"
                   }`}
                 >
                   {isComplete ? (
@@ -47,8 +47,8 @@ export function ProgressBar({ currentStep }: ProgressBarProps) {
                 <span
                   className={`text-xs mt-2 text-center hidden md:block ${
                     isCurrent
-                      ? "text-light-text font-medium"
-                      : "text-light-muted"
+                      ? "text-foreground font-medium"
+                      : "text-muted-foreground"
                   }`}
                 >
                   {STEP_TITLES[step]}
@@ -57,10 +57,10 @@ export function ProgressBar({ currentStep }: ProgressBarProps) {
 
               {/* Line */}
               {!isLast && (
-                <div className="flex-1 h-0.5 mx-2 bg-dark-border">
+                <div className="flex-1 h-0.5 mx-2 bg-border">
                   <div
                     className={`h-full transition-all ${
-                      isComplete ? "bg-neon-mint-500" : "bg-transparent"
+                      isComplete ? "bg-primary" : "bg-transparent"
                     }`}
                   />
                 </div>
@@ -72,7 +72,7 @@ export function ProgressBar({ currentStep }: ProgressBarProps) {
 
       {/* Mobile Step Title */}
       <div className="text-center mt-3 md:hidden">
-        <span className="text-light-text font-medium">
+        <span className="text-foreground font-medium">
           {STEP_TITLES[currentStep]}
         </span>
       </div>

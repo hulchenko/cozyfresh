@@ -250,13 +250,13 @@ export default function AdminDashboardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-dark-bg">
+    <div className="min-h-screen bg-background">
       {/* Fixed Admin Header - Below Global Nav */}
-      <div className="fixed top-16 lg:top-[72px] left-0 right-0 z-40 bg-dark-elevated border-b border-dark-border">
+      <div className="fixed top-16 lg:top-[72px] left-0 right-0 z-40 bg-muted border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header Row */}
-          <div className="flex items-center justify-between py-4 border-b border-dark-border">
-            <h1 className="text-xl sm:text-2xl font-bold text-light-text">
+          <div className="flex items-center justify-between py-4 border-b border-border">
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground">
               Admin Dashboard
             </h1>
             <Button
@@ -271,14 +271,14 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Primary: Bookings vs Calendar */}
-          <div className="flex flex-wrap gap-2 py-3 border-b border-dark-border">
+          <div className="flex flex-wrap gap-2 py-3 border-b border-border">
             <button
               type="button"
               onClick={() => setSection("bookings")}
               className={`flex-1 sm:flex-none sm:min-w-[140px] py-2.5 px-4 rounded-md font-semibold text-sm sm:text-base transition-colors ${
                 section === "bookings"
-                  ? "bg-neon-mint-500/20 text-neon-mint-400 ring-1 ring-neon-mint-500/40"
-                  : "bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text"
+                  ? "bg-primary/20 text-primary ring-1 ring-primary/40"
+                  : "bg-card text-muted-foreground hover:bg-background hover:text-foreground"
               }`}
             >
               Bookings
@@ -288,8 +288,8 @@ export default function AdminDashboardPage() {
               onClick={() => setSection("calendar")}
               className={`flex-1 sm:flex-none sm:min-w-[140px] py-2.5 px-4 rounded-md font-semibold text-sm sm:text-base transition-colors ${
                 section === "calendar"
-                  ? "bg-amber-500/20 text-amber-400 ring-1 ring-amber-500/40"
-                  : "bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text"
+                  ? "bg-amber-500/20 text-amber-700 ring-1 ring-amber-500/40"
+                  : "bg-card text-muted-foreground hover:bg-background hover:text-foreground"
               }`}
             >
               Calendar
@@ -310,7 +310,7 @@ export default function AdminDashboardPage() {
                 className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors ${
                   bookingStatusTab === "active"
                     ? "bg-green-600 text-white"
-                    : "bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text"
+                    : "bg-card text-muted-foreground hover:bg-background hover:text-foreground"
                 }`}
               >
                 Active
@@ -326,7 +326,7 @@ export default function AdminDashboardPage() {
                 className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors ${
                   bookingStatusTab === "completed"
                     ? "bg-yellow-600 text-white"
-                    : "bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text"
+                    : "bg-card text-muted-foreground hover:bg-background hover:text-foreground"
                 }`}
               >
                 Completed
@@ -342,7 +342,7 @@ export default function AdminDashboardPage() {
                 className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium transition-colors ${
                   bookingStatusTab === "cancelled"
                     ? "bg-red-600 text-white"
-                    : "bg-dark-surface text-light-muted hover:bg-dark-bg hover:text-light-text"
+                    : "bg-card text-muted-foreground hover:bg-background hover:text-foreground"
                 }`}
               >
                 Cancelled
@@ -367,30 +367,30 @@ export default function AdminDashboardPage() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-2">
           {section === "calendar" ? (
-            <div className="bg-dark-elevated border border-dark-border rounded-lg p-4 sm:p-6">
-              <div className="flex items-center gap-2 text-light-text mb-4">
+            <div className="bg-muted border border-border rounded-lg p-4 sm:p-6">
+              <div className="flex items-center gap-2 text-foreground mb-4">
                 <Ban className="w-5 h-5 text-amber-500 flex-shrink-0" />
                 <h2 className="text-lg font-semibold">Mark busy days</h2>
               </div>
-              <p className="text-sm text-light-muted mb-4">
+              <p className="text-sm text-muted-foreground mb-4">
                 You cannot mark a date busy if it already has any active website
                 booking—check the Bookings tab first.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 sm:items-end mb-6">
                 <div className="w-full sm:flex-1 sm:min-w-0">
-                  <label className="block text-xs text-light-subtle mb-1">
+                  <label className="block text-xs text-muted-foreground mb-1">
                     Date
                   </label>
                   <input
                     type="date"
                     value={newBlockDate}
                     onChange={(e) => setNewBlockDate(e.target.value)}
-                    className="border border-dark-border bg-dark-surface text-light-text rounded-md"
+                    className="border border-border bg-card text-foreground rounded-md"
                   />
                 </div>
                 <div className="w-full sm:flex-[2] sm:min-w-0">
-                  <label className="block text-xs text-light-subtle mb-1">
+                  <label className="block text-xs text-muted-foreground mb-1">
                     Note (optional)
                   </label>
                   <Input
@@ -398,7 +398,7 @@ export default function AdminDashboardPage() {
                     placeholder="e.g. Instagram, Facebook Messenger, Phone"
                     value={newBlockNote}
                     onChange={(e) => setNewBlockNote(e.target.value)}
-                    className="w-full max-w-full bg-dark-surface border-dark-border text-light-text"
+                    className="w-full max-w-full bg-card border-border text-foreground"
                   />
                 </div>
                 <Button
@@ -416,28 +416,28 @@ export default function AdminDashboardPage() {
                 </Button>
               </div>
               {manualBlockError && (
-                <p className="text-sm text-red-400 mb-4">{manualBlockError}</p>
+                <p className="text-sm text-red-600 mb-4">{manualBlockError}</p>
               )}
 
               {manualBlocksLoading ? (
                 <div className="flex justify-center py-6">
-                  <Loader2 className="w-6 h-6 animate-spin text-neon-mint-500" />
+                  <Loader2 className="w-6 h-6 animate-spin text-primary" />
                 </div>
               ) : manualBlocks.length === 0 ? (
-                <p className="text-sm text-light-muted">No days marked busy.</p>
+                <p className="text-sm text-muted-foreground">No days marked busy.</p>
               ) : (
-                <ul className="divide-y divide-dark-border border border-dark-border rounded-md overflow-hidden">
+                <ul className="divide-y divide-border border border-border rounded-md overflow-hidden">
                   {manualBlocks.map((block) => (
                     <li
                       key={block.id}
-                      className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-3 py-3 bg-dark-surface/50"
+                      className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-3 py-3 bg-card/50"
                     >
                       <div className="min-w-0">
-                        <p className="font-medium text-light-text">
+                        <p className="font-medium text-foreground">
                           {formatDate(block.booking_date)}
                         </p>
                         {block.note && (
-                          <p className="text-sm text-light-muted truncate">
+                          <p className="text-sm text-muted-foreground truncate">
                             {block.note}
                           </p>
                         )}
@@ -463,12 +463,12 @@ export default function AdminDashboardPage() {
             </div>
           ) : loading ? (
             <div className="flex justify-center items-center py-12">
-              <Loader2 className="w-8 h-8 animate-spin text-neon-mint-500" />
+              <Loader2 className="w-8 h-8 animate-spin text-primary" />
             </div>
           ) : bookings.length === 0 ? (
             <div className="text-center py-12">
-              <Calendar className="w-16 h-16 text-light-subtle mx-auto mb-4" />
-              <p className="text-light-muted">
+              <Calendar className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+              <p className="text-muted-foreground">
                 No {bookingStatusTab} bookings found
               </p>
             </div>
@@ -477,24 +477,24 @@ export default function AdminDashboardPage() {
               {bookings.map((booking) => (
                 <div
                   key={booking.id}
-                  className="bg-dark-elevated border border-dark-border rounded-lg p-4 sm:p-6 space-y-4 h-fit"
+                  className="bg-muted border border-border rounded-lg p-4 sm:p-6 space-y-4 h-fit"
                 >
                   {/* Date */}
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2 text-neon-mint-500 mb-1">
+                      <div className="flex items-center gap-2 text-primary mb-1">
                         <Calendar className="w-4 h-4 flex-shrink-0" />
                         <span className="font-semibold truncate">
                           {formatDate(booking.booking_date)}
                         </span>
                       </div>
-                      <div className="space-y-0.5 text-xs text-light-subtle">
+                      <div className="space-y-0.5 text-xs text-muted-foreground">
                         <p>
                           Booked on{" "}
                           {new Date(booking.created_at).toLocaleDateString()}
                         </p>
                         {booking.square_invoice_number && (
-                          <p className="text-light-muted">
+                          <p className="text-muted-foreground">
                             Square Invoice ID: {booking.square_invoice_number}
                           </p>
                         )}
@@ -505,60 +505,60 @@ export default function AdminDashboardPage() {
                   {/* Customer Info */}
                   <div className="space-y-2 text-sm">
                     <div className="flex items-start gap-2">
-                      <User className="w-4 h-4 text-light-muted mt-0.5 flex-shrink-0" />
-                      <span className="text-light-text truncate">
+                      <User className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
+                      <span className="text-foreground truncate">
                         {booking.customer_name}
                       </span>
                     </div>
 
                     <div className="flex items-start gap-2 min-w-0">
-                      <Mail className="w-4 h-4 text-light-muted mt-0.5 flex-shrink-0" />
+                      <Mail className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
                       <a
                         href={`mailto:${booking.customer_email}`}
-                        className="text-neon-mint-500 hover:underline truncate block"
+                        className="text-primary hover:underline truncate block"
                       >
                         {booking.customer_email}
                       </a>
                     </div>
 
                     <div className="flex items-start gap-2">
-                      <Phone className="w-4 h-4 text-light-muted mt-0.5 flex-shrink-0" />
+                      <Phone className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
                       <a
                         href={`tel:${booking.customer_phone}`}
-                        className="text-neon-mint-500 hover:underline"
+                        className="text-primary hover:underline"
                       >
                         {booking.customer_phone}
                       </a>
                     </div>
 
                     <div className="flex items-start gap-2">
-                      <MapPin className="w-4 h-4 text-light-muted mt-0.5 flex-shrink-0" />
-                      <span className="text-light-text break-words">
+                      <MapPin className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
+                      <span className="text-foreground break-words">
                         {booking.customer_address}
                       </span>
                     </div>
 
                     <div className="flex items-start gap-2">
-                      <DollarSign className="w-4 h-4 text-light-muted mt-0.5 flex-shrink-0" />
-                      <span className="text-light-text font-semibold">
+                      <DollarSign className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
+                      <span className="text-foreground font-semibold">
                         ${booking.estimated_subtotal} (excl. GST)
                       </span>
                     </div>
                   </div>
 
                   {/* Service Details - Expandable */}
-                  <div className="pt-3 border-t border-dark-border">
+                  <div className="pt-3 border-t border-border">
                     <button
                       onClick={() => toggleExpanded(booking.id)}
-                      className="flex items-center justify-between w-full text-left hover:text-neon-mint-500 transition-colors"
+                      className="flex items-center justify-between w-full text-left hover:text-primary transition-colors"
                     >
-                      <p className="text-xs text-light-subtle font-medium">
+                      <p className="text-xs text-muted-foreground font-medium">
                         Full Service Details
                       </p>
                       {expandedCards.has(booking.id) ? (
-                        <ChevronUp className="w-4 h-4 text-light-subtle" />
+                        <ChevronUp className="w-4 h-4 text-muted-foreground" />
                       ) : (
-                        <ChevronDown className="w-4 h-4 text-light-subtle" />
+                        <ChevronDown className="w-4 h-4 text-muted-foreground" />
                       )}
                     </button>
 
@@ -566,50 +566,50 @@ export default function AdminDashboardPage() {
                       <div className="mt-3 text-xs space-y-3">
                         {/* Property Layout */}
                         <div>
-                          <p className="text-light-subtle font-medium mb-1">
+                          <p className="text-muted-foreground font-medium mb-1">
                             Property Layout
                           </p>
-                          <div className="text-light-muted space-y-0.5 pl-2">
+                          <div className="text-muted-foreground space-y-0.5 pl-2">
                             <p>
                               Type:{" "}
-                              <span className="text-light-text capitalize">
+                              <span className="text-foreground capitalize">
                                 {booking.service_type.replace("-", " ")}
                               </span>
                             </p>
                             <p>
                               Size:{" "}
-                              <span className="text-light-text">
+                              <span className="text-foreground">
                                 {booking.square_footage} sq ft
                               </span>
                             </p>
                             <p>
                               Bedrooms:{" "}
-                              <span className="text-light-text">
+                              <span className="text-foreground">
                                 {booking.bedrooms}
                               </span>
                             </p>
                             <p>
                               Bathrooms:{" "}
-                              <span className="text-light-text">
+                              <span className="text-foreground">
                                 {booking.bathrooms}
                               </span>
                             </p>
                             <p>
                               Kitchens:{" "}
-                              <span className="text-light-text">
+                              <span className="text-foreground">
                                 {booking.kitchens}
                               </span>
                             </p>
                             <p>
                               Windows:{" "}
-                              <span className="text-light-text">
+                              <span className="text-foreground">
                                 {booking.windows}
                               </span>
                             </p>
                             {booking.pet_hair_level !== "none" && (
                               <p>
                                 Pet Hair:{" "}
-                                <span className="text-light-text capitalize">
+                                <span className="text-foreground capitalize">
                                   {booking.pet_hair_level}
                                 </span>
                               </p>
@@ -625,10 +625,10 @@ export default function AdminDashboardPage() {
                           booking.blinds_windows > 0 ||
                           booking.bedsheet_changes > 0) && (
                           <div>
-                            <p className="text-light-subtle font-medium mb-1">
+                            <p className="text-muted-foreground font-medium mb-1">
                               Add-Ons
                             </p>
-                            <div className="text-light-muted space-y-0.5 pl-2">
+                            <div className="text-muted-foreground space-y-0.5 pl-2">
                               {booking.has_basement && <p>• Basement</p>}
                               {booking.has_ceiling_fans && (
                                 <p>• Ceiling Fans</p>
@@ -658,10 +658,10 @@ export default function AdminDashboardPage() {
                         {/* Deep Cleaning */}
                         {(booking.clean_fridge || booking.clean_oven) && (
                           <div>
-                            <p className="text-light-subtle font-medium mb-1">
+                            <p className="text-muted-foreground font-medium mb-1">
                               Deep Cleaning
                             </p>
-                            <div className="text-light-muted space-y-0.5 pl-2">
+                            <div className="text-muted-foreground space-y-0.5 pl-2">
                               {booking.clean_fridge && <p>• Inside Fridge</p>}
                               {booking.clean_oven && <p>• Inside Oven</p>}
                             </div>
@@ -675,10 +675,10 @@ export default function AdminDashboardPage() {
                             booking.furniture_cleaning.threeSeater > 0 ||
                             booking.furniture_cleaning.chair > 0) && (
                             <div>
-                              <p className="text-light-subtle font-medium mb-1">
+                              <p className="text-muted-foreground font-medium mb-1">
                                 Upholstery Cleaning
                               </p>
-                              <div className="text-light-muted space-y-0.5 pl-2">
+                              <div className="text-muted-foreground space-y-0.5 pl-2">
                                 {booking.furniture_cleaning.oneSeater > 0 && (
                                   <p>
                                     • 1-Seater:{" "}
@@ -711,14 +711,14 @@ export default function AdminDashboardPage() {
                           booking.access_details ||
                           booking.additional_notes) && (
                           <div>
-                            <p className="text-light-subtle font-medium mb-1">
+                            <p className="text-muted-foreground font-medium mb-1">
                               Special Instructions
                             </p>
-                            <div className="text-light-muted space-y-0.5 pl-2">
+                            <div className="text-muted-foreground space-y-0.5 pl-2">
                               {booking.parking_instructions && (
                                 <p>
                                   Parking:{" "}
-                                  <span className="text-light-text">
+                                  <span className="text-foreground">
                                     {booking.parking_instructions}
                                   </span>
                                 </p>
@@ -726,7 +726,7 @@ export default function AdminDashboardPage() {
                               {booking.access_details && (
                                 <p>
                                   Access:{" "}
-                                  <span className="text-light-text">
+                                  <span className="text-foreground">
                                     {booking.access_details}
                                   </span>
                                 </p>
@@ -734,7 +734,7 @@ export default function AdminDashboardPage() {
                               {booking.additional_notes && (
                                 <p>
                                   Notes:{" "}
-                                  <span className="text-light-text">
+                                  <span className="text-foreground">
                                     {booking.additional_notes}
                                   </span>
                                 </p>
@@ -745,19 +745,19 @@ export default function AdminDashboardPage() {
 
                         {/* Pricing */}
                         <div>
-                          <p className="text-light-subtle font-medium mb-1">
+                          <p className="text-muted-foreground font-medium mb-1">
                             Pricing
                           </p>
-                          <div className="text-light-muted space-y-0.5 pl-2">
+                          <div className="text-muted-foreground space-y-0.5 pl-2">
                             <p>
                               Estimated Time:{" "}
-                              <span className="text-light-text">
+                              <span className="text-foreground">
                                 {formatEstimatedTime(booking.billable_hours)}
                               </span>
                             </p>
                             <p>
                               Subtotal:{" "}
-                              <span className="text-light-text">
+                              <span className="text-foreground">
                                 ${booking.estimated_subtotal} (excl. GST)
                               </span>
                             </p>

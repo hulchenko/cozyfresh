@@ -132,22 +132,22 @@ export default function BookServicePage() {
   const isFirstStep = currentStep === BookingStep.SERVICE_DETAILS;
 
   return (
-    <div className="min-h-screen bg-dark-bg pt-24 pb-12 px-4">
+    <div className="min-h-screen bg-background pt-24 pb-12 px-4">
       <div className="max-w-4xl mx-auto">
         {/* Progress Bar */}
         <ProgressBar currentStep={currentStep} />
 
         {/* Form Content */}
-        <div className="bg-dark-elevated rounded-lg p-5 md:p-6 shadow-soft">
+        <div className="bg-muted rounded-lg p-5 md:p-6 shadow-soft">
           {renderStep()}
 
           {/* Navigation Buttons */}
-          <div className="flex justify-between mt-6 pt-5 border-t border-dark-border">
+          <div className="flex justify-between mt-6 pt-5 border-t border-border">
             <button
               type="button"
               onClick={prevStep}
               disabled={isFirstStep}
-              className="flex items-center gap-2 px-6 py-3 rounded-lg border border-dark-border text-light-text hover:border-neon-mint-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="flex items-center gap-2 px-6 py-3 rounded-lg border border-border text-foreground hover:border-primary disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               <ArrowLeft className="w-5 h-5" />
               Back
@@ -158,7 +158,7 @@ export default function BookServicePage() {
                 type="button"
                 onClick={handleSubmit}
                 disabled={submitting}
-                className="flex items-center gap-2 px-8 py-3 rounded-lg bg-neon-mint-500 text-dark-bg font-semibold hover:bg-accent hover:text-accent-foreground disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="flex items-center gap-2 px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 {submitting ? (
                   <>
@@ -176,7 +176,7 @@ export default function BookServicePage() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="flex items-center gap-2 px-8 py-3 rounded-lg bg-neon-mint-500 text-dark-bg font-semibold hover:bg-accent hover:text-accent-foreground transition-colors"
+                className="flex items-center gap-2 px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors"
               >
                 Continue
                 <ArrowRight className="w-5 h-5" />
