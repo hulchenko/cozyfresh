@@ -426,7 +426,9 @@ export default function AdminDashboardPage() {
                   <Loader2 className="w-6 h-6 animate-spin text-primary" />
                 </div>
               ) : manualBlocks.length === 0 ? (
-                <p className="text-sm text-muted-foreground">No days marked busy.</p>
+                <p className="text-sm text-muted-foreground">
+                  No days marked busy.
+                </p>
               ) : (
                 <ul className="divide-y divide-border border border-border rounded-md overflow-hidden">
                   {manualBlocks.map((block) => (
