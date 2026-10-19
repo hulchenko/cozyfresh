@@ -4,6 +4,11 @@ import type { ReactNode } from "react";
 import { BookingFormData, BookingStep, FormErrors } from "@/types/booking";
 import { calculateBookingPrice } from "@/lib/pricing-calculator";
 import { formatHomeSize } from "@/lib/pricing-config";
+import {
+  FREQUENCY_LABELS,
+  getRecurringFrequency,
+  getServiceTypeLabel,
+} from "@/lib/booking-utils";
 import { EstimateSummary } from "../RunningEstimate";
 import { ErrorMessage } from "../ErrorMessage";
 import { Edit2 } from "lucide-react";
@@ -19,11 +24,6 @@ interface ReviewStepProps {
 }
 
 type Row = [label: string, value: ReactNode];
-
-const SERVICE_TYPE_NAMES: Record<string, string> = {
-  regular: "Regular Clean / AirBnb",
-  "deep-clean": "Deep Clean / Move Out",
-};
 
 function formatDate(date: Date | null) {
   if (!date) return "Not selected";
@@ -85,17 +85,20 @@ export function ReviewStep({
 }: ReviewStepProps) {
   const pricing = calculateBookingPrice(formData);
   const { furnitureCleaning } = formData;
+  const recurring = getRecurringFrequency(formData);
 
   const serviceRows: Row[] = [
-    [
-      "Service type",
-      SERVICE_TYPE_NAMES[formData.serviceType] ?? formData.serviceType,
-    ],
+    ["Service type", getServiceTypeLabel(formData.serviceType)],
+    ...(recurring
+      ? [["Regular visits", FREQUENCY_LABELS[recurring]] as Row]
+      : []),
     ["Home size", formatHomeSize(formData.squareFootage)],
     ["Bedrooms", formData.bedrooms],
     ["Bathrooms", formData.bathrooms],
     ["Kitchens", formData.kitchens],
-    ...(formData.windows > 0 ? [["Windows", formData.windows] as Row] : []),
+    ...(formData.windows > 0
+      ? [["Interior windows", formData.windows] as Row]
+      : []),
     [
       "Pet hair",
       <span key="pet" className="capitalize">
@@ -108,7 +111,6 @@ export function ReviewStep({
     formData.hasBasement && ["Basement", "Included"],
     formData.hasLaundryRoom && ["Laundry room", "Included"],
     formData.staircases > 0 && ["Staircases", formData.staircases],
-    formData.hasCeilingFans && ["Ceiling fans", "Included"],
     formData.cleanFridge && ["Fridge deep clean", "Included"],
     formData.cleanOven && ["Oven deep clean", "Included"],
     formData.blindsWindows > 0 && ["Blinds/Curtains", formData.blindsWindows],
@@ -142,10 +144,10 @@ export function ReviewStep({
     <div className="space-y-5">
       <div>
         <h2 className="text-2xl font-bold text-foreground mb-1">
-          Review Your Booking
+          One last look
         </h2>
         <p className="text-muted-foreground">
-          Please review all details before confirming
+          Check everything, then send your request.
         </p>
       </div>
 

@@ -1,5 +1,6 @@
 import {
   BookingStep,
+  CleaningFrequency,
   FormErrors,
   PetHairLevel,
   ServiceType,
@@ -59,10 +60,11 @@ export const bookingFormSchema = z.object({
   serviceType: z.nativeEnum(ServiceType, {
     errorMap: () => ({ message: "Please select a service type" }),
   }),
-  squareFootage: z
-    .number()
-    .int()
-    .min(1, "Please choose your home size"),
+  // Defaults so a page loaded before this field existed can still submit.
+  frequency: z
+    .nativeEnum(CleaningFrequency)
+    .default(CleaningFrequency.ONE_TIME),
+  squareFootage: z.number().int().min(1, "Please choose your home size"),
   bedrooms: z.number().int().min(1, "Please enter number of bedrooms").max(20),
   bathrooms: z
     .number()
@@ -76,7 +78,6 @@ export const bookingFormSchema = z.object({
   }),
 
   hasBasement: z.boolean(),
-  hasCeilingFans: z.boolean(),
   blindsWindows: z.number().int().min(0).max(50),
   hasLaundryRoom: z.boolean(),
   staircases: z.number().int().min(0).max(10),
@@ -121,7 +122,6 @@ export const stepSchemas: Record<BookingStep, ZodTypeAny> = {
   }),
   [BookingStep.ADD_ONS]: bookingFormSchema.pick({
     hasBasement: true,
-    hasCeilingFans: true,
     blindsWindows: true,
     hasLaundryRoom: true,
     staircases: true,
@@ -132,6 +132,7 @@ export const stepSchemas: Record<BookingStep, ZodTypeAny> = {
   }),
   [BookingStep.DATE_TIME]: bookingFormSchema.pick({
     selectedDate: true,
+    frequency: true,
   }),
   [BookingStep.CONTACT]: bookingFormSchema.pick({
     name: true,

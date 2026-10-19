@@ -1,6 +1,15 @@
 export enum ServiceType {
   REGULAR = "regular",
+  AIRBNB = "airbnb",
   DEEP_CLEAN = "deep-clean",
+  MOVE_IN_OUT = "move-in-out",
+}
+
+export enum CleaningFrequency {
+  ONE_TIME = "one-time",
+  WEEKLY = "weekly",
+  BIWEEKLY = "biweekly",
+  MONTHLY = "monthly",
 }
 
 export enum PetHairLevel {
@@ -28,6 +37,7 @@ interface FurnitureCleaning {
 export interface BookingFormData {
   // Service Details (Step 1)
   serviceType: ServiceType;
+  frequency: CleaningFrequency;
   squareFootage: number;
   bedrooms: number;
   bathrooms: number;
@@ -37,7 +47,6 @@ export interface BookingFormData {
 
   // Add-Ons (Step 2)
   hasBasement: boolean;
-  hasCeilingFans: boolean;
   blindsWindows: number;
   hasLaundryRoom: boolean;
   staircases: number;

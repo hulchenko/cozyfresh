@@ -17,6 +17,7 @@ function BookingConfirmedContent() {
     estimatedTotal: number;
     billableHours: number;
     cancellationToken: string;
+    frequency?: string;
   } | null>(null);
   const [hasCheckedStorage, setHasCheckedStorage] = useState(false);
   const [usingFallback, setUsingFallback] = useState(false);
@@ -57,6 +58,7 @@ function BookingConfirmedContent() {
         estimatedTotal: parsed.estimatedTotal || 0,
         billableHours: parsed.billableHours || 0,
         cancellationToken: parsed.cancellationToken || "",
+        frequency: parsed.frequency || "",
       };
 
       setBookingData(data);
@@ -93,6 +95,7 @@ function BookingConfirmedContent() {
     estimatedTotal,
     billableHours,
     cancellationToken,
+    frequency,
   } = bookingData;
 
   const formatDate = (dateStr: string | null) => {
@@ -130,10 +133,7 @@ function BookingConfirmedContent() {
 
         <p className="text-base text-muted-foreground mb-6">
           Thank you,{" "}
-          <span className="text-primary font-semibold">
-            {attendeeName}
-          </span>
-          !
+          <span className="text-primary font-semibold">{attendeeName}</span>!
         </p>
 
         {usingFallback ? (
@@ -155,7 +155,9 @@ function BookingConfirmedContent() {
             <div className="space-y-3">
               {formattedDate && (
                 <div className="p-3 bg-primary/5 rounded-xl border border-primary/10">
-                  <p className="text-xs text-muted-foreground mb-1">Booking Date</p>
+                  <p className="text-xs text-muted-foreground mb-1">
+                    Booking Date
+                  </p>
                   <p className="text-[15px] text-foreground font-semibold">
                     {formattedDate}
                   </p>
@@ -237,6 +239,17 @@ function BookingConfirmedContent() {
                 to confirm the exact time after your booking
               </span>
             </li>
+            {frequency && (
+              <li className="flex items-start">
+                <span className="text-primary mr-2 mt-0.5">•</span>
+                <span>
+                  <strong className="text-foreground">
+                    We&apos;ll talk through your schedule
+                  </strong>{" "}
+                  for regular visits ({frequency.toLowerCase()}) when we confirm
+                </span>
+              </li>
+            )}
             <li className="flex items-start">
               <span className="text-primary mr-2 mt-0.5">•</span>
               <span>

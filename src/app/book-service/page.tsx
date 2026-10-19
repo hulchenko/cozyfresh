@@ -1,5 +1,6 @@
 "use client";
 
+import { FREQUENCY_LABELS, getRecurringFrequency } from "@/lib/booking-utils";
 import { useBookingForm } from "@/hooks/useBookingForm";
 import { BookingStep } from "@/types/booking";
 import { ProgressBar } from "@/components/booking/ProgressBar";
@@ -64,6 +65,7 @@ export default function BookServicePage() {
         throw new Error("Invalid response from server");
       }
 
+      const recurring = getRecurringFrequency(formData);
       const confirmationData = {
         name: formData.name,
         email: formData.email,
@@ -72,6 +74,7 @@ export default function BookServicePage() {
         estimatedTotal: result.estimatedTotal,
         billableHours: result.billableHours,
         cancellationToken: result.booking.cancellationToken,
+        frequency: recurring ? FREQUENCY_LABELS[recurring] : "",
       };
 
       sessionStorage.setItem(
@@ -147,11 +150,11 @@ export default function BookServicePage() {
       {submitting ? (
         <>
           <Loader2 className="w-5 h-5 animate-spin" />
-          Submitting...
+          Sending...
         </>
       ) : (
         <>
-          Confirm Booking
+          Send my booking request
           <ArrowRight className="w-5 h-5" />
         </>
       )}

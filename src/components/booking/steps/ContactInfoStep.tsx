@@ -20,11 +20,14 @@ interface ContactInfoStepProps {
 }
 
 const OPTIONAL_NOTES = [
-  { field: "parking", label: "Parking (optional)" },
-  { field: "accessDetails", label: "Access, e.g. door code (optional)" },
+  { field: "parking", label: "Parking, e.g. visitor P1 or street (optional)" },
+  {
+    field: "accessDetails",
+    label: "Access, e.g. buzzer, fob or door code (optional)",
+  },
   {
     field: "additionalNotes",
-    label: "Anything else we should know? (optional)",
+    label: "Allergies, preferences, anything else? (optional)",
   },
 ] as const;
 
@@ -37,10 +40,10 @@ export function ContactInfoStep({
     <div className="space-y-5">
       <div>
         <h2 className="text-2xl font-bold text-foreground mb-1">
-          Contact Information
+          Where should we come?
         </h2>
         <p className="text-muted-foreground text-sm">
-          How should we reach you?
+          Natalia or Olena will reach out to confirm.
         </p>
       </div>
 

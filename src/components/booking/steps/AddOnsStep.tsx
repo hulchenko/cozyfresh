@@ -16,10 +16,10 @@ export function AddOnsStep({ formData, updateField }: AddOnsStepProps) {
     <div className="space-y-5">
       <div>
         <h2 className="text-2xl font-bold text-foreground mb-1">
-          Add-Ons & Extras
+          Anything extra?
         </h2>
         <p className="text-muted-foreground text-sm">
-          Select any additional services you&apos;d like
+          Optional. Skip this if you just need the basics.
         </p>
       </div>
 

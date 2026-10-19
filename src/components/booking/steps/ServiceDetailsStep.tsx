@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   BookingFormData,
   ServiceType,
@@ -29,10 +30,11 @@ export function ServiceDetailsStep({
     <div className="space-y-5">
       <div>
         <h2 className="text-2xl font-bold text-foreground mb-1">
-          Property & Service Details
+          Tell us about your home
         </h2>
         <p className="text-muted-foreground text-sm">
-          Tell us about your property and cleaning needs
+          A few quick questions, then pick your day. Your estimate updates as
+          you go.
         </p>
       </div>
 
@@ -51,9 +53,21 @@ export function ServiceDetailsStep({
             updateField("serviceType", e.target.value as ServiceType)
           }
         >
-          <option value={ServiceType.REGULAR}>Regular Clean / AirBnb</option>
-          <option value={ServiceType.DEEP_CLEAN}>Deep Clean / Move Out</option>
+          <option value={ServiceType.REGULAR}>
+            Regular cleaning (home or condo)
+          </option>
+          <option value={ServiceType.DEEP_CLEAN}>Deep cleaning</option>
+          <option value={ServiceType.MOVE_IN_OUT}>Move-in / move-out</option>
+          <option value={ServiceType.AIRBNB}>
+            Airbnb / short-term rental turnover
+          </option>
         </Select>
+        <p className="mt-1.5 text-xs text-muted-foreground">
+          Office or post-construction?{" "}
+          <Link href="/#contact" className="text-primary hover:underline">
+            Get a quote &rarr;
+          </Link>
+        </p>
         <ErrorMessage message={errors.serviceType} />
       </div>
 
@@ -130,7 +144,7 @@ export function ServiceDetailsStep({
 
           <div>
             <Stepper
-              label="Windows (optional)"
+              label="Interior windows (optional)"
               value={formData.windows}
               onChange={(value) => updateField("windows", value)}
               min={0}

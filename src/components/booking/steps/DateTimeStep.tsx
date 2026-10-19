@@ -1,8 +1,15 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { BookingFormData, FormErrors } from "@/types/booking";
+import {
+  BookingFormData,
+  CleaningFrequency,
+  FormErrors,
+} from "@/types/booking";
 import { ErrorMessage } from "../ErrorMessage";
+import { FREQUENCY_LABELS, supportsFrequency } from "@/lib/booking-utils";
+import { cn } from "@/lib/utils";
+import { COMPANY_PHONE_DISPLAY, COMPANY_SMS_HREF } from "@/lib/constants";
 import { DayPicker } from "react-day-picker";
 import { Loader2 } from "lucide-react";
 import "react-day-picker/style.css";
@@ -99,9 +106,11 @@ export function DateTimeStep({
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-2xl font-bold text-foreground mb-1">Select Date</h2>
+        <h2 className="text-2xl font-bold text-foreground mb-1">
+          Pick a day that works
+        </h2>
         <p className="text-muted-foreground text-sm">
-          Choose when you&apos;d like us to clean
+          Monday to Saturday. We&apos;ll confirm the time with you.
         </p>
       </div>
 
@@ -137,6 +146,56 @@ export function DateTimeStep({
         </div>
 
         <ErrorMessage message={errors.selectedDate} />
+
+        {/* How often (only where regular visits make sense) */}
+        {supportsFrequency(formData.serviceType) && (
+          <fieldset className="mt-5">
+            <legend className="block text-foreground font-medium text-sm mb-2">
+              Want us to come regularly?
+            </legend>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {Object.values(CleaningFrequency).map((value) => {
+                const selected = formData.frequency === value;
+                return (
+                  <label
+                    key={value}
+                    className={cn(
+                      "flex cursor-pointer items-center justify-center rounded-lg border px-3 py-2.5 text-center text-sm transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary",
+                      selected
+                        ? "border-primary bg-primary/10 font-semibold text-primary"
+                        : "border-border bg-card text-foreground hover:border-primary"
+                    )}
+                  >
+                    <input
+                      type="radio"
+                      name="frequency"
+                      value={value}
+                      checked={selected}
+                      onChange={() => updateField("frequency", value)}
+                      className="sr-only"
+                    />
+                    {FREQUENCY_LABELS[value]}
+                  </label>
+                );
+              })}
+            </div>
+            <p className="mt-1.5 text-xs text-muted-foreground">
+              Your estimate is for this visit. We&apos;ll talk through a
+              schedule with you when we confirm.
+            </p>
+          </fieldset>
+        )}
+
+        <p className="mt-3 text-sm text-muted-foreground">
+          Need us sooner?{" "}
+          <a
+            href={COMPANY_SMS_HREF}
+            className="font-medium text-primary hover:underline"
+          >
+            Text us at {COMPANY_PHONE_DISPLAY}
+          </a>
+          . We sometimes have same-day openings.
+        </p>
       </div>
     </div>
   );

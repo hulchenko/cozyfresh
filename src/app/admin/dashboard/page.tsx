@@ -1,5 +1,6 @@
 "use client";
 
+import { getServiceTypeLabel } from "@/lib/booking-utils";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -573,8 +574,8 @@ export default function AdminDashboardPage() {
                           <div className="text-muted-foreground space-y-0.5 pl-2">
                             <p>
                               Type:{" "}
-                              <span className="text-foreground capitalize">
-                                {booking.service_type.replace("-", " ")}
+                              <span className="text-foreground">
+                                {getServiceTypeLabel(booking.service_type)}
                               </span>
                             </p>
                             <p>

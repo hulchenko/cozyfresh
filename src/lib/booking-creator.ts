@@ -17,6 +17,7 @@ import {
   createSquareInvoiceDraft,
 } from "@/lib/square-helpers";
 import { bookingFormSchema } from "@/lib/validation";
+import { buildBookingNotes } from "@/lib/booking-utils";
 
 export type BookingSuccess = {
   success: true;
@@ -124,7 +125,6 @@ export async function createBooking(
     pet_hair_level: formData.petHairLevel,
 
     has_basement: formData.hasBasement,
-    has_ceiling_fans: formData.hasCeilingFans,
     has_laundry_room: formData.hasLaundryRoom,
     staircases: formData.staircases,
     blinds_windows: formData.blindsWindows,
@@ -141,7 +141,7 @@ export async function createBooking(
     customer_address: formData.address,
     parking_instructions: formData.parking || null,
     access_details: formData.accessDetails || null,
-    additional_notes: formData.additionalNotes || null,
+    additional_notes: buildBookingNotes(formData),
 
     estimated_subtotal: pricing.subtotal,
     billable_hours: pricing.billableHours,

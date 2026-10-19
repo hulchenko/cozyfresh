@@ -1,3 +1,4 @@
+import { getServiceTypeLabel } from "@/lib/booking-utils";
 import {
   Body,
   Container,
@@ -31,11 +32,6 @@ export default function AdminCancellationNotification({
       day: "numeric",
     }
   );
-
-  const serviceTypeNames: Record<string, string> = {
-    regular: "Regular Clean / AirBnb",
-    "deep-clean": "Deep Clean / Move Out",
-  };
 
   return (
     <Html>
@@ -100,7 +96,7 @@ export default function AdminCancellationNotification({
               <Text style={serviceCategory}>Property Layout:</Text>
               <Text style={serviceItem}>
                 • Type:{" "}
-                {serviceTypeNames[booking.service_type] || booking.service_type}
+                {getServiceTypeLabel(booking.service_type)}
               </Text>
               <Text style={serviceItem}>• {booking.bedrooms} Bedrooms</Text>
               <Text style={serviceItem}>• {booking.bathrooms} Bathrooms</Text>

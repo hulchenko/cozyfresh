@@ -3,6 +3,7 @@ import {
   BookingFormData,
   BookingStep,
   ServiceType,
+  CleaningFrequency,
   PetHairLevel,
   FormErrors,
 } from "@/types/booking";
@@ -10,6 +11,7 @@ import { stepSchemas, zodErrorsToFormErrors } from "@/lib/validation";
 
 const INITIAL_FORM_DATA: BookingFormData = {
   serviceType: ServiceType.REGULAR,
+  frequency: CleaningFrequency.ONE_TIME,
   squareFootage: 0,
   bedrooms: 1,
   bathrooms: 1,
@@ -17,7 +19,6 @@ const INITIAL_FORM_DATA: BookingFormData = {
   windows: 0,
   petHairLevel: PetHairLevel.NONE,
   hasBasement: false,
-  hasCeilingFans: false,
   blindsWindows: 0,
   hasLaundryRoom: false,
   staircases: 0,

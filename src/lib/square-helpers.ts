@@ -1,3 +1,4 @@
+import { getServiceTypeLabel } from "@/lib/booking-utils";
 import { SquareClient, SquareEnvironment, Currency } from "square";
 import { BookingFormData } from "@/types/booking";
 
@@ -219,13 +220,7 @@ export async function createSquareInvoiceDraft(params: {
       year: "numeric",
     });
 
-    const serviceTypeNames: Record<string, string> = {
-      regular: "Regular Clean / AirBnb",
-      "deep-clean": "Deep Clean / Move Out",
-    };
-
-    const serviceName =
-      serviceTypeNames[formData.serviceType] || "Cleaning Service";
+    const serviceName = getServiceTypeLabel(formData.serviceType);
 
     const orderLineItems = [];
 

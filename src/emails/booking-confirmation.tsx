@@ -1,3 +1,4 @@
+import { getServiceTypeLabel } from "@/lib/booking-utils";
 import {
   Body,
   Container,
@@ -37,11 +38,6 @@ export default function BookingConfirmationEmail({
     }
   );
 
-  const serviceTypeNames: Record<string, string> = {
-    regular: "Regular Clean / AirBnb",
-    "deep-clean": "Deep Clean / Move Out",
-  };
-
   return (
     <Html>
       <Head />
@@ -79,7 +75,7 @@ export default function BookingConfirmationEmail({
 
               <Text style={detailRow}>
                 <strong>Service Type:</strong>{" "}
-                {serviceTypeNames[booking.service_type] || booking.service_type}
+                {getServiceTypeLabel(booking.service_type)}
               </Text>
 
               <Text style={detailRow}>

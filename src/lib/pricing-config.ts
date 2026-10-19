@@ -1,3 +1,5 @@
+import { ServiceType } from "@/types/booking";
+
 export const PRICING_CONFIG = {
   hourlyRate: {
     perCleaner: 45,
@@ -91,8 +93,10 @@ export const HOME_SIZE_OPTIONS = [
   label: formatHomeSize(squareFootage),
 }));
 
-type ServiceType = "regular" | "deep-clean";
-
+// Move-in/out is priced like a deep clean; Airbnb turnovers like a regular one.
 export const isDeepCleaning = (serviceType: ServiceType): boolean => {
-  return serviceType === "deep-clean";
+  return (
+    serviceType === ServiceType.DEEP_CLEAN ||
+    serviceType === ServiceType.MOVE_IN_OUT
+  );
 };
