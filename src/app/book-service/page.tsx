@@ -142,12 +142,12 @@ export default function BookServicePage() {
           {renderStep()}
 
           {/* Navigation Buttons */}
-          <div className="flex justify-between mt-6 pt-5 border-t border-border">
+          <div className="flex flex-wrap justify-between gap-3 mt-6 pt-5 border-t border-border">
             <button
               type="button"
               onClick={prevStep}
               disabled={isFirstStep}
-              className="flex items-center gap-2 px-6 py-3 rounded-lg border border-border text-foreground hover:border-primary disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="flex items-center gap-2 px-4 sm:px-6 py-3 rounded-lg border border-border text-foreground hover:border-primary disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               <ArrowLeft className="w-5 h-5" />
               Back
@@ -158,7 +158,7 @@ export default function BookServicePage() {
                 type="button"
                 onClick={handleSubmit}
                 disabled={submitting}
-                className="flex items-center gap-2 px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="flex items-center justify-center gap-2 px-4 sm:px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 {submitting ? (
                   <>
@@ -176,7 +176,7 @@ export default function BookServicePage() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="flex items-center gap-2 px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors"
+                className="flex items-center justify-center gap-2 px-4 sm:px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors"
               >
                 Continue
                 <ArrowRight className="w-5 h-5" />

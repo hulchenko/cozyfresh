@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   CheckIcon,
   ArrowRightIcon,
   UnderlineDecoration,
 } from "@/components/icons";
-import { MessengerCta } from "@/components/MessengerCta";
 import { HeroCarousel } from "@/components/sections/HeroCarousel";
 import { useReviews } from "@/hooks/useReviews";
 import { TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
@@ -77,18 +77,29 @@ export function Hero() {
             </div>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 items-stretch sm:items-center justify-center lg:justify-start">
+            <div className="mx-auto flex w-full max-w-lg flex-col gap-3 lg:mx-0">
               <Button
                 size="lg"
-                className="h-12 sm:h-14 w-full sm:w-64 text-base sm:text-lg px-8 shadow-lg"
+                className="h-auto w-full rounded-xl px-4 py-4 text-lg font-bold shadow-lg sm:py-5 sm:text-xl"
                 asChild
               >
                 <Link href="/book-service">
-                  Book Your Cleaning
+                  Pick a day that works
                   <ArrowRightIcon className="ml-2" />
                 </Link>
               </Button>
-              <MessengerCta className="h-12 sm:h-14 text-base sm:text-lg" />
+              <div className="flex flex-col items-center gap-3 lg:flex-row lg:flex-wrap lg:items-baseline lg:gap-x-3 lg:gap-y-1">
+                <p className="text-center text-sm text-muted-foreground lg:text-left">
+                  See your price before you book.
+                </p>
+                <Link
+                  href="/#contact"
+                  className="inline-flex items-center gap-1 text-base font-medium text-primary hover:underline lg:text-sm"
+                >
+                  Questions? Ask us below
+                  <ChevronDown className="size-4" aria-hidden />
+                </Link>
+              </div>
             </div>
 
             {/* Trust Indicators */}

@@ -18,7 +18,7 @@ export default function GetYourPricePage() {
   return (
     <div className="bg-background text-foreground">
       <div className={cn(LANDING.column, "space-y-6 pb-8 pt-24")}>
-        <h1 className="whitespace-nowrap text-[clamp(1rem,5.3vw,2rem)] font-bold leading-tight tracking-tight">
+        <h1 className="text-balance text-[clamp(1rem,5.3vw,2rem)] font-bold leading-tight tracking-tight">
           Glad you&apos;re here.{" "}
           <span className="text-primary">Let&apos;s find your price.</span>
         </h1>

@@ -7,7 +7,7 @@ export function SmsCta({ className }: { className?: string }) {
     <Button
       size="lg"
       variant="secondary"
-      className={cn("h-14 w-full sm:w-64 text-lg px-8", className)}
+      className={cn("h-14 w-full text-lg px-8", className)}
       asChild
     >
       <a href={COMPANY_SMS_HREF}>Text Us</a>

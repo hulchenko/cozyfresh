@@ -8,7 +8,7 @@ export function MessengerCta({ className }: { className?: string }) {
     <Button
       size="lg"
       className={cn(
-        "h-14 w-full sm:w-64 text-lg px-8 border-0 text-white shadow-md shadow-[#0078FF]/15 bg-[linear-gradient(135deg,#00C6FF_0%,#0078FF_100%)] hover:text-white hover:brightness-110 [&_svg]:size-7",
+        "h-14 w-full text-lg px-8 border-0 text-white shadow-md shadow-[#0078FF]/15 bg-[linear-gradient(135deg,#00C6FF_0%,#0078FF_100%)] hover:text-white hover:brightness-110 [&_svg]:size-7",
         className
       )}
       asChild

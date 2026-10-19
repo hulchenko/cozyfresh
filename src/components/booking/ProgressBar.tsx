@@ -30,7 +30,7 @@ export function ProgressBar({ currentStep }: ProgressBarProps) {
               {/* Step Circle */}
               <div className="flex flex-col items-center">
                 <div
-                  className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold transition-colors ${
+                  className={`size-8 sm:size-10 rounded-full flex items-center justify-center font-semibold transition-colors ${
                     isComplete
                       ? "bg-primary text-primary-foreground"
                       : isCurrent
@@ -57,7 +57,7 @@ export function ProgressBar({ currentStep }: ProgressBarProps) {
 
               {/* Line */}
               {!isLast && (
-                <div className="flex-1 h-0.5 mx-2 bg-border">
+                <div className="flex-1 h-0.5 mx-1 sm:mx-2 bg-border">
                   <div
                     className={`h-full transition-all ${
                       isComplete ? "bg-primary" : "bg-transparent"

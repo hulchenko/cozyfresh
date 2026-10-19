@@ -8,7 +8,7 @@ const TRUST_POINTS = [
 
 export function TrustList() {
   return (
-    <ul className="flex justify-between gap-2 border-t border-border bg-muted px-4 py-2 text-xs font-semibold">
+    <ul className="flex flex-wrap justify-between gap-x-3 gap-y-1 border-t border-border bg-muted px-4 py-2 text-xs font-semibold">
       {TRUST_POINTS.map(({ label, Icon }) => (
         <li key={label} className="flex items-center gap-1.5 whitespace-nowrap">
           <Icon className="size-3.5 text-primary" aria-hidden />
