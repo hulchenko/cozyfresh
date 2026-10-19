@@ -18,9 +18,9 @@ export function AboutSection({
         {/* Header */}
         <div className={SECTION.header}>
           <h2 id="about-heading" className={TYPOGRAPHY.h2}>
-            About{" "}
+            The two of{" "}
             <span className={HIGHLIGHT.wrapper}>
-              Us
+              us
               <UnderlineDecoration
                 className={HIGHLIGHT.underline}
                 strokeWidth="10"
@@ -28,7 +28,8 @@ export function AboutSection({
             </span>
           </h2>
           <p className={TYPOGRAPHY.subtitle}>
-            A women-owned Calgary business built on trust and care
+            We started CozyFresh to clean homes the way we&apos;d want ours
+            cleaned
           </p>
         </div>
 
@@ -39,7 +40,7 @@ export function AboutSection({
               <div className="relative sm:h-[400px] h-[200px] w-full">
                 <Image
                   src="/images/staff-3.webp"
-                  alt="Elena and Natalia - COZYFRESH Co-founders"
+                  alt="Olena and Natalia - COZYFRESH Co-founders"
                   fill
                   loading="lazy"
                   className="object-cover object-center"
@@ -49,7 +50,7 @@ export function AboutSection({
               <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-6 text-center">
                 <h3 className={`${TYPOGRAPHY.h3} text-foreground mb-2`}>
-                  Elena & Natalia
+                  Olena & Natalia
                 </h3>
                 <p className={`${TYPOGRAPHY.badge} text-primary mb-2`}>
                   Co-Founders
@@ -65,13 +66,12 @@ export function AboutSection({
             {/* Story Content */}
             <div className="space-y-6">
               <p className="text-foreground leading-relaxed text-xl font-light">
-                Hi, we&apos;re Elena and Natalia. After years of helping Calgary
-                families maintain beautiful homes, we founded our own cleaning
-                service. Our clients know us for being reliable,
-                detail-oriented, and always willing to go the extra mile—whether
-                that means tackling stubborn pet hair, making kitchens and
-                bathrooms shine, or leaving every room feeling fresh and
-                welcoming.
+                We&apos;re Natalia and Olena. After years of helping Calgary
+                families keep their homes, we founded our own cleaning service.
+                Our clients know us for being reliable, detail-oriented, and
+                always willing to go the extra mile, whether that means
+                tackling stubborn pet hair, making kitchens and bathrooms shine,
+                or leaving every room feeling fresh and welcoming.
               </p>
             </div>
           </div>
@@ -104,18 +104,18 @@ export function AboutSection({
                 Co-Founder
               </p>
               <p className={TYPOGRAPHY.bodySmall}>
-                Specializes in deep cleaning and organization with meticulous
-                attention to detail.
+                Natalia checks every room before we leave. Nothing gets past
+                her.
               </p>
             </div>
 
-            {/* Elena */}
+            {/* Olena */}
             <div className="text-center group">
               <div className="relative mb-6 inline-block">
                 <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-border relative">
                   <Image
                     src="/images/staff-2.webp"
-                    alt="Elena - Co-founder of COZYFRESH"
+                    alt="Olena - Co-founder of COZYFRESH"
                     fill
                     loading="lazy"
                     className="object-cover"
@@ -126,13 +126,13 @@ export function AboutSection({
                   <HeartIcon className="w-6 h-6 text-primary-foreground" />
                 </div>
               </div>
-              <h3 className={`${TYPOGRAPHY.h3} text-foreground mb-2`}>Elena</h3>
+              <h3 className={`${TYPOGRAPHY.h3} text-foreground mb-2`}>Olena</h3>
               <p className={`${TYPOGRAPHY.badge} text-primary mb-3`}>
                 Co-Founder
               </p>
               <p className={TYPOGRAPHY.bodySmall}>
-                Focuses on client relationships and ensuring every customer
-                feels valued.
+                She&apos;s who you&apos;ll text with. She listens first, then
+                cleans.
               </p>
             </div>
           </div>

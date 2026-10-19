@@ -121,9 +121,9 @@ function BookingConfirmedContent() {
 
         {/* Heading */}
         <h1 className={TYPOGRAPHY.h2}>
-          Booking Request{" "}
+          Request{" "}
           <span className={HIGHLIGHT.wrapper}>
-            Received!
+            received
             <UnderlineDecoration className={HIGHLIGHT.underline} />
           </span>
         </h1>
@@ -284,7 +284,8 @@ function BookingConfirmedContent() {
 
         {/* Footer Message */}
         <p className="mt-6 text-[15px] text-muted-foreground">
-          We look forward to making your space sparkle! ✨
+          We&apos;ll be in touch within 24 hours to confirm your time. See you
+          soon! Natalia &amp; Olena
         </p>
       </div>
     </section>

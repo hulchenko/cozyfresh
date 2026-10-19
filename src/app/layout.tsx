@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: `%s | ${COMPANY_NAME}`,
   },
   description:
-    "Ladies-run cleaning service in Calgary. Sparkling results, friendly care. Before & after gallery, fair pricing, easy booking.",
+    "Founder-run Calgary cleaning. On time, own supplies, every room checked twice.",
   alternates: { canonical: "/" },
   icons: {
     icon: "/icons/dandelion-logo.svg",

@@ -57,7 +57,7 @@ export default function BookingConfirmationEmail({
 
           {/* Main Content */}
           <Section style={content}>
-            <Heading style={h2}>Booking Confirmed!</Heading>
+            <Heading style={h2}>Request received</Heading>
 
             <Text style={paragraph}>
               Thank you, <strong>{booking.customer_name}</strong>!
@@ -267,9 +267,10 @@ export default function BookingConfirmationEmail({
             </Text>
 
             <Text style={footer}>
-              We look forward to making your space sparkle! ✨
+              We&apos;ll be in touch within 24 hours to confirm your time. See
+              you soon!
               <br />
-              <strong>CozyFresh Cleaning Team</strong>
+              <strong>Natalia &amp; Olena</strong>
             </Text>
           </Section>
         </Container>

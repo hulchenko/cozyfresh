@@ -22,7 +22,7 @@ export function ServicesSection() {
             </span>
           </h2>
           <p className={TYPOGRAPHY.subtitle}>
-            Professional cleaning services tailored to your needs
+            From weekly upkeep to move-out day, done properly
           </p>
         </div>
 

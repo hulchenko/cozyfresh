@@ -37,28 +37,27 @@ export function Hero() {
             {/* Main Heading */}
             <div className="space-y-3">
               <h1 className={`${TYPOGRAPHY.h1} text-foreground`}>
-                Luxury Cleaning
+                Your home, in
                 <br />
-                for Your{" "}
                 <span className={`${HIGHLIGHT.wrapper} text-primary`}>
-                  Home
+                  careful
                   <UnderlineDecoration className={HIGHLIGHT.underline} />
-                </span>
+                </span>{" "}
+                hands.
               </h1>
               <p
                 className={`${TYPOGRAPHY.bodyLarge} max-w-lg lg:max-w-lg mx-auto lg:mx-0`}
               >
-                We guarantee a spotless environment every time. Calgary&apos;s
-                friendly, women-run cleaning service. We treat your place like
-                our own.
+                We show up on time, bring our own supplies, and listen to how
+                you like things done.
               </p>
             </div>
 
             {/* Stats */}
             <div className="flex items-center justify-center lg:justify-start space-x-6 py-3">
               <div className="text-center">
-                <div className={TYPOGRAPHY.stat}>100%</div>
-                <div className={TYPOGRAPHY.bodySmall}>Woman-Owned</div>
+                <div className={TYPOGRAPHY.stat}>2</div>
+                <div className={TYPOGRAPHY.bodySmall}>Of us, every visit</div>
               </div>
               <div className="w-px h-12 bg-border"></div>
               <div className="text-center">

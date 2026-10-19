@@ -10,14 +10,14 @@ export function ContactSection() {
         {/* Header */}
         <div className={SECTION.header}>
           <h2 id="contact-heading" className={TYPOGRAPHY.h2}>
-            Have{" "}
+            Not sure{" "}
             <span className={HIGHLIGHT.wrapper}>
-              Questions?
+              yet?
               <UnderlineDecoration className={HIGHLIGHT.underline} />
             </span>
           </h2>
           <p className={`${TYPOGRAPHY.subtitle} mb-6`}>
-            Need help or have questions before booking? We&apos;re here to help!
+            No pressure. Ask about pricing, timing, or anything else.
           </p>
           <div className="flex justify-center">
             <MessengerCta />

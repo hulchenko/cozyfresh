@@ -36,30 +36,30 @@ export const services: Service[] = [
     icon: "/icons/icon-1.svg",
     title: "Move-in/out cleaning",
     description:
-      "Complete top-to-bottom cleaning for seamless transitions. Perfect for new homes or preparing for the next tenant.",
+      "Inside cupboards, behind appliances, every corner, so the next person walks into a home that feels cared for.",
   },
   {
     icon: "/icons/icon-2.svg",
     title: "Deep cleaning",
     description:
-      "Intensive cleaning that reaches every corner. Ideal for seasonal refreshes or when you need that extra sparkle.",
+      "We take our time on the baseboards, vents, grout and the places that usually get skipped.",
   },
   {
     icon: "/icons/icon-3.svg",
     title: "Commercial cleaning",
     description:
-      "Professional office and business cleaning services. Keep your workspace pristine and welcoming for clients and employees.",
+      "The same care we give homes, for your office or shop.",
   },
   {
     icon: "/icons/icon-4.svg",
     title: "Airbnb/short-term rental cleaning",
     description:
-      "Fast, thorough turnovers between guests. Ensure 5-star reviews with our reliable short-term rental cleaning service.",
+      "On-time turnovers, checked against your list, ready for the next guest.",
   },
   {
     icon: "/icons/icon-5.svg",
     title: "Post-construction cleanup",
     description:
-      "Thorough cleanup after renovations or construction projects. We remove dust, debris, and construction residue to make your newly renovated space move-in ready.",
+      "Fine dust gets everywhere after a reno. We find it, so you can finally enjoy the new space.",
   },
 ];

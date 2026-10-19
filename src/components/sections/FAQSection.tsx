@@ -90,7 +90,7 @@ const faqData: Record<string, FAQItem[]> = {
     },
     {
       q: "Who will be cleaning my home?",
-      a: "Your home will be cleaned by our professional 2-person team. We're a locally-owned Calgary business, and we treat every home with the same care and respect we'd give our own.",
+      a: "Natalia and Olena, every time.",
     },
   ],
 };

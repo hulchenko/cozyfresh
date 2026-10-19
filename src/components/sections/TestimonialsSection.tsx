@@ -28,15 +28,14 @@ export function TestimonialsSection() {
       <div className={SECTION.container}>
         <div className="mb-10 text-center">
           <h2 id="testimonials-heading" className={TYPOGRAPHY.h2}>
-            Happy{" "}
+            Kind{" "}
             <span className={HIGHLIGHT.wrapper}>
-              Clients
+              words
               <UnderlineDecoration className={HIGHLIGHT.underline} />
             </span>
           </h2>
           <p className={TYPOGRAPHY.subtitle}>
-            Don&apos;t just take our word for it. Here&apos;s what our satisfied
-            customers have to say about our cleaning services.
+            Every review here is from someone whose home we cleaned.
           </p>
         </div>
 
