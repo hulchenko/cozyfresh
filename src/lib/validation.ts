@@ -62,7 +62,7 @@ export const bookingFormSchema = z.object({
   squareFootage: z
     .number()
     .int()
-    .min(1, "Please enter approximate square footage"),
+    .min(1, "Please choose your home size"),
   bedrooms: z.number().int().min(1, "Please enter number of bedrooms").max(20),
   bathrooms: z
     .number()

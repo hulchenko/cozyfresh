@@ -110,7 +110,7 @@ export function DateTimeStep({
           Select a Date *
         </label>
 
-        <div className="bg-card border border-border rounded-lg p-6 min-h-[400px] flex items-center justify-center relative">
+        <div className="bg-card border border-border rounded-lg p-2 sm:p-6 relative">
           {loading && (
             <div className="absolute inset-0 bg-card/80 backdrop-blur-sm flex items-center justify-center z-10 rounded-lg">
               <div className="flex flex-col items-center justify-center gap-3">
@@ -121,17 +121,19 @@ export function DateTimeStep({
               </div>
             </div>
           )}
-          <DayPicker
-            mode="single"
-            required
-            selected={formData.selectedDate || undefined}
-            onSelect={handleDateChange}
-            disabled={disabledDates}
-            month={month}
-            onMonthChange={fetchAvailability}
-            fromDate={getMinDate()}
-            toDate={getMaxDate()}
-          />
+          <div className="mx-auto max-w-sm">
+            <DayPicker
+              mode="single"
+              required
+              selected={formData.selectedDate || undefined}
+              onSelect={handleDateChange}
+              disabled={disabledDates}
+              month={month}
+              onMonthChange={fetchAvailability}
+              fromDate={getMinDate()}
+              toDate={getMaxDate()}
+            />
+          </div>
         </div>
 
         <ErrorMessage message={errors.selectedDate} />

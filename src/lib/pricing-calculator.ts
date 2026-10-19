@@ -240,6 +240,17 @@ export function formatCurrency(amount: number): string {
   return `$${amount.toFixed(2)}`;
 }
 
+// Compact form for tight spaces, e.g. "2h" or "3h 15m".
+export function formatEstimatedTimeShort(billableHours: number): string {
+  const roundedMinutes = Math.round((billableHours * 60) / 15) * 15;
+  const hours = Math.floor(roundedMinutes / 60);
+  const mins = roundedMinutes % 60;
+
+  return [hours > 0 && `${hours}h`, mins > 0 && `${mins}m`]
+    .filter(Boolean)
+    .join(" ");
+}
+
 export function formatEstimatedTime(billableHours: number): string {
   const totalMinutes = billableHours * 60;
   const roundedMinutes = Math.round(totalMinutes / 15) * 15;

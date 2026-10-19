@@ -70,9 +70,9 @@ export function AddOnsStep({ formData, updateField }: AddOnsStepProps) {
 
       {/* Two Column Layout */}
       <div className="bg-card/50 border border-border rounded-xl p-5">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:divide-x md:divide-border">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 xl:divide-x xl:divide-border">
           {/* Left Column: Upholstery Cleaning */}
-          <div className="md:pr-6">
+          <div className="xl:pr-6">
             <h3 className="text-lg font-semibold text-foreground mb-3">
               Upholstery Cleaning
             </h3>
@@ -132,7 +132,7 @@ export function AddOnsStep({ formData, updateField }: AddOnsStepProps) {
           </div>
 
           {/* Right Column: Other Services */}
-          <div className="md:pl-6">
+          <div className="xl:pl-6">
             <h3 className="text-lg font-semibold text-foreground mb-3">
               Other Services
             </h3>

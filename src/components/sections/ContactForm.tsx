@@ -7,41 +7,11 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
+import {
+  FloatingField,
+  FLOATING_INPUT_CLASS,
+} from "@/components/FloatingField";
 import { cn } from "@/lib/utils";
-
-const INPUT_CLASS =
-  "h-11 bg-card px-3 pb-1 pt-[18px] aria-[invalid=true]:border-destructive";
-
-function Field({
-  id,
-  label,
-  error,
-  children,
-}: {
-  id: string;
-  label: string;
-  error?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      <div className="floating-field">
-        {children}
-        <Label htmlFor={id}>{label}</Label>
-      </div>
-      {error && (
-        <p
-          id={`${id}-error`}
-          className="mt-1 text-[13px] text-destructive"
-          role="alert"
-        >
-          {error}
-        </p>
-      )}
-    </div>
-  );
-}
 
 export function ContactForm({ submitClassName }: { submitClassName?: string }) {
   const [status, setStatus] = useState<
@@ -81,9 +51,9 @@ export function ContactForm({ submitClassName }: { submitClassName?: string }) {
       className="space-y-3"
       aria-label="Contact form"
     >
-      <Field id="name" label="Full name" error={errors.name?.message}>
+      <FloatingField id="name" label="Full name" error={errors.name?.message}>
         <Input
-          className={INPUT_CLASS}
+          className={FLOATING_INPUT_CLASS}
           id="name"
           autoComplete="name"
           spellCheck={false}
@@ -93,11 +63,11 @@ export function ContactForm({ submitClassName }: { submitClassName?: string }) {
           aria-describedby={errors.name ? "name-error" : undefined}
           {...register("name")}
         />
-      </Field>
+      </FloatingField>
 
-      <Field id="email" label="Email" error={errors.email?.message}>
+      <FloatingField id="email" label="Email" error={errors.email?.message}>
         <Input
-          className={INPUT_CLASS}
+          className={FLOATING_INPUT_CLASS}
           id="email"
           type="email"
           inputMode="email"
@@ -109,11 +79,15 @@ export function ContactForm({ submitClassName }: { submitClassName?: string }) {
           aria-describedby={errors.email ? "email-error" : undefined}
           {...register("email")}
         />
-      </Field>
+      </FloatingField>
 
-      <Field id="phone" label="Phone (optional)" error={errors.phone?.message}>
+      <FloatingField
+        id="phone"
+        label="Phone (optional)"
+        error={errors.phone?.message}
+      >
         <Input
-          className={INPUT_CLASS}
+          className={FLOATING_INPUT_CLASS}
           id="phone"
           type="tel"
           inputMode="tel"
@@ -123,15 +97,15 @@ export function ContactForm({ submitClassName }: { submitClassName?: string }) {
           aria-describedby={errors.phone ? "phone-error" : undefined}
           {...register("phone")}
         />
-      </Field>
+      </FloatingField>
 
-      <Field
+      <FloatingField
         id="message"
         label="How can we help?"
         error={errors.message?.message}
       >
         <Textarea
-          className={cn(INPUT_CLASS, "h-auto pt-6")}
+          className={cn(FLOATING_INPUT_CLASS, "h-auto pt-6")}
           id="message"
           rows={3}
           placeholder=" "
@@ -140,7 +114,7 @@ export function ContactForm({ submitClassName }: { submitClassName?: string }) {
           aria-describedby={errors.message ? "message-error" : undefined}
           {...register("message")}
         />
-      </Field>
+      </FloatingField>
 
       <Button
         type="submit"

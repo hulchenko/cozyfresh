@@ -13,6 +13,7 @@ import {
 import * as React from "react";
 import { Booking } from "@/types/database";
 import { formatEstimatedTime } from "@/lib/pricing-calculator";
+import { formatHomeSize } from "@/lib/pricing-config";
 import { COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 
 interface BookingConfirmationEmailProps {
@@ -87,7 +88,8 @@ export default function BookingConfirmationEmail({
 
               <Text style={detailRow}>
                 <strong>Property:</strong> {booking.bedrooms} Bedrooms •{" "}
-                {booking.bathrooms} Bathrooms • {booking.square_footage} sq ft
+                {booking.bathrooms} Bathrooms •{" "}
+                {formatHomeSize(booking.square_footage)}
               </Text>
 
               <Hr style={hr} />
@@ -120,7 +122,9 @@ export default function BookingConfirmationEmail({
               <Text style={serviceItem}>• {booking.bathrooms} Bathrooms</Text>
               <Text style={serviceItem}>• {booking.kitchens} Kitchens</Text>
               <Text style={serviceItem}>• {booking.windows} Windows</Text>
-              <Text style={serviceItem}>• {booking.square_footage} sq ft</Text>
+              <Text style={serviceItem}>
+                • {formatHomeSize(booking.square_footage)}
+              </Text>
               {booking.pet_hair_level !== "none" && (
                 <Text style={serviceItem}>
                   • Pet Hair ({booking.pet_hair_level})

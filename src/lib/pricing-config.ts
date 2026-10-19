@@ -72,6 +72,25 @@ export const PRICING_DISPLAY = {
   typicalRangeHigh: `$${PRICING_CONFIG.minimums.charge * 2}`,
 };
 
+const HOME_SIZE_THRESHOLD =
+  PRICING_CONFIG.roomTimes.regular.smallProperty.threshold;
+const HOME_SIZE_THRESHOLD_LABEL = HOME_SIZE_THRESHOLD.toLocaleString("en-CA");
+
+export const formatHomeSize = (squareFootage: number): string =>
+  squareFootage < HOME_SIZE_THRESHOLD
+    ? `Under ${HOME_SIZE_THRESHOLD_LABEL} sq ft`
+    : `${HOME_SIZE_THRESHOLD_LABEL} sq ft or more`;
+
+// Customers pick a bracket, not an exact size; the stored square footage
+// only marks which side of the pricing threshold the home is on.
+export const HOME_SIZE_OPTIONS = [
+  HOME_SIZE_THRESHOLD - 1,
+  HOME_SIZE_THRESHOLD,
+].map((squareFootage) => ({
+  squareFootage,
+  label: formatHomeSize(squareFootage),
+}));
+
 type ServiceType = "regular" | "deep-clean";
 
 export const isDeepCleaning = (serviceType: ServiceType): boolean => {

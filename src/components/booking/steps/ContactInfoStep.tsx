@@ -1,8 +1,14 @@
 "use client";
 
 import { BookingFormData, FormErrors } from "@/types/booking";
-import { ErrorMessage } from "../ErrorMessage";
+import {
+  FloatingField,
+  FLOATING_INPUT_CLASS,
+} from "@/components/FloatingField";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { formatPhoneNumber } from "@/lib/validation";
+import { cn } from "@/lib/utils";
 
 interface ContactInfoStepProps {
   formData: BookingFormData;
@@ -13,164 +19,112 @@ interface ContactInfoStepProps {
   ) => void;
 }
 
+const OPTIONAL_NOTES = [
+  { field: "parking", label: "Parking (optional)" },
+  { field: "accessDetails", label: "Access, e.g. door code (optional)" },
+  {
+    field: "additionalNotes",
+    label: "Anything else we should know? (optional)",
+  },
+] as const;
+
 export function ContactInfoStep({
   formData,
   errors,
   updateField,
 }: ContactInfoStepProps) {
-  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const formatted = formatPhoneNumber(e.target.value);
-    updateField("phone", formatted);
-  };
-
   return (
     <div className="space-y-5">
       <div>
         <h2 className="text-2xl font-bold text-foreground mb-1">
           Contact Information
         </h2>
-        <p className="text-muted-foreground text-sm">How should we reach you?</p>
+        <p className="text-muted-foreground text-sm">
+          How should we reach you?
+        </p>
       </div>
 
-      {/* Name */}
-      <div>
-        <label
-          htmlFor="name"
-          className="block text-foreground font-medium text-sm mb-2"
-        >
-          Full Name *
-        </label>
-        <input
-          id="name"
-          type="text"
-          value={formData.name}
-          onChange={(e) => updateField("name", e.target.value)}
-          placeholder="e.g. Alex Taylor"
-          autoComplete="name"
-          spellCheck={false}
-          className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none transition-colors"
-        />
-        <ErrorMessage message={errors.name} />
-      </div>
+      <div className="space-y-3">
+        <FloatingField id="name" label="Full name *" error={errors.name}>
+          <Input
+            className={FLOATING_INPUT_CLASS}
+            id="name"
+            autoComplete="name"
+            spellCheck={false}
+            placeholder=" "
+            aria-required="true"
+            aria-invalid={!!errors.name}
+            aria-describedby={errors.name ? "name-error" : undefined}
+            value={formData.name}
+            onChange={(e) => updateField("name", e.target.value)}
+          />
+        </FloatingField>
 
-      {/* Email */}
-      <div>
-        <label
-          htmlFor="email"
-          className="block text-foreground font-medium text-sm mb-2"
-        >
-          Email Address *
-        </label>
-        <input
-          id="email"
-          type="email"
-          value={formData.email}
-          onChange={(e) => updateField("email", e.target.value)}
-          placeholder="e.g. alex@example.com"
-          autoComplete="email"
-          spellCheck={false}
-          className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none transition-colors"
-        />
-        <ErrorMessage message={errors.email} />
-      </div>
+        <FloatingField id="email" label="Email *" error={errors.email}>
+          <Input
+            className={FLOATING_INPUT_CLASS}
+            id="email"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            spellCheck={false}
+            placeholder=" "
+            aria-required="true"
+            aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? "email-error" : undefined}
+            value={formData.email}
+            onChange={(e) => updateField("email", e.target.value)}
+          />
+        </FloatingField>
 
-      {/* Phone */}
-      <div>
-        <label
-          htmlFor="phone"
-          className="block text-foreground font-medium text-sm mb-2"
-        >
-          Phone Number *
-        </label>
-        <input
-          id="phone"
-          type="tel"
-          value={formData.phone}
-          onChange={handlePhoneChange}
-          placeholder="(403) 555-0123"
-          className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none transition-colors"
-        />
-        <ErrorMessage message={errors.phone} />
-      </div>
+        <FloatingField id="phone" label="Phone *" error={errors.phone}>
+          <Input
+            className={FLOATING_INPUT_CLASS}
+            id="phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder=" "
+            aria-required="true"
+            aria-invalid={!!errors.phone}
+            aria-describedby={errors.phone ? "phone-error" : undefined}
+            value={formData.phone}
+            onChange={(e) =>
+              updateField("phone", formatPhoneNumber(e.target.value))
+            }
+          />
+        </FloatingField>
 
-      {/* Address */}
-      <div>
-        <label
-          htmlFor="address"
-          className="block text-foreground font-medium text-sm mb-2"
-        >
-          Property Address *
-        </label>
-        <input
+        <FloatingField
           id="address"
-          type="text"
-          value={formData.address}
-          onChange={(e) => updateField("address", e.target.value)}
-          placeholder="123 Main St NE, Calgary, AB T2E 1A1"
-          className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none transition-colors"
-        />
-        <ErrorMessage message={errors.address} />
-      </div>
-
-      {/* Optional Details Card */}
-      <div className="bg-card/50 border border-border rounded-xl p-5 space-y-4">
-        <h3 className="text-lg font-semibold text-foreground">
-          Additional Details (Optional)
-        </h3>
-
-        {/* Parking */}
-        <div>
-          <label
-            htmlFor="parking"
-            className="block text-foreground font-medium mb-3"
-          >
-            Parking Instructions
-          </label>
-          <textarea
-            id="parking"
-            value={formData.parking}
-            onChange={(e) => updateField("parking", e.target.value)}
-            placeholder="e.g., Visitor parking in front, stall #5, street parking available"
-            rows={3}
-            className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none resize-none transition-colors"
+          label="Property address *"
+          error={errors.address}
+        >
+          <Input
+            className={FLOATING_INPUT_CLASS}
+            id="address"
+            autoComplete="street-address"
+            placeholder=" "
+            aria-required="true"
+            aria-invalid={!!errors.address}
+            aria-describedby={errors.address ? "address-error" : undefined}
+            value={formData.address}
+            onChange={(e) => updateField("address", e.target.value)}
           />
-        </div>
+        </FloatingField>
 
-        {/* Access Details */}
-        <div>
-          <label
-            htmlFor="accessDetails"
-            className="block text-foreground font-medium mb-3"
-          >
-            Access Details
-          </label>
-          <textarea
-            id="accessDetails"
-            value={formData.accessDetails}
-            onChange={(e) => updateField("accessDetails", e.target.value)}
-            placeholder="e.g., Door code 1234, key under mat, buzzer #5"
-            rows={3}
-            className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none resize-none transition-colors"
-          />
-        </div>
-
-        {/* Additional Notes */}
-        <div>
-          <label
-            htmlFor="additionalNotes"
-            className="block text-foreground font-medium mb-3"
-          >
-            Additional Notes
-          </label>
-          <textarea
-            id="additionalNotes"
-            value={formData.additionalNotes}
-            onChange={(e) => updateField("additionalNotes", e.target.value)}
-            placeholder="e.g., Allergies, special requests, areas that need extra attention"
-            rows={4}
-            className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none resize-none transition-colors"
-          />
-        </div>
+        {OPTIONAL_NOTES.map(({ field, label }) => (
+          <FloatingField key={field} id={field} label={label}>
+            <Textarea
+              className={cn(FLOATING_INPUT_CLASS, "h-auto pt-6")}
+              id={field}
+              rows={2}
+              placeholder=" "
+              value={formData[field]}
+              onChange={(e) => updateField(field, e.target.value)}
+            />
+          </FloatingField>
+        ))}
       </div>
     </div>
   );

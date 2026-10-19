@@ -32,11 +32,13 @@ export function Stepper({
   };
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2">
+    <div className="flex items-center justify-between gap-3">
       {label && (
-        <label className="text-foreground font-medium text-sm">{label}</label>
+        <label className="min-w-0 text-foreground font-medium text-sm leading-tight">
+          {label}
+        </label>
       )}
-      <div className="flex items-center gap-2">
+      <div className="flex shrink-0 items-center gap-2">
         <button
           type="button"
           onClick={handleDecrement}
@@ -47,7 +49,7 @@ export function Stepper({
           <MinusIcon className="w-4 h-4" />
         </button>
 
-        <div className="min-w-12 sm:min-w-16 h-9 sm:h-10 px-2 flex items-center justify-center bg-card border border-border rounded-lg text-foreground font-semibold">
+        <div className="min-w-10 sm:min-w-16 h-9 sm:h-10 px-2 flex items-center justify-center bg-card border border-border rounded-lg text-foreground font-semibold">
           {value}
         </div>
 

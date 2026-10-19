@@ -8,6 +8,8 @@ import {
 } from "@/types/booking";
 import { Stepper } from "../Stepper";
 import { ErrorMessage } from "../ErrorMessage";
+import { Select } from "@/components/ui/select";
+import { HOME_SIZE_OPTIONS } from "@/lib/pricing-config";
 
 interface ServiceDetailsStepProps {
   formData: BookingFormData;
@@ -42,39 +44,48 @@ export function ServiceDetailsStep({
         >
           Service Type *
         </label>
-        <select
+        <Select
           id="serviceType"
           value={formData.serviceType}
           onChange={(e) =>
             updateField("serviceType", e.target.value as ServiceType)
           }
-          className="w-full pl-4 pr-12 py-3 bg-card border border-border rounded-lg text-foreground focus:border-primary focus:outline-none appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%3E%3cpath%20d%3D%22M7%207l3%203%203-3%22%20stroke%3D%22%239CA3AF%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3c%2Fsvg%3E')] bg-[length:1.25rem] bg-[right_0.75rem_center] bg-no-repeat"
         >
           <option value={ServiceType.REGULAR}>Regular Clean / AirBnb</option>
           <option value={ServiceType.DEEP_CLEAN}>Deep Clean / Move Out</option>
-        </select>
+        </Select>
         <ErrorMessage message={errors.serviceType} />
       </div>
 
-      {/* Square Footage */}
+      {/* Home Size */}
       <div>
         <label
           htmlFor="squareFootage"
           className="block text-foreground font-medium text-sm mb-2"
         >
-          Approximate Square Footage *
+          Home Size *
         </label>
-        <input
+        <Select
           id="squareFootage"
-          type="number"
           value={formData.squareFootage || ""}
-          onChange={(e) =>
-            updateField("squareFootage", parseInt(e.target.value) || 0)
+          onChange={(e) => updateField("squareFootage", Number(e.target.value))}
+          className={
+            formData.squareFootage ? undefined : "text-muted-foreground"
           }
-          placeholder="e.g., 1500"
-          min="0"
-          className="w-full px-4 py-3 text-base bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:border-primary focus:outline-none transition-colors"
-        />
+        >
+          <option value="" disabled>
+            Choose your home size
+          </option>
+          {HOME_SIZE_OPTIONS.map((option) => (
+            <option key={option.squareFootage} value={option.squareFootage}>
+              {option.label}
+            </option>
+          ))}
+        </Select>
+        <p className="mt-1.5 text-xs text-muted-foreground">
+          Not sure? Most condos and townhouses are the smaller size, most
+          detached houses the larger.
+        </p>
         <ErrorMessage message={errors.squareFootage} />
       </div>
 
@@ -83,7 +94,7 @@ export function ServiceDetailsStep({
         <h3 className="text-lg font-semibold text-foreground mb-3">
           Property Layout
         </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
           <div>
             <Stepper
               label="Bedrooms *"
@@ -137,19 +148,18 @@ export function ServiceDetailsStep({
         >
           Pet Hair Level *
         </label>
-        <select
+        <Select
           id="petHairLevel"
           value={formData.petHairLevel}
           onChange={(e) =>
             updateField("petHairLevel", e.target.value as PetHairLevel)
           }
-          className="w-full pl-4 pr-12 py-3 bg-card border border-border rounded-lg text-foreground focus:border-primary focus:outline-none appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%3E%3cpath%20d%3D%22M7%207l3%203%203-3%22%20stroke%3D%22%239CA3AF%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3c%2Fsvg%3E')] bg-[length:1.25rem] bg-[right_0.75rem_center] bg-no-repeat"
         >
           <option value={PetHairLevel.NONE}>No pets</option>
           <option value={PetHairLevel.LIGHT}>Light pet hair</option>
           <option value={PetHairLevel.MODERATE}>Moderate pet hair</option>
           <option value={PetHairLevel.HEAVY}>Heavy pet hair</option>
-        </select>
+        </Select>
         <ErrorMessage message={errors.petHairLevel} />
       </div>
     </div>

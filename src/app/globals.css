@@ -31,14 +31,42 @@ input[type="number"] {
   color: hsl(var(--primary)) !important;
 }
 
-.rdp-today .rdp-day_button {
+.rdp-today:not(.rdp-disabled) .rdp-day_button {
   background-color: hsl(var(--primary) / 0.1);
   color: hsl(var(--primary));
   font-weight: bold;
 }
 
-.rdp-today .rdp-day_button:hover:not(:disabled) {
-  background-color: hsl(var(--primary) / 0.2);
+@media (hover: hover) {
+  .rdp-today:not(.rdp-disabled) .rdp-day_button:hover {
+    background-color: hsl(var(--primary) / 0.2);
+  }
+}
+
+/* Fluid calendar: cells share the available width (up to the default 44px) so it never overflows narrow screens */
+.rdp-root,
+.rdp-root .rdp-months,
+.rdp-root .rdp-month,
+.rdp-root .rdp-month_grid {
+  width: 100%;
+  max-width: none;
+}
+
+.rdp-root .rdp-month_grid {
+  table-layout: fixed;
+}
+
+.rdp-root .rdp-day {
+  width: auto;
+  height: auto;
+}
+
+.rdp-root .rdp-day_button {
+  width: 100%;
+  max-width: var(--rdp-day_button-width);
+  height: auto;
+  aspect-ratio: 1;
+  margin-inline: auto;
 }
 
 .rdp-month_caption {
@@ -53,18 +81,20 @@ input[type="number"] {
   color: hsl(var(--foreground));
 }
 
-.rdp-day_button:hover:not(.rdp-day_disabled) {
-  background-color: hsl(var(--muted));
+/* Hover only on devices that actually hover (touch devices keep :hover after a tap) */
+@media (hover: hover) {
+  .rdp-day_button:hover:not(:disabled) {
+    background-color: hsl(var(--muted));
+  }
 }
 
-.rdp-day_disabled {
-  text-decoration: line-through;
-  cursor: not-allowed !important;
-}
-
+/* Disabled days: no hover, no tap, no focus ring */
 .rdp-day_button:disabled {
   text-decoration: line-through;
-  cursor: not-allowed !important;
+  cursor: not-allowed;
+  pointer-events: none;
+  background: none;
+  color: hsl(var(--foreground));
 }
 
 .rdp-nav button {
@@ -204,6 +234,14 @@ body[data-vaul-drawer-visible] {
   position: static !important;
   top: auto !important;
   left: auto !important;
+}
+
+/* The booking page has a fixed estimate bar at the bottom on small screens;
+   it replaces the footer there. */
+@media (max-width: 1279px) {
+  body:has([data-booking-flow]) > footer {
+    display: none;
+  }
 }
 
 /* Keep fixed header stable when drawer opens */

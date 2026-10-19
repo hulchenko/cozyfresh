@@ -8,6 +8,11 @@ import { AddOnsStep } from "@/components/booking/steps/AddOnsStep";
 import { DateTimeStep } from "@/components/booking/steps/DateTimeStep";
 import { ContactInfoStep } from "@/components/booking/steps/ContactInfoStep";
 import { ReviewStep } from "@/components/booking/steps/ReviewStep";
+import {
+  EstimateBar,
+  EstimateCard,
+} from "@/components/booking/RunningEstimate";
+import { calculateBookingPrice } from "@/lib/pricing-calculator";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -130,61 +135,81 @@ export default function BookServicePage() {
 
   const isLastStep = currentStep === BookingStep.REVIEW;
   const isFirstStep = currentStep === BookingStep.SERVICE_DETAILS;
+  const estimate = calculateBookingPrice(formData);
+
+  const primaryAction = isLastStep ? (
+    <button
+      type="button"
+      onClick={handleSubmit}
+      disabled={submitting}
+      className="flex flex-1 xl:flex-none items-center justify-center gap-2 px-5 sm:px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+    >
+      {submitting ? (
+        <>
+          <Loader2 className="w-5 h-5 animate-spin" />
+          Submitting...
+        </>
+      ) : (
+        <>
+          Confirm Booking
+          <ArrowRight className="w-5 h-5" />
+        </>
+      )}
+    </button>
+  ) : (
+    <button
+      type="button"
+      onClick={handleNext}
+      className="flex shrink-0 items-center justify-center gap-2 px-5 sm:px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors"
+    >
+      Continue
+      <ArrowRight className="w-5 h-5" />
+    </button>
+  );
 
   return (
-    <div className="min-h-screen bg-background pt-24 pb-12 px-4">
-      <div className="max-w-4xl mx-auto">
-        {/* Progress Bar */}
+    <div data-booking-flow className="bg-background pt-20 pb-28 xl:pb-12 px-4">
+      <div className="max-w-2xl xl:max-w-6xl mx-auto">
         <ProgressBar currentStep={currentStep} />
 
-        {/* Form Content */}
-        <div className="bg-muted rounded-lg p-5 md:p-6 shadow-soft">
-          {renderStep()}
+        <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="bg-muted rounded-lg p-5 md:p-6 shadow-soft">
+            {renderStep()}
 
-          {/* Navigation Buttons */}
-          <div className="flex flex-wrap justify-between gap-3 mt-6 pt-5 border-t border-border">
-            <button
-              type="button"
-              onClick={prevStep}
-              disabled={isFirstStep}
-              className="flex items-center gap-2 px-4 sm:px-6 py-3 rounded-lg border border-border text-foreground hover:border-primary disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-            >
-              <ArrowLeft className="w-5 h-5" />
-              Back
-            </button>
-
-            {isLastStep ? (
+            {/* Navigation Buttons */}
+            <div className="hidden xl:flex flex-wrap justify-between gap-3 mt-6 pt-5 border-t border-border">
               <button
                 type="button"
-                onClick={handleSubmit}
-                disabled={submitting}
-                className="flex items-center justify-center gap-2 px-4 sm:px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                onClick={prevStep}
+                disabled={isFirstStep}
+                className="flex items-center gap-2 px-4 sm:px-6 py-3 rounded-lg border border-border text-foreground hover:border-primary disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
-                {submitting ? (
-                  <>
-                    <Loader2 className="w-5 h-5 animate-spin" />
-                    Submitting...
-                  </>
-                ) : (
-                  <>
-                    Confirm Booking
-                    <ArrowRight className="w-5 h-5" />
-                  </>
-                )}
+                <ArrowLeft className="w-5 h-5" />
+                Back
               </button>
-            ) : (
-              <button
-                type="button"
-                onClick={handleNext}
-                className="flex items-center justify-center gap-2 px-4 sm:px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors"
-              >
-                Continue
-                <ArrowRight className="w-5 h-5" />
-              </button>
-            )}
+              {primaryAction}
+            </div>
+          </div>
+
+          <div className="hidden xl:block">
+            <EstimateCard breakdown={estimate} />
           </div>
         </div>
       </div>
+
+      <EstimateBar breakdown={estimate} showEstimate={!isLastStep}>
+        {!isFirstStep && (
+          <button
+            type="button"
+            onClick={prevStep}
+            aria-label="Back"
+            className="flex size-12 shrink-0 items-center justify-center rounded-lg border border-border text-foreground hover:border-primary transition-colors"
+          >
+            <ArrowLeft className="w-5 h-5" />
+          </button>
+        )}
+        {primaryAction}
+      </EstimateBar>
     </div>
   );
 }

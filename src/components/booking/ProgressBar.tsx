@@ -8,74 +8,54 @@ interface ProgressBarProps {
   currentStep: BookingStep;
 }
 
-export function ProgressBar({ currentStep }: ProgressBarProps) {
-  const steps = [
-    BookingStep.SERVICE_DETAILS,
-    BookingStep.ADD_ONS,
-    BookingStep.DATE_TIME,
-    BookingStep.CONTACT,
-    BookingStep.REVIEW,
-  ];
+const STEPS = [
+  BookingStep.SERVICE_DETAILS,
+  BookingStep.ADD_ONS,
+  BookingStep.DATE_TIME,
+  BookingStep.CONTACT,
+  BookingStep.REVIEW,
+];
 
+export function ProgressBar({ currentStep }: ProgressBarProps) {
   return (
-    <div className="w-full py-6">
-      <div className="flex items-center justify-between max-w-4xl mx-auto">
-        {steps.map((step, index) => {
+    <div className="w-full py-4">
+      <ol className="grid grid-cols-5">
+        {STEPS.map((step, index) => {
           const isComplete = isStepComplete(step, currentStep);
           const isCurrent = step === currentStep;
-          const isLast = index === steps.length - 1;
+          const isReached = isComplete || isCurrent;
 
           return (
-            <div key={step} className="flex items-center flex-1">
-              {/* Step Circle */}
-              <div className="flex flex-col items-center">
-                <div
-                  className={`size-8 sm:size-10 rounded-full flex items-center justify-center font-semibold transition-colors ${
-                    isComplete
-                      ? "bg-primary text-primary-foreground"
-                      : isCurrent
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-card border-2 border-border text-muted-foreground"
-                  }`}
-                >
-                  {isComplete ? (
-                    <Check className="w-5 h-5" />
-                  ) : (
-                    <span>{index + 1}</span>
-                  )}
-                </div>
+            <li
+              key={step}
+              aria-current={isCurrent ? "step" : undefined}
+              className="relative flex flex-col items-center"
+            >
+              {/* Line back to the previous circle */}
+              {index > 0 && (
                 <span
-                  className={`text-xs mt-2 text-center hidden md:block ${
-                    isCurrent
-                      ? "text-foreground font-medium"
-                      : "text-muted-foreground"
+                  aria-hidden="true"
+                  className={`absolute right-1/2 top-4 h-0.5 w-full -translate-y-1/2 sm:top-5 ${
+                    isReached ? "bg-primary" : "bg-border"
                   }`}
-                >
-                  {STEP_TITLES[step]}
-                </span>
-              </div>
-
-              {/* Line */}
-              {!isLast && (
-                <div className="flex-1 h-0.5 mx-1 sm:mx-2 bg-border">
-                  <div
-                    className={`h-full transition-all ${
-                      isComplete ? "bg-primary" : "bg-transparent"
-                    }`}
-                  />
-                </div>
+                />
               )}
-            </div>
+
+              <span
+                className={`relative z-10 flex size-8 items-center justify-center rounded-full font-semibold sm:size-10 ${
+                  isReached
+                    ? "bg-primary text-primary-foreground"
+                    : "border-2 border-border bg-card text-muted-foreground"
+                }`}
+              >
+                {isComplete ? <Check className="size-5" /> : index + 1}
+              </span>
+
+              <span className="sr-only">{STEP_TITLES[step]}</span>
+            </li>
           );
         })}
-      </div>
-
-      {/* Mobile Step Title */}
-      <div className="text-center mt-3 md:hidden">
-        <span className="text-foreground font-medium">
-          {STEP_TITLES[currentStep]}
-        </span>
-      </div>
+      </ol>
     </div>
   );
 }

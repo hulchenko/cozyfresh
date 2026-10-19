@@ -20,6 +20,7 @@ import {
 import { signOut } from "next-auth/react";
 import { Booking, ManualDayBlock } from "@/types/database";
 import { formatEstimatedTime } from "@/lib/pricing-calculator";
+import { formatHomeSize } from "@/lib/pricing-config";
 import { Input } from "@/components/ui/input";
 
 type AdminSection = "bookings" | "calendar";
@@ -579,7 +580,7 @@ export default function AdminDashboardPage() {
                             <p>
                               Size:{" "}
                               <span className="text-foreground">
-                                {booking.square_footage} sq ft
+                                {formatHomeSize(booking.square_footage)}
                               </span>
                             </p>
                             <p>
