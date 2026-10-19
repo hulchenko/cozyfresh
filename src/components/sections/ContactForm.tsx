@@ -43,7 +43,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="space-y-6"
+      className="space-y-4 sm:space-y-6"
       aria-label="Contact form"
     >
       <div className="space-y-2">

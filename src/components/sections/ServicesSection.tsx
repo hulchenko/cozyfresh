@@ -27,18 +27,22 @@ export function ServicesSection() {
         </div>
 
         {/* Services Accordion */}
-        <div className="max-w-3xl mx-auto mb-16">
-          <Accordion type="single" collapsible className="w-full space-y-4">
+        <div className="max-w-3xl mx-auto mb-8 sm:mb-16">
+          <Accordion
+            type="single"
+            collapsible
+            className="w-full space-y-2 sm:space-y-4"
+          >
             {services.map((service, idx) => (
               <AccordionItem
                 key={service.title || idx}
                 value={`item-${idx}`}
-                className="border border-primary/20 rounded-2xl px-6 bg-gradient-to-br from-muted to-card overflow-hidden"
+                className="border border-primary/20 rounded-2xl px-4 sm:px-6 bg-gradient-to-br from-muted to-card overflow-hidden"
               >
-                <AccordionTrigger className="hover:no-underline text-left text-foreground hover:text-primary transition-colors py-6">
+                <AccordionTrigger className="hover:no-underline text-left text-foreground hover:text-primary transition-colors py-4 sm:py-6">
                   {service.title}
                 </AccordionTrigger>
-                <AccordionContent className="pb-6 pt-2">
+                <AccordionContent className="pb-4 pt-2 sm:pb-6">
                   <p className="text-muted-foreground leading-relaxed">
                     {service.description}
                   </p>

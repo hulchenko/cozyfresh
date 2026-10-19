@@ -16,7 +16,7 @@ export function ContactSection() {
               <UnderlineDecoration className={HIGHLIGHT.underline} />
             </span>
           </h2>
-          <p className={`${TYPOGRAPHY.subtitle} mb-6`}>
+          <p className={`${TYPOGRAPHY.subtitle} mb-4 sm:mb-6`}>
             No pressure. Ask about pricing, timing, or anything else.
           </p>
           <div className="flex justify-center">
@@ -25,7 +25,7 @@ export function ContactSection() {
         </div>
 
         {/* Contact Form */}
-        <div className="max-w-2xl mx-auto mb-12">
+        <div className="max-w-2xl mx-auto mb-6 sm:mb-12">
           <ContactForm />
         </div>
       </div>

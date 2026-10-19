@@ -71,6 +71,9 @@ const SLIDES: Slide[] = [
 
 const AUTOPLAY_DELAY_MS = 3000;
 
+// Below this width slides sit side by side at full strength, no scale/fade.
+const TWEEN_MEDIA_QUERY = "(min-width: 640px)";
+
 // How much a slide shrinks / fades per slide-width of distance from the center.
 const SCALE_PER_SLIDE = 0.15;
 const OPACITY_PER_SLIDE = 0.35;
@@ -108,6 +111,7 @@ export function HeroCarousel() {
       const slidesInView = api.slidesInView();
       const snapCount = api.scrollSnapList().length;
       const isScrollEvent = eventName === "scroll";
+      const tweenEnabled = window.matchMedia(TWEEN_MEDIA_QUERY).matches;
 
       api.scrollSnapList().forEach((scrollSnap, snapIndex) => {
         let diffToTarget = scrollSnap - scrollProgress;
@@ -125,6 +129,15 @@ export function HeroCarousel() {
             }
           });
 
+          const node = tweenNodes.current[slideIndex];
+          if (!node) return;
+
+          if (!tweenEnabled) {
+            node.style.transform = "";
+            node.style.opacity = "";
+            return;
+          }
+
           const distance = Math.abs(diffToTarget) * snapCount; // in slides
           const scale = clamp(1 - distance * SCALE_PER_SLIDE, MIN_SCALE, 1);
           const opacity = clamp(
@@ -132,8 +145,6 @@ export function HeroCarousel() {
             MIN_OPACITY,
             1
           );
-          const node = tweenNodes.current[slideIndex];
-          if (!node) return;
           node.style.transform = `scale(${scale})`;
           node.style.opacity = String(opacity);
         });
@@ -195,13 +206,13 @@ export function HeroCarousel() {
     >
       <div
         ref={emblaRef}
-        className="overflow-hidden pt-4 pb-10 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+        className="overflow-hidden pt-2 pb-4 sm:pt-4 sm:pb-10 sm:[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
       >
         <div className="flex touch-pan-y">
           {SLIDES.map((slide, index) => (
             <div
               key={slide.src}
-              className="min-w-0 flex-[0_0_72%] px-2 sm:flex-[0_0_68%]"
+              className="min-w-0 flex-[0_0_88%] px-1 sm:flex-[0_0_68%] sm:px-2"
               role="group"
               aria-roledescription="slide"
               aria-label={`${index + 1} of ${SLIDES.length}`}
@@ -211,7 +222,7 @@ export function HeroCarousel() {
             >
               <div
                 data-tween
-                className="relative aspect-square overflow-hidden rounded-3xl shadow-xl ring-1 ring-border will-change-transform"
+                className="relative aspect-[4/3] sm:aspect-square overflow-hidden rounded-3xl shadow-md sm:shadow-xl ring-1 ring-border will-change-transform"
               >
                 <Image
                   src={slide.src}
@@ -222,7 +233,7 @@ export function HeroCarousel() {
                   // Only the first slide is the LCP candidate; the rest load lazily.
                   preload={index === 0}
                   loading={index === 0 ? "eager" : "lazy"}
-                  sizes="(max-width: 576px) 72vw, 392px"
+                  sizes="(max-width: 576px) 88vw, 392px"
                 />
               </div>
             </div>
@@ -231,7 +242,7 @@ export function HeroCarousel() {
       </div>
 
       {/* Dots */}
-      <div className="relative -mt-4 flex justify-center gap-2">
+      <div className="relative -mt-4 hidden justify-center gap-2 sm:flex">
         {SLIDES.map((slide, index) => (
           <button
             key={slide.src}

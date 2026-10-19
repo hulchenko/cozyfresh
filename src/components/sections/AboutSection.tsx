@@ -1,11 +1,19 @@
 import Image from "next/image";
-import {
-  QuoteIcon,
-  CheckIcon,
-  HeartIcon,
-  UnderlineDecoration,
-} from "@/components/icons";
+import { UnderlineDecoration } from "@/components/icons";
 import { TYPOGRAPHY, SECTION, HIGHLIGHT } from "@/lib/styles";
+
+const FOUNDERS = [
+  {
+    name: "Natalia",
+    photo: "/images/staff-1.webp",
+    bio: "Natalia checks every room before we leave. Nothing gets past her.",
+  },
+  {
+    name: "Olena",
+    photo: "/images/staff-2.webp",
+    bio: "She's who you'll text with. She listens first, then cleans.",
+  },
+];
 
 export function AboutSection({
   variant = "individual",
@@ -35,7 +43,7 @@ export function AboutSection({
 
         {/* Team Members */}
         {variant === "collective" ? (
-          <div className="max-w-2xl mx-auto mb-16">
+          <div className="max-w-2xl mx-auto mb-8 sm:mb-16">
             <div className="relative rounded-2xl overflow-hidden shadow-2xl ring-1 ring-border">
               <div className="relative sm:h-[400px] h-[200px] w-full">
                 <Image
@@ -61,11 +69,11 @@ export function AboutSection({
         ) : null}
 
         {/* Main Content */}
-        <div className="max-w-4xl mx-auto mb-16">
+        <div className="max-w-2xl mx-auto mb-8 sm:mb-16">
           <div className="space-y-8">
             {/* Story Content */}
             <div className="space-y-6">
-              <p className="text-foreground leading-relaxed text-xl font-light">
+              <p className="text-foreground leading-relaxed text-base sm:text-xl text-center">
                 We&apos;re Natalia and Olena. After years of helping Calgary
                 families keep their homes, we founded our own cleaning service.
                 Our clients know us for being reliable, detail-oriented, and
@@ -79,62 +87,32 @@ export function AboutSection({
 
         {/* Individual Team Members (Homepage) */}
         {variant === "individual" && (
-          <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
-            {/* Natalia */}
-            <div className="text-center group">
-              <div className="relative mb-6 inline-block">
-                <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-border relative">
+          <div className="grid grid-cols-2 gap-3 sm:gap-10 max-w-2xl mx-auto">
+            {FOUNDERS.map(({ name, photo, bio }) => (
+              <figure key={name} className="w-full max-w-sm mx-auto">
+                <div className="relative aspect-square overflow-hidden rounded-2xl">
                   <Image
-                    src="/images/staff-1.webp"
-                    alt="Natalia - Co-founder of COZYFRESH"
+                    src={photo}
+                    alt={`${name} - Co-founder of COZYFRESH`}
                     fill
                     loading="lazy"
                     className="object-cover"
-                    sizes="192px"
+                    sizes="(max-width: 640px) 100vw, 336px"
                   />
                 </div>
-                <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg">
-                  <CheckIcon className="w-6 h-6 text-primary-foreground" />
-                </div>
-              </div>
-              <h3 className={`${TYPOGRAPHY.h3} text-foreground mb-2`}>
-                Natalia
-              </h3>
-              <p className={`${TYPOGRAPHY.badge} text-primary mb-3`}>
-                Co-Founder
-              </p>
-              <p className={TYPOGRAPHY.bodySmall}>
-                Natalia checks every room before we leave. Nothing gets past
-                her.
-              </p>
-            </div>
-
-            {/* Olena */}
-            <div className="text-center group">
-              <div className="relative mb-6 inline-block">
-                <div className="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-border relative">
-                  <Image
-                    src="/images/staff-2.webp"
-                    alt="Olena - Co-founder of COZYFRESH"
-                    fill
-                    loading="lazy"
-                    className="object-cover"
-                    sizes="192px"
-                  />
-                </div>
-                <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg">
-                  <HeartIcon className="w-6 h-6 text-primary-foreground" />
-                </div>
-              </div>
-              <h3 className={`${TYPOGRAPHY.h3} text-foreground mb-2`}>Olena</h3>
-              <p className={`${TYPOGRAPHY.badge} text-primary mb-3`}>
-                Co-Founder
-              </p>
-              <p className={TYPOGRAPHY.bodySmall}>
-                She&apos;s who you&apos;ll text with. She listens first, then
-                cleans.
-              </p>
-            </div>
+                <figcaption className="pt-3 sm:pt-5">
+                  <h3 className="flex items-baseline gap-3 text-lg sm:text-2xl font-semibold tracking-tight text-foreground">
+                    {name}
+                    <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                      Co-founder
+                    </span>
+                  </h3>
+                  <p className={`${TYPOGRAPHY.body} mt-2 text-sm sm:text-base`}>
+                    {bio}
+                  </p>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         )}
       </div>

@@ -24,9 +24,9 @@ export function TestimonialsSection() {
   const toggleLabel = expanded ? "Show fewer reviews" : "Show more reviews";
 
   return (
-    <section className="py-12" aria-labelledby="testimonials-heading">
+    <section className="py-8 sm:py-12" aria-labelledby="testimonials-heading">
       <div className={SECTION.container}>
-        <div className="mb-10 text-center">
+        <div className="mb-6 text-center sm:mb-10">
           <h2 id="testimonials-heading" className={TYPOGRAPHY.h2}>
             Kind{" "}
             <span className={HIGHLIGHT.wrapper}>
@@ -41,7 +41,7 @@ export function TestimonialsSection() {
 
         {summary && (
           <>
-            <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 items-start gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
               {reviews.map((review, index) => {
                 const pastMobilePreview = index >= MOBILE_PREVIEW_COUNT;
                 const pastDesktopPreview = index >= DESKTOP_PREVIEW_COUNT;
@@ -52,7 +52,7 @@ export function TestimonialsSection() {
                   <figure
                     key={`${review.author}-${review.date}`}
                     className={cn(
-                      "rounded-2xl border border-border bg-card p-6",
+                      "rounded-2xl border border-border bg-card p-4 sm:p-6",
                       hideOnMobile && "max-md:hidden",
                       hideOnDesktop && "md:hidden"
                     )}
@@ -61,7 +61,7 @@ export function TestimonialsSection() {
                       rating={review.rating}
                       className="[&_svg]:size-4"
                     />
-                    <blockquote className="my-3 text-[15px] leading-relaxed text-foreground">
+                    <blockquote className="my-3 text-sm sm:text-[15px] leading-relaxed text-foreground">
                       {review.text}
                     </blockquote>
                     <figcaption className="flex items-center gap-3">
@@ -85,7 +85,7 @@ export function TestimonialsSection() {
             {showReviewToggle && (
               <div
                 className={cn(
-                  "mt-8 flex justify-center",
+                  "mt-4 flex justify-center sm:mt-8",
                   hideToggleOnDesktop && "md:hidden"
                 )}
               >

@@ -30,11 +30,11 @@ export const TYPOGRAPHY = {
 
   // H1: Hero/Landing page - Maximum impact
   // Size: 48px → 56px → 72px | Weight: 600 | Line: 1.2 | Tracking: -0.02em
-  h1: "font-heading text-5xl sm:text-6xl lg:text-7xl font-semibold leading-tight tracking-tight",
+  h1: "font-heading text-4xl sm:text-6xl lg:text-7xl font-semibold leading-tight tracking-tight",
 
   // H2: Page section titles - Clear hierarchy
   // Size: 36px → 48px | Weight: 600 | Line: 1.2 | Tracking: -0.02em
-  h2: "font-heading text-4xl sm:text-5xl font-semibold leading-tight tracking-tight mb-4",
+  h2: "font-heading text-3xl sm:text-5xl font-semibold leading-tight tracking-tight mb-2 sm:mb-4",
 
   // H3: Subsection headings - Organized content
   // Size: 24px → 30px | Weight: 600 | Line: 1.2 | Tracking: -0.02em
@@ -44,7 +44,8 @@ export const TYPOGRAPHY = {
 
   // Body Large: Subtitles, lead paragraphs - Emphasis
   // Size: 18px | Weight: 400 | Line: 1.6 | Tracking: 0
-  bodyLarge: "font-body text-lg text-muted-foreground leading-relaxed",
+  bodyLarge:
+    "font-body text-base sm:text-lg text-muted-foreground leading-relaxed",
 
   // Body Regular: Main content - Optimal readability
   // Size: 16px | Weight: 400 | Line: 1.6 | Tracking: 0
@@ -62,11 +63,11 @@ export const TYPOGRAPHY = {
 
   // Subtitle: Centered descriptive text under titles
   subtitle:
-    "font-body text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto",
+    "font-body text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto",
 
   // Stat: Numbers, metrics - Attention-grabbing
   // Size: 24px | Weight: 600 | Manrope for consistency
-  stat: "font-heading text-2xl font-semibold text-foreground",
+  stat: "font-heading text-xl sm:text-2xl font-semibold text-foreground",
 
   // Badge: Labels, tags - Compact emphasis
   // Size: 14px | Weight: 500 | Manrope for clarity
@@ -76,13 +77,13 @@ export const TYPOGRAPHY = {
 // Section layout styles
 export const SECTION = {
   // Standard section padding
-  padding: "pt-24 pb-16",
+  padding: "pt-12 pb-8 sm:pt-24 sm:pb-16",
 
   // FAQ section padding (accounts for navbar height)
   paddingFAQ: "pt-40 pb-16",
 
   // Section header wrapper
-  header: "text-center mb-16",
+  header: "text-center mb-8 sm:mb-16",
 
   // Container
   container: "container mx-auto px-4 sm:px-6 lg:px-8",
