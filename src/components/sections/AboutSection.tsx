@@ -24,7 +24,7 @@ export function AboutSection() {
     >
       <div className={SECTION.container}>
         {/* Header */}
-        <div className={SECTION.header}>
+        <div className="text-center mb-4 sm:mb-8">
           <h2 id="about-heading" className={TYPOGRAPHY.h2}>
             The two of{" "}
             <span className={HIGHLIGHT.wrapper}>
@@ -39,23 +39,6 @@ export function AboutSection() {
             We started CozyFresh to clean homes the way we&apos;d want ours
             cleaned
           </p>
-        </div>
-
-        {/* Main Content */}
-        <div className="max-w-2xl mx-auto mb-8 sm:mb-16">
-          <div className="space-y-8">
-            {/* Story Content */}
-            <div className="space-y-6">
-              <p className="text-foreground leading-relaxed text-base sm:text-xl text-center">
-                We&apos;re Natalia and Olena. After years of helping Calgary
-                families keep their homes, we founded our own cleaning service.
-                Our clients know us for being reliable, detail-oriented, and
-                always willing to go the extra mile, whether that means tackling
-                stubborn pet hair, making kitchens and bathrooms shine, or
-                leaving every room feeling fresh and welcoming.
-              </p>
-            </div>
-          </div>
         </div>
 
         {/* Founders */}
