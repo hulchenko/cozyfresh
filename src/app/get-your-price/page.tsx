@@ -12,10 +12,10 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Calgary Home Cleaning, Priced Upfront",
   description: `Professional home cleaning in Calgary from ${PRICING_DISPLAY.minimumCharge}. See your price before you book.`,
-  alternates: { canonical: "/calgary-cleaning" },
+  alternates: { canonical: "/get-your-price" },
 };
 
-export default function CalgaryCleaningPage() {
+export default function GetYourPricePage() {
   return (
     <div className="bg-background text-foreground">
       <div className={cn(LANDING.column, "space-y-6 pb-8 pt-24")}>
