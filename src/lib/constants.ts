@@ -33,9 +33,10 @@ export const navItems = [
 
 export const services: Service[] = [
   {
-    title: "Move-in/out cleaning",
+    title: "Regular cleaning",
     description:
-      "Inside cupboards, behind appliances, every corner, so the next person walks into a home that feels cared for.",
+      "Weekly, every two weeks, or monthly. The same two of us every time, so you never have to explain your home twice.",
+    popular: true,
   },
   {
     title: "Deep cleaning",
@@ -43,13 +44,23 @@ export const services: Service[] = [
       "We take our time on the baseboards, vents, grout and the places that usually get skipped.",
   },
   {
-    title: "Commercial cleaning",
-    description: "The same care we give homes, for your office or shop.",
+    title: "Move-in/out cleaning",
+    description:
+      "Inside cupboards, behind appliances, every corner, so the next person walks into a home that feels cared for.",
+  },
+  {
+    title: "Condo & apartment cleaning",
+    description:
+      "Downtown or the suburbs: smaller spaces, same attention to detail.",
   },
   {
     title: "Airbnb/short-term rental cleaning",
     description:
       "On-time turnovers, checked against your list, ready for the next guest.",
+  },
+  {
+    title: "Commercial cleaning",
+    description: "The same care we give homes, for your office or shop.",
   },
   {
     title: "Post-construction cleanup",

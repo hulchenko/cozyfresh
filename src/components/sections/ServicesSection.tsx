@@ -1,9 +1,3 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { UnderlineDecoration } from "@/components/icons";
 import { services } from "@/lib/constants";
 import { TYPOGRAPHY, SECTION, HIGHLIGHT } from "@/lib/styles";
@@ -30,31 +24,27 @@ export function ServicesSection() {
           </p>
         </div>
 
-        {/* Services Accordion */}
-        <div className="max-w-3xl mx-auto mb-8 sm:mb-16">
-          <Accordion
-            type="single"
-            collapsible
-            className="w-full space-y-2 sm:space-y-4"
-          >
-            {services.map((service, idx) => (
-              <AccordionItem
-                key={service.title || idx}
-                value={`item-${idx}`}
-                className="border border-primary/20 rounded-2xl px-4 sm:px-6 bg-gradient-to-br from-muted to-card overflow-hidden"
-              >
-                <AccordionTrigger className="hover:no-underline text-left text-foreground hover:text-primary transition-colors py-4 sm:py-6">
-                  {service.title}
-                </AccordionTrigger>
-                <AccordionContent className="pb-4 pt-2 sm:pb-6">
-                  <p className="text-muted-foreground leading-relaxed">
-                    {service.description}
-                  </p>
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
+        {/* Services */}
+        <ul className="mx-auto mb-8 max-w-4xl divide-y divide-border border-y border-border sm:mb-16">
+          {services.map((service) => (
+            <li
+              key={service.title}
+              className="grid gap-1 py-4 sm:grid-cols-[1fr_2fr] sm:items-baseline sm:gap-8 sm:py-6"
+            >
+              <h3 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-lg font-semibold text-foreground sm:text-xl">
+                {service.title}
+                {service.popular && (
+                  <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
+                    Most popular
+                  </span>
+                )}
+              </h3>
+              <p className="leading-relaxed text-muted-foreground">
+                {service.description}
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
