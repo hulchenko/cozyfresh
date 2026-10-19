@@ -1,17 +1,20 @@
+import { TrustList } from "@/components/landing/TrustList";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";
 
 export function PriceCard() {
   return (
-    <div className="rounded-2xl border border-border bg-card p-4">
-      <p className="text-4xl font-extrabold tracking-tight text-primary">
-        From {PRICING_DISPLAY.minimumCharge}
-      </p>
-      <p className="mt-1.5 text-lg font-semibold">
-        2 cleaners · {PRICING_DISPLAY.minimumHours}-hour minimum
-      </p>
-      <p className="text-[15px] text-muted-foreground">
-        then {PRICING_DISPLAY.totalHourly}/hr
-      </p>
+    <div className="overflow-hidden rounded-xl border border-border bg-card">
+      <div className="flex items-center justify-between gap-3 px-4 py-3">
+        <p className="text-3xl font-extrabold leading-none tracking-tight text-primary">
+          From {PRICING_DISPLAY.minimumCharge}
+        </p>
+        <p className="text-right text-[13px] leading-snug text-muted-foreground">
+          2 cleaners · {PRICING_DISPLAY.minimumHours}-hr min
+          <br />
+          then {PRICING_DISPLAY.totalHourly}/hr
+        </p>
+      </div>
+      <TrustList />
     </div>
   );
 }

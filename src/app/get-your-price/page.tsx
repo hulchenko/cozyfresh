@@ -4,7 +4,6 @@ import { QuestionSection } from "@/components/landing/QuestionSection";
 import { ReviewCarousel } from "@/components/landing/ReviewCarousel";
 import { StickyCta } from "@/components/landing/StickyCta";
 import { TeamIntro } from "@/components/landing/TeamIntro";
-import { TrustList } from "@/components/landing/TrustList";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";
 import { LANDING } from "@/lib/styles";
 import { cn } from "@/lib/utils";
@@ -25,7 +24,6 @@ export default function GetYourPricePage() {
         </h1>
         <PriceCard />
         <TeamIntro />
-        <TrustList />
         <ReviewCarousel />
         <QuestionSection />
       </div>

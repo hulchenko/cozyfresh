@@ -1,18 +1,18 @@
-import { CheckIcon } from "@/components/icons";
+import { MapPin, ShieldCheck, Tag } from "lucide-react";
 
 const TRUST_POINTS = [
-  "Insured & bonded",
-  "Clear pricing, no surprises",
-  "Calgary + within 50 km",
+  { label: "Insured", Icon: ShieldCheck },
+  { label: "Upfront price", Icon: Tag },
+  { label: "Calgary +50 km", Icon: MapPin },
 ];
 
 export function TrustList() {
   return (
-    <ul className="space-y-2">
-      {TRUST_POINTS.map((point) => (
-        <li key={point} className="flex items-center gap-3 text-base">
-          <CheckIcon className="size-5 shrink-0 text-primary" />
-          {point}
+    <ul className="flex justify-between gap-2 border-t border-border bg-muted px-4 py-2 text-xs font-semibold">
+      {TRUST_POINTS.map(({ label, Icon }) => (
+        <li key={label} className="flex items-center gap-1.5 whitespace-nowrap">
+          <Icon className="size-3.5 text-primary" aria-hidden />
+          {label}
         </li>
       ))}
     </ul>
