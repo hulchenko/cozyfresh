@@ -20,8 +20,7 @@ export const SOCIAL_LINKS = {
 } as const;
 
 export const REVIEWS_DEFAULT_RATING = 5.0;
-export const REVIEWS_DEFAULT_COUNT = 11;
-export const REVIEW_TEXT_MAX_LENGTH = 250;
+export const REVIEWS_DEFAULT_COUNT = 16;
 
 export const navItems = [
   { href: "/", label: "Home" },

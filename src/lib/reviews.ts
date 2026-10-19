@@ -1,3 +1,8 @@
+export function getReviewSourceLabel(source?: "google" | "instagram"): string {
+  const isInstagram = source === "instagram";
+  return isInstagram ? "Instagram" : "Google review";
+}
+
 export function getInitials(authorName: string): string {
   return authorName
     .split(" ")
@@ -6,11 +11,4 @@ export function getInitials(authorName: string): string {
     .join("")
     .toUpperCase()
     .slice(0, 2);
-}
-
-export function truncateReviewText(text: string, maxLength: number): string {
-  if (text.length <= maxLength) {
-    return text;
-  }
-  return text.slice(0, maxLength).trim() + "...";
 }

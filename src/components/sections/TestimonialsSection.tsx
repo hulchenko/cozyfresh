@@ -1,28 +1,32 @@
 "use client";
 
-import { QuoteIcon, UnderlineDecoration } from "@/components/icons";
+import { useState } from "react";
+import { UnderlineDecoration } from "@/components/icons";
 import { StarRating } from "@/components/StarRating";
-import { Card, CardContent } from "@/components/ui/card";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
+import { Button } from "@/components/ui/button";
 import { useReviews } from "@/hooks/useReviews";
-import { getInitials, truncateReviewText } from "@/lib/reviews";
+import { getInitials, getReviewSourceLabel } from "@/lib/reviews";
 import { SECTION, TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
-import { REVIEW_TEXT_MAX_LENGTH } from "@/lib/constants";
-import Autoplay from "embla-carousel-autoplay";
+import { cn } from "@/lib/utils";
+
+const MOBILE_PREVIEW_COUNT = 2;
+const DESKTOP_PREVIEW_COUNT = 6;
 
 export function TestimonialsSection() {
-  const reviews = useReviews()?.reviews ?? [];
+  const summary = useReviews();
+  const reviews = summary?.reviews ?? [];
+  const [expanded, setExpanded] = useState(false);
+
+  const hasMoreOnMobile = reviews.length > MOBILE_PREVIEW_COUNT;
+  const hasMoreOnDesktop = reviews.length > DESKTOP_PREVIEW_COUNT;
+  const showReviewToggle = expanded || hasMoreOnMobile;
+  const hideToggleOnDesktop = !expanded && !hasMoreOnDesktop;
+  const toggleLabel = expanded ? "Show fewer reviews" : "Show more reviews";
+
   return (
     <section className="py-12" aria-labelledby="testimonials-heading">
       <div className={SECTION.container}>
-        {/* Header */}
-        <div className="text-center mb-10">
+        <div className="mb-10 text-center">
           <h2 id="testimonials-heading" className={TYPOGRAPHY.h2}>
             Happy{" "}
             <span className={HIGHLIGHT.wrapper}>
@@ -36,74 +40,69 @@ export function TestimonialsSection() {
           </p>
         </div>
 
-        {/* Carousel */}
-        <div className="flex justify-center">
-          <Carousel
-            opts={{
-              align: "start",
-              loop: true,
-            }}
-            plugins={[
-              Autoplay({
-                delay: 4000,
-              }),
-            ]}
-            className="w-full max-w-5xl rounded-lg overflow-hidden"
-            aria-label="Customer testimonials carousel"
-          >
-            <CarouselContent className="-ml-4 px-px">
-              {reviews.map((review, index) => (
-                <CarouselItem
-                  key={index}
-                  className="pl-4 basis-full md:basis-1/2 lg:basis-1/3"
+        {summary && (
+          <>
+            <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {reviews.map((review, index) => {
+                const pastMobilePreview = index >= MOBILE_PREVIEW_COUNT;
+                const pastDesktopPreview = index >= DESKTOP_PREVIEW_COUNT;
+                const hideOnMobile = !expanded && pastMobilePreview;
+                const hideOnDesktop = !expanded && pastDesktopPreview;
+
+                return (
+                  <figure
+                    key={`${review.author}-${review.date}`}
+                    className={cn(
+                      "rounded-2xl border border-border bg-card p-6",
+                      hideOnMobile && "max-md:hidden",
+                      hideOnDesktop && "md:hidden"
+                    )}
+                  >
+                    <StarRating
+                      rating={review.rating}
+                      className="[&_svg]:size-4"
+                    />
+                    <blockquote className="my-3 text-[15px] leading-relaxed text-foreground">
+                      {review.text}
+                    </blockquote>
+                    <figcaption className="flex items-center gap-3">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
+                        {getInitials(review.author)}
+                      </span>
+                      <span>
+                        <span className="block text-sm font-semibold text-foreground">
+                          {review.author}
+                        </span>
+                        <span className="block text-[13px] text-muted-foreground">
+                          {getReviewSourceLabel(review.source)}
+                        </span>
+                      </span>
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+
+            {showReviewToggle && (
+              <div
+                className={cn(
+                  "mt-8 flex justify-center",
+                  hideToggleOnDesktop && "md:hidden"
+                )}
+              >
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="h-11 px-6"
+                  aria-expanded={expanded}
+                  onClick={() => setExpanded((open) => !open)}
                 >
-                  <Card className="w-full h-[420px] bg-gradient-to-br from-muted to-card border-primary/20">
-                    <CardContent className="flex flex-col h-full p-6 space-y-4">
-                      {/* Quote Icon */}
-                      <div className="text-primary/30">
-                        <QuoteIcon className="w-6 h-6" />
-                      </div>
-
-                      {/* Stars */}
-                      <StarRating rating={review.rating} />
-
-                      {/* Review Text */}
-                      <blockquote
-                        className="flex-1 text-foreground italic leading-relaxed"
-                        aria-label={`Review from ${review.author}`}
-                      >
-                        {truncateReviewText(
-                          review.text,
-                          REVIEW_TEXT_MAX_LENGTH
-                        )}
-                      </blockquote>
-
-                      {/* Author Info */}
-                      <div className="flex items-center gap-4 pt-4 border-t border-border">
-                        <div className="flex-shrink-0 w-12 h-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-semibold shadow-md">
-                          {getInitials(review.author)}
-                        </div>
-                        <div className="flex-1">
-                          <div className="font-semibold text-muted-foreground">
-                            {review.author}
-                          </div>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious
-              className="hidden md:flex"
-              aria-label="Previous testimonial"
-            />
-            <CarouselNext
-              className="hidden md:flex"
-              aria-label="Next testimonial"
-            />
-          </Carousel>
-        </div>
+                  {toggleLabel}
+                </Button>
+              </div>
+            )}
+          </>
+        )}
       </div>
     </section>
   );

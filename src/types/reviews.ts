@@ -5,6 +5,7 @@ interface Review {
   date: string;
   verified: boolean;
   profilePhoto?: string | null;
+  source?: "google" | "instagram";
 }
 
 export interface ReviewsSummary {
