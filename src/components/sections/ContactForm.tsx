@@ -13,7 +13,7 @@ import {
 } from "@/components/FloatingField";
 import { cn } from "@/lib/utils";
 
-export function ContactForm({ submitClassName }: { submitClassName?: string }) {
+export function ContactForm() {
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
@@ -119,7 +119,7 @@ export function ContactForm({ submitClassName }: { submitClassName?: string }) {
       <Button
         type="submit"
         size="lg"
-        className={cn("w-full sm:w-auto", submitClassName)}
+        className="h-14 w-full text-lg font-bold"
         disabled={status === "loading"}
         aria-busy={status === "loading"}
       >

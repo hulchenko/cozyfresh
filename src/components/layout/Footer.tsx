@@ -22,14 +22,18 @@ const SOCIALS = [
   { label: "Google Reviews", href: SOCIAL_LINKS.google, Icon: GoogleIcon },
 ];
 
+// Below `sm` the phone/email links collapse to icon-only circles matching the socials.
+const ICON_PILL_CLASS =
+  "rounded-full bg-muted p-2 sm:bg-transparent sm:p-0 hover:bg-border sm:hover:bg-transparent";
+
 const LINK_CLASS =
   "flex items-center text-muted-foreground hover:text-primary transition-colors";
 
 export function Footer() {
   return (
     <footer className="bg-card border-t border-border mt-auto">
-      <div className="container mx-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-3">
+      <div className="container mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-3 px-4 py-3 sm:px-6 lg:justify-between lg:px-8 lg:py-4">
+        <div className="hidden items-center gap-3 lg:flex">
           <BrandLogo className="w-8 h-8" />
           <div className="flex flex-col">
             <div className="font-headline text-base font-bold text-foreground">
@@ -42,40 +46,48 @@ export function Footer() {
         </div>
 
         <div
-          className={`flex flex-wrap items-center gap-x-5 gap-y-2 ${TYPOGRAPHY.bodyTiny}`}
+          className={`flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-x-5 ${TYPOGRAPHY.bodyTiny}`}
         >
-          <div className="flex items-center gap-2 md:gap-3">
-            {SOCIALS.map(({ label, href, Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                className="rounded-full bg-muted p-2.5 text-muted-foreground transition-colors hover:bg-border hover:text-primary md:bg-transparent md:p-0 md:hover:bg-transparent"
-              >
-                <Icon className="size-5 md:size-4" />
-              </a>
-            ))}
+          <div className="flex items-center gap-1.5 sm:gap-5">
+            <div className="flex items-center gap-1.5 md:gap-3">
+              {SOCIALS.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="rounded-full bg-muted p-2 text-muted-foreground transition-colors hover:bg-border hover:text-primary md:bg-transparent md:p-0 md:hover:bg-transparent"
+                >
+                  <Icon className="size-5 md:size-4" />
+                </a>
+              ))}
+            </div>
+            <a
+              href={COMPANY_SMS_HREF}
+              aria-label={`Text ${COMPANY_PHONE_DISPLAY}`}
+              className={`${LINK_CLASS} ${ICON_PILL_CLASS}`}
+            >
+              <PhoneIcon className="size-5 sm:mr-1.5 sm:size-3.5" />
+              <span className="hidden sm:inline">{COMPANY_PHONE_DISPLAY}</span>
+            </a>
+            <a
+              href={`mailto:${COMPANY_EMAIL}`}
+              aria-label={`Email ${COMPANY_EMAIL}`}
+              className={`${LINK_CLASS} ${ICON_PILL_CLASS}`}
+            >
+              <EmailIcon className="size-5 sm:mr-1.5 sm:size-3.5" />
+              <span className="hidden sm:inline">{COMPANY_EMAIL}</span>
+            </a>
           </div>
-          <a
-            href={COMPANY_SMS_HREF}
-            aria-label={`Text ${COMPANY_PHONE_DISPLAY}`}
-            className={LINK_CLASS}
-          >
-            <PhoneIcon className="w-3.5 h-3.5 mr-1.5" />
-            {COMPANY_PHONE_DISPLAY}
-          </a>
-          <a href={`mailto:${COMPANY_EMAIL}`} className={LINK_CLASS}>
-            <EmailIcon className="w-3.5 h-3.5 mr-1.5" />
-            {COMPANY_EMAIL}
-          </a>
-          <Link href="/terms" className={LINK_CLASS}>
-            Terms
-          </Link>
-          <Link href="/privacy" className={LINK_CLASS}>
-            Privacy
-          </Link>
+          <div className="flex items-center gap-x-4 sm:gap-x-5">
+            <Link href="/terms" className={LINK_CLASS}>
+              Terms
+            </Link>
+            <Link href="/privacy" className={LINK_CLASS}>
+              Privacy
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
