@@ -1,8 +1,5 @@
 import { ContactForm } from "@/components/sections/ContactForm";
-import { MessengerCta } from "@/components/MessengerCta";
-import { SmsCta } from "@/components/SmsCta";
-
-const CHAT_CTA_CLASS = "h-12 flex-1 text-base sm:w-auto";
+import { QuickContact } from "@/components/QuickContact";
 
 export function QuestionSection() {
   return (
@@ -13,15 +10,8 @@ export function QuestionSection() {
       >
         Not ready to book? Ask us anything
       </h2>
-      <ContactForm />
-
-      <div className="mt-6 border-t border-border pt-4 text-center text-[13px] text-muted-foreground">
-        Or reach us right now
-        <div className="mt-2 flex gap-2">
-          <MessengerCta className={CHAT_CTA_CLASS} />
-          <SmsCta className={CHAT_CTA_CLASS} />
-        </div>
-      </div>
+      <QuickContact className="mb-4 max-w-none" />
+      <ContactForm submitClassName="h-14 text-lg font-bold sm:w-full" />
     </section>
   );
 }

@@ -10,7 +10,11 @@ import { TYPOGRAPHY, SECTION, HIGHLIGHT } from "@/lib/styles";
 
 export function ServicesSection() {
   return (
-    <section className={SECTION.padding} aria-labelledby="services-heading">
+    <section
+      id="services"
+      className={`${SECTION.padding} ${SECTION.anchorOffset}`}
+      aria-labelledby="services-heading"
+    >
       <div className={SECTION.container}>
         {/* Header */}
         <div className={SECTION.header}>

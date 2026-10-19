@@ -164,11 +164,33 @@ input[type="number"] {
   }
 }
 
+/* Floating label: sits centered in the (44px) field until it is focused or filled.
+   Inputs need placeholder=" " so :placeholder-shown means "empty". */
+@layer components {
+  .floating-field {
+    @apply relative;
+  }
+  .floating-field label {
+    @apply pointer-events-none absolute inset-x-0 top-0 flex h-11 items-center px-3 text-[15px] font-normal text-muted-foreground;
+  }
+  .floating-field
+    :is(input, textarea):is(:focus, :not(:placeholder-shown))
+    + label {
+    @apply items-start pt-1 text-[11px] font-semibold text-primary;
+  }
+}
+
 /* Global Styles */
 html {
   height: 100%;
   accent-color: hsl(var(--primary)); /* native checkboxes, radios, ranges */
   scrollbar-gutter: stable; /* Prevent layout shift from scrollbar appearance */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth; /* in-page nav links (/#services etc.) */
+  }
 }
 
 body {

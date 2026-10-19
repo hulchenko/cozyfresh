@@ -24,40 +24,34 @@ export const REVIEWS_DEFAULT_COUNT = 16;
 
 export const navItems = [
   { href: "/", label: "Home" },
-  { href: "/services", label: "Services" },
-  { href: "/about", label: "About" },
+  { href: "/#about", label: "About" },
+  { href: "/#services", label: "Services" },
+  { href: "/#contact", label: "Contact" },
   { href: "/faq", label: "FAQ" },
-  { href: "/contact", label: "Contact" },
   { href: "/book-service", label: "Book" },
 ] as const;
 
 export const services: Service[] = [
   {
-    icon: "/icons/icon-1.svg",
     title: "Move-in/out cleaning",
     description:
       "Inside cupboards, behind appliances, every corner, so the next person walks into a home that feels cared for.",
   },
   {
-    icon: "/icons/icon-2.svg",
     title: "Deep cleaning",
     description:
       "We take our time on the baseboards, vents, grout and the places that usually get skipped.",
   },
   {
-    icon: "/icons/icon-3.svg",
     title: "Commercial cleaning",
-    description:
-      "The same care we give homes, for your office or shop.",
+    description: "The same care we give homes, for your office or shop.",
   },
   {
-    icon: "/icons/icon-4.svg",
     title: "Airbnb/short-term rental cleaning",
     description:
       "On-time turnovers, checked against your list, ready for the next guest.",
   },
   {
-    icon: "/icons/icon-5.svg",
     title: "Post-construction cleanup",
     description:
       "Fine dust gets everywhere after a reno. We find it, so you can finally enjoy the new space.",

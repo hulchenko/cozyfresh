@@ -51,8 +51,8 @@ const faqData: Record<string, FAQItem[]> = {
     },
     {
       q: "What services do you offer?",
-      a: "We provide a comprehensive range of cleaning services including regular cleaning, deep cleaning, move-in/move-out cleaning, and Airbnb turnovers.\n\nFor detailed descriptions of each service, please visit our Services page.",
-      link: "/services",
+      a: "We provide a comprehensive range of cleaning services including regular cleaning, deep cleaning, move-in/move-out cleaning, and Airbnb turnovers.\n\nFor detailed descriptions of each service, please see the Services section on our home page.",
+      link: "/#services",
     },
     {
       q: "Why do you require a 2-cleaner minimum?",
@@ -63,7 +63,7 @@ const faqData: Record<string, FAQItem[]> = {
     {
       q: "How do I book a cleaning?",
       a: `You can book in three ways:\n\n1. Online - Fill out our contact form\n\n2. Phone - Text us at ${COMPANY_PHONE_DISPLAY}\n\n3. Email - Send us a message at ${COMPANY_EMAIL}\n\nWe'll provide a free quote within 24 hours and schedule your appointment.`,
-      link: "/contact",
+      link: "/#contact",
       email: COMPANY_EMAIL,
     },
     {
@@ -194,7 +194,7 @@ export function FAQSection() {
                         href={faq.link}
                         className="inline-block mt-4 text-primary hover:text-primary/80 underline"
                       >
-                        Visit contact page →
+                        Contact us →
                       </Link>
                     </>
                   )}
@@ -237,7 +237,7 @@ export function FAQSection() {
             within 24 hours.
           </p>
           <Link
-            href="/contact"
+            href="/#contact"
             className="inline-block px-8 py-3 bg-primary text-primary-foreground font-medium rounded-full hover:bg-primary/90 transition-colors"
           >
             Contact Us

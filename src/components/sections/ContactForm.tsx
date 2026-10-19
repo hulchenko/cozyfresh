@@ -8,8 +8,42 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
 
-export function ContactForm() {
+const INPUT_CLASS =
+  "h-11 bg-card px-3 pb-1 pt-[18px] aria-[invalid=true]:border-destructive";
+
+function Field({
+  id,
+  label,
+  error,
+  children,
+}: {
+  id: string;
+  label: string;
+  error?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <div className="floating-field">
+        {children}
+        <Label htmlFor={id}>{label}</Label>
+      </div>
+      {error && (
+        <p
+          id={`${id}-error`}
+          className="mt-1 text-[13px] text-destructive"
+          role="alert"
+        >
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export function ContactForm({ submitClassName }: { submitClassName?: string }) {
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
@@ -43,108 +77,75 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="space-y-4 sm:space-y-6"
+      noValidate
+      className="space-y-3"
       aria-label="Contact form"
     >
-      <div className="space-y-2">
-        <Label htmlFor="name">
-          Full name
-          <span className="text-error ml-1" aria-label="required">
-            *
-          </span>
-        </Label>
+      <Field id="name" label="Full name" error={errors.name?.message}>
         <Input
+          className={INPUT_CLASS}
           id="name"
           autoComplete="name"
           spellCheck={false}
-          placeholder="e.g. Alex Taylor"
+          placeholder=" "
           aria-required="true"
-          aria-invalid={errors.name ? "true" : "false"}
+          aria-invalid={!!errors.name}
           aria-describedby={errors.name ? "name-error" : undefined}
           {...register("name")}
         />
-        {errors.name && (
-          <p
-            id="name-error"
-            className="text-[15px] text-destructive"
-            role="alert"
-          >
-            {errors.name.message}
-          </p>
-        )}
-      </div>
+      </Field>
 
-      <div className="space-y-2">
-        <Label htmlFor="email">
-          Email
-          <span className="text-error ml-1" aria-label="required">
-            *
-          </span>
-        </Label>
+      <Field id="email" label="Email" error={errors.email?.message}>
         <Input
+          className={INPUT_CLASS}
           id="email"
           type="email"
+          inputMode="email"
           autoComplete="email"
           spellCheck={false}
-          placeholder="e.g. alex@example.com"
+          placeholder=" "
           aria-required="true"
-          aria-invalid={errors.email ? "true" : "false"}
+          aria-invalid={!!errors.email}
           aria-describedby={errors.email ? "email-error" : undefined}
           {...register("email")}
         />
-        {errors.email && (
-          <p
-            id="email-error"
-            className="text-[15px] text-destructive"
-            role="alert"
-          >
-            {errors.email.message}
-          </p>
-        )}
-      </div>
+      </Field>
 
-      <div className="space-y-2">
-        <Label htmlFor="phone">Phone</Label>
+      <Field id="phone" label="Phone (optional)" error={errors.phone?.message}>
         <Input
+          className={INPUT_CLASS}
           id="phone"
           type="tel"
+          inputMode="tel"
           autoComplete="tel"
-          placeholder="403-123-4567"
+          placeholder=" "
+          aria-invalid={!!errors.phone}
+          aria-describedby={errors.phone ? "phone-error" : undefined}
           {...register("phone")}
         />
-      </div>
+      </Field>
 
-      <div className="space-y-2">
-        <Label htmlFor="message">
-          Message
-          <span className="text-error ml-1" aria-label="required">
-            *
-          </span>
-        </Label>
+      <Field
+        id="message"
+        label="How can we help?"
+        error={errors.message?.message}
+      >
         <Textarea
+          className={cn(INPUT_CLASS, "h-auto pt-6")}
           id="message"
-          rows={6}
-          placeholder="How can we help you? Ask us about our services, pricing, availability, or any other questions..."
+          rows={3}
+          placeholder=" "
           aria-required="true"
-          aria-invalid={errors.message ? "true" : "false"}
+          aria-invalid={!!errors.message}
           aria-describedby={errors.message ? "message-error" : undefined}
           {...register("message")}
         />
-        {errors.message && (
-          <p
-            id="message-error"
-            className="text-[15px] text-destructive"
-            role="alert"
-          >
-            {errors.message.message}
-          </p>
-        )}
-      </div>
+      </Field>
 
       <Button
         type="submit"
         size="lg"
-        className="w-full sm:w-auto"
+        className={cn("w-full sm:w-auto", submitClassName)}
         disabled={status === "loading"}
         aria-busy={status === "loading"}
       >

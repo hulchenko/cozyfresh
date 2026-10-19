@@ -79,6 +79,9 @@ export const SECTION = {
   // Standard section padding
   padding: "pt-12 pb-8 sm:pt-24 sm:pb-16",
 
+  // Keeps an anchored section's heading clear of the fixed 64px header
+  anchorOffset: "scroll-mt-8 sm:scroll-mt-0",
+
   // FAQ section padding (accounts for navbar height)
   paddingFAQ: "pt-40 pb-16",
 

@@ -1,14 +1,18 @@
 import { ContactForm } from "@/components/sections/ContactForm";
-import { MessengerCta } from "@/components/MessengerCta";
+import { QuickContact } from "@/components/QuickContact";
 import { UnderlineDecoration } from "@/components/icons";
 import { TYPOGRAPHY, SECTION, HIGHLIGHT } from "@/lib/styles";
 
 export function ContactSection() {
   return (
-    <section className={SECTION.padding} aria-labelledby="contact-heading">
+    <section
+      id="contact"
+      className={`${SECTION.padding} ${SECTION.anchorOffset}`}
+      aria-labelledby="contact-heading"
+    >
       <div className={SECTION.container}>
         {/* Header */}
-        <div className={SECTION.header}>
+        <div className="text-center mb-4 sm:mb-6">
           <h2 id="contact-heading" className={TYPOGRAPHY.h2}>
             Not sure{" "}
             <span className={HIGHLIGHT.wrapper}>
@@ -19,9 +23,7 @@ export function ContactSection() {
           <p className={`${TYPOGRAPHY.subtitle} mb-4 sm:mb-6`}>
             No pressure. Ask about pricing, timing, or anything else.
           </p>
-          <div className="flex justify-center">
-            <MessengerCta />
-          </div>
+          <QuickContact />
         </div>
 
         {/* Contact Form */}

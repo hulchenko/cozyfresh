@@ -87,7 +87,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={manrope.variable}>
+    <html lang="en" className={manrope.variable} data-scroll-behavior="smooth">
       <head>
         <script
           type="application/ld+json"
