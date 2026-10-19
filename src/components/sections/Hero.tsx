@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import {
   CheckIcon,
@@ -9,6 +8,7 @@ import {
   UnderlineDecoration,
 } from "@/components/icons";
 import { MessengerCta } from "@/components/MessengerCta";
+import { HeroCarousel } from "@/components/sections/HeroCarousel";
 import { useReviews } from "@/hooks/useReviews";
 import { TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
 import { GOOGLE_BUSINESS_URL, REVIEWS_DEFAULT_RATING } from "@/lib/constants";
@@ -105,62 +105,26 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Visual Side - Modern Image Grid */}
-          <div className="relative lg:block hidden">
-            <div className="relative w-full h-[600px]">
-              {/* Main Hero Image */}
-              <div className="absolute top-0 right-0 w-80 h-96 rounded-3xl overflow-hidden shadow-2xl transform rotate-3">
-                <Image
-                  src="/images/img-1.webp"
-                  alt="Professional cleaning service in Calgary"
-                  fill
-                  className="object-cover"
-                  priority
-                  fetchPriority="high"
-                  sizes="(max-width: 768px) 100vw, 320px"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-              </div>
+          {/* Visual Side - Photo Carousel */}
+          <div className="relative">
+            <HeroCarousel />
 
-              {/* Secondary Images */}
-              <div className="absolute top-20 left-0 w-56 h-64 rounded-2xl overflow-hidden shadow-xl transform -rotate-6">
-                <Image
-                  src="/images/img-2.webp"
-                  alt="Clean kitchen after professional service"
-                  fill
-                  loading="lazy"
-                  sizes="(max-width: 768px) 100vw, 224px"
-                />
-              </div>
+            {/* Floating Elements */}
+            <div className="absolute top-10 -right-2 w-16 h-16 bg-primary/20 rounded-full blur-xl animate-pulse"></div>
+            <div className="absolute bottom-24 -left-2 w-12 h-12 bg-primary/20 rounded-full blur-lg animate-pulse delay-1000"></div>
 
-              <div className="absolute bottom-0 left-20 w-64 h-48 rounded-2xl overflow-hidden shadow-xl transform rotate-2">
-                <Image
-                  src="/images/img-3.webp"
-                  alt="Spotless bathroom cleaning"
-                  fill
-                  loading="lazy"
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 256px"
-                />
-              </div>
-
-              {/* Floating Elements */}
-              <div className="absolute top-32 right-16 w-16 h-16 bg-primary/20 rounded-full blur-xl animate-pulse"></div>
-              <div className="absolute bottom-32 left-8 w-12 h-12 bg-primary/20 rounded-full blur-lg animate-pulse delay-1000"></div>
-
-              {/* Quality Badge */}
-              <div className="absolute bottom-16 right-8 bg-muted rounded-2xl p-4 shadow-2xl border border-border">
-                <div className="flex items-center space-x-3">
-                  <div className="w-12 h-12 bg-accent rounded-full flex items-center justify-center">
-                    <CheckIcon className="w-6 h-6 text-accent-foreground" />
+            {/* Quality Badge */}
+            <div className="hidden lg:block absolute bottom-8 -right-4 bg-muted rounded-2xl p-4 shadow-2xl border border-border">
+              <div className="flex items-center space-x-3">
+                <div className="w-12 h-12 bg-accent rounded-full flex items-center justify-center">
+                  <CheckIcon className="w-6 h-6 text-accent-foreground" />
+                </div>
+                <div>
+                  <div className="font-semibold text-foreground">
+                    Quality Guaranteed
                   </div>
-                  <div>
-                    <div className="font-semibold text-foreground">
-                      Quality Guaranteed
-                    </div>
-                    <div className="text-[15px] text-muted-foreground">
-                      100% Satisfaction
-                    </div>
+                  <div className="text-[15px] text-muted-foreground">
+                    100% Satisfaction
                   </div>
                 </div>
               </div>
