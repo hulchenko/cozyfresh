@@ -6,6 +6,8 @@ import { CheckCircle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ContactFallback, StatusCard } from "@/components/booking/StatusCard";
 import { formatDateString } from "@/lib/booking-utils";
+import { formatCents } from "@/lib/pricing-calculator";
+import { PRICING_DISPLAY } from "@/lib/pricing-config";
 import {
   cancelBookingByToken,
   type CancelBookingState,
@@ -13,16 +15,21 @@ import {
 
 interface CancelBookingFormProps {
   token: string;
+  late: boolean;
   booking: {
     date: string;
     address: string;
-    estimatedSubtotal: number;
+    estimateCents: number;
   };
 }
 
 const INITIAL_STATE: CancelBookingState = { status: "idle" };
 
-export function CancelBookingForm({ token, booking }: CancelBookingFormProps) {
+export function CancelBookingForm({
+  token,
+  late,
+  booking,
+}: CancelBookingFormProps) {
   const [state, cancelAction, pending] = useActionState(
     () => cancelBookingByToken(token),
     INITIAL_STATE
@@ -58,7 +65,8 @@ export function CancelBookingForm({ token, booking }: CancelBookingFormProps) {
           Cancel this booking?
         </h1>
         <p className="text-sm text-muted-foreground text-center mb-6">
-          {bookingDate} · {booking.address} · ${booking.estimatedSubtotal} + GST
+          {bookingDate} · {booking.address} ·{" "}
+          {formatCents(booking.estimateCents)} + GST
         </p>
 
         <p className="bg-muted rounded-lg p-3 text-sm text-muted-foreground mb-6">
@@ -66,9 +74,28 @@ export function CancelBookingForm({ token, booking }: CancelBookingFormProps) {
           it. Cancelling can&apos;t be undone.
         </p>
 
+        {late && (
+          <p
+            className="bg-muted rounded-lg p-3 text-sm text-foreground mb-6"
+            role="note"
+          >
+            Your cleaning is less than 24 hours away, so cancelling now may
+            incur the {PRICING_DISPLAY.minimumHours}-hour minimum charge (
+            {PRICING_DISPLAY.minimumCharge}).
+          </p>
+        )}
+
         {state.status === "error" && (
           <p className="text-sm text-error mb-4" role="alert">
-            Couldn&apos;t cancel. Please try again, or <ContactFallback />.
+            {state.reason === "too_late" ? (
+              <>
+                It&apos;s too late to cancel online. <ContactFallback />.
+              </>
+            ) : (
+              <>
+                Couldn&apos;t cancel. Please try again, or <ContactFallback />.
+              </>
+            )}
           </p>
         )}
 

@@ -179,19 +179,24 @@ export async function getBookingById(id: string): Promise<Booking | null> {
   return data;
 }
 
+/** Cancellation tokens are 32 URL-safe characters (nanoid). */
+const TOKEN_FORMAT = /^[A-Za-z0-9_-]{32}$/;
+
 /**
  * Get a booking by cancellation token
  */
 export async function getBookingByToken(
   token: string
 ): Promise<Booking | null> {
+  if (!TOKEN_FORMAT.test(token)) return null;
+
   const supabase = getServerSupabaseClient();
 
   const { data, error } = await supabase
     .from("bookings")
     .select("*")
     .eq("cancellation_token", token)
-    .single();
+    .maybeSingle();
 
   if (error) {
     console.error("[Booking Service] Error fetching booking by token:", error);
@@ -249,13 +254,33 @@ async function updateBooking(
 }
 
 /**
- * Cancel a booking
+ * Cancel an active booking. Returns null when it is no longer active (someone
+ * else cancelled or completed it first), so only one caller ever wins.
  */
-export async function cancelBooking(id: string): Promise<Booking> {
-  return updateBooking(id, {
-    status: "cancelled",
-    cancelled_at: new Date().toISOString(),
-  });
+export async function cancelBooking(
+  id: string,
+  { late = false }: { late?: boolean } = {}
+): Promise<Booking | null> {
+  const supabase = getServerSupabaseClient();
+
+  const { data, error } = await supabase
+    .from("bookings")
+    .update({
+      status: "cancelled",
+      cancelled_at: new Date().toISOString(),
+      late_cancellation: late,
+    } as never)
+    .eq("id", id)
+    .eq("status", "active")
+    .select()
+    .maybeSingle();
+
+  if (error) {
+    console.error("[Booking Service] Error cancelling booking:", error);
+    throw new Error("Failed to cancel booking");
+  }
+
+  return data as Booking | null;
 }
 
 /**

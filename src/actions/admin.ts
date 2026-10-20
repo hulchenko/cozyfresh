@@ -78,6 +78,7 @@ export async function cancelBookingAction(
     }
 
     const booking = await cancelBooking(id);
+    if (!booking) return { error: "Booking is no longer active" };
     const emails = await Promise.allSettled([
       sendCancellationEmail(booking),
       sendAdminCancellationNotification(booking),

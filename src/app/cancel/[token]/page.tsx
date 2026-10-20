@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { CancelBookingForm } from "@/components/booking/CancelBookingForm";
 import { ContactFallback, StatusCard } from "@/components/booking/StatusCard";
 import { getBookingByToken } from "@/lib/booking-service";
+import { getCancelability } from "@/lib/cancellation";
 import { storedEstimate } from "@/lib/pricing-calculator";
 
 export const metadata: Metadata = {
@@ -20,7 +21,9 @@ export default async function CancelBookingPage({
   const { token } = await params;
   const booking = await getBookingByToken(token);
 
-  if (!booking) {
+  const cancelability = getCancelability(booking);
+
+  if (!booking || cancelability.kind === "not_found") {
     return (
       <StatusCard
         icon={<CircleHelp className={neutralIcon} />}
@@ -37,7 +40,7 @@ export default async function CancelBookingPage({
     );
   }
 
-  if (booking.status === "cancelled") {
+  if (cancelability.kind === "already_cancelled") {
     return (
       <StatusCard
         icon={<CircleSlash className={neutralIcon} />}
@@ -53,13 +56,48 @@ export default async function CancelBookingPage({
     );
   }
 
+  if (cancelability.kind === "completed") {
+    return (
+      <StatusCard
+        icon={<CircleSlash className={neutralIcon} />}
+        title="This booking is complete"
+        actions={
+          <Button variant="outline" asChild>
+            <Link href="/">Back to Home</Link>
+          </Button>
+        }
+      >
+        Thanks for choosing us. <ContactFallback /> if something wasn&apos;t
+        right.
+      </StatusCard>
+    );
+  }
+
+  if (cancelability.kind === "too_late") {
+    return (
+      <StatusCard
+        icon={<CircleSlash className={neutralIcon} />}
+        title="Too late to cancel online"
+        actions={
+          <Button variant="outline" asChild>
+            <Link href="/">Back to Home</Link>
+          </Button>
+        }
+      >
+        Your cleaning is today or has passed. <ContactFallback /> and we&apos;ll
+        help.
+      </StatusCard>
+    );
+  }
+
   return (
     <CancelBookingForm
       token={token}
+      late={cancelability.late}
       booking={{
         date: booking.booking_date,
         address: booking.customer_address,
-        estimatedSubtotal: storedEstimate(booking).subtotalCents / 100,
+        estimateCents: storedEstimate(booking).subtotalCents,
       }}
     />
   );
