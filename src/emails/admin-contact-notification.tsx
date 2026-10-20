@@ -125,6 +125,13 @@ export default function AdminContactNotification({
             </Link>{" "}
             for an instant price and time slot.
           </Text>
+
+          <Button
+            href={`${COMPANY_URL}/admin/dashboard`}
+            style={{ ...primaryButton, ...dashboardButton }}
+          >
+            Open Dashboard
+          </Button>
         </Container>
       </Body>
     </Html>
@@ -213,4 +220,12 @@ const tip = {
   lineHeight: "1.5",
   margin: "0",
   padding: "12px 16px",
+};
+
+const dashboardButton = {
+  boxSizing: "border-box" as const,
+  display: "block",
+  margin: "16px 0 0",
+  textAlign: "center" as const,
+  width: "100%",
 };

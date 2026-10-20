@@ -16,6 +16,7 @@ import { calculateBookingPrice } from "@/lib/pricing-calculator";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 import { useState, useTransition } from "react";
 import { submitBooking } from "@/actions/booking";
+import { ContactFallback } from "@/components/booking/StatusCard";
 import { toDateString } from "@/lib/booking-utils";
 import type { DateAvailability } from "@/lib/booking-service";
 
@@ -153,8 +154,8 @@ export function BookingWizard({
             {renderStep()}
 
             {submitError && (
-              <p className="mt-4 text-sm text-red-600" role="alert">
-                {submitError}
+              <p className="mt-4 text-sm text-error" role="alert">
+                {submitError} <ContactFallback /> to book directly.
               </p>
             )}
 

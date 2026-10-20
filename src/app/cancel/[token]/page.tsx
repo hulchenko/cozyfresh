@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { XCircle } from "lucide-react";
+import { CircleHelp, CircleSlash } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CancelBookingForm } from "@/components/booking/CancelBookingForm";
+import { ContactFallback, StatusCard } from "@/components/booking/StatusCard";
 import { getBookingByToken } from "@/lib/booking-service";
 
 export const metadata: Metadata = {
@@ -10,28 +11,7 @@ export const metadata: Metadata = {
   robots: "noindex",
 };
 
-function Notice({
-  icon,
-  title,
-  children,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-4">
-      <div className="max-w-md w-full bg-muted border border-border rounded-lg p-8 text-center">
-        {icon}
-        <h1 className="text-2xl font-bold text-foreground mb-2">{title}</h1>
-        <p className="text-muted-foreground mb-6">{children}</p>
-        <Button asChild>
-          <Link href="/">Return to Home</Link>
-        </Button>
-      </div>
-    </div>
-  );
-}
+const neutralIcon = "w-12 h-12 text-muted-foreground";
 
 export default async function CancelBookingPage({
   params,
@@ -41,23 +21,34 @@ export default async function CancelBookingPage({
 
   if (!booking) {
     return (
-      <Notice
-        icon={<XCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />}
-        title="Booking Not Found"
+      <StatusCard
+        icon={<CircleHelp className={neutralIcon} />}
+        title="We can't find that booking"
+        actions={
+          <Button variant="outline" asChild>
+            <Link href="/">Back to Home</Link>
+          </Button>
+        }
       >
-        Booking not found or already cancelled
-      </Notice>
+        The link may be incorrect or expired. <ContactFallback /> and we&apos;ll
+        sort it out.
+      </StatusCard>
     );
   }
 
   if (booking.status === "cancelled") {
     return (
-      <Notice
-        icon={<XCircle className="w-16 h-16 text-yellow-600 mx-auto mb-4" />}
-        title="Already Cancelled"
+      <StatusCard
+        icon={<CircleSlash className={neutralIcon} />}
+        title="Already cancelled"
+        actions={
+          <Button asChild>
+            <Link href="/book-service">Book again</Link>
+          </Button>
+        }
       >
-        This booking has already been cancelled.
-      </Notice>
+        Nothing more to do. Want to rebook?
+      </StatusCard>
     );
   }
 
@@ -66,7 +57,6 @@ export default async function CancelBookingPage({
       token={token}
       booking={{
         date: booking.booking_date,
-        name: booking.customer_name,
         address: booking.customer_address,
         estimatedSubtotal: booking.estimated_subtotal,
       }}
