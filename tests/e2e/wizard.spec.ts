@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { addDays, businessDate, isBookableDate } from "@/lib/booking-utils";
 import {
   acceptTerms,
+  addOneRoom,
   customer,
   db,
   fillBooking,
@@ -25,6 +26,7 @@ async function toDateStep(page: Page) {
   await page
     .getByLabel("Home Size *")
     .selectOption({ label: "Under 1,200 sq ft" });
+  await addOneRoom(page);
   await next(page).click();
   await next(page).click();
   await expect(
@@ -46,6 +48,12 @@ test.describe("E2E-04 wizard navigation", () => {
     await page
       .getByLabel("Home Size *")
       .selectOption({ label: "Under 1,200 sq ft" });
+    await next(page).click();
+    await expect(
+      page.getByText("Please add at least one bedroom, bathroom or kitchen")
+    ).toBeVisible();
+
+    await addOneRoom(page);
     await next(page).click();
     await next(page).click(); // extras are optional
     await next(page).click();
@@ -97,6 +105,7 @@ test.describe("E2E-04 wizard navigation", () => {
     await page
       .getByLabel("Home Size *")
       .selectOption({ label: "1,200 sq ft or more" });
+    await addOneRoom(page);
     await page
       .getByLabel("Pet Hair Level *")
       .selectOption({ label: "Heavy pet hair" });
@@ -140,6 +149,7 @@ test.describe("E2E-04 wizard navigation", () => {
     await page
       .getByLabel("Home Size *")
       .selectOption({ label: "Under 1,200 sq ft" });
+    await addOneRoom(page);
     await next(page).click();
     await expect(page.locator("li[aria-current='step']")).toContainText(
       "Extras"
@@ -151,6 +161,7 @@ test.describe("E2E-04 wizard navigation", () => {
     await page
       .getByLabel("Home Size *")
       .selectOption({ label: "Under 1,200 sq ft" });
+    await addOneRoom(page);
     await next(page).click();
     await page.reload();
     await expect(
@@ -182,6 +193,7 @@ test.describe("E2E-04 wizard navigation", () => {
     await page
       .getByLabel("Home Size *")
       .selectOption({ label: "Under 1,200 sq ft" });
+    await addOneRoom(page);
     await next(page).focus();
     await page.keyboard.press("Enter");
     await expect(
@@ -259,6 +271,7 @@ test.describe("E2E-05 the calendar agrees with the booking rules", () => {
     await page
       .getByLabel("Home Size *")
       .selectOption({ label: "Under 1,200 sq ft" });
+    await addOneRoom(page);
     await next(page).click();
     await next(page).click();
     await expect(page.getByText("Want us to come regularly?")).toHaveCount(0);

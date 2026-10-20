@@ -9,6 +9,7 @@ import {
   resetWorld,
   seedBooking,
   storedBookings,
+  addOneRoom,
 } from "./support/helpers";
 
 test.beforeEach(resetWorld);
@@ -281,6 +282,7 @@ test.describe("E2E-08 busy days", () => {
     await customerPage
       .getByLabel("Home Size *")
       .selectOption({ label: "Under 1,200 sq ft" });
+    await addOneRoom(customerPage);
     await customerPage
       .getByRole("button", { name: "Continue" })
       .first()

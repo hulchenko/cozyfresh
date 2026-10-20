@@ -2,7 +2,12 @@ import fs from "node:fs";
 import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { adminLogin, resetWorld, seedBooking } from "./support/helpers";
+import {
+  addOneRoom,
+  adminLogin,
+  resetWorld,
+  seedBooking,
+} from "./support/helpers";
 
 test.beforeEach(resetWorld);
 test.setTimeout(60_000);
@@ -233,6 +238,7 @@ test.describe("E2E-12 accessibility", () => {
     await page
       .getByLabel("Home Size *")
       .selectOption({ label: "Under 1,200 sq ft" });
+    await addOneRoom(page);
     await page.getByRole("button", { name: "Continue" }).first().click();
     await scan(page, "step 2");
     await page.getByRole("button", { name: "Continue" }).first().click();

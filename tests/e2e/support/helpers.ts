@@ -115,6 +115,11 @@ export function expectedPrice(journey: Journey) {
   } as unknown as BookingDetails);
 }
 
+/** The Property Layout step needs at least one room before it lets the customer continue. */
+export async function addOneRoom(page: Page) {
+  await setStepper(page, "Bedrooms", 1);
+}
+
 async function setStepper(page: Page, label: string, target: number) {
   const row = page
     .locator("label", { hasText: label })
