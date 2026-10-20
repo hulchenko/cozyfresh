@@ -1,22 +1,23 @@
-import { getServiceTypeLabel } from "@/lib/booking-utils";
-import {
-  Body,
-  Container,
-  Head,
-  Heading,
-  Html,
-  Link,
-  Preview,
-  Section,
-  Text,
-  Hr,
-  Button,
-} from "@react-email/components";
+import { Link, Text } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
-import { EstimateLines } from "./estimate-lines";
 import { formatLongDate } from "@/lib/booking-utils";
-import { formatHomeSize } from "@/lib/pricing-config";
+import { dialable } from "@/lib/phone";
+import { EstimateLines } from "./estimate-lines";
+import {
+  AdminActions,
+  Callout,
+  CalloutLine,
+  DashboardButton,
+  DetailRows,
+  EmailShell,
+  SectionLabel,
+  ServiceList,
+  Tip,
+  link,
+  red,
+  signoff,
+} from "./layout";
 
 interface AdminCancellationNotificationProps {
   booking: Booking;
@@ -28,339 +29,67 @@ export default function AdminCancellationNotification({
   const bookingDate = formatLongDate(booking.booking_date);
 
   return (
-    <Html>
-      <Head />
-      <Preview>Booking cancelled - {booking.customer_name}</Preview>
-      <Body style={main}>
-        <Container style={container}>
-          {/* Header */}
-          <Section style={header}>
-            <Heading style={h1}>⚠️ Booking Cancelled</Heading>
-          </Section>
+    <EmailShell
+      accent={red}
+      preview={`${booking.customer_name} cancelled their ${bookingDate} booking`}
+      heading={`${booking.customer_name} cancelled`}
+    >
+      <Callout accent={red}>
+        <CalloutLine strong>Was booked for {bookingDate}</CalloutLine>
+        <CalloutLine>{booking.customer_address}</CalloutLine>
+      </Callout>
 
-          {/* Main Content */}
-          <Section style={content}>
-            <Heading style={h2}>A Booking Has Been Cancelled</Heading>
+      {booking.late_cancellation && (
+        <Tip warn>
+          <strong>Late cancellation.</strong> Less than 24 hours&apos; notice,
+          so the minimum charge may apply.
+        </Tip>
+      )}
 
-            <Text style={paragraph}>
-              The following booking has been cancelled:
-            </Text>
+      <DetailRows
+        rows={[
+          ["Customer", booking.customer_name],
+          [
+            "Email",
+            <Link
+              key="email"
+              href={`mailto:${booking.customer_email}`}
+              style={{ ...link, color: red }}
+            >
+              {booking.customer_email}
+            </Link>,
+          ],
+          [
+            "Phone",
+            <Link
+              key="phone"
+              href={`tel:${dialable(booking.customer_phone)}`}
+              style={{ ...link, color: red }}
+            >
+              {booking.customer_phone}
+            </Link>,
+          ],
+        ]}
+      />
 
-            {/* Cancelled Booking Details */}
-            <Section style={bookingBox}>
-              <Heading style={h3}>Cancelled Booking</Heading>
+      <SectionLabel>Estimate</SectionLabel>
+      <EstimateLines booking={booking} />
 
-              <Text style={detailRow}>
-                <strong>Customer:</strong> {booking.customer_name}
-              </Text>
+      <SectionLabel>Service list</SectionLabel>
+      <ServiceList booking={booking} withType />
 
-              <Text style={detailRow}>
-                <strong>Email:</strong>&nbsp;
-                <Link href={`mailto:${booking.customer_email}`} style={link}>
-                  {booking.customer_email}
-                </Link>
-              </Text>
+      <AdminActions
+        name={booking.customer_name}
+        email={booking.customer_email}
+        phone={booking.customer_phone}
+        replySubject="Your CozyFresh booking"
+        accent={red}
+      />
+      <DashboardButton accent={red} />
 
-              <Text style={detailRow}>
-                <strong>Phone:</strong>&nbsp;
-                <Link href={`tel:${booking.customer_phone}`} style={link}>
-                  {booking.customer_phone}
-                </Link>
-              </Text>
-
-              <Text style={detailRow}>
-                <strong>Scheduled Date:</strong> {bookingDate}
-              </Text>
-
-              <Text style={detailRow}>
-                <strong>Address:</strong> {booking.customer_address}
-              </Text>
-
-              {booking.late_cancellation && (
-                <Text style={detailRow}>
-                  <strong>Late cancellation:</strong> less than 24 hours&apos;
-                  notice, so the minimum charge may apply.
-                </Text>
-              )}
-
-              <EstimateLines booking={booking} />
-            </Section>
-
-            {/* Complete Service Details */}
-            <Section style={serviceBox}>
-              <Heading style={h3}>📋 Service Details</Heading>
-
-              {/* Property Details */}
-              <Text style={serviceCategory}>Property Layout:</Text>
-              <Text style={serviceItem}>
-                • Type: {getServiceTypeLabel(booking.service_type)}
-              </Text>
-              <Text style={serviceItem}>• {booking.bedrooms} Bedrooms</Text>
-              <Text style={serviceItem}>• {booking.bathrooms} Bathrooms</Text>
-              <Text style={serviceItem}>• {booking.kitchens} Kitchens</Text>
-              <Text style={serviceItem}>• {booking.windows} Windows</Text>
-              <Text style={serviceItem}>
-                • {formatHomeSize(booking.square_footage)}
-              </Text>
-              {booking.pet_hair_level !== "none" && (
-                <Text style={serviceItem}>
-                  • Pet Hair ({booking.pet_hair_level})
-                </Text>
-              )}
-
-              {/* Add-Ons */}
-              {(booking.has_basement ||
-                booking.has_laundry_room ||
-                booking.staircases > 0 ||
-                booking.blinds_windows > 0 ||
-                booking.bedsheet_changes > 0) && (
-                <>
-                  <Text style={serviceCategory}>Add-Ons:</Text>
-                  {booking.has_basement && (
-                    <Text style={serviceItem}>• Basement</Text>
-                  )}
-                  {booking.has_laundry_room && (
-                    <Text style={serviceItem}>• Laundry Room</Text>
-                  )}
-                  {booking.staircases > 0 && (
-                    <Text style={serviceItem}>
-                      • Staircases: {booking.staircases}
-                    </Text>
-                  )}
-                  {booking.blinds_windows > 0 && (
-                    <Text style={serviceItem}>
-                      • Blinds/Curtains: {booking.blinds_windows} windows
-                    </Text>
-                  )}
-                  {booking.bedsheet_changes > 0 && (
-                    <Text style={serviceItem}>
-                      • Bed Sheet Changes: {booking.bedsheet_changes}
-                    </Text>
-                  )}
-                </>
-              )}
-
-              {/* Deep Cleaning */}
-              {(booking.clean_fridge || booking.clean_oven) && (
-                <>
-                  <Text style={serviceCategory}>Deep Cleaning:</Text>
-                  {booking.clean_fridge && (
-                    <Text style={serviceItem}>• Inside Fridge</Text>
-                  )}
-                  {booking.clean_oven && (
-                    <Text style={serviceItem}>• Inside Oven</Text>
-                  )}
-                </>
-              )}
-
-              {/* Furniture Cleaning */}
-              {booking.furniture_cleaning &&
-                (booking.furniture_cleaning.oneSeater > 0 ||
-                  booking.furniture_cleaning.twoSeater > 0 ||
-                  booking.furniture_cleaning.threeSeater > 0 ||
-                  booking.furniture_cleaning.chair > 0) && (
-                  <>
-                    <Text style={serviceCategory}>Upholstery Cleaning:</Text>
-                    {booking.furniture_cleaning.oneSeater > 0 && (
-                      <Text style={serviceItem}>
-                        • 1-Seater: {booking.furniture_cleaning.oneSeater}
-                      </Text>
-                    )}
-                    {booking.furniture_cleaning.twoSeater > 0 && (
-                      <Text style={serviceItem}>
-                        • 2-Seater: {booking.furniture_cleaning.twoSeater}
-                      </Text>
-                    )}
-                    {booking.furniture_cleaning.threeSeater > 0 && (
-                      <Text style={serviceItem}>
-                        • 3-Seater: {booking.furniture_cleaning.threeSeater}
-                      </Text>
-                    )}
-                    {booking.furniture_cleaning.chair > 0 && (
-                      <Text style={serviceItem}>
-                        • Chair: {booking.furniture_cleaning.chair}
-                      </Text>
-                    )}
-                  </>
-                )}
-
-              {/* Special Instructions */}
-              {(booking.parking_instructions ||
-                booking.access_details ||
-                booking.additional_notes) && (
-                <>
-                  <Text style={serviceCategory}>Special Instructions:</Text>
-                  {booking.parking_instructions && (
-                    <Text style={serviceItem}>
-                      • Parking: {booking.parking_instructions}
-                    </Text>
-                  )}
-                  {booking.access_details && (
-                    <Text style={serviceItem}>
-                      • Access: {booking.access_details}
-                    </Text>
-                  )}
-                  {booking.additional_notes && (
-                    <Text style={serviceItem}>
-                      • Notes: {booking.additional_notes}
-                    </Text>
-                  )}
-                </>
-              )}
-            </Section>
-
-            {/* CTA to Dashboard */}
-            <Section style={ctaSection}>
-              <Button
-                href="https://www.cozyfresh.ca/admin/dashboard"
-                style={button}
-              >
-                View All Bookings
-              </Button>
-            </Section>
-
-            <Hr style={hr} />
-
-            <Text style={footer}>
-              This is an automated notification from your CozyFresh booking
-              system.
-              <br />
-              <Link
-                href="https://www.cozyfresh.ca/admin/dashboard"
-                style={link}
-              >
-                Manage Bookings
-              </Link>
-            </Text>
-          </Section>
-        </Container>
-      </Body>
-    </Html>
+      <Text style={signoff}>
+        Automated notification from the CozyFresh booking system.
+      </Text>
+    </EmailShell>
   );
 }
-
-// Styles
-const main = {
-  backgroundColor: "#f6f9fc",
-  fontFamily:
-    '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Ubuntu,sans-serif',
-};
-
-const container = {
-  backgroundColor: "#ffffff",
-  margin: "0 auto",
-  padding: "20px 0",
-  marginBottom: "64px",
-};
-
-const header = {
-  padding: "32px 20px",
-  backgroundColor: "#EF4444",
-  textAlign: "center" as const,
-};
-
-const content = {
-  padding: "32px 20px",
-};
-
-const h1 = {
-  color: "#FFFFFF",
-  fontSize: "32px",
-  fontWeight: "bold",
-  margin: "0",
-  padding: "0",
-};
-
-const h2 = {
-  color: "#0A0A0A",
-  fontSize: "24px",
-  fontWeight: "bold",
-  margin: "0 0 16px",
-};
-
-const h3 = {
-  color: "#0A0A0A",
-  fontSize: "18px",
-  fontWeight: "600",
-  margin: "0 0 12px",
-};
-
-const paragraph = {
-  color: "#525252",
-  fontSize: "16px",
-  lineHeight: "24px",
-  margin: "0 0 16px",
-};
-
-const bookingBox = {
-  backgroundColor: "#FEF2F2",
-  border: "2px solid #EF4444",
-  borderRadius: "8px",
-  padding: "20px",
-  margin: "24px 0",
-};
-
-const detailRow = {
-  color: "#0A0A0A",
-  fontSize: "15px",
-  lineHeight: "24px",
-  margin: "8px 0",
-};
-
-const ctaSection = {
-  textAlign: "center" as const,
-  margin: "32px 0",
-};
-
-const button = {
-  backgroundColor: "#EF4444",
-  borderRadius: "6px",
-  color: "#FFFFFF",
-  fontSize: "16px",
-  fontWeight: "600",
-  textDecoration: "none",
-  textAlign: "center" as const,
-  display: "inline-block",
-  padding: "12px 32px",
-};
-
-const hr = {
-  borderColor: "#e5e5e5",
-  margin: "20px 0",
-};
-
-const link = {
-  color: "#EF4444",
-  textDecoration: "underline",
-};
-
-const footer = {
-  color: "#737373",
-  fontSize: "14px",
-  lineHeight: "24px",
-  textAlign: "center" as const,
-  margin: "32px 0 0",
-};
-
-const serviceBox = {
-  backgroundColor: "#F9FAFB",
-  border: "1px solid #E5E7EB",
-  borderRadius: "8px",
-  padding: "20px",
-  margin: "24px 0",
-};
-
-const serviceCategory = {
-  color: "#0A0A0A",
-  fontSize: "15px",
-  fontWeight: "600",
-  margin: "16px 0 8px",
-};
-
-const serviceItem = {
-  color: "#525252",
-  fontSize: "14px",
-  lineHeight: "20px",
-  margin: "4px 0",
-  paddingLeft: "8px",
-};
