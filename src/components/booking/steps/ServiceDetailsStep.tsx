@@ -117,7 +117,7 @@ export function ServiceDetailsStep({
               label="Bedrooms *"
               value={formData.bedrooms}
               onChange={(value) => updateField("bedrooms", value)}
-              min={1}
+              min={0}
               max={20}
             />
             <ErrorMessage message={errors.bedrooms} />
@@ -128,7 +128,7 @@ export function ServiceDetailsStep({
               label="Bathrooms *"
               value={formData.bathrooms}
               onChange={(value) => updateField("bathrooms", value)}
-              min={1}
+              min={0}
               max={20}
             />
             <ErrorMessage message={errors.bathrooms} />
@@ -139,7 +139,7 @@ export function ServiceDetailsStep({
               label="Kitchens *"
               value={formData.kitchens}
               onChange={(value) => updateField("kitchens", value)}
-              min={1}
+              min={0}
               max={10}
             />
             <ErrorMessage message={errors.kitchens} />
@@ -155,6 +155,7 @@ export function ServiceDetailsStep({
             />
           </div>
         </div>
+        <ErrorMessage message={errors.rooms} />
       </div>
 
       {/* Pet Hair Level */}

@@ -97,9 +97,9 @@ describe("booking schema: numbers", () => {
   const bad = [-1, 2.5, Number.NaN, Number.POSITIVE_INFINITY, "2", null];
 
   it.each([
-    ["bedrooms", 1, 20],
-    ["bathrooms", 1, 20],
-    ["kitchens", 1, 10],
+    ["bedrooms", 0, 20],
+    ["bathrooms", 0, 20],
+    ["kitchens", 0, 10],
     ["windows", 0, 50],
     ["blindsWindows", 0, 50],
     ["staircases", 0, 10],
@@ -392,5 +392,27 @@ describe("contact schema", () => {
       email: " Anna@Example.COM ",
     });
     expect(result.success && result.data.email).toBe("anna@example.com");
+  });
+});
+
+describe("booking schema: rooms", () => {
+  const none = { bedrooms: 0, bathrooms: 0, kitchens: 0 };
+
+  it("VA-04b rejects a booking with no bedrooms, bathrooms or kitchens", () => {
+    expect(rejectedAt(none, "rooms")).toBe(true);
+  });
+
+  it.each(["bedrooms", "bathrooms", "kitchens"])(
+    "VA-04b accepts when only %s is set",
+    (field) => {
+      expect(accepted({ ...none, [field]: 1 }, "rooms")).toBe(true);
+    }
+  );
+
+  it("VA-04b blocks the service details step with the same error", () => {
+    const result = stepSchemas[BookingStep.SERVICE_DETAILS].safeParse(
+      makeSubmission(none)
+    );
+    expect(!result.success && result.error.issues[0].path).toEqual(["rooms"]);
   });
 });

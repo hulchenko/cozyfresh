@@ -96,13 +96,9 @@ const bookingFormSchema = z.object({
     .nativeEnum(CleaningFrequency)
     .default(CleaningFrequency.ONE_TIME),
   squareFootage: z.number().int().min(1, "Please choose your home size"),
-  bedrooms: z.number().int().min(1, "Please enter number of bedrooms").max(20),
-  bathrooms: z
-    .number()
-    .int()
-    .min(1, "Please enter number of bathrooms")
-    .max(20),
-  kitchens: z.number().int().min(1, "Please enter number of kitchens").max(10),
+  bedrooms: z.number().int().min(0).max(20),
+  bathrooms: z.number().int().min(0).max(20),
+  kitchens: z.number().int().min(0).max(10),
   windows: z.number().int().min(0).max(50),
   petHairLevel: z.nativeEnum(PetHairLevel, {
     errorMap: () => ({ message: "Please select pet hair level" }),
@@ -160,21 +156,42 @@ const bookingFormSchema = z.object({
   }),
 });
 
+const requireOneRoom = (
+  {
+    bedrooms,
+    bathrooms,
+    kitchens,
+  }: { bedrooms: number; bathrooms: number; kitchens: number },
+  ctx: z.RefinementCtx
+) => {
+  if (bedrooms + bathrooms + kitchens === 0) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["rooms"],
+      message: "Please add at least one bedroom, bathroom or kitchen",
+    });
+  }
+};
+
 // The server receives the date as a plain YYYY-MM-DD string.
-export const bookingSubmissionSchema = bookingFormSchema.extend({
-  selectedDate: z.string().refine(isCalendarDate, "Please select a date"),
-});
+export const bookingSubmissionSchema = bookingFormSchema
+  .extend({
+    selectedDate: z.string().refine(isCalendarDate, "Please select a date"),
+  })
+  .superRefine(requireOneRoom);
 
 export const stepSchemas: Record<BookingStep, ZodTypeAny> = {
-  [BookingStep.SERVICE_DETAILS]: bookingFormSchema.pick({
-    serviceType: true,
-    squareFootage: true,
-    bedrooms: true,
-    bathrooms: true,
-    kitchens: true,
-    windows: true,
-    petHairLevel: true,
-  }),
+  [BookingStep.SERVICE_DETAILS]: bookingFormSchema
+    .pick({
+      serviceType: true,
+      squareFootage: true,
+      bedrooms: true,
+      bathrooms: true,
+      kitchens: true,
+      windows: true,
+      petHairLevel: true,
+    })
+    .superRefine(requireOneRoom),
   [BookingStep.ADD_ONS]: bookingFormSchema.pick({
     hasBasement: true,
     blindsWindows: true,
