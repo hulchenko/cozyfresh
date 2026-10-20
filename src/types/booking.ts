@@ -34,7 +34,8 @@ interface FurnitureCleaning {
   chair: number;
 }
 
-export interface BookingFormData {
+/** Everything the customer enters except the date. */
+export interface BookingDetails {
   // Service Details (Step 1)
   serviceType: ServiceType;
   frequency: CleaningFrequency;
@@ -59,9 +60,6 @@ export interface BookingFormData {
   // Furniture Cleaning
   furnitureCleaning: FurnitureCleaning;
 
-  // Date (Step 3) - Date-only booking, no time selection
-  selectedDate: Date | null;
-
   // Contact Info (Step 4)
   name: string;
   email: string;
@@ -78,6 +76,12 @@ export interface BookingFormData {
   // Review & Terms (Step 5)
   termsAccepted: boolean;
 }
+
+/** Wizard state. Bookings are date-only, no time selection. */
+export type BookingFormData = BookingDetails & { selectedDate: Date | null };
+
+/** What the server receives: the date travels as YYYY-MM-DD, never as an instant. */
+export type BookingSubmission = BookingDetails & { selectedDate: string };
 
 export interface PriceLineItem {
   description: string;

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
+import { toDateString } from "@/lib/booking-utils";
 import { Input } from "@/components/ui/input";
 
 interface BusyDayFormProps {
@@ -13,11 +14,6 @@ interface BusyDayFormProps {
   blockedDates: string[];
   pending: boolean;
   onSubmit: (date: string, note: string) => void;
-}
-
-function toDateString(date: Date) {
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
 function fromDateStrings(dates: string[]) {

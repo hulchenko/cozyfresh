@@ -15,7 +15,7 @@ import {
   sendCancellationEmail,
 } from "@/lib/email-service";
 
-export type AdminActionResult = { error?: string };
+type AdminActionResult = { error?: string };
 
 async function requireAdmin() {
   const session = await auth();

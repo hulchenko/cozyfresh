@@ -1,102 +1,29 @@
-"use client";
-
 import { CheckIcon, UnderlineDecoration } from "@/components/icons";
 import { Button } from "@/components/ui/button";
+import { FREQUENCY_LABELS } from "@/lib/booking-utils";
+import { getBookingByToken } from "@/lib/booking-service";
 import { HIGHLIGHT, TYPOGRAPHY } from "@/lib/styles";
 import { formatEstimatedTime } from "@/lib/pricing-calculator";
+import { CleaningFrequency } from "@/types/booking";
 import Link from "next/link";
-import { Suspense, useEffect, useState, useRef } from "react";
 
-function BookingConfirmedContent() {
-  const hasProcessedStorage = useRef(false);
-  const [bookingData, setBookingData] = useState<{
-    attendeeName: string;
-    email: string;
-    location: string;
-    bookingDate: string;
-    estimatedTotal: number;
-    billableHours: number;
-    cancellationToken: string;
-    frequency?: string;
-  } | null>(null);
-  const [hasCheckedStorage, setHasCheckedStorage] = useState(false);
-  const [usingFallback, setUsingFallback] = useState(false);
+export default async function ThankYouPage({
+  params,
+}: PageProps<"/thank-you/[token]">) {
+  const { token } = await params;
+  const booking = await getBookingByToken(token);
 
-  /* eslint-disable */
-  useEffect(() => {
-    if (hasProcessedStorage.current) {
-      return;
-    }
-
-    hasProcessedStorage.current = true;
-
-    try {
-      const storedData = sessionStorage.getItem("bookingConfirmation");
-
-      if (!storedData) {
-        setBookingData({
-          attendeeName: "Valued Customer",
-          email: "",
-          location: "",
-          bookingDate: "",
-          estimatedTotal: 0,
-          billableHours: 0,
-          cancellationToken: "",
-        });
-        setUsingFallback(true);
-        setHasCheckedStorage(true);
-        return;
-      }
-
-      const parsed = JSON.parse(storedData);
-
-      const data = {
-        attendeeName: parsed.name || "Valued Customer",
-        email: parsed.email || "",
-        location: parsed.address || "",
-        bookingDate: parsed.date || "",
-        estimatedTotal: parsed.estimatedTotal || 0,
-        billableHours: parsed.billableHours || 0,
-        cancellationToken: parsed.cancellationToken || "",
-        frequency: parsed.frequency || "",
-      };
-
-      setBookingData(data);
-      setUsingFallback(false);
-      setHasCheckedStorage(true);
-
-      sessionStorage.removeItem("bookingConfirmation");
-    } catch (error) {
-      console.error("[Booking Confirmed] Error parsing sessionStorage:", error);
-      setBookingData({
-        attendeeName: "Valued Customer",
-        email: "",
-        location: "",
-        bookingDate: "",
-        estimatedTotal: 0,
-        billableHours: 0,
-        cancellationToken: "",
-      });
-      setUsingFallback(true);
-      setHasCheckedStorage(true);
-    }
-  }, []);
-  /* eslint-enable */
-
-  if (!bookingData || !hasCheckedStorage) {
-    return null;
-  }
-
-  const {
-    attendeeName,
-    email,
-    location,
-    bookingDate,
-    estimatedTotal,
-    billableHours,
-    cancellationToken,
-    frequency,
-  } = bookingData;
+  const usingFallback = !booking;
+  const attendeeName = booking?.customer_name || "Valued Customer";
+  const email = booking?.customer_email ?? "";
+  const location = booking?.customer_address ?? "";
+  const bookingDate = booking?.booking_date ?? "";
+  const estimatedTotal = booking?.estimated_subtotal ?? 0;
+  const billableHours = booking?.billable_hours ?? 0;
+  const frequency =
+    booking && booking.frequency !== CleaningFrequency.ONE_TIME
+      ? FREQUENCY_LABELS[booking.frequency as CleaningFrequency]
+      : "";
 
   const formatDate = (dateStr: string | null) => {
     if (!dateStr) return null;
@@ -110,7 +37,7 @@ function BookingConfirmedContent() {
   };
 
   const formattedDate = formatDate(bookingDate);
-  const cancelUrl = cancellationToken ? `/cancel/${cancellationToken}` : null;
+  const cancelUrl = booking ? `/cancel/${token}` : null;
 
   return (
     <section className="relative bg-gradient-to-b from-background via-card to-background min-h-screen pt-28 pb-16">
@@ -302,26 +229,5 @@ function BookingConfirmedContent() {
         </p>
       </div>
     </section>
-  );
-}
-
-// Wrap in Suspense boundary for useSearchParams
-export default function BookingConfirmedPage() {
-  return (
-    <Suspense
-      fallback={
-        <section className="relative bg-gradient-to-b from-background via-card to-background min-h-screen pt-28 pb-16">
-          <div className="max-w-2xl mx-auto px-4 text-center">
-            <div className="animate-pulse">
-              <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 mb-6"></div>
-              <div className="h-10 bg-muted rounded mb-4 max-w-md mx-auto"></div>
-              <div className="h-5 bg-muted rounded w-48 mx-auto"></div>
-            </div>
-          </div>
-        </section>
-      }
-    >
-      <BookingConfirmedContent />
-    </Suspense>
   );
 }

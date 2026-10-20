@@ -1,5 +1,7 @@
 import type { Service } from "@/types";
 
+/** Calendar dates (bookings, reminders) are interpreted in this timezone. */
+export const COMPANY_TIMEZONE = "America/Edmonton";
 export const COMPANY_NAME = "COZYFRESH";
 export const COMPANY_LEGAL_NAME = "COZYFRESH CLEANING CORP.";
 export const COMPANY_EMAIL = "madebycozyfresh@gmail.com";

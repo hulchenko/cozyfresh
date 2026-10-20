@@ -22,8 +22,6 @@ export const contactSchema = z.object({
   message: z.string().min(10, "Message must be at least 10 characters"),
 });
 
-export type ContactInput = z.infer<typeof contactSchema>;
-
 function isValidPhone(phone: string): boolean {
   const digitsOnly = phone.replace(/\D/g, "");
   return digitsOnly.length >= 10;
@@ -56,7 +54,7 @@ const selectedDateSchema = z.coerce
     message: "Please select a date",
   });
 
-export const bookingFormSchema = z.object({
+const bookingFormSchema = z.object({
   serviceType: z.nativeEnum(ServiceType, {
     errorMap: () => ({ message: "Please select a service type" }),
   }),
@@ -108,6 +106,11 @@ export const bookingFormSchema = z.object({
   termsAccepted: z.literal(true, {
     errorMap: () => ({ message: "Please accept the terms and conditions" }),
   }),
+});
+
+// The server receives the date as a plain YYYY-MM-DD string.
+export const bookingSubmissionSchema = bookingFormSchema.extend({
+  selectedDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Please select a date"),
 });
 
 export const stepSchemas: Record<BookingStep, ZodTypeAny> = {

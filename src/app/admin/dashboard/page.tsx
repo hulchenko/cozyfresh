@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
 import { auth } from "@/lib/auth";
-import {
-  getBookingsByStatus,
-  getUpcomingManualDayBlocks,
-} from "@/lib/booking-service";
+import { getBookingsByStatus, getManualDayBlocks } from "@/lib/booking-service";
 
 export const metadata: Metadata = {
   title: "Admin Dashboard",
@@ -20,7 +17,7 @@ export default async function AdminDashboardPage() {
     getBookingsByStatus("active"),
     getBookingsByStatus("completed"),
     getBookingsByStatus("cancelled"),
-    getUpcomingManualDayBlocks(),
+    getManualDayBlocks(),
   ]);
 
   return (

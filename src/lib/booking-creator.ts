@@ -1,11 +1,11 @@
-import { BookingFormData } from "@/types/booking";
+import { BookingSubmission, CleaningFrequency } from "@/types/booking";
 import { Booking, BookingInsert } from "@/types/database";
 import { calculateBookingPrice } from "@/lib/pricing-calculator";
 import {
   createBooking as insertBooking,
   deleteBooking,
   generateCancellationToken,
-  isDateFullyBooked,
+  getAvailability,
   updateBookingSquareInvoice,
 } from "@/lib/booking-service";
 import {
@@ -16,37 +16,33 @@ import {
   createSquareCustomer,
   createSquareInvoiceDraft,
 } from "@/lib/square-helpers";
-import { bookingFormSchema } from "@/lib/validation";
-import { buildBookingNotes } from "@/lib/booking-utils";
+import { bookingSubmissionSchema } from "@/lib/validation";
+import {
+  buildBookingNotes,
+  getRecurringFrequency,
+  isBookableDate,
+} from "@/lib/booking-utils";
 
-export type BookingSuccess = {
+type BookingSuccess = {
   success: true;
   booking: Pick<Booking, "id" | "booking_date" | "cancellation_token">;
   estimatedTotal: number;
   billableHours: number;
 };
 
-export type BookingFailure = {
+type BookingFailure = {
   success: false;
   status: number;
   error: string;
   details?: string;
 };
 
-export type BookingResult = BookingSuccess | BookingFailure;
-
-function toBookingDate(selectedDate: BookingFormData["selectedDate"]): string {
-  const date =
-    selectedDate instanceof Date
-      ? selectedDate
-      : new Date(selectedDate as unknown as string);
-  return date.toISOString().split("T")[0];
-}
+type BookingResult = BookingSuccess | BookingFailure;
 
 export async function createBooking(
-  formData: BookingFormData
+  submission: BookingSubmission
 ): Promise<BookingResult> {
-  const parsed = bookingFormSchema.safeParse(formData);
+  const parsed = bookingSubmissionSchema.safeParse(submission);
   if (!parsed.success) {
     return {
       success: false,
@@ -56,9 +52,17 @@ export async function createBooking(
     };
   }
 
-  const bookingDate = toBookingDate(formData.selectedDate);
+  const { selectedDate: bookingDate, ...formData } = parsed.data;
 
-  const fullyBooked = await isDateFullyBooked(bookingDate);
+  if (!isBookableDate(bookingDate)) {
+    return {
+      success: false,
+      status: 400,
+      error: "That date isn't available. Please select another date.",
+    };
+  }
+
+  const fullyBooked = (await getAvailability())[bookingDate]?.full ?? false;
   if (fullyBooked) {
     return {
       success: false,
@@ -123,6 +127,7 @@ export async function createBooking(
     kitchens: formData.kitchens,
     windows: formData.windows,
     pet_hair_level: formData.petHairLevel,
+    frequency: getRecurringFrequency(formData) ?? CleaningFrequency.ONE_TIME,
 
     has_basement: formData.hasBasement,
     has_laundry_room: formData.hasLaundryRoom,

@@ -1,13 +1,13 @@
 import { PRICING_CONFIG, isDeepCleaning } from "./pricing-config";
 import type {
-  BookingFormData,
+  BookingDetails,
   PriceBreakdown,
   PriceLineItem,
   ServiceType,
 } from "@/types/booking";
 
 export function calculateBookingPrice(
-  formData: BookingFormData
+  formData: BookingDetails
 ): PriceBreakdown {
   const lineItems: PriceLineItem[] = [];
   let totalMinutes = 0;

@@ -1,6 +1,6 @@
 import { getServiceTypeLabel } from "@/lib/booking-utils";
 import { SquareClient, SquareEnvironment, Currency } from "square";
-import { BookingFormData } from "@/types/booking";
+import { BookingDetails } from "@/types/booking";
 
 const LOCATION_ID = process.env.SQUARE_LOCATION_ID || "";
 const ACCESS_TOKEN = process.env.SQUARE_ACCESS_TOKEN || "";
@@ -203,7 +203,7 @@ export async function createSquareCustomer(params: {
 export async function createSquareInvoiceDraft(params: {
   customerId: string;
   bookingDate: string;
-  formData: BookingFormData;
+  formData: BookingDetails;
   pricing: ReturnType<
     typeof import("./pricing-calculator").calculateBookingPrice
   >;

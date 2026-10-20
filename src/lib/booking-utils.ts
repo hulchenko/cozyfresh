@@ -1,3 +1,4 @@
+import { COMPANY_TIMEZONE } from "@/lib/constants";
 import {
   BookingFormData,
   BookingStep,
@@ -22,7 +23,7 @@ export function isStepComplete(
 
 // Includes the two values stored before the form offered four choices
 // ("regular" and "deep-clean"), so older bookings keep a sensible label.
-export const SERVICE_TYPE_LABELS: Record<string, string> = {
+const SERVICE_TYPE_LABELS: Record<string, string> = {
   [ServiceType.REGULAR]: "Regular cleaning",
   [ServiceType.AIRBNB]: "Airbnb / short-term rental",
   [ServiceType.DEEP_CLEAN]: "Deep cleaning",
@@ -71,4 +72,45 @@ export function buildBookingNotes(
     formData.additionalNotes.trim(),
   ].filter(Boolean);
   return parts.length > 0 ? parts.join(" ") : null;
+}
+
+/** Local calendar date as YYYY-MM-DD (never shifts across timezones). */
+export function toDateString(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+/** Today's date in the business timezone as YYYY-MM-DD. */
+export function todayInBusinessTimezone(now = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: COMPANY_TIMEZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
+
+function shiftDate(date: string, shift: (utc: Date) => void): string {
+  const utc = new Date(`${date}T00:00:00Z`);
+  shift(utc);
+  return utc.toISOString().slice(0, 10);
+}
+
+export function addDays(date: string, days: number): string {
+  return shiftDate(date, (utc) => utc.setUTCDate(utc.getUTCDate() + days));
+}
+
+/**
+ * Bookable days: tomorrow through three months out, Monday to Saturday.
+ * Dates are YYYY-MM-DD in the business timezone.
+ */
+export function isBookableDate(
+  date: string,
+  today = todayInBusinessTimezone()
+) {
+  const last = shiftDate(today, (utc) =>
+    utc.setUTCMonth(utc.getUTCMonth() + 3)
+  );
+  const isSunday = new Date(`${date}T00:00:00Z`).getUTCDay() === 0;
+  return date >= addDays(today, 1) && date <= last && !isSunday;
 }

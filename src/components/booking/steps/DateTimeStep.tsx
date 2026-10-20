@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import {
   BookingFormData,
   CleaningFrequency,
@@ -12,7 +11,7 @@ import type { DateAvailability } from "@/lib/booking-service";
 import { cn } from "@/lib/utils";
 import { COMPANY_PHONE_DISPLAY, COMPANY_SMS_HREF } from "@/lib/constants";
 import { Calendar, getBookableRange } from "@/components/ui/calendar";
-import { Loader2 } from "lucide-react";
+import { toDateString } from "@/lib/booking-utils";
 
 interface DateTimeStepProps {
   formData: BookingFormData;
@@ -21,59 +20,21 @@ interface DateTimeStepProps {
     field: K,
     value: BookingFormData[K]
   ) => void;
-  initialMonth: { year: number; month: number };
-  initialAvailability: DateAvailability;
+  availability: DateAvailability;
 }
 
 export function DateTimeStep({
   formData,
   errors,
   updateField,
-  initialMonth,
-  initialAvailability,
+  availability,
 }: DateTimeStepProps) {
-  const [loading, setLoading] = useState(false);
-  const [availability, setAvailability] =
-    useState<DateAvailability>(initialAvailability);
-  const [month, setMonth] = useState<Date>(
-    new Date(initialMonth.year, initialMonth.month - 1, 1)
-  );
-
   const { from: minDate, to: maxDate } = getBookableRange();
-
-  const fetchAvailability = async (newMonth: Date) => {
-    setLoading(true);
-    setMonth(newMonth);
-    try {
-      const year = newMonth.getFullYear();
-      const monthNum = newMonth.getMonth() + 1;
-
-      const response = await fetch(
-        `/api/booking/availability?year=${year}&month=${monthNum}`
-      );
-
-      if (!response.ok) {
-        throw new Error("Failed to fetch availability");
-      }
-
-      const data = await response.json();
-      setAvailability(data.availability);
-    } catch {
-      setAvailability({});
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const isDateUnavailable = (date: Date): boolean => {
-    const dateStr = date.toISOString().split("T")[0];
-    return availability[dateStr]?.available === false;
-  };
 
   const disabledDates = (date: Date) => {
     const isPast = date < minDate;
     const isTooFar = date > maxDate;
-    const isFullyBooked = isDateUnavailable(date);
+    const isFullyBooked = availability[toDateString(date)]?.full ?? false;
     const isSunday = date.getDay() === 0;
     return isPast || isTooFar || isFullyBooked || isSunday;
   };
@@ -104,25 +65,13 @@ export function DateTimeStep({
           Select a Date *
         </label>
 
-        <div className="bg-card border border-border rounded-lg p-2 sm:p-6 relative">
-          {loading && (
-            <div className="absolute inset-0 bg-card/80 backdrop-blur-sm flex items-center justify-center z-10 rounded-lg">
-              <div className="flex flex-col items-center justify-center gap-3">
-                <Loader2 className="w-8 h-8 animate-spin text-primary" />
-                <p className="text-muted-foreground text-sm">
-                  Loading availability...
-                </p>
-              </div>
-            </div>
-          )}
+        <div className="bg-card border border-border rounded-lg p-2 sm:p-6">
           <Calendar
             mode="single"
             required
             selected={formData.selectedDate || undefined}
             onSelect={handleDateChange}
             disabled={disabledDates}
-            month={month}
-            onMonthChange={fetchAvailability}
             fromDate={minDate}
             toDate={maxDate}
           />
