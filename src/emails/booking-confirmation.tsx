@@ -129,7 +129,6 @@ export default function BookingConfirmationEmail({
 
               {/* Add-Ons */}
               {(booking.has_basement ||
-                booking.has_ceiling_fans ||
                 booking.has_laundry_room ||
                 booking.staircases > 0 ||
                 booking.blinds_windows > 0 ||
@@ -138,9 +137,6 @@ export default function BookingConfirmationEmail({
                   <Text style={serviceCategory}>Add-Ons:</Text>
                   {booking.has_basement && (
                     <Text style={serviceItem}>• Basement</Text>
-                  )}
-                  {booking.has_ceiling_fans && (
-                    <Text style={serviceItem}>• Ceiling Fans</Text>
                   )}
                   {booking.has_laundry_room && (
                     <Text style={serviceItem}>• Laundry Room</Text>

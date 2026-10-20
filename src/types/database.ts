@@ -23,8 +23,8 @@ export interface Database {
           kitchens: number;
           windows: number;
           pet_hair_level: string;
+          frequency: string;
           has_basement: boolean;
-          has_ceiling_fans: boolean;
           has_laundry_room: boolean;
           staircases: number;
           blinds_windows: number;
@@ -62,8 +62,8 @@ export interface Database {
           kitchens: number;
           windows?: number;
           pet_hair_level: string;
+          frequency?: string;
           has_basement?: boolean;
-          has_ceiling_fans?: boolean;
           has_laundry_room?: boolean;
           staircases?: number;
           blinds_windows?: number;

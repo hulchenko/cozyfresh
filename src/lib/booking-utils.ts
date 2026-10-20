@@ -55,9 +55,9 @@ export function getRecurringFrequency(
     : formData.frequency;
 }
 
-// There is no dedicated column for this, so it travels as the first line of
-// the booking notes. That puts it in the admin email, the customer email and
-// the admin dashboard without a database change.
+// The frequency is also stored in its own column. It is repeated as the first
+// line of the booking notes so the admin email, the customer email and the
+// admin dashboard show it without separate rendering.
 export function buildBookingNotes(
   formData: Pick<
     BookingFormData,

@@ -1,5 +1,4 @@
 -- CozyFresh Booking System Database Schema
--- This schema defines the bookings table and related indexes for the self-hosted booking system
 
 -- Enable UUID extension for generating unique IDs
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
@@ -25,7 +24,6 @@ CREATE TABLE IF NOT EXISTS bookings (
   
   -- Add-Ons (Boolean flags)
   has_basement BOOLEAN DEFAULT FALSE,
-  has_ceiling_fans BOOLEAN DEFAULT FALSE,
   has_laundry_room BOOLEAN DEFAULT FALSE,
   
   -- Add-Ons (Counts)
@@ -56,14 +54,15 @@ CREATE TABLE IF NOT EXISTS bookings (
   -- Square Integration
   square_customer_id TEXT,
   square_invoice_id TEXT,
-  square_invoice_number TEXT,
   
   -- Metadata & Timestamps
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW(),
   completed_at TIMESTAMPTZ,
   cancelled_at TIMESTAMPTZ,
-  reminder_sent_at TIMESTAMPTZ
+  reminder_sent_at TIMESTAMPTZ,
+  square_invoice_number TEXT,
+  frequency TEXT NOT NULL DEFAULT 'one-time'
 );
 
 -- Create indexes for common queries
