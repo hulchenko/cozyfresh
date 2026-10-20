@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 function Select({
   className,
   children,
+  onChange,
   ...props
 }: React.ComponentProps<"select">) {
   return (
@@ -16,6 +17,15 @@ function Select({
           "w-full appearance-none rounded-lg border border-border bg-card py-3 pl-4 pr-12 text-foreground focus:border-primary focus:outline-none",
           className
         )}
+        onChange={(event) => {
+          onChange?.(event);
+          // iOS Safari keeps the select focused while its picker closes and
+          // ignores taps meanwhile; blurring ends that at once. Touch only, so
+          // arrow keys keep working on desktop.
+          if (window.matchMedia("(pointer: coarse)").matches) {
+            event.currentTarget.blur();
+          }
+        }}
         {...props}
       >
         {children}
