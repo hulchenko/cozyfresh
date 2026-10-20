@@ -24,9 +24,6 @@ export const REVIEWS_DEFAULT_COUNT = 16;
 
 export const navItems = [
   { href: "/", label: "Home" },
-  { href: "/#about", label: "About" },
-  { href: "/#services", label: "Services" },
-  { href: "/#contact", label: "Contact" },
   { href: "/faq", label: "FAQ" },
   { href: "/book-service", label: "Book" },
 ] as const;

@@ -228,25 +228,12 @@ body {
   @apply font-body antialiased;
 }
 
-/* Prevent drawer from manipulating body position */
-body[data-vaul-drawer-visible] {
-  overflow: visible !important;
-  position: static !important;
-  top: auto !important;
-  left: auto !important;
-}
-
 /* The booking page has a fixed estimate bar at the bottom on small screens;
    it replaces the footer there. */
 @media (max-width: 1279px) {
   body:has([data-booking-flow]) > footer {
     display: none;
   }
-}
-
-/* Keep fixed header stable when drawer opens */
-header {
-  position: fixed !important;
 }
 
 a {
