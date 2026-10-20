@@ -97,6 +97,20 @@ input[type="number"] {
   color: hsl(var(--foreground));
 }
 
+/* Admin busy-day calendar: days with a booking / already marked busy
+   (both are disabled, so these must out-rank the disabled style above) */
+.rdp-booked .rdp-day_button:disabled {
+  background: hsl(var(--primary) / 0.2);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.rdp-blocked .rdp-day_button:disabled {
+  background: hsl(43 96% 56% / 0.4);
+  text-decoration: none;
+  font-weight: 600;
+}
+
 .rdp-nav button {
   color: hsl(var(--primary)) !important;
 }

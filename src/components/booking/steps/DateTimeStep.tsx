@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   BookingFormData,
   CleaningFrequency,
@@ -8,11 +8,11 @@ import {
 } from "@/types/booking";
 import { ErrorMessage } from "../ErrorMessage";
 import { FREQUENCY_LABELS, supportsFrequency } from "@/lib/booking-utils";
+import type { DateAvailability } from "@/lib/booking-service";
 import { cn } from "@/lib/utils";
 import { COMPANY_PHONE_DISPLAY, COMPANY_SMS_HREF } from "@/lib/constants";
-import { DayPicker } from "react-day-picker";
+import { Calendar, getBookableRange } from "@/components/ui/calendar";
 import { Loader2 } from "lucide-react";
-import "react-day-picker/style.css";
 
 interface DateTimeStepProps {
   formData: BookingFormData;
@@ -21,36 +21,25 @@ interface DateTimeStepProps {
     field: K,
     value: BookingFormData[K]
   ) => void;
-}
-
-interface DateAvailability {
-  [dateString: string]: {
-    bookings: number;
-    available: boolean;
-  };
+  initialMonth: { year: number; month: number };
+  initialAvailability: DateAvailability;
 }
 
 export function DateTimeStep({
   formData,
   errors,
   updateField,
+  initialMonth,
+  initialAvailability,
 }: DateTimeStepProps) {
-  const [loading, setLoading] = useState(true);
-  const [availability, setAvailability] = useState<DateAvailability>({});
-  const [month, setMonth] = useState<Date>(new Date());
+  const [loading, setLoading] = useState(false);
+  const [availability, setAvailability] =
+    useState<DateAvailability>(initialAvailability);
+  const [month, setMonth] = useState<Date>(
+    new Date(initialMonth.year, initialMonth.month - 1, 1)
+  );
 
-  const getMinDate = () => {
-    const minDate = new Date();
-    minDate.setDate(minDate.getDate() + 1);
-    minDate.setHours(0, 0, 0, 0);
-    return minDate;
-  };
-
-  const getMaxDate = () => {
-    const maxDate = new Date();
-    maxDate.setMonth(maxDate.getMonth() + 3);
-    return maxDate;
-  };
+  const { from: minDate, to: maxDate } = getBookableRange();
 
   const fetchAvailability = async (newMonth: Date) => {
     setLoading(true);
@@ -76,18 +65,14 @@ export function DateTimeStep({
     }
   };
 
-  useEffect(() => {
-    fetchAvailability(new Date());
-  }, []);
-
   const isDateUnavailable = (date: Date): boolean => {
     const dateStr = date.toISOString().split("T")[0];
     return availability[dateStr]?.available === false;
   };
 
   const disabledDates = (date: Date) => {
-    const isPast = date < getMinDate();
-    const isTooFar = date > getMaxDate();
+    const isPast = date < minDate;
+    const isTooFar = date > maxDate;
     const isFullyBooked = isDateUnavailable(date);
     const isSunday = date.getDay() === 0;
     return isPast || isTooFar || isFullyBooked || isSunday;
@@ -130,19 +115,17 @@ export function DateTimeStep({
               </div>
             </div>
           )}
-          <div className="mx-auto max-w-sm">
-            <DayPicker
-              mode="single"
-              required
-              selected={formData.selectedDate || undefined}
-              onSelect={handleDateChange}
-              disabled={disabledDates}
-              month={month}
-              onMonthChange={fetchAvailability}
-              fromDate={getMinDate()}
-              toDate={getMaxDate()}
-            />
-          </div>
+          <Calendar
+            mode="single"
+            required
+            selected={formData.selectedDate || undefined}
+            onSelect={handleDateChange}
+            disabled={disabledDates}
+            month={month}
+            onMonthChange={fetchAvailability}
+            fromDate={minDate}
+            toDate={maxDate}
+          />
         </div>
 
         <ErrorMessage message={errors.selectedDate} />

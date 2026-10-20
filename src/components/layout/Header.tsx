@@ -8,6 +8,9 @@ import { navItems, COMPANY_NAME } from "@/lib/constants";
 export function Header() {
   const pathname = usePathname();
 
+  // The admin dashboard has its own header.
+  if (pathname.startsWith("/admin/dashboard")) return null;
+
   return (
     <header className="fixed left-0 right-0 z-50 bg-card/95 backdrop-blur-xl border-b border-border shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
