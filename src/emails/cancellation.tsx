@@ -26,7 +26,7 @@ export default function CancellationEmail({ booking }: CancellationEmailProps) {
       accent={red}
       preview="Your CozyFresh booking is cancelled"
       heading="Your booking is cancelled"
-      subheading={`Hi ${firstName(booking.customer_name)}, your cleaning has been cancelled.`}
+      subheading={`Hi ${firstName(booking.customer_name)}, here is the booking we cancelled.`}
     >
       <DetailRows
         rows={[

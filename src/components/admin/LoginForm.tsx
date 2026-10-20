@@ -12,7 +12,7 @@ export function LoginForm() {
 
   return (
     <>
-      {state.error && (
+      {!pending && state.error && (
         <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-3 mb-6">
           <p className="text-sm text-red-700">{state.error}</p>
         </div>

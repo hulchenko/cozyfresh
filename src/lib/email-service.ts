@@ -3,7 +3,11 @@ import { Booking } from "@/types/database";
 import BookingConfirmationEmail from "@/emails/booking-confirmation";
 import CancellationEmail from "@/emails/cancellation";
 import { formatShortDate } from "@/lib/booking-utils";
-import { ADMIN_EMAIL, FROM_EMAIL } from "@/lib/email-config";
+import {
+  ADMIN_EMAIL,
+  FROM_EMAIL,
+  uniqueEmailHeaders,
+} from "@/lib/email-config";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -15,6 +19,7 @@ export async function sendBookingConfirmation(booking: Booking): Promise<void> {
   try {
     const result = await resend.emails.send({
       from: FROM_EMAIL,
+      headers: uniqueEmailHeaders(),
       to: booking.customer_email,
       subject: "Booking Confirmed - CozyFresh Cleaning",
       react: BookingConfirmationEmail({
@@ -37,6 +42,7 @@ export async function sendCancellationEmail(booking: Booking): Promise<void> {
   try {
     await resend.emails.send({
       from: FROM_EMAIL,
+      headers: uniqueEmailHeaders(),
       to: booking.customer_email,
       subject: "Booking Cancelled - CozyFresh",
       react: CancellationEmail({
@@ -57,6 +63,7 @@ export async function sendReminderEmail(booking: Booking): Promise<void> {
   try {
     const result = await resend.emails.send({
       from: FROM_EMAIL,
+      headers: uniqueEmailHeaders(),
       to: booking.customer_email,
       subject: "Reminder: Your CozyFresh Cleaning is Tomorrow! ✨",
       react: ReminderEmail({ booking, cancellationUrl }),
@@ -82,6 +89,7 @@ export async function sendAdminBookingNotification(
   try {
     const result = await resend.emails.send({
       from: FROM_EMAIL,
+      headers: uniqueEmailHeaders(),
       to: ADMIN_EMAIL,
       subject: `🔔 New Booking: ${booking.customer_name} - ${formatShortDate(booking.booking_date)}`,
       react: AdminBookingNotification({ booking }),
@@ -107,6 +115,7 @@ export async function sendAdminCancellationNotification(
   try {
     const result = await resend.emails.send({
       from: FROM_EMAIL,
+      headers: uniqueEmailHeaders(),
       to: ADMIN_EMAIL,
       subject: `⚠️ ${booking.late_cancellation ? "Late Cancellation" : "Booking Cancelled"}: ${booking.customer_name} - ${formatShortDate(booking.booking_date)}`,
       react: AdminCancellationNotification({ booking }),

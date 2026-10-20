@@ -225,18 +225,22 @@ export function AdminActions({
 
   return (
     <Section style={{ margin: "24px 0" }}>
-      <Button href={replyHref} style={primaryButton(accent)}>
+      <Button href={replyHref} style={{ ...primaryButton(accent), ...block }}>
         Reply to {firstName(name)}
       </Button>
       {number && (
-        <>
-          <Button href={`tel:${number}`} style={button}>
-            Call
-          </Button>
-          <Button href={`sms:${number}`} style={button}>
-            Text
-          </Button>
-        </>
+        <Row style={{ marginTop: "8px" }}>
+          <Column style={{ width: "50%", paddingRight: "4px" }}>
+            <Button href={`tel:${number}`} style={{ ...button, ...block }}>
+              Call
+            </Button>
+          </Column>
+          <Column style={{ width: "50%", paddingLeft: "4px" }}>
+            <Button href={`sms:${number}`} style={{ ...button, ...block }}>
+              Text
+            </Button>
+          </Column>
+        </Row>
       )}
     </Section>
   );
@@ -325,6 +329,14 @@ export const primaryButton = (accent = green) => ({
   borderColor: accent,
   color: "#ffffff",
 });
+
+const block = {
+  boxSizing: "border-box" as const,
+  display: "block",
+  marginRight: "0",
+  textAlign: "center" as const,
+  width: "100%",
+};
 
 const fullWidth = {
   boxSizing: "border-box" as const,

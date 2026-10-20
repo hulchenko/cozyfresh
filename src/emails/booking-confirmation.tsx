@@ -35,7 +35,7 @@ export default function BookingConfirmationEmail({
     <EmailShell
       preview={`Your CozyFresh cleaning request for ${bookingDate} is in`}
       heading={`We got your request, ${firstName(booking.customer_name)}`}
-      subheading="Thanks for choosing CozyFresh. We'll look over your details and reach out if we have any questions."
+      subheading="Thanks for choosing CozyFresh. Here is a summary of what you asked for."
     >
       <Callout>
         <CalloutLine strong>{bookingDate}</CalloutLine>

@@ -85,7 +85,7 @@ export function CancelBookingForm({
           </p>
         )}
 
-        {state.status === "error" && (
+        {!pending && state.status === "error" && (
           <p className="text-sm text-error mb-4" role="alert">
             {state.reason === "too_late" ? (
               <>

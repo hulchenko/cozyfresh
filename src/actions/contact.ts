@@ -2,7 +2,11 @@
 
 import { Resend } from "resend";
 import { contactSchema } from "@/lib/validation";
-import { ADMIN_EMAIL, FROM_EMAIL } from "@/lib/email-config";
+import {
+  ADMIN_EMAIL,
+  FROM_EMAIL,
+  uniqueEmailHeaders,
+} from "@/lib/email-config";
 import { CONTACT_LIMIT, countHits, recordHit } from "@/lib/rate-limit";
 import ContactConfirmationEmail from "@/emails/contact-confirmation";
 import AdminContactNotification from "@/emails/admin-contact-notification";
@@ -76,6 +80,7 @@ export async function sendContactMessage(
     // and the visitor is asked to retry.
     await deliver({
       from: FROM_EMAIL,
+      headers: uniqueEmailHeaders(),
       to: ADMIN_EMAIL,
       replyTo: email,
       subject: `New message from ${name.replace(/\s+/g, " ").trim()}`,
@@ -89,6 +94,7 @@ export async function sendContactMessage(
   try {
     await deliver({
       from: FROM_EMAIL,
+      headers: uniqueEmailHeaders(),
       to: email,
       subject: "We've received your message - CozyFresh",
       react: ContactConfirmationEmail({ name }),

@@ -31,8 +31,13 @@ function SubmitButton() {
 }
 
 export function ContactForm() {
-  const [state, formAction] = useActionState(sendContactMessage, INITIAL_STATE);
-  const errors = state.errors ?? {};
+  const [state, formAction, pending] = useActionState(
+    sendContactMessage,
+    INITIAL_STATE
+  );
+  // The last result stays in `state` until the next submit resolves, so hide it
+  // while a retry is in flight.
+  const errors = pending ? {} : (state.errors ?? {});
   const values = state.values;
 
   return (
@@ -127,12 +132,12 @@ export function ContactForm() {
 
       {/* Status messages with aria-live for screen readers */}
       <div aria-live="polite" aria-atomic="true">
-        {state.status === "success" && (
+        {!pending && state.status === "success" && (
           <p className="text-[15px] text-success font-medium" role="status">
             Thanks! Your message was sent.
           </p>
         )}
-        {state.status === "error" && !state.errors && (
+        {!pending && state.status === "error" && !state.errors && (
           <p className="text-[15px] text-destructive font-medium" role="alert">
             {state.formError ??
               "Something went wrong. Please try again or call us."}

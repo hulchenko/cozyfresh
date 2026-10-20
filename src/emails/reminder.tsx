@@ -52,7 +52,7 @@ export default function ReminderEmail({
       <Text style={signoff}>
         Questions or special requests? Text us at {COMPANY_PHONE_DISPLAY}.
         <br />
-        See you soon,
+        Talk soon,
         <br />
         <strong>Natalia &amp; Olena</strong>
       </Text>

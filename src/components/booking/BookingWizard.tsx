@@ -14,6 +14,7 @@ import {
 } from "@/components/booking/RunningEstimate";
 import { buildEstimateView } from "@/lib/estimate-view";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
+import { unstable_rethrow } from "next/navigation";
 import { useState, useTransition } from "react";
 import { submitBooking } from "@/actions/booking";
 import { ContactFallback } from "@/components/booking/StatusCard";
@@ -61,6 +62,8 @@ export function BookingWizard({
         // On success the action redirects, so a returned value is an error.
         setSubmitError(result.error);
       } catch (error) {
+        // A redirect after a successful booking rejects the action; it is not a failure.
+        unstable_rethrow(error);
         console.error("[Booking Form] Error:", error);
         setSubmitError("Error submitting booking. Please try again.");
       }

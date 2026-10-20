@@ -20,7 +20,7 @@ export default function ContactConfirmationEmail({
       subheading="We got your message."
     >
       <Text style={body}>
-        Natalia or Olena will get back to you, usually within 24 hours.
+        We&apos;ll get back to you, usually within 24 hours.
       </Text>
       <Text style={{ ...body, margin: "0 0 20px" }}>
         In a hurry? Text us at{" "}
