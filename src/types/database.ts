@@ -41,9 +41,6 @@ export interface Database {
           additional_notes: string | null;
           estimated_subtotal: number;
           billable_hours: number;
-          square_customer_id: string | null;
-          square_invoice_id: string | null;
-          square_invoice_number: string | null;
           created_at: string;
           updated_at: string;
           completed_at: string | null;
@@ -80,9 +77,6 @@ export interface Database {
           additional_notes?: string | null;
           estimated_subtotal: number;
           billable_hours: number;
-          square_customer_id?: string | null;
-          square_invoice_id?: string | null;
-          square_invoice_number?: string | null;
           created_at?: string;
           updated_at?: string;
           completed_at?: string | null;

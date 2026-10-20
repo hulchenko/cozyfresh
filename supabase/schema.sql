@@ -51,17 +51,12 @@ CREATE TABLE IF NOT EXISTS bookings (
   estimated_subtotal DECIMAL(10,2) NOT NULL,
   billable_hours DECIMAL(4,2) NOT NULL,
   
-  -- Square Integration
-  square_customer_id TEXT,
-  square_invoice_id TEXT,
-  
   -- Metadata & Timestamps
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW(),
   completed_at TIMESTAMPTZ,
   cancelled_at TIMESTAMPTZ,
   reminder_sent_at TIMESTAMPTZ,
-  square_invoice_number TEXT,
   frequency TEXT NOT NULL DEFAULT 'one-time'
 );
 

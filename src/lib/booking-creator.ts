@@ -3,19 +3,13 @@ import { Booking, BookingInsert } from "@/types/database";
 import { calculateBookingPrice } from "@/lib/pricing-calculator";
 import {
   createBooking as insertBooking,
-  deleteBooking,
   generateCancellationToken,
   getAvailability,
-  updateBookingSquareInvoice,
 } from "@/lib/booking-service";
 import {
   sendAdminBookingNotification,
   sendBookingConfirmation,
 } from "@/lib/email-service";
-import {
-  createSquareCustomer,
-  createSquareInvoiceDraft,
-} from "@/lib/square-helpers";
 import { bookingSubmissionSchema } from "@/lib/validation";
 import {
   buildBookingNotes,
@@ -74,47 +68,6 @@ export async function createBooking(
   const pricing = calculateBookingPrice(formData);
   const cancellationToken = generateCancellationToken();
 
-  let squareCustomerId: string;
-  try {
-    const customer = await createSquareCustomer({
-      name: formData.name,
-      email: formData.email,
-      phone: formData.phone,
-      address: formData.address,
-    });
-    squareCustomerId = customer.id;
-    console.log(
-      "[Booking Creator] ✅ Square customer created/found:",
-      squareCustomerId
-    );
-  } catch (error) {
-    console.error(
-      "[Booking Creator] ❌ Failed to create Square customer:",
-      error
-    );
-    const errorMessage =
-      error instanceof Error
-        ? error.message
-        : "Failed to create Square customer";
-
-    let userMessage =
-      "Failed to process booking. Please check your information and try again.";
-    if (errorMessage.includes("INVALID_PHONE_NUMBER")) {
-      userMessage =
-        "Invalid phone number format. Please use a valid phone number (e.g., (403) 555-0123).";
-    } else if (errorMessage.includes("INVALID_EMAIL")) {
-      userMessage =
-        "Invalid email address. Please check your email and try again.";
-    }
-
-    return {
-      success: false,
-      status: 400,
-      error: userMessage,
-      details: errorMessage,
-    };
-  }
-
   const bookingInsert: BookingInsert = {
     booking_date: bookingDate,
     status: "active",
@@ -150,72 +103,9 @@ export async function createBooking(
 
     estimated_subtotal: pricing.subtotal,
     billable_hours: pricing.billableHours,
-
-    square_customer_id: squareCustomerId || null,
   };
 
   const booking = await insertBooking(bookingInsert);
-
-  let squareInvoiceId: string;
-  let squareInvoiceNumber: string | null = null;
-  try {
-    const invoice = await createSquareInvoiceDraft({
-      customerId: squareCustomerId,
-      bookingDate: booking.booking_date,
-      formData,
-      pricing,
-    });
-    squareInvoiceId = invoice.id;
-    squareInvoiceNumber = invoice.invoiceNumber;
-
-    await updateBookingSquareInvoice(
-      booking.id,
-      squareInvoiceId,
-      squareInvoiceNumber
-    );
-    console.log(
-      "[Booking Creator] ✅ Square invoice created and linked:",
-      squareInvoiceId,
-      squareInvoiceNumber
-    );
-  } catch (error) {
-    console.error(
-      "[Booking Creator] ❌ Failed to create Square invoice:",
-      error
-    );
-    const invoiceMessage =
-      error instanceof Error
-        ? error.message
-        : "Failed to create Square invoice";
-
-    try {
-      await deleteBooking(booking.id);
-    } catch (deleteError) {
-      const deleteMessage =
-        deleteError instanceof Error
-          ? deleteError.message
-          : "Failed to delete booking";
-      console.error(
-        "[Booking Creator] ❌ Failed to cleanup booking after invoice error:",
-        deleteError
-      );
-
-      return {
-        success: false,
-        status: 500,
-        error:
-          "Failed to process booking, and automatic cleanup also failed. Please contact support.",
-        details: `Invoice error: ${invoiceMessage}; Cleanup error: ${deleteMessage}`,
-      };
-    }
-
-    return {
-      success: false,
-      status: 500,
-      error: "Failed to process booking. Please try again.",
-      details: invoiceMessage,
-    };
-  }
 
   try {
     await sendBookingConfirmation(booking);

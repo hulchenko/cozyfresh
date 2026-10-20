@@ -26,8 +26,6 @@ export default function BookingConfirmationEmail({
   booking,
   cancellationUrl,
 }: BookingConfirmationEmailProps) {
-  const invoiceId = booking?.square_invoice_id || "";
-
   const bookingDate = new Date(booking.booking_date).toLocaleDateString(
     "en-US",
     {
@@ -42,8 +40,7 @@ export default function BookingConfirmationEmail({
     <Html>
       <Head />
       <Preview>
-        Your CozyFresh cleaning is confirmed for {bookingDate} - Invoice ID:{" "}
-        {invoiceId}
+        Your CozyFresh cleaning is confirmed for {bookingDate}
       </Preview>
       <Body style={main}>
         <Container style={container}>

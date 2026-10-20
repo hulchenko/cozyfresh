@@ -24,8 +24,6 @@ interface AdminBookingNotificationProps {
 export default function AdminBookingNotification({
   booking,
 }: AdminBookingNotificationProps) {
-  const invoiceId = booking?.square_invoice_id || "";
-
   const bookingDate = new Date(booking.booking_date).toLocaleDateString(
     "en-US",
     {
@@ -40,7 +38,7 @@ export default function AdminBookingNotification({
     <Html>
       <Head />
       <Preview>
-        New booking from {booking.customer_name} - Invoice ID: {invoiceId}
+        New booking from {booking.customer_name}
       </Preview>
       <Body style={main}>
         <Container style={container}>

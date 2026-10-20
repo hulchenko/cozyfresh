@@ -234,37 +234,6 @@ export async function getTomorrowBookings(): Promise<Booking[]> {
   return data || [];
 }
 
-/**
- * Update booking with Square invoice ID and invoice number
- */
-export async function updateBookingSquareInvoice(
-  bookingId: string,
-  invoiceId: string,
-  invoiceNumber: string | null = null
-): Promise<void> {
-  await updateBooking(bookingId, {
-    square_invoice_id: invoiceId,
-    square_invoice_number: invoiceNumber,
-  });
-}
-
-/**
- * Delete a booking by ID
- */
-export async function deleteBooking(bookingId: string): Promise<void> {
-  const supabase = getServerSupabaseClient();
-
-  const { error } = await supabase
-    .from("bookings")
-    .delete()
-    .eq("id", bookingId);
-
-  if (error) {
-    console.error("[Booking Service] Error deleting booking:", error);
-    throw new Error("Failed to delete booking");
-  }
-}
-
 const MAX_BOOKINGS_PER_DAY = 2;
 
 export type DateAvailability = Record<

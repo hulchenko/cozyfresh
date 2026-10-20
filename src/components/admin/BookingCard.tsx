@@ -37,11 +37,6 @@ export function BookingCard({ booking }: { booking: Booking }) {
               Booked on{" "}
               {formatDateString(businessDate(new Date(booking.created_at)))}
             </p>
-            {booking.square_invoice_number && (
-              <p className="text-muted-foreground">
-                Square Invoice ID: {booking.square_invoice_number}
-              </p>
-            )}
           </div>
         </div>
       </div>
