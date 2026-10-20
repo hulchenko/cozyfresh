@@ -10,6 +10,7 @@ import {
   FloatingField,
   FLOATING_INPUT_CLASS,
 } from "@/components/FloatingField";
+import { LIMITS } from "@/lib/validation";
 import { cn } from "@/lib/utils";
 
 const INITIAL_STATE: ContactFormState = { status: "idle" };
@@ -45,6 +46,7 @@ export function ContactForm() {
         <Input
           className={FLOATING_INPUT_CLASS}
           id="name"
+          maxLength={LIMITS.name}
           autoComplete="name"
           spellCheck={false}
           placeholder=" "
@@ -60,6 +62,7 @@ export function ContactForm() {
         <Input
           className={FLOATING_INPUT_CLASS}
           id="email"
+          maxLength={LIMITS.email}
           type="email"
           inputMode="email"
           autoComplete="email"
@@ -77,6 +80,7 @@ export function ContactForm() {
         <Input
           className={FLOATING_INPUT_CLASS}
           id="phone"
+          maxLength={LIMITS.phone}
           type="tel"
           inputMode="tel"
           autoComplete="tel"
@@ -96,6 +100,7 @@ export function ContactForm() {
         <Textarea
           className={cn(FLOATING_INPUT_CLASS, "h-auto pt-6")}
           id="message"
+          maxLength={LIMITS.message}
           rows={3}
           placeholder=" "
           aria-required="true"
@@ -105,6 +110,18 @@ export function ContactForm() {
           defaultValue={values?.message}
         />
       </FloatingField>
+
+      {/* Honeypot: invisible to people and screen readers, bots fill it in. */}
+      <div aria-hidden="true" className="absolute -left-[9999px]">
+        <label htmlFor="website">Website</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
 
       <SubmitButton />
 
@@ -117,7 +134,8 @@ export function ContactForm() {
         )}
         {state.status === "error" && !state.errors && (
           <p className="text-[15px] text-destructive font-medium" role="alert">
-            Something went wrong. Please try again or call us.
+            {state.formError ??
+              "Something went wrong. Please try again or call us."}
           </p>
         )}
       </div>

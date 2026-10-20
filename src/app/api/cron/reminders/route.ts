@@ -1,50 +1,54 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getTomorrowBookings } from "@/lib/booking-service";
+import {
+  claimReminder,
+  getTomorrowBookings,
+  releaseReminder,
+} from "@/lib/booking-service";
 import { sendReminderEmail } from "@/lib/email-service";
+import { isCronAuthorized } from "@/lib/cron-auth";
 
 export async function GET(request: NextRequest) {
   try {
-    // Verify cron secret
-    const authHeader = request.headers.get("authorization");
-    if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+    if (!isCronAuthorized(request)) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
     console.log("[Cron] Running reminder email job...");
 
-    // Get bookings for tomorrow
     const bookings = await getTomorrowBookings();
-
     console.log(`[Cron] Found ${bookings.length} bookings for tomorrow`);
 
-    // Send reminder emails
-    const results = await Promise.allSettled(
+    const results = await Promise.all(
       bookings.map(async (booking) => {
+        // Another run may have taken this one since we listed it.
+        if (!(await claimReminder(booking.id))) return "skipped" as const;
         try {
           await sendReminderEmail(booking);
-          console.log(`[Cron] Sent reminder to: ${booking.customer_email}`);
-          return { success: true, booking: booking.id };
+          return "sent" as const;
         } catch (error) {
           console.error(
-            `[Cron] Failed to send reminder to ${booking.customer_email}:`,
+            `[Cron] Reminder failed for booking ${booking.id}:`,
             error
           );
-          return { success: false, booking: booking.id, error };
+          await releaseReminder(booking.id).catch((releaseError) =>
+            console.error(
+              `[Cron] Could not release reminder for booking ${booking.id}:`,
+              releaseError
+            )
+          );
+          return "failed" as const;
         }
       })
     );
 
-    const successful = results.filter((r) => r.status === "fulfilled").length;
-    const failed = results.filter((r) => r.status === "rejected").length;
-
-    console.log(
-      `[Cron] Reminder job complete: ${successful} sent, ${failed} failed`
-    );
+    const sent = results.filter((r) => r === "sent").length;
+    const failed = results.filter((r) => r === "failed").length;
+    console.log(`[Cron] Reminder job complete: ${sent} sent, ${failed} failed`);
 
     return NextResponse.json({
       success: true,
       total: bookings.length,
-      sent: successful,
+      sent,
       failed,
     });
   } catch (error) {
