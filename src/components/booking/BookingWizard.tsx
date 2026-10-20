@@ -153,7 +153,7 @@ export function BookingWizard({
         <h1 className="sr-only">Book your cleaning</h1>
         <ProgressBar currentStep={currentStep} />
 
-        <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="grid grid-cols-1 items-start gap-8 xl:grid-cols-[minmax(0,1fr)_340px]">
           <div className="bg-muted rounded-lg p-5 md:p-6 shadow-soft">
             {renderStep()}
 

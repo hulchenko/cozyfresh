@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import {
   adminLogin,
+  customer,
   dollars,
   expectedPrice,
   fillBooking,
@@ -16,9 +17,12 @@ import {
 test.beforeEach(resetWorld);
 test.setTimeout(60_000);
 
+// Measured against the device width: when the page overflows, a phone widens
+// its layout viewport to fit, so comparing with window.innerWidth always passes.
 const noSideScroll = (page: import("@playwright/test").Page) =>
   page.evaluate(
-    () => document.documentElement.scrollWidth <= window.innerWidth + 1
+    (deviceWidth) => document.documentElement.scrollWidth <= deviceWidth + 1,
+    page.viewportSize()!.width
   );
 
 test("a customer books from a phone, using the estimate bar", async ({
@@ -28,6 +32,10 @@ test("a customer books from a phone, using the estimate bar", async ({
     city: "airdrie" as const,
     pets: "light" as const,
     date: openDate(2),
+    // A long address must wrap on the review step, not push the page sideways.
+    who: customer({
+      email: `a.rather.long.email.address.${Date.now()}@mail.example-company.com`,
+    }),
   };
   const price = expectedPrice(journey);
   await page.goto("/book-service");
