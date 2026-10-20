@@ -22,19 +22,29 @@ export function generateCancellationToken(): string {
   return nanoid(32); // 32-character unique token
 }
 
+/** A database rejection, keeping the SQLSTATE so callers can tell rules apart. */
+export class StoreError extends Error {
+  constructor(
+    message: string,
+    readonly code?: string,
+    readonly details?: string
+  ) {
+    super(message);
+  }
+}
+
+function storeError(message: string, error: unknown): StoreError {
+  const { code, message: detail } = (error ?? {}) as {
+    code?: string;
+    message?: string;
+  };
+  return new StoreError(message, code, detail);
+}
+
 export async function createManualDayBlock(
   bookingDate: string,
   note: string | null = null
 ): Promise<ManualDayBlock> {
-  const availability = await getAvailability();
-  if ((availability[bookingDate]?.bookings ?? 0) > 0) {
-    const err = new Error(
-      "That day already has active website booking(s). Check the Bookings tab for that date before marking it busy here."
-    ) as Error & { code: string };
-    err.code = "ACTIVE_BOOKINGS_EXIST";
-    throw err;
-  }
-
   const supabase = getServerSupabaseClient();
 
   const insert: ManualDayBlockInsert = {
@@ -48,20 +58,17 @@ export async function createManualDayBlock(
     .select()
     .single();
 
+  if (error?.code === "CF003") {
+    const err = new Error(
+      "That day already has active website booking(s). Check the Bookings tab for that date before marking it busy here."
+    ) as Error & { code: string };
+    err.code = "ACTIVE_BOOKINGS_EXIST";
+    throw err;
+  }
+
   if (error || !data) {
     console.error("[Booking Service] Error creating manual day block:", error);
-    const err = new Error("Failed to create manual day block") as Error & {
-      code?: string;
-    };
-    if (
-      error &&
-      typeof error === "object" &&
-      "code" in error &&
-      typeof (error as { code: unknown }).code === "string"
-    ) {
-      err.code = (error as { code: string }).code;
-    }
-    throw err;
+    throw storeError("Failed to create manual day block", error);
   }
 
   return data as ManualDayBlock;
@@ -97,10 +104,59 @@ export async function createBooking(booking: BookingInsert): Promise<Booking> {
 
   if (error || !data) {
     console.error("[Booking Service] Error creating booking:", error);
-    throw new Error("Failed to create booking");
+    throw storeError("Failed to create booking", error);
   }
 
   return data;
+}
+
+/** Digits only, without a leading North American country code. */
+export function phoneKey(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+  return digits.length === 11 && digits.startsWith("1")
+    ? digits.slice(1)
+    : digits;
+}
+
+/** How many upcoming active bookings use this email, and how many use this phone. */
+export async function countUpcomingBookings(
+  email: string,
+  phone: string
+): Promise<{ byEmail: number; byPhone: number }> {
+  const supabase = getServerSupabaseClient();
+
+  const { data, error } = await supabase
+    .from("bookings")
+    .select("customer_email, customer_phone")
+    .eq("status", "active")
+    .gte("booking_date", businessDate());
+
+  if (error) {
+    console.error("[Booking Service] Error counting bookings:", error);
+    throw new Error("Failed to count bookings");
+  }
+
+  const rows = (data ?? []) as Pick<
+    Booking,
+    "customer_email" | "customer_phone"
+  >[];
+  const emailKey = email.trim().toLowerCase();
+  const wantedPhone = phoneKey(phone);
+  return {
+    byEmail: rows.filter(
+      (r) => r.customer_email.trim().toLowerCase() === emailKey
+    ).length,
+    byPhone: rows.filter((r) => phoneKey(r.customer_phone) === wantedPhone)
+      .length,
+  };
+}
+
+export async function markConfirmationSent(id: string): Promise<void> {
+  await updateBooking(id, { confirmation_sent_at: new Date().toISOString() });
+}
+
+export async function markAdminNotified(id: string): Promise<void> {
+  await updateBooking(id, { admin_notified_at: new Date().toISOString() });
 }
 
 /**
@@ -113,7 +169,7 @@ export async function getBookingById(id: string): Promise<Booking | null> {
     .from("bookings")
     .select("*")
     .eq("id", id)
-    .single();
+    .maybeSingle();
 
   if (error) {
     console.error("[Booking Service] Error fetching booking:", error);

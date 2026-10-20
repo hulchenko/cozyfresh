@@ -1,4 +1,4 @@
-import { ServiceType } from "@/types/booking";
+import { ServiceType, type City } from "@/types/booking";
 
 export const PRICING_CONFIG = {
   hourlyRate: {
@@ -55,8 +55,8 @@ export const PRICING_CONFIG = {
   },
 
   travelFees: {
-    calgaryCity: 0,
-    within50km: 50,
+    calgary: 0,
+    nearbyTown: 50,
   },
 
   tax: {
@@ -69,7 +69,7 @@ export const PRICING_DISPLAY = {
   totalHourly: `$${PRICING_CONFIG.hourlyRate.total}`,
   minimumCharge: `$${PRICING_CONFIG.minimums.charge}`,
   minimumHours: PRICING_CONFIG.minimums.hours,
-  travelFee: `$${PRICING_CONFIG.travelFees.within50km}`,
+  travelFee: `$${PRICING_CONFIG.travelFees.nearbyTown}`,
   typicalRangeLow: `$${PRICING_CONFIG.minimums.charge}`,
   typicalRangeHigh: `$${PRICING_CONFIG.minimums.charge * 2}`,
 };
@@ -100,3 +100,17 @@ export const isDeepCleaning = (serviceType: ServiceType): boolean => {
     serviceType === ServiceType.MOVE_IN_OUT
   );
 };
+
+export const CITY_LABELS: Record<City, string> = {
+  calgary: "Calgary",
+  airdrie: "Airdrie",
+  cochrane: "Cochrane",
+  chestermere: "Chestermere",
+  okotoks: "Okotoks",
+  strathmore: "Strathmore",
+};
+
+export const travelFeeDollars = (city: City): number =>
+  city === "calgary"
+    ? PRICING_CONFIG.travelFees.calgary
+    : PRICING_CONFIG.travelFees.nearbyTown;

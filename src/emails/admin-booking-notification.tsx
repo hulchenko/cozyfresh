@@ -14,6 +14,8 @@ import {
 } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
+import { EstimateLines } from "./estimate-lines";
+import { formatLongDate } from "@/lib/booking-utils";
 import { formatEstimatedTime } from "@/lib/pricing-calculator";
 import { formatHomeSize } from "@/lib/pricing-config";
 
@@ -24,22 +26,12 @@ interface AdminBookingNotificationProps {
 export default function AdminBookingNotification({
   booking,
 }: AdminBookingNotificationProps) {
-  const bookingDate = new Date(booking.booking_date).toLocaleDateString(
-    "en-US",
-    {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    }
-  );
+  const bookingDate = formatLongDate(booking.booking_date);
 
   return (
     <Html>
       <Head />
-      <Preview>
-        New booking from {booking.customer_name}
-      </Preview>
+      <Preview>New booking from {booking.customer_name}</Preview>
       <Body style={main}>
         <Container style={container}>
           {/* Header */}
@@ -85,10 +77,7 @@ export default function AdminBookingNotification({
                 <strong>Address:</strong> {booking.customer_address}
               </Text>
 
-              <Text style={detailRow}>
-                <strong>Estimated Total:</strong> ${booking.estimated_subtotal}{" "}
-                (excl. GST)
-              </Text>
+              <EstimateLines booking={booking} />
             </Section>
 
             {/* Complete Service Details */}
@@ -218,9 +207,7 @@ export default function AdminBookingNotification({
               <Text style={serviceItem}>
                 • Estimated Time: {formatEstimatedTime(booking.billable_hours)}
               </Text>
-              <Text style={serviceItem}>
-                • Subtotal: ${booking.estimated_subtotal} (excl. GST)
-              </Text>
+              <EstimateLines booking={booking} />
             </Section>
 
             {/* CTA to Dashboard */}

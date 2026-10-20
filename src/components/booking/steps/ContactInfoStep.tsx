@@ -1,13 +1,15 @@
 "use client";
 
-import { BookingFormData, FormErrors } from "@/types/booking";
+import { BookingFormData, CITIES, City, FormErrors } from "@/types/booking";
 import {
   FloatingField,
   FLOATING_INPUT_CLASS,
 } from "@/components/FloatingField";
 import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { formatPhoneNumber } from "@/lib/validation";
+import { LIMITS, formatPhoneNumber } from "@/lib/validation";
+import { CITY_LABELS, PRICING_DISPLAY } from "@/lib/pricing-config";
 import { cn } from "@/lib/utils";
 
 interface ContactInfoStepProps {
@@ -52,6 +54,7 @@ export function ContactInfoStep({
           <Input
             className={FLOATING_INPUT_CLASS}
             id="name"
+            maxLength={LIMITS.name}
             autoComplete="name"
             spellCheck={false}
             placeholder=" "
@@ -67,6 +70,7 @@ export function ContactInfoStep({
           <Input
             className={FLOATING_INPUT_CLASS}
             id="email"
+            maxLength={LIMITS.email}
             type="email"
             inputMode="email"
             autoComplete="email"
@@ -84,6 +88,7 @@ export function ContactInfoStep({
           <Input
             className={FLOATING_INPUT_CLASS}
             id="phone"
+            maxLength={LIMITS.phone}
             type="tel"
             inputMode="tel"
             autoComplete="tel"
@@ -98,6 +103,34 @@ export function ContactInfoStep({
           />
         </FloatingField>
 
+        <div>
+          <label
+            htmlFor="city"
+            className="block text-foreground font-medium text-sm mb-2"
+          >
+            City *
+          </label>
+          <Select
+            id="city"
+            value={formData.city}
+            onChange={(e) => updateField("city", e.target.value as City)}
+          >
+            {CITIES.map((city) => (
+              <option key={city} value={city}>
+                {CITY_LABELS[city]}
+              </option>
+            ))}
+          </Select>
+          <p className="mt-1.5 text-xs text-muted-foreground">
+            {PRICING_DISPLAY.travelFee} travel fee outside Calgary.
+          </p>
+          {errors.city && (
+            <p className="mt-1 text-[13px] text-destructive" role="alert">
+              {errors.city}
+            </p>
+          )}
+        </div>
+
         <FloatingField
           id="address"
           label="Property address *"
@@ -106,6 +139,7 @@ export function ContactInfoStep({
           <Input
             className={FLOATING_INPUT_CLASS}
             id="address"
+            maxLength={LIMITS.address}
             autoComplete="street-address"
             placeholder=" "
             aria-required="true"
@@ -116,11 +150,26 @@ export function ContactInfoStep({
           />
         </FloatingField>
 
+        {/* Honeypot: invisible to people and screen readers, bots fill it in. */}
+        <div aria-hidden="true" className="absolute -left-[9999px]">
+          <label htmlFor="website">Website</label>
+          <input
+            id="website"
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={formData.website ?? ""}
+            onChange={(e) => updateField("website", e.target.value)}
+          />
+        </div>
+
         {OPTIONAL_NOTES.map(({ field, label }) => (
           <FloatingField key={field} id={field} label={label}>
             <Textarea
               className={cn(FLOATING_INPUT_CLASS, "h-auto pt-6")}
               id={field}
+              maxLength={LIMITS.note}
               rows={2}
               placeholder=" "
               value={formData[field]}

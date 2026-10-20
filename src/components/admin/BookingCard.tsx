@@ -16,11 +16,24 @@ import {
   getServiceTypeLabel,
   businessDate,
 } from "@/lib/booking-utils";
-import { formatEstimatedTime } from "@/lib/pricing-calculator";
-import { formatHomeSize } from "@/lib/pricing-config";
+import {
+  formatCents,
+  formatEstimatedTime,
+  storedEstimate,
+} from "@/lib/pricing-calculator";
+import { CITY_LABELS, formatHomeSize } from "@/lib/pricing-config";
 import type { Booking } from "@/types/database";
 
 export function BookingCard({ booking }: { booking: Booking }) {
+  const estimate = storedEstimate(booking);
+  const warnings = [
+    booking.status === "cancelled" &&
+      booking.late_cancellation &&
+      "Late cancellation: under 24 hours' notice",
+    !booking.confirmation_sent_at && "Customer email not sent",
+    !booking.admin_notified_at && "Admin email not sent",
+  ].filter(Boolean);
+
   return (
     <div className="bg-muted border border-border rounded-lg p-4 sm:p-6 space-y-4 h-fit">
       {/* Date */}
@@ -40,6 +53,17 @@ export function BookingCard({ booking }: { booking: Booking }) {
           </div>
         </div>
       </div>
+
+      {warnings.length > 0 && (
+        <ul
+          className="space-y-1 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-[13px] text-destructive"
+          role="status"
+        >
+          {warnings.map((warning) => (
+            <li key={String(warning)}>{warning}</li>
+          ))}
+        </ul>
+      )}
 
       {/* Customer Info */}
       <div className="space-y-2 text-sm">
@@ -74,13 +98,16 @@ export function BookingCard({ booking }: { booking: Booking }) {
           <MapPin className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
           <span className="text-foreground break-words">
             {booking.customer_address}
+            {booking.city && ` · ${CITY_LABELS[booking.city]}`}
           </span>
         </div>
 
         <div className="flex items-start gap-2">
           <DollarSign className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
           <span className="text-foreground font-semibold">
-            ${booking.estimated_subtotal} (excl. GST)
+            {formatCents(estimate.subtotalCents)} + GST
+            {estimate.travelFeeCents > 0 &&
+              ` (incl. ${formatCents(estimate.travelFeeCents)} travel)`}
           </span>
         </div>
       </div>
@@ -254,7 +281,8 @@ export function BookingCard({ booking }: { booking: Booking }) {
               <p>
                 Subtotal:{" "}
                 <span className="text-foreground">
-                  ${booking.estimated_subtotal} (excl. GST)
+                  {formatCents(estimate.subtotalCents)} before GST,{" "}
+                  {formatCents(estimate.totalCents)} with GST
                 </span>
               </p>
             </div>

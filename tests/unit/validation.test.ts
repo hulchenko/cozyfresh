@@ -1,0 +1,396 @@
+import { describe, expect, it } from "vitest";
+import {
+  bookingSubmissionSchema,
+  contactSchema,
+  stepSchemas,
+} from "@/lib/validation";
+import { buildBookingNotes, getRecurringFrequency } from "@/lib/booking-utils";
+import { BookingStep, CleaningFrequency, ServiceType } from "@/types/booking";
+import { CITIES, makeSubmission, type Overrides } from "../helpers/fixtures";
+
+const parse = (overrides: Overrides = {}) =>
+  bookingSubmissionSchema.safeParse(makeSubmission(overrides));
+
+/** The error must be about this field, so a missing unrelated field can't pass the test. */
+function rejectedAt(overrides: Overrides, field: string): boolean {
+  const result = parse(overrides);
+  return (
+    !result.success && result.error.issues.some((i) => i.path[0] === field)
+  );
+}
+
+const accepted = (overrides: Overrides, field: string): boolean =>
+  !rejectedAt(overrides, field);
+
+const makeEmail = (length: number) =>
+  `${"a".repeat(64)}@${"b".repeat(length - 65 - 4)}.com`;
+
+describe("booking schema: valid payload", () => {
+  it("VA-01 accepts a complete payload without client travel flags", () => {
+    const result = parse();
+    expect(
+      result.success,
+      JSON.stringify(!result.success && result.error.issues)
+    ).toBe(true);
+  });
+
+  it("VA-02 each required field missing is reported on that field", () => {
+    const required = [
+      "serviceType",
+      "squareFootage",
+      "bedrooms",
+      "bathrooms",
+      "kitchens",
+      "windows",
+      "petHairLevel",
+      "hasBasement",
+      "blindsWindows",
+      "hasLaundryRoom",
+      "staircases",
+      "bedsheetChanges",
+      "cleanFridge",
+      "cleanOven",
+      "furnitureCleaning",
+      "selectedDate",
+      "city",
+      "name",
+      "email",
+      "phone",
+      "address",
+      "termsAccepted",
+    ];
+    for (const field of required) {
+      expect(rejectedAt({ [field]: undefined }, field), field).toBe(true);
+    }
+  });
+});
+
+describe("booking schema: enums", () => {
+  it.each([
+    ["serviceType", "commercial"],
+    ["serviceType", "Regular"],
+    ["serviceType", ""],
+    ["frequency", "daily"],
+    ["petHairLevel", "extreme"],
+    ["petHairLevel", "HEAVY"],
+    ["petHairLevel", ""],
+    ["city", "toronto"],
+    ["city", "Calgary"],
+    ["city", ""],
+  ])("VA-03 / PR-16 %s = %j is rejected", (field, value) => {
+    expect(rejectedAt({ [field]: value }, field)).toBe(true);
+  });
+
+  it.each(CITIES)("VA-03 city %s is accepted", (city) => {
+    expect(accepted({ city }, "city")).toBe(true);
+  });
+
+  it.each(Object.values(ServiceType))(
+    "VA-03 service %s is accepted",
+    (serviceType) => {
+      expect(accepted({ serviceType }, "serviceType")).toBe(true);
+    }
+  );
+});
+
+describe("booking schema: numbers", () => {
+  const bad = [-1, 2.5, Number.NaN, Number.POSITIVE_INFINITY, "2", null];
+
+  it.each([
+    ["bedrooms", 1, 20],
+    ["bathrooms", 1, 20],
+    ["kitchens", 1, 10],
+    ["windows", 0, 50],
+    ["blindsWindows", 0, 50],
+    ["staircases", 0, 10],
+    ["bedsheetChanges", 0, 20],
+  ])("VA-04 %s accepts %i..%i and nothing outside", (field, min, max) => {
+    expect(accepted({ [field]: min }, field)).toBe(true);
+    expect(accepted({ [field]: max }, field)).toBe(true);
+    expect(rejectedAt({ [field]: max + 1 }, field)).toBe(true);
+    expect(rejectedAt({ [field]: min - 1 }, field)).toBe(true);
+    for (const value of bad) {
+      expect(rejectedAt({ [field]: value }, field), String(value)).toBe(true);
+    }
+  });
+
+  it.each([
+    ["oneSeater", 10],
+    ["twoSeater", 10],
+    ["threeSeater", 10],
+    ["chair", 20],
+  ])(
+    "VA-04 furniture %s accepts up to %i, rejects over and negative",
+    (key, max) => {
+      const furniture = (n: number) => ({
+        oneSeater: 0,
+        twoSeater: 0,
+        threeSeater: 0,
+        chair: 0,
+        [key]: n,
+      });
+      expect(
+        accepted({ furnitureCleaning: furniture(max) }, "furnitureCleaning")
+      ).toBe(true);
+      expect(
+        rejectedAt(
+          { furnitureCleaning: furniture(max + 1) },
+          "furnitureCleaning"
+        )
+      ).toBe(true);
+      expect(
+        rejectedAt({ furnitureCleaning: furniture(-1) }, "furnitureCleaning")
+      ).toBe(true);
+      expect(
+        rejectedAt({ furnitureCleaning: furniture(1.5) }, "furnitureCleaning")
+      ).toBe(true);
+    }
+  );
+
+  it("VA-04 square footage must be a positive integer", () => {
+    for (const value of [0, -5, 1.5, "1200", null]) {
+      expect(
+        rejectedAt({ squareFootage: value }, "squareFootage"),
+        String(value)
+      ).toBe(true);
+    }
+  });
+});
+
+describe("booking schema: text fields", () => {
+  it.each([
+    ["whitespace only", "   ", false],
+    ["one character", "A", false],
+    ["two characters", "Al", true],
+    ["accents", "Zoë Müller", true],
+    ["non-latin", "李雷", true],
+  ])("VA-06 name: %s", (_label, name, ok) => {
+    expect(accepted({ name }, "name")).toBe(ok);
+  });
+
+  it.each([
+    ["no at sign", "anna.example.com"],
+    ["spaces inside", "an na@example.com"],
+    ["no domain", "anna@"],
+    ["no tld", "anna@example"],
+    ["double dot", "anna@example..com"],
+    ["empty", ""],
+  ])("VA-07 email rejects %s", (_label, email) => {
+    expect(rejectedAt({ email }, "email")).toBe(true);
+  });
+
+  it("VA-07 email is trimmed and lower-cased", () => {
+    const result = parse({ email: "  Anna@Example.COM " });
+    expect(result.success).toBe(true);
+    expect(result.success && result.data.email).toBe("anna@example.com");
+  });
+
+  it.each([
+    ["nine digits", "403555012", false],
+    ["ten digits", "4035550123", true],
+    ["formatted", "(403) 555-0123", true],
+    ["with country code", "+1 403 555 0123", true],
+    ["letters only", "abcdefghij", false],
+    ["empty", "", false],
+  ])("VA-08 phone: %s", (_label, phone, ok) => {
+    expect(accepted({ phone }, "phone")).toBe(ok);
+  });
+
+  it("VA-09 terms must be exactly true", () => {
+    for (const value of [false, undefined, "true", 1, null]) {
+      expect(
+        rejectedAt({ termsAccepted: value }, "termsAccepted"),
+        String(value)
+      ).toBe(true);
+    }
+  });
+});
+
+describe("booking schema: length limits", () => {
+  it.each([
+    ["name", 100, (n: number) => "n".repeat(n)],
+    ["email", 254, makeEmail],
+    ["phone", 30, (n: number) => "4".repeat(n)],
+    ["address", 200, (n: number) => "a".repeat(n)],
+    ["parking", 500, (n: number) => "p".repeat(n)],
+    ["accessDetails", 500, (n: number) => "d".repeat(n)],
+    ["additionalNotes", 500, (n: number) => "x".repeat(n)],
+  ])(
+    "VA-05 %s: %i characters accepted, one more rejected",
+    (field, max, make) => {
+      expect(accepted({ [field]: make(max) }, field)).toBe(true);
+      expect(rejectedAt({ [field]: make(max + 1) }, field)).toBe(true);
+    }
+  );
+});
+
+describe("booking schema: untrusted input", () => {
+  it("VA-10 unknown fields are stripped, never persisted", () => {
+    const result = parse({
+      status: "completed",
+      estimated_subtotal: 1,
+      cancellation_token: "mine",
+      id: "x",
+    });
+    expect(result.success).toBe(true);
+    if (result.success) {
+      for (const key of [
+        "status",
+        "estimated_subtotal",
+        "cancellation_token",
+        "id",
+      ]) {
+        expect(result.data).not.toHaveProperty(key);
+      }
+    }
+  });
+
+  it("VA-11 client travel and price flags are ignored", () => {
+    const result = parse({
+      city: "calgary",
+      requiresTravelFee: false,
+      isWithinCalgary: false,
+      travelFee: 0,
+      total: 1,
+    });
+    expect(result.success).toBe(true);
+    if (result.success) {
+      for (const key of [
+        "requiresTravelFee",
+        "isWithinCalgary",
+        "travelFee",
+        "total",
+      ]) {
+        expect(result.data).not.toHaveProperty(key);
+      }
+    }
+  });
+
+  it("VA-12 a missing frequency defaults to one-time", () => {
+    const result = parse({ frequency: undefined });
+    expect(result.success).toBe(true);
+    expect(result.success && result.data.frequency).toBe(
+      CleaningFrequency.ONE_TIME
+    );
+  });
+
+  it("__proto__ keys are ignored", () => {
+    const payload = JSON.parse(
+      JSON.stringify(makeSubmission()).replace(
+        "{",
+        '{"__proto__":{"polluted":true},'
+      )
+    );
+    bookingSubmissionSchema.safeParse(payload);
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+  });
+});
+
+describe("recurring frequency", () => {
+  it.each([
+    [ServiceType.REGULAR, CleaningFrequency.WEEKLY, CleaningFrequency.WEEKLY],
+    [
+      ServiceType.DEEP_CLEAN,
+      CleaningFrequency.MONTHLY,
+      CleaningFrequency.MONTHLY,
+    ],
+    [ServiceType.REGULAR, CleaningFrequency.ONE_TIME, null],
+    [ServiceType.AIRBNB, CleaningFrequency.WEEKLY, null],
+    [ServiceType.MOVE_IN_OUT, CleaningFrequency.BIWEEKLY, null],
+  ])("VA-13 %s + %s -> %s", (serviceType, frequency, expected) => {
+    expect(getRecurringFrequency({ serviceType, frequency })).toBe(expected);
+  });
+
+  it("BK-03 the notes start with the recurring line, then the customer's notes", () => {
+    expect(
+      buildBookingNotes({
+        serviceType: ServiceType.REGULAR,
+        frequency: CleaningFrequency.WEEKLY,
+        additionalNotes: "  Gate code 1234 ",
+      })
+    ).toBe("Would like regular visits: weekly. Gate code 1234");
+  });
+
+  it("BK-04 no frequency and no notes gives null", () => {
+    expect(
+      buildBookingNotes({
+        serviceType: ServiceType.REGULAR,
+        frequency: CleaningFrequency.ONE_TIME,
+        additionalNotes: "   ",
+      })
+    ).toBeNull();
+  });
+});
+
+describe("wizard step schemas", () => {
+  it("each step only validates its own fields", () => {
+    expect(
+      stepSchemas[BookingStep.REVIEW].safeParse({ termsAccepted: true }).success
+    ).toBe(true);
+    expect(
+      stepSchemas[BookingStep.REVIEW].safeParse({ termsAccepted: false })
+        .success
+    ).toBe(false);
+  });
+
+  it("the contact step also requires the city", () => {
+    const contact = stepSchemas[BookingStep.CONTACT];
+    const base = {
+      name: "Anna Smith",
+      email: "anna@example.com",
+      phone: "4035550123",
+      address: "123 Main St",
+    };
+    expect(contact.safeParse({ ...base, city: "airdrie" }).success).toBe(true);
+    expect(contact.safeParse(base).success).toBe(false);
+  });
+});
+
+describe("contact schema", () => {
+  const valid = {
+    name: "Anna",
+    email: "anna@example.com",
+    phone: "",
+    message: "Do you clean condos?",
+  };
+  const issueAt = (input: Record<string, unknown>, field: string) => {
+    const result = contactSchema.safeParse({ ...valid, ...input });
+    return (
+      !result.success && result.error.issues.some((i) => i.path[0] === field)
+    );
+  };
+
+  it("VA-15 a valid message with an empty phone is accepted", () => {
+    expect(contactSchema.safeParse(valid).success).toBe(true);
+    expect(
+      contactSchema.safeParse({ ...valid, phone: undefined }).success
+    ).toBe(true);
+  });
+
+  it.each([
+    ["name", "A", "n".repeat(100), "n".repeat(101)],
+    ["message", "too short", "m".repeat(2000), "m".repeat(2001)],
+  ])("VA-15 %s: minimum and maximum", (field, tooShort, atMax, overMax) => {
+    expect(issueAt({ [field]: tooShort }, field)).toBe(true);
+    expect(issueAt({ [field]: atMax }, field)).toBe(false);
+    expect(issueAt({ [field]: overMax }, field)).toBe(true);
+  });
+
+  it("VA-15 message accepts exactly 10 characters", () => {
+    expect(issueAt({ message: "1234567890" }, "message")).toBe(false);
+  });
+
+  it("VA-15 phone: nine digits rejected, ten accepted", () => {
+    expect(issueAt({ phone: "403555012" }, "phone")).toBe(true);
+    expect(issueAt({ phone: "4035550123" }, "phone")).toBe(false);
+  });
+
+  it("VA-15 email is validated and normalised", () => {
+    expect(issueAt({ email: "nope" }, "email")).toBe(true);
+    const result = contactSchema.safeParse({
+      ...valid,
+      email: " Anna@Example.COM ",
+    });
+    expect(result.success && result.data.email).toBe("anna@example.com");
+  });
+});

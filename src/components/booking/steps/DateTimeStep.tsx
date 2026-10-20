@@ -6,7 +6,11 @@ import {
   FormErrors,
 } from "@/types/booking";
 import { ErrorMessage } from "../ErrorMessage";
-import { FREQUENCY_LABELS, supportsFrequency } from "@/lib/booking-utils";
+import {
+  FREQUENCY_LABELS,
+  isBookableDate,
+  supportsFrequency,
+} from "@/lib/booking-utils";
 import type { DateAvailability } from "@/lib/booking-service";
 import { cn } from "@/lib/utils";
 import { COMPANY_PHONE_DISPLAY, COMPANY_SMS_HREF } from "@/lib/constants";
@@ -31,12 +35,10 @@ export function DateTimeStep({
 }: DateTimeStepProps) {
   const { from: minDate, to: maxDate } = getBookableRange();
 
+  // The same rule the server enforces: notice cutoff, range and no Sundays.
   const disabledDates = (date: Date) => {
-    const isPast = date < minDate;
-    const isTooFar = date > maxDate;
-    const isFullyBooked = availability[toDateString(date)]?.full ?? false;
-    const isSunday = date.getDay() === 0;
-    return isPast || isTooFar || isFullyBooked || isSunday;
+    const day = toDateString(date);
+    return !isBookableDate(day) || (availability[day]?.full ?? false);
   };
 
   const handleDateChange = (date: Date | undefined) => {

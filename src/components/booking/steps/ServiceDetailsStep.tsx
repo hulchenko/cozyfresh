@@ -64,7 +64,10 @@ export function ServiceDetailsStep({
         </Select>
         <p className="mt-1.5 text-xs text-muted-foreground">
           Office or post-construction?{" "}
-          <Link href="/#contact" className="text-primary hover:underline">
+          <Link
+            href="/#contact"
+            className="text-primary underline underline-offset-2"
+          >
             Get a quote &rarr;
           </Link>
         </p>

@@ -19,6 +19,17 @@ export enum PetHairLevel {
   HEAVY = "heavy",
 }
 
+export const CITIES = [
+  "calgary",
+  "airdrie",
+  "cochrane",
+  "chestermere",
+  "okotoks",
+  "strathmore",
+] as const;
+
+export type City = (typeof CITIES)[number];
+
 export enum BookingStep {
   SERVICE_DETAILS = 0,
   ADD_ONS = 1,
@@ -69,9 +80,11 @@ export interface BookingDetails {
   accessDetails: string;
   additionalNotes: string;
 
-  // Location for travel fee calculation
-  isWithinCalgary: boolean;
-  requiresTravelFee: boolean;
+  // Decides the travel fee
+  city: City;
+
+  // Hidden field only bots fill in
+  website?: string;
 
   // Review & Terms (Step 5)
   termsAccepted: boolean;
@@ -95,10 +108,16 @@ export interface PriceBreakdown {
   billableHours: number;
   baseLabor: number;
   fixedFees: number;
+  /** Dollars, taxable: services, fixed fees and travel fee. */
   subtotal: number;
   gst: number;
   travelFee: number;
   total: number;
+  /** The same amounts in whole cents; this is what gets stored. */
+  subtotalCents: number;
+  gstCents: number;
+  travelFeeCents: number;
+  totalCents: number;
 }
 
 export interface FormErrors {

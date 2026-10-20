@@ -1,5 +1,6 @@
 import {
   BookingStep,
+  CITIES,
   CleaningFrequency,
   FormErrors,
   PetHairLevel,
@@ -7,19 +8,42 @@ import {
 } from "@/types/booking";
 import { z, ZodError, ZodTypeAny } from "zod";
 
+export const LIMITS = {
+  name: 100,
+  email: 254,
+  phone: 30,
+  address: 200,
+  note: 500,
+  message: 2000,
+} as const;
+
+const emailField = (message: string) =>
+  z.string().trim().toLowerCase().max(LIMITS.email, message).email(message);
+
 // Contact form validation schema
 export const contactSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
-  email: z.string().email("Invalid email address"),
+  name: z
+    .string()
+    .min(2, "Name must be at least 2 characters")
+    .max(LIMITS.name, `Name must be at most ${LIMITS.name} characters`),
+  email: emailField("Invalid email address"),
   phone: z
     .string()
     .trim()
+    .max(LIMITS.phone, "Phone number is too long")
     .refine(
       (value) => value === "" || isValidPhone(value),
       "Phone number must be at least 10 digits"
     )
     .optional(),
-  message: z.string().min(10, "Message must be at least 10 characters"),
+  message: z
+    .string()
+    .min(10, "Message must be at least 10 characters")
+    .max(
+      LIMITS.message,
+      `Message must be at most ${LIMITS.message} characters`
+    ),
+  website: z.string().optional(),
 });
 
 function isValidPhone(phone: string): boolean {
@@ -53,6 +77,15 @@ const selectedDateSchema = z.coerce
   .refine((date): date is Date => date !== null, {
     message: "Please select a date",
   });
+
+/** YYYY-MM-DD that exists on the calendar (rejects 2026-02-30 and 2027-02-29). */
+function isCalendarDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return (
+    !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
+  );
+}
 
 const bookingFormSchema = z.object({
   serviceType: z.nativeEnum(ServiceType, {
@@ -88,20 +121,39 @@ const bookingFormSchema = z.object({
 
   selectedDate: selectedDateSchema,
 
-  name: z.string().refine((s) => s.trim().length >= 2, {
-    message: "Please enter your full name",
+  city: z.enum(CITIES, {
+    errorMap: () => ({ message: "Please select your city" }),
   }),
-  email: z.string().email("Please enter a valid email address"),
-  phone: z.string().refine(isValidPhone, "Please enter a valid phone number"),
-  address: z.string().refine((s) => s.trim().length >= 5, {
-    message: "Please enter your property address",
-  }),
-  parking: z.string(),
-  accessDetails: z.string(),
-  additionalNotes: z.string(),
 
-  isWithinCalgary: z.boolean(),
-  requiresTravelFee: z.boolean(),
+  name: z
+    .string()
+    .max(LIMITS.name, `Name must be at most ${LIMITS.name} characters`)
+    .refine((s) => s.trim().length >= 2, {
+      message: "Please enter your full name",
+    }),
+  email: emailField("Please enter a valid email address"),
+  phone: z
+    .string()
+    .max(LIMITS.phone, "Phone number is too long")
+    .refine(isValidPhone, "Please enter a valid phone number"),
+  address: z
+    .string()
+    .max(LIMITS.address, `Address must be at most ${LIMITS.address} characters`)
+    .refine((s) => s.trim().length >= 5, {
+      message: "Please enter your property address",
+    }),
+  parking: z
+    .string()
+    .max(LIMITS.note, `Keep this under ${LIMITS.note} characters`),
+  accessDetails: z
+    .string()
+    .max(LIMITS.note, `Keep this under ${LIMITS.note} characters`),
+  additionalNotes: z
+    .string()
+    .max(LIMITS.note, `Keep this under ${LIMITS.note} characters`),
+
+  // Hidden field only bots fill in.
+  website: z.string().optional(),
 
   termsAccepted: z.literal(true, {
     errorMap: () => ({ message: "Please accept the terms and conditions" }),
@@ -110,7 +162,7 @@ const bookingFormSchema = z.object({
 
 // The server receives the date as a plain YYYY-MM-DD string.
 export const bookingSubmissionSchema = bookingFormSchema.extend({
-  selectedDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Please select a date"),
+  selectedDate: z.string().refine(isCalendarDate, "Please select a date"),
 });
 
 export const stepSchemas: Record<BookingStep, ZodTypeAny> = {
@@ -138,6 +190,7 @@ export const stepSchemas: Record<BookingStep, ZodTypeAny> = {
     frequency: true,
   }),
   [BookingStep.CONTACT]: bookingFormSchema.pick({
+    city: true,
     name: true,
     email: true,
     phone: true,

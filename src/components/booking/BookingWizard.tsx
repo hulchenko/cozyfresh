@@ -147,6 +147,7 @@ export function BookingWizard({
   return (
     <div data-booking-flow className="bg-background pt-20 pb-28 xl:pb-12 px-4">
       <div className="max-w-2xl xl:max-w-6xl mx-auto">
+        <h1 className="sr-only">Book your cleaning</h1>
         <ProgressBar currentStep={currentStep} />
 
         <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_340px]">

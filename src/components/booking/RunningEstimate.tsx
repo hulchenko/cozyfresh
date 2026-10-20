@@ -55,6 +55,14 @@ function EstimateLines({ breakdown }: EstimateProps) {
           <dd className="text-foreground">{formatCurrency(item.price)}</dd>
         </div>
       ))}
+      {breakdown.travelFee > 0 && (
+        <div className="flex justify-between gap-4">
+          <dt className="text-muted-foreground">Travel fee</dt>
+          <dd className="text-foreground">
+            {formatCurrency(breakdown.travelFee)}
+          </dd>
+        </div>
+      )}
       <div className="flex justify-between gap-4 border-t border-border pt-2 text-base font-bold">
         <dt className="text-foreground">Estimate</dt>
         <dd className="text-foreground">
@@ -68,8 +76,9 @@ function EstimateLines({ breakdown }: EstimateProps) {
 function FinePrint() {
   return (
     <p className="text-xs leading-relaxed text-muted-foreground">
-      GST extra. {PRICING_DISPLAY.travelFee} travel fee outside Calgary city
-      limits. Final price depends on the actual time, billed in 15-minute steps.
+      GST extra. {PRICING_DISPLAY.travelFee} travel fee outside Calgary
+      (Airdrie, Chestermere, Cochrane, Okotoks, Strathmore). Final price depends
+      on the actual time, billed in 15-minute steps.
     </p>
   );
 }

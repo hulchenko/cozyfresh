@@ -1,0 +1,224 @@
+import { afterEach, describe, expect, it } from "vitest";
+import { render } from "@react-email/components";
+import type { ReactElement } from "react";
+import AdminBookingNotification from "@/emails/admin-booking-notification";
+import AdminCancellationNotification from "@/emails/admin-cancellation-notification";
+import AdminContactNotification from "@/emails/admin-contact-notification";
+import BookingConfirmationEmail from "@/emails/booking-confirmation";
+import CancellationEmail from "@/emails/cancellation";
+import ContactConfirmationEmail from "@/emails/contact-confirmation";
+import ReminderEmail from "@/emails/reminder";
+import { makeBookingRow } from "../helpers/fixtures";
+
+const CANCEL_URL = "https://www.cozyfresh.ca/cancel/" + "T".repeat(32);
+const originalTz = process.env.TZ;
+afterEach(() => {
+  if (originalTz === undefined) delete process.env.TZ;
+  else process.env.TZ = originalTz;
+});
+
+const maxBooking = () =>
+  makeBookingRow({
+    customer_name: "N".repeat(100),
+    customer_address: "A".repeat(200),
+    customer_phone: "4".repeat(30),
+    parking_instructions: "p".repeat(500),
+    access_details: "d".repeat(500),
+    additional_notes: "x".repeat(500),
+    windows: 50,
+    blinds_windows: 50,
+    staircases: 10,
+    bedsheet_changes: 20,
+    has_basement: true,
+    has_laundry_room: true,
+    clean_fridge: true,
+    clean_oven: true,
+    frequency: "weekly",
+    service_type: "deep-clean",
+    furniture_cleaning: {
+      oneSeater: 10,
+      twoSeater: 10,
+      threeSeater: 10,
+      chair: 20,
+    },
+  });
+
+const minBooking = () =>
+  makeBookingRow({ city: "calgary", travel_fee_cents: 0 });
+
+type Template = [
+  string,
+  (booking: ReturnType<typeof makeBookingRow>) => ReactElement,
+];
+
+const bookingTemplates: Template[] = [
+  [
+    "booking-confirmation",
+    (b) =>
+      BookingConfirmationEmail({ booking: b, cancellationUrl: CANCEL_URL }),
+  ],
+  ["cancellation", (b) => CancellationEmail({ booking: b })],
+  [
+    "reminder",
+    (b) => ReminderEmail({ booking: b, cancellationUrl: CANCEL_URL }),
+  ],
+  [
+    "admin-booking-notification",
+    (b) => AdminBookingNotification({ booking: b }),
+  ],
+  [
+    "admin-cancellation-notification",
+    (b) => AdminCancellationNotification({ booking: b }),
+  ],
+];
+
+const BROKEN = /undefined|NaN|\[object Object\]|null/;
+
+describe("EM-01 every template renders cleanly", () => {
+  it.each(bookingTemplates)(
+    "%s with minimum and maximum data",
+    async (_name, build) => {
+      for (const booking of [minBooking(), maxBooking()]) {
+        const html = await render(build(booking));
+        expect(html).not.toMatch(BROKEN);
+      }
+    }
+  );
+
+  it("contact emails render", async () => {
+    const confirmation = await render(
+      ContactConfirmationEmail({ name: "Anna" })
+    );
+    expect(confirmation).toContain("Anna");
+    const admin = await render(
+      AdminContactNotification({
+        name: "Anna",
+        email: "anna@example.com",
+        phone: "",
+        message: "Hello there, do you clean condos?",
+      })
+    );
+    expect(admin).toContain("anna@example.com");
+    expect(admin).not.toMatch(BROKEN);
+  });
+});
+
+describe("EM-02 the estimate comes from the stored cents", () => {
+  it.each([
+    ["booking-confirmation", bookingTemplates[0][1]],
+    ["admin-booking-notification", bookingTemplates[3][1]],
+  ] as Template[])(
+    "%s shows subtotal, travel fee, GST and total",
+    async (_name, build) => {
+      const html = await render(build(makeBookingRow()));
+      for (const amount of ["$462.50", "$50.00", "$23.13", "$485.63"]) {
+        expect(html, amount).toContain(amount);
+      }
+    }
+  );
+
+  it("a Calgary booking shows no travel fee line", async () => {
+    const html = await render(
+      bookingTemplates[0][1](
+        makeBookingRow({
+          city: "calgary",
+          travel_fee_cents: 0,
+          estimated_subtotal_cents: 18000,
+          gst_cents: 900,
+          estimated_total_cents: 18900,
+        })
+      )
+    );
+    expect(html).toContain("$189.00");
+    expect(html).not.toMatch(/travel/i);
+  });
+});
+
+describe("EM-03 cancel links", () => {
+  it.each([bookingTemplates[0], bookingTemplates[2]])(
+    "%s links to the booking's cancel URL",
+    async (_name, build) => {
+      const html = await render(build(makeBookingRow()));
+      expect(html).toContain(CANCEL_URL);
+    }
+  );
+});
+
+describe("EM-04 late cancellation", () => {
+  it("is marked in the admin email only when late", async () => {
+    const late = await render(
+      AdminCancellationNotification({
+        booking: makeBookingRow({
+          status: "cancelled",
+          late_cancellation: true,
+        }),
+      })
+    );
+    const early = await render(
+      AdminCancellationNotification({
+        booking: makeBookingRow({
+          status: "cancelled",
+          late_cancellation: false,
+        }),
+      })
+    );
+    expect(late).toMatch(/late cancellation/i);
+    expect(early).not.toMatch(/late cancellation/i);
+  });
+});
+
+describe("EM-05 customer text is escaped", () => {
+  const payload = `<script>alert("x")</script><img src=x onerror=alert(1)>`;
+
+  it.each(bookingTemplates)("%s", async (_name, build) => {
+    const html = await render(
+      build(
+        makeBookingRow({
+          customer_name: payload,
+          customer_address: payload,
+          additional_notes: payload,
+          access_details: payload,
+          parking_instructions: payload,
+        })
+      )
+    );
+    expect(html).not.toContain("<script>");
+    expect(html).not.toContain("<img src=x");
+  });
+
+  it("contact emails", async () => {
+    const admin = await render(
+      AdminContactNotification({
+        name: payload,
+        email: "a@b.co",
+        phone: payload,
+        message: payload,
+      })
+    );
+    const confirmation = await render(
+      ContactConfirmationEmail({ name: payload })
+    );
+    for (const html of [admin, confirmation]) {
+      expect(html).not.toContain("<script>");
+      expect(html).not.toContain("<img src=x");
+    }
+  });
+});
+
+describe("EM-07 the booking date is the stored calendar day in any server timezone", () => {
+  it.each([
+    "UTC",
+    "America/Edmonton",
+    "Pacific/Auckland",
+    "America/Los_Angeles",
+  ])("%s", async (tz) => {
+    process.env.TZ = tz;
+    for (const [, build] of bookingTemplates) {
+      const html = await render(
+        build(makeBookingRow({ booking_date: "2026-11-05" }))
+      );
+      expect(html, tz).toMatch(/November 5, 2026|Nov 5, 2026/);
+      expect(html, tz).not.toMatch(/November 4|November 6|Nov 4|Nov 6/);
+    }
+  });
+});

@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { BookingFormData, BookingStep, FormErrors } from "@/types/booking";
 import { calculateBookingPrice } from "@/lib/pricing-calculator";
+import { CITY_LABELS } from "@/lib/pricing-config";
 import { formatHomeSize } from "@/lib/pricing-config";
 import {
   FREQUENCY_LABELS,
@@ -186,6 +187,7 @@ export function ReviewStep({
             ["Name", formData.name],
             ["Email", formData.email],
             ["Phone", formData.phone],
+            ["City", CITY_LABELS[formData.city]],
             ["Address", formData.address],
           ]}
         />

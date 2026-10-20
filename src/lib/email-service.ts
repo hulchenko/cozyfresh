@@ -2,11 +2,11 @@ import { Resend } from "resend";
 import { Booking } from "@/types/database";
 import BookingConfirmationEmail from "@/emails/booking-confirmation";
 import CancellationEmail from "@/emails/cancellation";
+import { formatShortDate } from "@/lib/booking-utils";
+import { ADMIN_EMAIL, FROM_EMAIL } from "@/lib/email-config";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-const FROM_EMAIL = "CozyFresh <noreply@cozyfresh.ca>";
-const ADMIN_EMAIL = "madebycozyfresh@gmail.com";
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://www.cozyfresh.ca";
 
 export async function sendBookingConfirmation(booking: Booking): Promise<void> {
@@ -83,7 +83,7 @@ export async function sendAdminBookingNotification(
     const result = await resend.emails.send({
       from: FROM_EMAIL,
       to: ADMIN_EMAIL,
-      subject: `🔔 New Booking: ${booking.customer_name} - ${new Date(booking.booking_date).toLocaleDateString("en-US", { month: "short", day: "numeric" })}`,
+      subject: `🔔 New Booking: ${booking.customer_name} - ${formatShortDate(booking.booking_date)}`,
       react: AdminBookingNotification({ booking }),
     });
 
@@ -108,7 +108,7 @@ export async function sendAdminCancellationNotification(
     const result = await resend.emails.send({
       from: FROM_EMAIL,
       to: ADMIN_EMAIL,
-      subject: `⚠️ Booking Cancelled: ${booking.customer_name} - ${new Date(booking.booking_date).toLocaleDateString("en-US", { month: "short", day: "numeric" })}`,
+      subject: `⚠️ ${booking.late_cancellation ? "Late Cancellation" : "Booking Cancelled"}: ${booking.customer_name} - ${formatShortDate(booking.booking_date)}`,
       react: AdminCancellationNotification({ booking }),
     });
 

@@ -136,8 +136,7 @@ export default function TermsPage() {
                 </li>
                 <li>
                   <strong className="text-foreground">
-                    Within 50km radius (Airdrie, Cochrane, Okotoks, or
-                    Chestermere):
+                    Airdrie, Chestermere, Cochrane, Okotoks or Strathmore:
                   </strong>{" "}
                   {PRICING_DISPLAY.travelFee} flat rate
                 </li>

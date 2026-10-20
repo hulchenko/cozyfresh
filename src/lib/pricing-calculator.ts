@@ -1,4 +1,8 @@
-import { PRICING_CONFIG, isDeepCleaning } from "./pricing-config";
+import {
+  PRICING_CONFIG,
+  isDeepCleaning,
+  travelFeeDollars,
+} from "./pricing-config";
 import type {
   BookingDetails,
   PriceBreakdown,
@@ -213,26 +217,34 @@ export function calculateBookingPrice(
     Math.ceil(totalHours * 4) / 4
   );
 
-  // Calculate costs
-  const baseLabor = billableHours * PRICING_CONFIG.hourlyRate.total;
-  const fixedFees = lineItems.reduce((sum, item) => sum + item.price, 0);
-  const subtotal = baseLabor + fixedFees;
-  const gst = subtotal * PRICING_CONFIG.tax.gst;
-  const travelFee = formData.requiresTravelFee
-    ? PRICING_CONFIG.travelFees.within50km
-    : 0;
-  const total = subtotal + gst + travelFee;
+  // Calculate costs. Money is computed in whole cents: GST is rounded half-up
+  // once, on the taxable subtotal (services, fixed fees and travel fee).
+  const baseLaborCents = Math.round(
+    billableHours * PRICING_CONFIG.hourlyRate.total * 100
+  );
+  const fixedFeesCents = lineItems.reduce(
+    (sum, item) => sum + Math.round(item.price * 100),
+    0
+  );
+  const travelFeeCents = Math.round(travelFeeDollars(formData.city) * 100);
+  const subtotalCents = baseLaborCents + fixedFeesCents + travelFeeCents;
+  const gstCents = Math.round(subtotalCents * PRICING_CONFIG.tax.gst);
+  const totalCents = subtotalCents + gstCents;
 
   return {
     lineItems,
     totalMinutes,
     billableHours,
-    baseLabor,
-    fixedFees,
-    subtotal,
-    gst,
-    travelFee,
-    total,
+    baseLabor: baseLaborCents / 100,
+    fixedFees: fixedFeesCents / 100,
+    subtotal: subtotalCents / 100,
+    gst: gstCents / 100,
+    travelFee: travelFeeCents / 100,
+    total: totalCents / 100,
+    subtotalCents,
+    gstCents,
+    travelFeeCents,
+    totalCents,
   };
 }
 
@@ -267,4 +279,25 @@ export function formatEstimatedTime(billableHours: number): string {
   }
 
   return `${hours} ${hours === 1 ? "hour" : "hours"} ${mins} ${mins === 1 ? "minute" : "minutes"}`;
+}
+
+export function formatCents(cents: number): string {
+  return `$${(cents / 100).toFixed(2)}`;
+}
+
+type StoredEstimateSource = {
+  estimated_subtotal_cents: number;
+  travel_fee_cents: number;
+  gst_cents: number;
+  estimated_total_cents: number;
+};
+
+/** The Estimate stored on a booking; never recomputed from current prices. */
+export function storedEstimate(booking: StoredEstimateSource) {
+  return {
+    subtotalCents: booking.estimated_subtotal_cents,
+    travelFeeCents: booking.travel_fee_cents,
+    gstCents: booking.gst_cents,
+    totalCents: booking.estimated_total_cents,
+  };
 }

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { CancelBookingForm } from "@/components/booking/CancelBookingForm";
 import { ContactFallback, StatusCard } from "@/components/booking/StatusCard";
 import { getBookingByToken } from "@/lib/booking-service";
+import { storedEstimate } from "@/lib/pricing-calculator";
 
 export const metadata: Metadata = {
   title: "Cancel Booking",
@@ -58,7 +59,7 @@ export default async function CancelBookingPage({
       booking={{
         date: booking.booking_date,
         address: booking.customer_address,
-        estimatedSubtotal: booking.estimated_subtotal,
+        estimatedSubtotal: storedEstimate(booking).subtotalCents / 100,
       }}
     />
   );

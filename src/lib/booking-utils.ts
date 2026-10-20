@@ -100,16 +100,47 @@ export function addDays(date: string, days: number): string {
   return shiftDate(date, (utc) => utc.setUTCDate(utc.getUTCDate() + days));
 }
 
+/** Tomorrow stays bookable until this hour (24h clock) in the business timezone. */
+const NOTICE_CUTOFF_HOUR = 17;
+
+function businessHour(now: Date): number {
+  const hour = new Intl.DateTimeFormat("en-CA", {
+    timeZone: COMPANY_TIMEZONE,
+    hour: "2-digit",
+    hourCycle: "h23",
+  }).format(now);
+  return Number(hour);
+}
+
+/** `date` plus whole months, clamped to the end of a shorter month (Aug 31 + 3 months = Nov 30). */
+function addMonths(date: string, months: number): string {
+  const [year, month, day] = date.split("-").map(Number);
+  const target = new Date(Date.UTC(year, month - 1 + months, 1));
+  const lastDay = new Date(
+    Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)
+  ).getUTCDate();
+  target.setUTCDate(Math.min(day, lastDay));
+  return target.toISOString().slice(0, 10);
+}
+
 /**
- * Bookable days: tomorrow through three months out, Monday to Saturday.
- * Dates are YYYY-MM-DD in the business timezone.
+ * Bookable days: tomorrow (until the 5pm notice cutoff) or later, up to three
+ * months out, Monday to Saturday. Dates are YYYY-MM-DD in the business timezone.
  */
-export function isBookableDate(date: string, today = businessDate()) {
-  const last = shiftDate(today, (utc) =>
-    utc.setUTCMonth(utc.getUTCMonth() + 3)
+export function isBookableDate(date: string, now = new Date()) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+  const day = new Date(`${date}T00:00:00Z`);
+  if (Number.isNaN(day.getTime()) || day.toISOString().slice(0, 10) !== date) {
+    return false;
+  }
+
+  const today = businessDate(now);
+  const earliest = addDays(
+    today,
+    businessHour(now) >= NOTICE_CUTOFF_HOUR ? 2 : 1
   );
-  const isSunday = new Date(`${date}T00:00:00Z`).getUTCDay() === 0;
-  return date >= addDays(today, 1) && date <= last && !isSunday;
+  const isSunday = day.getUTCDay() === 0;
+  return date >= earliest && date <= addMonths(today, 3) && !isSunday;
 }
 
 /** "Fri, Nov 14, 2026" from a YYYY-MM-DD string, independent of timezone. */
@@ -121,4 +152,50 @@ export function formatDateString(date: string): string {
     day: "numeric",
     year: "numeric",
   });
+}
+
+/** "Nov 5" from a YYYY-MM-DD string, independent of timezone. */
+export function formatShortDate(date: string): string {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
+    timeZone: "UTC",
+    month: "short",
+    day: "numeric",
+  });
+}
+
+/** "Friday, November 14, 2026" from a YYYY-MM-DD string, independent of timezone. */
+export function formatLongDate(date: string): string {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
+    timeZone: "UTC",
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+
+/** Offset of the business timezone from UTC at an instant, in minutes. */
+function businessOffsetMinutes(at: Date): number {
+  const label =
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: COMPANY_TIMEZONE,
+      timeZoneName: "longOffset",
+    })
+      .formatToParts(at)
+      .find((part) => part.type === "timeZoneName")?.value ?? "GMT";
+  const match = label.match(/GMT([+-])(\d{2}):(\d{2})/);
+  if (!match) return 0;
+  const minutes = Number(match[2]) * 60 + Number(match[3]);
+  return match[1] === "-" ? -minutes : minutes;
+}
+
+/** The instant a YYYY-MM-DD day starts (00:00) in the business timezone. */
+export function businessDayStart(date: string): Date {
+  const utcMidnight = new Date(`${date}T00:00:00Z`);
+  const first = new Date(
+    utcMidnight.getTime() - businessOffsetMinutes(utcMidnight) * 60_000
+  );
+  return new Date(
+    utcMidnight.getTime() - businessOffsetMinutes(first) * 60_000
+  );
 }

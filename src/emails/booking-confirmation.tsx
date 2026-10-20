@@ -13,6 +13,8 @@ import {
 } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
+import { EstimateLines } from "./estimate-lines";
+import { formatLongDate } from "@/lib/booking-utils";
 import { formatEstimatedTime } from "@/lib/pricing-calculator";
 import { formatHomeSize } from "@/lib/pricing-config";
 import { COMPANY_PHONE_DISPLAY } from "@/lib/constants";
@@ -26,22 +28,12 @@ export default function BookingConfirmationEmail({
   booking,
   cancellationUrl,
 }: BookingConfirmationEmailProps) {
-  const bookingDate = new Date(booking.booking_date).toLocaleDateString(
-    "en-US",
-    {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    }
-  );
+  const bookingDate = formatLongDate(booking.booking_date);
 
   return (
     <Html>
       <Head />
-      <Preview>
-        Your CozyFresh cleaning is confirmed for {bookingDate}
-      </Preview>
+      <Preview>Your CozyFresh cleaning is confirmed for {bookingDate}</Preview>
       <Body style={main}>
         <Container style={container}>
           {/* Header */}
@@ -92,12 +84,7 @@ export default function BookingConfirmationEmail({
                 {formatEstimatedTime(booking.billable_hours)}
               </Text>
 
-              <Text style={priceRow}>
-                <strong>Estimated Total (excl. GST):</strong>{" "}
-                <span style={price}>
-                  ${booking.estimated_subtotal.toFixed(2)}
-                </span>
-              </Text>
+              <EstimateLines booking={booking} />
 
               <Text style={disclaimer}>
                 Price and duration are estimates and may vary based on actual

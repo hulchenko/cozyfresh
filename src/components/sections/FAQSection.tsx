@@ -29,7 +29,7 @@ const faqData: Record<string, FAQItem[]> = {
     },
     {
       q: "Do you charge travel fees?",
-      a: `Travel fees depend on your location:\n\n• Within Calgary city limits: No travel fee\n\n• Within 50km radius (Airdrie, Cochrane, Okotoks, or Chestermere): ${PRICING_DISPLAY.travelFee} flat rate`,
+      a: `Travel fees depend on your location:\n\n• Within Calgary city limits: No travel fee\n\n• Airdrie, Chestermere, Cochrane, Okotoks or Strathmore: ${PRICING_DISPLAY.travelFee} flat rate`,
     },
     {
       q: "What payment methods do you accept?",

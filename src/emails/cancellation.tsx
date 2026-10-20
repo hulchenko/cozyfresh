@@ -12,6 +12,7 @@ import {
 } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
+import { formatLongDate } from "@/lib/booking-utils";
 import { COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 
 interface CancellationEmailProps {
@@ -19,15 +20,7 @@ interface CancellationEmailProps {
 }
 
 export default function CancellationEmail({ booking }: CancellationEmailProps) {
-  const bookingDate = new Date(booking.booking_date).toLocaleDateString(
-    "en-US",
-    {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    }
-  );
+  const bookingDate = formatLongDate(booking.booking_date);
 
   return (
     <Html>

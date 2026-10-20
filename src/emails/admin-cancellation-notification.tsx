@@ -14,6 +14,8 @@ import {
 } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
+import { EstimateLines } from "./estimate-lines";
+import { formatLongDate } from "@/lib/booking-utils";
 import { formatHomeSize } from "@/lib/pricing-config";
 
 interface AdminCancellationNotificationProps {
@@ -23,15 +25,7 @@ interface AdminCancellationNotificationProps {
 export default function AdminCancellationNotification({
   booking,
 }: AdminCancellationNotificationProps) {
-  const bookingDate = new Date(booking.booking_date).toLocaleDateString(
-    "en-US",
-    {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    }
-  );
+  const bookingDate = formatLongDate(booking.booking_date);
 
   return (
     <Html>
@@ -82,10 +76,14 @@ export default function AdminCancellationNotification({
                 <strong>Address:</strong> {booking.customer_address}
               </Text>
 
-              <Text style={detailRow}>
-                <strong>Estimated Total:</strong> ${booking.estimated_subtotal}{" "}
-                (excl. GST)
-              </Text>
+              {booking.late_cancellation && (
+                <Text style={detailRow}>
+                  <strong>Late cancellation:</strong> less than 24 hours&apos;
+                  notice, so the minimum charge may apply.
+                </Text>
+              )}
+
+              <EstimateLines booking={booking} />
             </Section>
 
             {/* Complete Service Details */}

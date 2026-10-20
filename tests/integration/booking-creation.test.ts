@@ -1,0 +1,469 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { render } from "@react-email/components";
+import { createBooking } from "@/lib/booking-creator";
+import * as bookingService from "@/lib/booking-service";
+import { submitBooking } from "@/actions/booking";
+import { freezeClock, unfreezeClock } from "../setup/clock";
+import { getTestDb, truncateAll } from "../setup/db";
+import {
+  emailsTo,
+  failFor,
+  resetEmails,
+  sentEmails,
+} from "../setup/fake-resend";
+import { insertBlock, insertBooking, setStatus } from "../helpers/db-rows";
+import { makeSubmission, type Overrides } from "../helpers/fixtures";
+
+vi.mock("@/lib/booking-service", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/booking-service")>();
+  return {
+    ...actual,
+    createBooking: vi.fn(actual.createBooking),
+    generateCancellationToken: vi.fn(actual.generateCancellationToken),
+  };
+});
+
+// Frozen at Tue 2026-11-03 10:00 Edmonton. Open dates: Nov 5, 6, 7 (Sat), 9, ...
+const DATE = "2026-11-05";
+const ADMIN = process.env.ADMIN_EMAIL!;
+let n = 0;
+
+/** A valid submission with its own email and phone, so tests never collide by accident. */
+function sub(overrides: Overrides = {}): Overrides {
+  n += 1;
+  return makeSubmission({
+    email: `customer${n}@example.com`,
+    phone: `403555${String(1000 + n)}`,
+    ...overrides,
+  });
+}
+
+// The creator's input type is ahead of the code (city, no client flags).
+const create = (overrides: Overrides = {}) =>
+  createBooking(sub(overrides) as never);
+
+const rows = async () =>
+  (await getTestDb().from("bookings").select("*").order("created_at")).data ??
+  [];
+
+beforeEach(async () => {
+  await truncateAll();
+  resetEmails();
+  freezeClock();
+});
+afterEach(() => unfreezeClock());
+
+describe("BK-01 happy path", () => {
+  const submission = {
+    serviceType: "deep-clean",
+    squareFootage: 1200,
+    bedrooms: 3,
+    bathrooms: 2,
+    furnitureCleaning: { oneSeater: 0, twoSeater: 1, threeSeater: 0, chair: 0 },
+    petHairLevel: "light",
+    city: "airdrie",
+  };
+
+  it("stores one active booking with the golden estimate", async () => {
+    const result = await create(submission);
+    expect(result.success).toBe(true);
+    const [row] = await rows();
+    expect(await rows()).toHaveLength(1);
+    expect(row).toMatchObject({
+      status: "active",
+      booking_date: DATE,
+      city: "airdrie",
+      service_type: "deep-clean",
+      billable_hours: 3.25,
+      travel_fee_cents: 5000,
+      estimated_subtotal_cents: 46250,
+      gst_cents: 2313,
+      estimated_total_cents: 48563,
+    });
+    expect(row.cancellation_token).toHaveLength(32);
+    expect(result.success && result.booking.cancellation_token).toBe(
+      row.cancellation_token
+    );
+  });
+
+  it("a Calgary regular clean has no travel fee", async () => {
+    await create({});
+    expect(await rows()).toMatchObject([
+      {
+        city: "calgary",
+        travel_fee_cents: 0,
+        estimated_subtotal_cents: 18000,
+        gst_cents: 900,
+        estimated_total_cents: 18900,
+      },
+    ]);
+  });
+
+  it("the action redirects to the thank-you page with the token", async () => {
+    const error = await submitBooking(sub() as never).catch((e) => e);
+    const [row] = await rows();
+    expect(String(error.digest)).toContain(
+      `/thank-you/${row.cancellation_token}`
+    );
+  });
+});
+
+describe("BK-02 emails after a booking", () => {
+  it("sends the customer a confirmation and the admin a notification", async () => {
+    const result = await create({ email: "anna@example.com" });
+    expect(result.success).toBe(true);
+    const [row] = await rows();
+
+    const [confirmation] = emailsTo("anna@example.com");
+    expect(confirmation.subject).toMatch(/confirmed/i);
+    expect(await render(confirmation.react as never)).toContain(
+      `/cancel/${row.cancellation_token}`
+    );
+
+    const [notice] = emailsTo(ADMIN);
+    expect(notice.subject).toContain("Nov 5");
+    expect(sentEmails).toHaveLength(2);
+    expect(String(confirmation.from)).toContain("test.local");
+  });
+
+  it.each(["UTC", "Pacific/Auckland", "America/Los_Angeles"])(
+    "the admin subject shows the booked day in a %s server",
+    async (tz) => {
+      const original = process.env.TZ;
+      process.env.TZ = tz;
+      try {
+        await create({});
+        expect(emailsTo(ADMIN)[0].subject).toContain("Nov 5");
+        expect(emailsTo(ADMIN)[0].subject).not.toMatch(/Nov (4|6)/);
+      } finally {
+        if (original === undefined) delete process.env.TZ;
+        else process.env.TZ = original;
+      }
+    }
+  );
+});
+
+describe("BK-03 / BK-04 optional details", () => {
+  it("records the frequency as a column and the first line of the notes", async () => {
+    await create({ frequency: "weekly", additionalNotes: "Gate code 1234" });
+    expect(await rows()).toMatchObject([
+      {
+        frequency: "weekly",
+        additional_notes: "Would like regular visits: weekly. Gate code 1234",
+      },
+    ]);
+  });
+
+  it("empty parking, access and notes are stored as null", async () => {
+    await create({ parking: "", accessDetails: "", additionalNotes: "" });
+    expect(await rows()).toMatchObject([
+      {
+        parking_instructions: null,
+        access_details: null,
+        additional_notes: null,
+      },
+    ]);
+  });
+});
+
+describe("BK-05 / BK-06 rejected submissions leave no trace", () => {
+  it.each([
+    ["missing city", { city: undefined }],
+    ["bad email", { email: "nope" }],
+    ["terms not accepted", { termsAccepted: false }],
+    ["no date", { selectedDate: "" }],
+    ["impossible date", { selectedDate: "2026-02-30" }],
+  ])("BK-05 %s", async (_label, overrides) => {
+    const result = await create(overrides);
+    expect(result).toMatchObject({ success: false, status: 400 });
+    expect(await rows()).toHaveLength(0);
+    expect(sentEmails).toHaveLength(0);
+  });
+
+  it.each([
+    ["today", "2026-11-03"],
+    ["the past", "2026-10-30"],
+    ["a Sunday", "2026-11-08"],
+    ["beyond three months", "2027-02-04"],
+  ])("BK-06 %s is not bookable", async (_label, selectedDate) => {
+    const result = await create({ selectedDate });
+    expect(result).toMatchObject({ success: false });
+    expect(!result.success && result.error).toMatch(/isn't available/i);
+    expect(await rows()).toHaveLength(0);
+    expect(sentEmails).toHaveLength(0);
+  });
+
+  it("BK-06 tomorrow is closed after 5pm Edmonton, open before", async () => {
+    freezeClock("2026-11-03T23:00:00Z");
+    expect(await create({ selectedDate: "2026-11-04" })).toMatchObject({
+      success: false,
+    });
+    freezeClock("2026-11-03T22:59:00Z");
+    expect(await create({ selectedDate: "2026-11-04" })).toMatchObject({
+      success: true,
+    });
+  });
+});
+
+describe("BK-07 to BK-10 availability", () => {
+  it("BK-07 a date with two active bookings is fully booked", async () => {
+    await insertBooking();
+    await insertBooking();
+    const result = await create({});
+    expect(!result.success && result.error).toMatch(/fully booked/i);
+    expect(await rows()).toHaveLength(2);
+    expect(sentEmails).toHaveLength(0);
+  });
+
+  it("BK-08 a busy day looks the same to the customer", async () => {
+    await insertBlock(DATE);
+    const result = await create({});
+    expect(!result.success && result.error).toMatch(/fully booked/i);
+    expect(await rows()).toHaveLength(0);
+  });
+
+  it("BK-09 cancelled bookings free their slot", async () => {
+    const first = await insertBooking();
+    await insertBooking();
+    await setStatus(first.data!.id, "cancelled");
+    expect(await create({})).toMatchObject({ success: true });
+  });
+});
+
+describe("BK-11 / BK-12 concurrency", () => {
+  it("BK-11 ten parallel submits for the last slot create exactly one booking", async () => {
+    await insertBooking();
+    const results = await Promise.all(
+      Array.from({ length: 10 }, () => create({}))
+    );
+    expect(results.filter((r) => r.success)).toHaveLength(1);
+    for (const r of results.filter((r) => !r.success)) {
+      expect(r.success === false && r.error).toMatch(/fully booked/i);
+    }
+    expect(await rows()).toHaveLength(2);
+    expect(sentEmails).toHaveLength(2); // one confirmation and one admin notice
+  });
+
+  it("BK-12 a booking racing a busy day never leaves both", async () => {
+    for (let round = 0; round < 10; round++) {
+      await truncateAll();
+      resetEmails();
+      const [booking, block] = await Promise.allSettled([
+        create({}),
+        bookingService.createManualDayBlock(DATE, null),
+      ]);
+      const booked = booking.status === "fulfilled" && booking.value.success;
+      const blocked = block.status === "fulfilled";
+      expect(booked && blocked, `round ${round}`).toBe(false);
+      const stored = await rows();
+      const blocks = await getTestDb().from("manual_day_blocks").select("id");
+      expect(
+        stored.length > 0 && blocks.data!.length > 0,
+        `round ${round}`
+      ).toBe(false);
+    }
+  });
+});
+
+describe("BK-13 to BK-15 one active booking per email per date", () => {
+  it("BK-13 a second submit for the same email and date is refused", async () => {
+    await create({ email: "anna@example.com" });
+    resetEmails();
+    const again = await create({ email: "anna@example.com" });
+    expect(!again.success && again.error).toMatch(/already/i);
+    expect(JSON.stringify(again)).not.toMatch(/token/i);
+    expect(await rows()).toHaveLength(1);
+    expect(sentEmails).toHaveLength(0);
+  });
+
+  it("BK-13 five parallel identical submits create one booking and one email pair", async () => {
+    const same = sub({ email: "anna@example.com" });
+    const results = await Promise.all(
+      Array.from({ length: 5 }, () =>
+        createBooking({ ...same, phone: same.phone } as never)
+      )
+    );
+    expect(results.filter((r) => r.success)).toHaveLength(1);
+    expect(await rows()).toHaveLength(1);
+    expect(sentEmails).toHaveLength(2);
+  });
+
+  it.each(["ANNA@Example.com", "  anna@example.com "])(
+    "BK-14 %j counts as the same customer",
+    async (variant) => {
+      await create({ email: "anna@example.com" });
+      expect(await create({ email: variant })).toMatchObject({
+        success: false,
+      });
+      expect(await rows()).toHaveLength(1);
+    }
+  );
+
+  it("BK-14 the email is stored trimmed and lower-cased", async () => {
+    await create({ email: "  Anna@Example.COM " });
+    expect(await rows()).toMatchObject([
+      { customer_email: "anna@example.com" },
+    ]);
+    expect(emailsTo("anna@example.com")).toHaveLength(1);
+  });
+
+  it("BK-15 the same email can rebook the date after cancelling", async () => {
+    await create({ email: "anna@example.com" });
+    const [first] = await rows();
+    await setStatus(first.id, "cancelled");
+    expect(await create({ email: "anna@example.com" })).toMatchObject({
+      success: true,
+    });
+  });
+});
+
+describe("BK-16 / BK-17 upcoming bookings per customer", () => {
+  const dates = ["2026-11-05", "2026-11-06", "2026-11-07", "2026-11-09"];
+
+  it("the fourth active booking from one email is refused", async () => {
+    for (const selectedDate of dates.slice(0, 3)) {
+      expect(
+        await create({ email: "anna@example.com", selectedDate })
+      ).toMatchObject({ success: true });
+    }
+    const fourth = await create({
+      email: "anna@example.com",
+      selectedDate: dates[3],
+    });
+    expect(!fourth.success && fourth.error).toMatch(/upcoming bookings/i);
+    expect(await rows()).toHaveLength(3);
+  });
+
+  it("the fourth active booking from one phone is refused, however it is formatted", async () => {
+    const formats = ["4035550123", "(403) 555-0123", "+1 403 555 0123"];
+    for (const [i, phone] of formats.entries()) {
+      expect(await create({ phone, selectedDate: dates[i] })).toMatchObject({
+        success: true,
+      });
+    }
+    const fourth = await create({
+      phone: "403-555-0123",
+      selectedDate: dates[3],
+    });
+    expect(!fourth.success && fourth.error).toMatch(/upcoming bookings/i);
+  });
+
+  it("cancelled bookings do not count toward the limit", async () => {
+    for (const selectedDate of dates.slice(0, 3)) {
+      await create({ email: "anna@example.com", selectedDate });
+    }
+    const [first] = await rows();
+    await setStatus(first.id, "cancelled");
+    expect(
+      await create({ email: "anna@example.com", selectedDate: dates[3] })
+    ).toMatchObject({ success: true });
+  });
+});
+
+describe("BK-18 to BK-20 email failures never lose the booking", () => {
+  it("the customer confirmation fails", async () => {
+    failFor("anna@example.com");
+    const result = await create({ email: "anna@example.com" });
+    expect(result.success).toBe(true);
+    const [row] = await rows();
+    expect(row.confirmation_sent_at).toBeNull();
+    expect(row.admin_notified_at).not.toBeNull();
+  });
+
+  it("the admin notification fails", async () => {
+    failFor(ADMIN);
+    const result = await create({ email: "anna@example.com" });
+    expect(result.success).toBe(true);
+    const [row] = await rows();
+    expect(row.confirmation_sent_at).not.toBeNull();
+    expect(row.admin_notified_at).toBeNull();
+  });
+
+  it("both fail", async () => {
+    failFor("anna@example.com");
+    failFor(ADMIN);
+    expect((await create({ email: "anna@example.com" })).success).toBe(true);
+    const [row] = await rows();
+    expect(row.confirmation_sent_at).toBeNull();
+    expect(row.admin_notified_at).toBeNull();
+  });
+
+  it("both succeed and are stamped", async () => {
+    await create({});
+    const [row] = await rows();
+    expect(row.confirmation_sent_at).not.toBeNull();
+    expect(row.admin_notified_at).not.toBeNull();
+  });
+});
+
+describe("BK-21 / BK-22 storage failures", () => {
+  it("BK-21 a failed insert shows a friendly error and sends nothing", async () => {
+    vi.mocked(bookingService.createBooking).mockRejectedValueOnce(
+      new Error("Failed to create booking")
+    );
+    const result = await submitBooking(sub() as never);
+    expect(result).toEqual({ error: expect.stringMatching(/try again/i) });
+    expect(sentEmails).toHaveLength(0);
+    expect(await rows()).toHaveLength(0);
+  });
+
+  it("BK-22 a token collision never overwrites the first booking", async () => {
+    const first = await create({});
+    const firstToken = first.success && first.booking.cancellation_token;
+    vi.mocked(bookingService.generateCancellationToken).mockReturnValueOnce(
+      String(firstToken)
+    );
+    const second = await create({ selectedDate: "2026-11-06" });
+    const stored = await rows();
+    expect(
+      stored.find((r) => r.cancellation_token === firstToken)?.booking_date
+    ).toBe(DATE);
+    if (second.success) {
+      expect(second.booking.cancellation_token).not.toBe(firstToken);
+      expect(stored).toHaveLength(2);
+    } else {
+      expect(stored).toHaveLength(1);
+    }
+  });
+});
+
+describe("BK-23 / BK-24 hostile input", () => {
+  it("BK-23 markup in text fields is stored as typed", async () => {
+    const markup = `<script>alert("x")</script>`;
+    await create({ name: markup, address: markup, additionalNotes: markup });
+    const [row] = await rows();
+    expect(row.customer_name).toBe(markup);
+    expect(row.customer_address).toBe(markup);
+  });
+
+  it("BK-24 the server decides status, token, prices and travel fee", async () => {
+    await create({
+      status: "completed",
+      cancellation_token: "chosen-by-attacker",
+      id: "00000000-0000-4000-8000-0000000000aa",
+      estimated_subtotal: 1,
+      estimated_subtotal_cents: 1,
+      estimated_total_cents: 1,
+      travel_fee_cents: 0,
+      requiresTravelFee: false,
+      city: "strathmore",
+    });
+    const [row] = await rows();
+    expect(row.status).toBe("active");
+    expect(row.cancellation_token).not.toBe("chosen-by-attacker");
+    expect(row.id).not.toBe("00000000-0000-4000-8000-0000000000aa");
+    expect(row).toMatchObject({
+      travel_fee_cents: 5000,
+      estimated_subtotal_cents: 23000,
+      gst_cents: 1150,
+      estimated_total_cents: 24150,
+    });
+  });
+
+  it("BK-24 a filled honeypot looks like success but stores and sends nothing", async () => {
+    const result = await create({ website: "http://spam.example" });
+    expect(result.success).toBe(true);
+    expect(await rows()).toHaveLength(0);
+    expect(sentEmails).toHaveLength(0);
+  });
+});

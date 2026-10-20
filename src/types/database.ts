@@ -1,3 +1,5 @@
+import type { City } from "@/types/booking";
+
 export type BookingStatus = "active" | "completed" | "cancelled";
 
 interface FurnitureCleaningData {
@@ -39,13 +41,20 @@ export interface Database {
           parking_instructions: string | null;
           access_details: string | null;
           additional_notes: string | null;
-          estimated_subtotal: number;
           billable_hours: number;
           created_at: string;
           updated_at: string;
           completed_at: string | null;
           cancelled_at: string | null;
           reminder_sent_at: string | null;
+          city: City | null;
+          travel_fee_cents: number;
+          estimated_subtotal_cents: number;
+          gst_cents: number;
+          estimated_total_cents: number;
+          confirmation_sent_at: string | null;
+          admin_notified_at: string | null;
+          late_cancellation: boolean;
         };
         Insert: {
           id?: string;
@@ -75,13 +84,20 @@ export interface Database {
           parking_instructions?: string | null;
           access_details?: string | null;
           additional_notes?: string | null;
-          estimated_subtotal: number;
           billable_hours: number;
           created_at?: string;
           updated_at?: string;
           completed_at?: string | null;
           cancelled_at?: string | null;
           reminder_sent_at?: string | null;
+          city?: City | null;
+          travel_fee_cents: number;
+          estimated_subtotal_cents: number;
+          gst_cents: number;
+          estimated_total_cents: number;
+          confirmation_sent_at?: string | null;
+          admin_notified_at?: string | null;
+          late_cancellation?: boolean;
         };
         Update: Partial<Database["public"]["Tables"]["bookings"]["Insert"]>;
       };

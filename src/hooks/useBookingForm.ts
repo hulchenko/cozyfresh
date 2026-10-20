@@ -39,8 +39,7 @@ const INITIAL_FORM_DATA: BookingFormData = {
   parking: "",
   accessDetails: "",
   additionalNotes: "",
-  isWithinCalgary: true,
-  requiresTravelFee: false,
+  city: "calgary",
   termsAccepted: false,
 };
 

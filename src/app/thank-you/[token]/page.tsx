@@ -4,37 +4,62 @@ import { FREQUENCY_LABELS, formatDateString } from "@/lib/booking-utils";
 import { getBookingByToken } from "@/lib/booking-service";
 import { COMPANY_SMS_HREF } from "@/lib/constants";
 import { HIGHLIGHT, TYPOGRAPHY } from "@/lib/styles";
-import { formatEstimatedTime } from "@/lib/pricing-calculator";
+import {
+  formatCents,
+  formatEstimatedTime,
+  storedEstimate,
+} from "@/lib/pricing-calculator";
 import { CleaningFrequency } from "@/types/booking";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { CircleSlash } from "lucide-react";
+import { StatusCard } from "@/components/booking/StatusCard";
 
 export default async function ThankYouPage({
   params,
 }: PageProps<"/thank-you/[token]">) {
   const { token } = await params;
   const booking = await getBookingByToken(token);
+  if (!booking) notFound();
 
-  const firstName = booking?.customer_name.trim().split(/\s+/)[0];
+  if (booking.status === "cancelled") {
+    return (
+      <StatusCard
+        icon={<CircleSlash className="w-12 h-12 text-muted-foreground" />}
+        title="This booking was cancelled"
+        actions={
+          <Button asChild>
+            <Link href="/book-service">Book again</Link>
+          </Button>
+        }
+      >
+        Nothing more to do. Want to rebook?
+      </StatusCard>
+    );
+  }
+
+  const firstName = booking.customer_name.trim().split(/\s+/)[0];
   const frequency =
-    booking && booking.frequency !== CleaningFrequency.ONE_TIME
+    booking.frequency !== CleaningFrequency.ONE_TIME
       ? FREQUENCY_LABELS[booking.frequency as CleaningFrequency]
       : "";
+  const canCancel = booking.status === "active";
 
-  const summary = booking
-    ? [
-        { label: "Date", value: formatDateString(booking.booking_date) },
-        { label: "Address", value: booking.customer_address },
-        {
-          label: "Estimate",
-          value:
-            `$${booking.estimated_subtotal.toFixed(2)} + GST` +
-            (booking.billable_hours > 0
-              ? ` · about ${formatEstimatedTime(booking.billable_hours)}`
-              : ""),
-        },
-        { label: "Confirmation sent to", value: booking.customer_email },
-      ]
-    : [];
+  const summary = [
+    { label: "Date", value: formatDateString(booking.booking_date) },
+    { label: "Address", value: booking.customer_address },
+    {
+      label: "Estimate",
+      value:
+        `${formatCents(storedEstimate(booking).subtotalCents)} + GST` +
+        (booking.billable_hours > 0
+          ? ` · about ${formatEstimatedTime(booking.billable_hours)}`
+          : ""),
+    },
+    ...(booking.confirmation_sent_at
+      ? [{ label: "Confirmation sent to", value: booking.customer_email }]
+      : []),
+  ];
 
   return (
     <section className="relative bg-gradient-to-b from-background via-card to-background min-h-screen pt-28 pb-16">
@@ -58,27 +83,30 @@ export default async function ThankYouPage({
           We&apos;ll confirm your time within 24 hours.
         </p>
 
-        {booking && (
-          <div className="bg-card border border-border rounded-2xl p-5 mb-8 text-left">
-            <dl className="divide-y divide-border">
-              {summary.map(({ label, value }) => (
-                <div
-                  key={label}
-                  className="flex justify-between gap-4 py-2.5 text-[15px]"
-                >
-                  <dt className="text-muted-foreground">{label}</dt>
-                  <dd className="font-semibold text-foreground text-right">
-                    {value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-3 text-xs text-muted-foreground">
-              Price and time are estimates and may change based on actual
-              conditions.
+        <div className="bg-card border border-border rounded-2xl p-5 mb-8 text-left">
+          <dl className="divide-y divide-border">
+            {summary.map(({ label, value }) => (
+              <div
+                key={label}
+                className="flex justify-between gap-4 py-2.5 text-[15px]"
+              >
+                <dt className="text-muted-foreground">{label}</dt>
+                <dd className="font-semibold text-foreground text-right">
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-xs text-muted-foreground">
+            Price and time are estimates and may change based on actual
+            conditions.
+          </p>
+          {!booking.confirmation_sent_at && (
+            <p className="mt-2 text-xs text-muted-foreground">
+              We&apos;ll be in touch shortly by phone or text.
             </p>
-          </div>
-        )}
+          )}
+        </div>
 
         <div className="mb-8 text-left">
           <h2 className="text-base font-semibold text-foreground mb-4">
@@ -127,7 +155,7 @@ export default async function ThankYouPage({
             <a href={COMPANY_SMS_HREF} className="text-primary font-semibold">
               Text us
             </a>
-            {booking && (
+            {canCancel && (
               <>
                 <br />
                 Need to change plans?{" "}
