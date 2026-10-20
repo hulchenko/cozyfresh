@@ -1,13 +1,8 @@
 import type { MetadataRoute } from "next";
 import { COMPANY_URL } from "@/lib/constants";
 
+const PATHS = ["/", "/book-service", "/faq", "/terms", "/privacy"];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = COMPANY_URL;
-  return [
-    { url: `${base}/`, priority: 1, changeFrequency: "weekly" },
-    { url: `${base}/faq`, priority: 0.8, changeFrequency: "monthly" },
-    { url: `${base}/book-service`, priority: 0.9, changeFrequency: "monthly" },
-    { url: `${base}/terms`, priority: 0.5, changeFrequency: "yearly" },
-    { url: `${base}/privacy`, priority: 0.5, changeFrequency: "yearly" },
-  ];
+  return PATHS.map((path) => ({ url: `${COMPANY_URL}${path}` }));
 }
