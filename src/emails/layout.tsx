@@ -106,7 +106,7 @@ export function Callout({
       style={{
         backgroundColor: "#faf8f3",
         borderLeft: `4px solid ${accent}`,
-        padding: "4px 20px",
+        padding: "4px 16px",
         margin: "0 0 20px",
       }}
     >
@@ -280,7 +280,7 @@ const main = {
   backgroundColor: "#faf8f3",
   fontFamily:
     '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Ubuntu,sans-serif',
-  padding: "24px 12px",
+  padding: "16px 8px",
 };
 
 const card = {
@@ -289,7 +289,7 @@ const card = {
   borderRadius: "16px",
   margin: "0 auto",
   maxWidth: "560px",
-  padding: "24px 32px 32px",
+  padding: "24px 20px 28px",
 };
 
 const brand = {
@@ -313,7 +313,7 @@ const label = {
   fontSize: "13px",
   padding: "12px 12px 12px 0",
   verticalAlign: "top" as const,
-  width: "110px",
+  width: "112px",
 };
 
 const cell = { fontSize: "15px", padding: "12px 0" };
