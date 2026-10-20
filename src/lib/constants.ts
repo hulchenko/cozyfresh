@@ -21,9 +21,6 @@ export const SOCIAL_LINKS = {
   google: GOOGLE_BUSINESS_URL,
 } as const;
 
-export const REVIEWS_DEFAULT_RATING = 5.0;
-export const REVIEWS_DEFAULT_COUNT = 16;
-
 export const navItems = [
   { href: "/", label: "Home" },
   { href: "/faq", label: "FAQ" },

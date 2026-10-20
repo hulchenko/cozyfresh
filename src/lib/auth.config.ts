@@ -31,18 +31,6 @@ export const authConfig = {
   pages: {
     signIn: "/admin/login",
   },
-  callbacks: {
-    authorized({ auth, request: { nextUrl } }) {
-      const isLoggedIn = !!auth?.user;
-      const isOnAdminPage = nextUrl.pathname.startsWith("/admin/dashboard");
-
-      if (isOnAdminPage) {
-        return isLoggedIn;
-      }
-
-      return true;
-    },
-  },
   session: {
     strategy: "jwt",
   },

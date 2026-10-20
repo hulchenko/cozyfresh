@@ -5,14 +5,13 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { reviews } from "@/lib/reviews";
 import {
   COMPANY_NAME,
   COMPANY_LEGAL_NAME,
   COMPANY_EMAIL,
   COMPANY_PHONE,
   COMPANY_URL,
-  REVIEWS_DEFAULT_RATING,
-  REVIEWS_DEFAULT_COUNT,
 } from "@/lib/constants";
 
 // Manrope - Modern, minimal, exceptional readability
@@ -79,8 +78,8 @@ export default function RootLayout({
     sameAs: [],
     aggregateRating: {
       "@type": "AggregateRating",
-      ratingValue: REVIEWS_DEFAULT_RATING.toString(),
-      reviewCount: REVIEWS_DEFAULT_COUNT.toString(),
+      ratingValue: reviews.averageRating.toString(),
+      reviewCount: reviews.totalReviews.toString(),
       bestRating: "5",
       worstRating: "1",
     },

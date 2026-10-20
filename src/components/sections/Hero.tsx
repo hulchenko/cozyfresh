@@ -7,12 +7,12 @@ import {
   UnderlineDecoration,
 } from "@/components/icons";
 import { HeroCarousel } from "@/components/sections/HeroCarousel";
-import { fallbackReviews } from "@/lib/fallbackReviews";
+import { reviews } from "@/lib/reviews";
 import { TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
-import { GOOGLE_BUSINESS_URL, REVIEWS_DEFAULT_RATING } from "@/lib/constants";
+import { GOOGLE_BUSINESS_URL } from "@/lib/constants";
 
 export function Hero() {
-  const rating = fallbackReviews.averageRating || REVIEWS_DEFAULT_RATING;
+  const rating = reviews.averageRating;
   return (
     <section className="relative lg:min-h-screen bg-gradient-to-br from-background via-card to-muted overflow-hidden">
       {/* Background Pattern */}

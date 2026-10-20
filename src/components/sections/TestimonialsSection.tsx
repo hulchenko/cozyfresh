@@ -1,9 +1,21 @@
 import { UnderlineDecoration } from "@/components/icons";
-import { TestimonialsList } from "@/components/sections/TestimonialsList";
-import { fallbackReviews } from "@/lib/fallbackReviews";
+import { StarRating } from "@/components/StarRating";
+import {
+  getInitials,
+  getReviewSourceLabel,
+  reviews as reviewsData,
+} from "@/lib/reviews";
 import { SECTION, TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
+import { cn } from "@/lib/utils";
+
+const MOBILE_PREVIEW_COUNT = 2;
+const DESKTOP_PREVIEW_COUNT = 6;
 
 export function TestimonialsSection() {
+  const { reviews } = reviewsData;
+  const hasMoreOnMobile = reviews.length > MOBILE_PREVIEW_COUNT;
+  const hasMoreOnDesktop = reviews.length > DESKTOP_PREVIEW_COUNT;
+
   return (
     <section className="py-8 sm:py-12" aria-labelledby="testimonials-heading">
       <div className={SECTION.container}>
@@ -20,7 +32,68 @@ export function TestimonialsSection() {
           </p>
         </div>
 
-        <TestimonialsList reviews={fallbackReviews.reviews} />
+        {/* "Show more" is a CSS-only checkbox toggle, so this stays a server component. */}
+        <div className="group/reviews">
+          <input
+            id="reviews-expanded"
+            type="checkbox"
+            className="peer sr-only"
+          />
+
+          <div className="grid grid-cols-1 items-start gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {reviews.map((review, index) => (
+              <figure
+                key={`${review.author}-${review.date}`}
+                className={cn(
+                  "rounded-2xl border border-border bg-card p-4 sm:p-6",
+                  index >= MOBILE_PREVIEW_COUNT &&
+                    "max-md:hidden max-md:group-has-[:checked]/reviews:block",
+                  index >= DESKTOP_PREVIEW_COUNT &&
+                    "md:hidden md:group-has-[:checked]/reviews:block"
+                )}
+              >
+                <StarRating rating={review.rating} className="[&_svg]:size-4" />
+                <blockquote className="my-3 text-sm sm:text-[15px] leading-relaxed text-foreground">
+                  {review.text}
+                </blockquote>
+                <figcaption className="flex items-center gap-3">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
+                    {getInitials(review.author)}
+                  </span>
+                  <span>
+                    <span className="block text-sm font-semibold text-foreground">
+                      {review.author}
+                    </span>
+                    <span className="block text-[13px] text-muted-foreground">
+                      {getReviewSourceLabel(review.source)}
+                    </span>
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          {hasMoreOnMobile && (
+            <div
+              className={cn(
+                "mt-4 flex justify-center sm:mt-8",
+                !hasMoreOnDesktop && "md:hidden"
+              )}
+            >
+              <label
+                htmlFor="reviews-expanded"
+                className="inline-flex h-11 cursor-pointer items-center rounded-md border border-input bg-background px-6 text-[15px] font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground group-has-[:focus-visible]/reviews:ring-2 group-has-[:focus-visible]/reviews:ring-ring"
+              >
+                <span className="group-has-[:checked]/reviews:hidden">
+                  Show more reviews
+                </span>
+                <span className="hidden group-has-[:checked]/reviews:inline">
+                  Show fewer reviews
+                </span>
+              </label>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

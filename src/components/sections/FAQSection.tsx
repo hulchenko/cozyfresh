@@ -1,10 +1,5 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import { COMPANY_EMAIL, COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";
 import { UnderlineDecoration } from "@/components/icons";
@@ -13,8 +8,13 @@ import { TYPOGRAPHY, SECTION, HIGHLIGHT } from "@/lib/styles";
 type FAQItem = {
   q: string;
   a: string;
-  link?: string;
-  email?: string;
+  link?: { href: string; label: string };
+};
+
+type FAQGroup = {
+  id: string;
+  title: React.ReactNode;
+  items: FAQItem[];
 };
 
 const faqData: Record<string, FAQItem[]> = {
@@ -52,7 +52,7 @@ const faqData: Record<string, FAQItem[]> = {
     {
       q: "What services do you offer?",
       a: "We provide a comprehensive range of cleaning services including regular cleaning (our most popular), deep cleaning, move-in/move-out cleaning, condo and apartment cleaning, Airbnb turnovers, commercial cleaning, and post-construction cleanup.\n\nFor detailed descriptions of each service, please see the Services section on our home page.",
-      link: "/#services",
+      link: { href: "/#services", label: "View our services →" },
     },
     {
       q: "Why do you require a 2-cleaner minimum?",
@@ -63,8 +63,7 @@ const faqData: Record<string, FAQItem[]> = {
     {
       q: "How do I book a cleaning?",
       a: `You can book in three ways:\n\n1. Online - Fill out our contact form\n\n2. Phone - Text us at ${COMPANY_PHONE_DISPLAY}\n\n3. Email - Send us a message at ${COMPANY_EMAIL}\n\nWe'll provide a free quote within 24 hours and schedule your appointment.`,
-      link: "/#contact",
-      email: COMPANY_EMAIL,
+      link: { href: "/#contact", label: "Contact us →" },
     },
     {
       q: "What if I need to cancel or reschedule?",
@@ -95,6 +94,45 @@ const faqData: Record<string, FAQItem[]> = {
   ],
 };
 
+const faqGroups: FAQGroup[] = [
+  {
+    id: "pricing",
+    title: (
+      <>
+        Pricing & <span className="text-primary">Billing</span>
+      </>
+    ),
+    items: faqData.pricing,
+  },
+  {
+    id: "services",
+    title: (
+      <>
+        Services & <span className="text-primary">Scheduling</span>
+      </>
+    ),
+    items: faqData.services,
+  },
+  {
+    id: "booking",
+    title: (
+      <>
+        Booking & <span className="text-primary">Policies</span>
+      </>
+    ),
+    items: faqData.booking,
+  },
+  {
+    id: "quality",
+    title: (
+      <>
+        Quality & <span className="text-primary">Trust</span>
+      </>
+    ),
+    items: faqData.quality,
+  },
+];
+
 export function FAQSection() {
   return (
     <section className={SECTION.paddingFAQ} aria-labelledby="faq-heading">
@@ -113,119 +151,42 @@ export function FAQSection() {
           </p>
         </div>
 
-        {/* Pricing & Billing */}
-        <div className="mb-12">
-          <h2 className="text-xl font-semibold text-foreground mb-6">
-            Pricing & <span className="text-primary">Billing</span>
-          </h2>
-          <Accordion type="single" collapsible className="space-y-4">
-            {faqData.pricing.map((faq, index) => (
-              <AccordionItem
-                key={index}
-                value={`pricing-${index}`}
-                className="border border-primary/20 rounded-2xl px-6 bg-gradient-to-br from-muted to-card overflow-hidden"
-              >
-                <AccordionTrigger className="hover:no-underline text-left text-foreground hover:text-primary transition-colors py-6">
-                  {faq.q}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed pb-6 pt-2 whitespace-pre-line">
-                  {faq.a}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-
-        {/* Services & Scheduling */}
-        <div className="mb-12">
-          <h2 className="text-xl font-semibold text-foreground mb-6">
-            Services & <span className="text-primary">Scheduling</span>
-          </h2>
-          <Accordion type="single" collapsible className="space-y-4">
-            {faqData.services.map((faq, index) => (
-              <AccordionItem
-                key={index}
-                value={`services-${index}`}
-                className="border border-primary/20 rounded-2xl px-6 bg-gradient-to-br from-muted to-card overflow-hidden"
-              >
-                <AccordionTrigger className="hover:no-underline text-left text-foreground hover:text-primary transition-colors py-6">
-                  {faq.q}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed pb-6 pt-2 whitespace-pre-line">
-                  {faq.a}
-                  {faq.link && (
-                    <>
-                      &nbsp;
-                      <Link
-                        href={faq.link}
-                        className="inline-block mt-4 text-primary hover:text-primary/80 underline"
-                      >
-                        View our services →
-                      </Link>
-                    </>
-                  )}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-
-        {/* Booking & Policies */}
-        <div className="mb-12">
-          <h2 className="text-xl font-semibold text-foreground mb-6">
-            Booking & <span className="text-primary">Policies</span>
-          </h2>
-          <Accordion type="single" collapsible className="space-y-4">
-            {faqData.booking.map((faq, index) => (
-              <AccordionItem
-                key={index}
-                value={`booking-${index}`}
-                className="border border-primary/20 rounded-2xl px-6 bg-gradient-to-br from-muted to-card overflow-hidden"
-              >
-                <AccordionTrigger className="hover:no-underline text-left text-foreground hover:text-primary transition-colors py-6">
-                  {faq.q}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed pb-6 pt-2 whitespace-pre-line">
-                  {faq.a}
-                  {faq.link && (
-                    <>
-                      &nbsp;
-                      <Link
-                        href={faq.link}
-                        className="inline-block mt-4 text-primary hover:text-primary/80 underline"
-                      >
-                        Contact us →
-                      </Link>
-                    </>
-                  )}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-
-        {/* Quality & Trust */}
-        <div className="mb-12">
-          <h2 className="text-xl font-semibold text-foreground mb-6">
-            Quality & <span className="text-primary">Trust</span>
-          </h2>
-          <Accordion type="single" collapsible className="space-y-4">
-            {faqData.quality.map((faq, index) => (
-              <AccordionItem
-                key={index}
-                value={`quality-${index}`}
-                className="border border-primary/20 rounded-2xl px-6 bg-gradient-to-br from-muted to-card overflow-hidden"
-              >
-                <AccordionTrigger className="hover:no-underline text-left text-foreground hover:text-primary transition-colors py-6">
-                  {faq.q}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed pb-6 pt-2 whitespace-pre-line">
-                  {faq.a}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
+        {faqGroups.map((group) => (
+          <div key={group.id} className="mb-12">
+            <h2 className="text-xl font-semibold text-foreground mb-6">
+              {group.title}
+            </h2>
+            {/* Native disclosure widgets; a shared name keeps one open per group. */}
+            <div className="space-y-4">
+              {group.items.map((faq) => (
+                <details
+                  key={faq.q}
+                  name={`faq-${group.id}`}
+                  className="group border border-primary/20 rounded-2xl px-6 bg-gradient-to-br from-muted to-card overflow-hidden"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between py-6 text-left text-base font-medium text-foreground transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
+                    {faq.q}
+                    <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" />
+                  </summary>
+                  <div className="text-[15px] text-muted-foreground leading-relaxed pb-6 pt-2 whitespace-pre-line">
+                    {faq.a}
+                    {faq.link && (
+                      <>
+                        &nbsp;
+                        <Link
+                          href={faq.link.href}
+                          className="inline-block mt-4 text-primary hover:text-primary/80 underline"
+                        >
+                          {faq.link.label}
+                        </Link>
+                      </>
+                    )}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        ))}
 
         {/* CTA */}
         <div className="mt-16 text-center p-8 bg-gradient-to-br from-primary/5 to-primary/10 border border-primary/20 rounded-2xl">
@@ -252,39 +213,12 @@ export function generateFAQSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      ...faqData.pricing.map((faq) => ({
+    mainEntity: faqGroups
+      .flatMap((group) => group.items)
+      .map((faq) => ({
         "@type": "Question",
         name: faq.q,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: faq.a,
-        },
+        acceptedAnswer: { "@type": "Answer", text: faq.a },
       })),
-      ...faqData.services.map((faq) => ({
-        "@type": "Question",
-        name: faq.q,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: faq.a,
-        },
-      })),
-      ...faqData.booking.map((faq) => ({
-        "@type": "Question",
-        name: faq.q,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: faq.a,
-        },
-      })),
-      ...faqData.quality.map((faq) => ({
-        "@type": "Question",
-        name: faq.q,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: faq.a,
-        },
-      })),
-    ],
   };
 }

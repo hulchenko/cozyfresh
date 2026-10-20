@@ -8,7 +8,7 @@ import {
   ManualDayBlockInsert,
 } from "@/types/database";
 import { nanoid } from "nanoid";
-import { addDays, todayInBusinessTimezone } from "./booking-utils";
+import { addDays, businessDate } from "./booking-utils";
 
 /**
  * Service layer for booking operations
@@ -218,7 +218,7 @@ export async function completeBooking(id: string): Promise<Booking> {
 export async function getTomorrowBookings(): Promise<Booking[]> {
   const supabase = getServerSupabaseClient();
 
-  const tomorrowDate = addDays(todayInBusinessTimezone(), 1);
+  const tomorrowDate = addDays(businessDate(), 1);
 
   const { data, error } = await supabase
     .from("bookings")
@@ -279,7 +279,7 @@ export async function getManualDayBlocks(): Promise<ManualDayBlock[]> {
   const { data, error } = await supabase
     .from("manual_day_blocks")
     .select("*")
-    .gte("booking_date", todayInBusinessTimezone())
+    .gte("booking_date", businessDate())
     .order("booking_date", { ascending: true });
 
   if (error) {
@@ -303,7 +303,7 @@ export async function getAvailability(): Promise<DateAvailability> {
       .from("bookings")
       .select("booking_date")
       .eq("status", "active")
-      .gte("booking_date", todayInBusinessTimezone()),
+      .gte("booking_date", businessDate()),
     getManualDayBlocks(),
   ]);
 

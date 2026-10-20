@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
+import { addManualBlockAction } from "@/actions/admin";
+import { Calendar, getBookableRange } from "@/components/ui/calendar";
 import { toDateString } from "@/lib/booking-utils";
 import { Input } from "@/components/ui/input";
 
@@ -12,8 +13,6 @@ interface BusyDayFormProps {
   bookedDates: string[];
   /** YYYY-MM-DD dates already marked busy. */
   blockedDates: string[];
-  pending: boolean;
-  onSubmit: (date: string, note: string) => void;
 }
 
 function fromDateStrings(dates: string[]) {
@@ -32,22 +31,39 @@ function Legend({ className, label }: { className: string; label: string }) {
   );
 }
 
-export function BusyDayForm({
-  bookedDates,
-  blockedDates,
-  pending,
-  onSubmit,
-}: BusyDayFormProps) {
+export function BusyDayForm({ bookedDates, blockedDates }: BusyDayFormProps) {
   const [selected, setSelected] = useState<Date>();
   const [note, setNote] = useState("");
+  const [error, setError] = useState<string>();
+  const [pending, startTransition] = useTransition();
 
   const booked = fromDateStrings(bookedDates);
   const blocked = fromDateStrings(blockedDates);
 
-  // Blocks are loaded for the current and next two months.
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  const lastDay = new Date(today.getFullYear(), today.getMonth() + 3, 0);
+  const { to: lastDay } = getBookableRange();
+
+  const submit = (date: Date) => {
+    setError(undefined);
+    startTransition(async () => {
+      try {
+        const result = await addManualBlockAction(
+          toDateString(date),
+          note.trim() || null
+        );
+        if (result.error) {
+          setError(result.error);
+          return;
+        }
+        setSelected(undefined);
+        setNote("");
+      } catch (e) {
+        console.error("[Admin] Failed to add blocked day:", e);
+        setError("Could not add busy day.");
+      }
+    });
+  };
 
   const label = selected
     ? selected.toLocaleDateString("en-US", {
@@ -62,7 +78,7 @@ export function BusyDayForm({
       className="space-y-4"
       onSubmit={(event) => {
         event.preventDefault();
-        if (selected) onSubmit(toDateString(selected), note.trim());
+        if (selected) submit(selected);
       }}
     >
       <div>
@@ -103,6 +119,12 @@ export function BusyDayForm({
         onChange={(event) => setNote(event.target.value)}
         className="h-11 bg-card border-border text-foreground text-sm md:text-sm"
       />
+
+      {error && (
+        <p className="text-sm text-red-600" role="alert">
+          {error}
+        </p>
+      )}
 
       <Button
         type="submit"

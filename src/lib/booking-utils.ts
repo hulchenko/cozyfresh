@@ -80,8 +80,8 @@ export function toDateString(date: Date): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
-/** Today's date in the business timezone as YYYY-MM-DD. */
-export function todayInBusinessTimezone(now = new Date()): string {
+/** The business-timezone calendar date (YYYY-MM-DD) of an instant; today by default. */
+export function businessDate(now = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: COMPANY_TIMEZONE,
     year: "numeric",
@@ -104,13 +104,21 @@ export function addDays(date: string, days: number): string {
  * Bookable days: tomorrow through three months out, Monday to Saturday.
  * Dates are YYYY-MM-DD in the business timezone.
  */
-export function isBookableDate(
-  date: string,
-  today = todayInBusinessTimezone()
-) {
+export function isBookableDate(date: string, today = businessDate()) {
   const last = shiftDate(today, (utc) =>
     utc.setUTCMonth(utc.getUTCMonth() + 3)
   );
   const isSunday = new Date(`${date}T00:00:00Z`).getUTCDay() === 0;
   return date >= addDays(today, 1) && date <= last && !isSunday;
+}
+
+/** "Fri, Nov 14, 2026" from a YYYY-MM-DD string, independent of timezone. */
+export function formatDateString(date: string): string {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
+    timeZone: "UTC",
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
 }

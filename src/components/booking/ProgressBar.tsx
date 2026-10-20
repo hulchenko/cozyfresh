@@ -1,5 +1,3 @@
-"use client";
-
 import { BookingStep } from "@/types/booking";
 import { STEP_TITLES, isStepComplete } from "@/lib/booking-utils";
 import { Check } from "lucide-react";

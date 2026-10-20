@@ -14,7 +14,7 @@ import {
 } from "@/components/booking/RunningEstimate";
 import { calculateBookingPrice } from "@/lib/pricing-calculator";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { submitBooking } from "@/actions/booking";
 import { toDateString } from "@/lib/booking-utils";
 import type { DateAvailability } from "@/lib/booking-service";
@@ -36,6 +36,7 @@ export function BookingWizard({
   } = useBookingForm();
 
   const [submitting, startSubmit] = useTransition();
+  const [submitError, setSubmitError] = useState<string>();
 
   const handleNext = () => {
     if (validateCurrentStep()) {
@@ -49,6 +50,7 @@ export function BookingWizard({
     const { selectedDate } = formData;
     if (!selectedDate) return;
 
+    setSubmitError(undefined);
     startSubmit(async () => {
       try {
         const result = await submitBooking({
@@ -56,10 +58,10 @@ export function BookingWizard({
           selectedDate: toDateString(selectedDate),
         });
         // On success the action redirects, so a returned value is an error.
-        alert(result.error);
+        setSubmitError(result.error);
       } catch (error) {
         console.error("[Booking Form] Error:", error);
-        alert("Error submitting booking. Please try again.");
+        setSubmitError("Error submitting booking. Please try again.");
       }
     });
   };
@@ -149,6 +151,12 @@ export function BookingWizard({
         <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_340px]">
           <div className="bg-muted rounded-lg p-5 md:p-6 shadow-soft">
             {renderStep()}
+
+            {submitError && (
+              <p className="mt-4 text-sm text-red-600" role="alert">
+                {submitError}
+              </p>
+            )}
 
             {/* Navigation Buttons */}
             <div className="hidden xl:flex flex-wrap justify-between gap-3 mt-6 pt-5 border-t border-border">
