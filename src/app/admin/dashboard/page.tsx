@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { AdminHeader, type AdminSection } from "@/components/admin/AdminHeader";
+import { AdminHeader } from "@/components/admin/AdminHeader";
 import { BlockedDays } from "@/components/admin/BlockedDays";
 import { BookingCard } from "@/components/admin/BookingCard";
 import { auth } from "@/lib/auth";
 import { getBookingsByStatus, getManualDayBlocks } from "@/lib/booking-service";
-import type { BookingStatus } from "@/types/database";
+import { parseDashboardParams } from "./params";
 import { Calendar } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Admin Dashboard",
   robots: "noindex",
 };
-
-const STATUSES: BookingStatus[] = ["active", "completed", "cancelled"];
 
 export default async function AdminDashboardPage({
   searchParams,
@@ -22,9 +20,7 @@ export default async function AdminDashboardPage({
   if (!session?.user) redirect("/admin/login");
 
   const params = await searchParams;
-  const section: AdminSection =
-    params.section === "calendar" ? "calendar" : "bookings";
-  const status = STATUSES.find((s) => s === params.status) ?? "active";
+  const { section, status } = parseDashboardParams(params);
 
   const [active, completed, cancelled, blocks] = await Promise.all([
     getBookingsByStatus("active"),

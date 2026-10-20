@@ -151,6 +151,29 @@ export async function countUpcomingBookings(
   };
 }
 
+/**
+ * Reserve a booking's reminder before sending it. Returns false when another
+ * run already took it, so a reminder is never sent twice.
+ */
+export async function claimReminder(id: string): Promise<boolean> {
+  const { data, error } = await getServerSupabaseClient()
+    .from("bookings")
+    .update({ reminder_sent_at: new Date().toISOString() } as never)
+    .eq("id", id)
+    .eq("status", "active")
+    .is("reminder_sent_at", null)
+    .select("id")
+    .maybeSingle();
+
+  if (error) throw new Error("Failed to claim reminder");
+  return data !== null;
+}
+
+/** Give a claimed reminder back after a failed send, so the next run retries it. */
+export async function releaseReminder(id: string): Promise<void> {
+  await updateBooking(id, { reminder_sent_at: null });
+}
+
 export async function markConfirmationSent(id: string): Promise<void> {
   await updateBooking(id, { confirmation_sent_at: new Date().toISOString() });
 }
@@ -284,13 +307,29 @@ export async function cancelBooking(
 }
 
 /**
- * Complete a booking
+ * Complete an active booking. Returns null when it is no longer active, so a
+ * simultaneous cancel and complete cannot both succeed.
  */
-export async function completeBooking(id: string): Promise<Booking> {
-  return updateBooking(id, {
-    status: "completed",
-    completed_at: new Date().toISOString(),
-  });
+export async function completeBooking(id: string): Promise<Booking | null> {
+  const supabase = getServerSupabaseClient();
+
+  const { data, error } = await supabase
+    .from("bookings")
+    .update({
+      status: "completed",
+      completed_at: new Date().toISOString(),
+    } as never)
+    .eq("id", id)
+    .eq("status", "active")
+    .select()
+    .maybeSingle();
+
+  if (error) {
+    console.error("[Booking Service] Error completing booking:", error);
+    throw new Error("Failed to complete booking");
+  }
+
+  return data as Booking | null;
 }
 
 /**
@@ -305,7 +344,8 @@ export async function getTomorrowBookings(): Promise<Booking[]> {
     .from("bookings")
     .select("*")
     .eq("booking_date", tomorrowDate)
-    .eq("status", "active");
+    .eq("status", "active")
+    .is("reminder_sent_at", null);
 
   if (error) {
     console.error("[Booking Service] Error fetching tomorrow bookings:", error);

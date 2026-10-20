@@ -10,22 +10,40 @@ import {
   deleteManualDayBlock,
   getBookingById,
 } from "@/lib/booking-service";
+import { businessDate } from "@/lib/booking-utils";
 import {
   sendAdminCancellationNotification,
   sendCancellationEmail,
 } from "@/lib/email-service";
+import { LIMITS } from "@/lib/validation";
 
 type AdminActionResult = { error?: string };
 
-async function requireAdmin() {
+const UNAUTHORIZED: AdminActionResult = { error: "Unauthorized" };
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const INVALID_ID: AdminActionResult = { error: "Invalid booking id" };
+
+async function isAdmin(): Promise<boolean> {
   const session = await auth();
-  if (!session?.user) throw new Error("Unauthorized");
+  return !!session?.user;
 }
 
 function errorCode(error: unknown): string | undefined {
   return error && typeof error === "object"
     ? (error as { code?: string }).code
     : undefined;
+}
+
+function isSunday(date: string): boolean {
+  return new Date(`${date}T00:00:00Z`).getUTCDay() === 0;
+}
+
+function isCalendarDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return (
+    !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
+  );
 }
 
 export async function loginAdmin(
@@ -55,11 +73,22 @@ export async function logoutAdmin() {
 export async function completeBookingAction(
   id: string
 ): Promise<AdminActionResult> {
-  await requireAdmin();
+  if (!(await isAdmin())) return UNAUTHORIZED;
+  if (!UUID.test(id)) return INVALID_ID;
   try {
-    await completeBooking(id);
+    const existing = await getBookingById(id);
+    if (!existing) return { error: "Booking not found" };
+    if (existing.status !== "active") {
+      return { error: `Booking is already ${existing.status}` };
+    }
+    if (businessDate() < existing.booking_date) {
+      return { error: "A booking can be completed on or after its date." };
+    }
+
+    const completed = await completeBooking(id);
+    if (!completed) return { error: "Booking is no longer active" };
   } catch (error) {
-    console.error("[Admin Action] Error completing booking:", error);
+    console.error("[Admin Action] Error completing booking:", id, error);
     return { error: "Failed to complete booking" };
   }
   revalidatePath("/admin/dashboard");
@@ -69,12 +98,13 @@ export async function completeBookingAction(
 export async function cancelBookingAction(
   id: string
 ): Promise<AdminActionResult> {
-  await requireAdmin();
+  if (!(await isAdmin())) return UNAUTHORIZED;
+  if (!UUID.test(id)) return INVALID_ID;
   try {
     const existing = await getBookingById(id);
     if (!existing) return { error: "Booking not found" };
-    if (existing.status === "cancelled") {
-      return { error: "Booking is already cancelled" };
+    if (existing.status !== "active") {
+      return { error: `Booking is already ${existing.status}` };
     }
 
     const booking = await cancelBooking(id);
@@ -89,7 +119,7 @@ export async function cancelBookingAction(
       }
     }
   } catch (error) {
-    console.error("[Admin Action] Error cancelling booking:", error);
+    console.error("[Admin Action] Error cancelling booking:", id, error);
     return { error: "Failed to cancel booking" };
   }
   revalidatePath("/admin/dashboard");
@@ -100,9 +130,18 @@ export async function addManualBlockAction(
   bookingDate: string,
   note: string | null
 ): Promise<AdminActionResult> {
-  await requireAdmin();
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(bookingDate)) {
+  if (!(await isAdmin())) return UNAUTHORIZED;
+  if (!isCalendarDate(bookingDate)) {
     return { error: "Invalid or missing booking_date (use YYYY-MM-DD)" };
+  }
+  if (bookingDate < businessDate()) {
+    return { error: "That date has already passed." };
+  }
+  if (isSunday(bookingDate)) {
+    return { error: "Sundays are already closed for online bookings." };
+  }
+  if (note && note.length > LIMITS.note) {
+    return { error: `Keep the note under ${LIMITS.note} characters.` };
   }
   try {
     await createManualDayBlock(bookingDate, note);
@@ -125,7 +164,8 @@ export async function addManualBlockAction(
 export async function removeManualBlockAction(
   id: string
 ): Promise<AdminActionResult> {
-  await requireAdmin();
+  if (!(await isAdmin())) return UNAUTHORIZED;
+  if (!UUID.test(id)) return { error: "Invalid busy day id" };
   try {
     await deleteManualDayBlock(id);
   } catch (error) {
