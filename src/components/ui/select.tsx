@@ -6,27 +6,38 @@ import { cn } from "@/lib/utils";
 function Select({
   className,
   children,
+  value,
   onChange,
   ...props
-}: React.ComponentProps<"select">) {
+}: Omit<React.ComponentProps<"select">, "ref">) {
+  const ref = React.useRef<HTMLSelectElement>(null);
+  const taps = React.useRef(0);
+
+  // Uncontrolled: React's option rewrites close the iOS picker.
+  React.useLayoutEffect(() => {
+    if (ref.current && value != null && ref.current.value !== String(value)) {
+      ref.current.value = String(value);
+    }
+  }, [value]);
+
   return (
     <div className="relative">
       <select
+        {...props}
+        ref={ref}
         data-slot="select"
+        defaultValue={value}
         className={cn(
           "w-full appearance-none rounded-lg border border-border bg-card py-3 pl-4 pr-12 text-foreground focus:border-primary focus:outline-none",
           className
         )}
+        onPointerDown={() => taps.current++}
         onChange={(event) => {
           onChange?.(event);
-          // iOS Safari keeps the select focused while its picker closes and
-          // ignores taps meanwhile; blurring ends that at once. Touch only, so
-          // arrow keys keep working on desktop.
-          if (window.matchMedia("(pointer: coarse)").matches) {
-            event.currentTarget.blur();
-          }
+          // Skip blur if tapped again (iOS change fires late).
+          if (taps.current === 1) event.currentTarget.blur();
+          taps.current = 0;
         }}
-        {...props}
       >
         {children}
       </select>
