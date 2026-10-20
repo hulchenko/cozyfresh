@@ -43,21 +43,12 @@ export const metadata: Metadata = {
     description:
       "Ladies-run cleaning service delivering sparkling results across Calgary.",
     url: COMPANY_URL,
-    images: [
-      {
-        url: "/images/og.jpg",
-        width: 1200,
-        height: 630,
-        alt: `${COMPANY_NAME} - Professional Cleaning Services`,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${COMPANY_NAME} - Professional Cleaning Services`,
     description:
       "Ladies-run cleaning service delivering sparkling results across Calgary.",
-    images: ["/images/og.jpg"],
   },
 };
 
@@ -74,7 +65,7 @@ export default function RootLayout({
     email: COMPANY_EMAIL,
     telephone: COMPANY_PHONE,
     url: COMPANY_URL,
-    image: "/images/og.jpg",
+    image: `${COMPANY_URL}/opengraph-image.jpg`,
     sameAs: [],
     aggregateRating: {
       "@type": "AggregateRating",
