@@ -212,7 +212,7 @@ export function ServiceList({
 export const firstName = (name: string): string =>
   name.trim().split(/\s+/)[0] || name;
 
-/** Reply, call and text the customer. */
+/** Reply to or call the customer. */
 export function AdminActions({
   name,
   email,
@@ -235,22 +235,13 @@ export function AdminActions({
         Reply to {firstName(name)}
       </Button>
       {number && (
-        <Row style={{ marginTop: "8px" }}>
-          <Column style={{ width: "50%", paddingRight: "4px" }}>
-            <Button href={`tel:${number}`} style={{ ...button, ...block }}>
-              Call
-            </Button>
-          </Column>
-          <Column style={{ width: "50%", paddingLeft: "4px" }}>
-            <Button
-              href={`sms:${number}`}
-              target="_self"
-              style={{ ...button, ...block }}
-            >
-              Text
-            </Button>
-          </Column>
-        </Row>
+        <Button
+          href={`tel:${number}`}
+          style={{ ...button, ...block, marginTop: "8px" }}
+        >
+          Call
+        </Button>
+        // No Text button: Gmail strips sms links
       )}
     </Section>
   );

@@ -21,50 +21,50 @@ type Slide = {
 
 const SLIDES: Slide[] = [
   {
-    src: "/images/cozyfresh-2.jpg",
+    src: "/images/cozyfresh-2.webp",
     alt: "Bright kitchen with a spotless marble countertop",
   },
   {
-    src: "/images/cozyfresh-6.jpg",
+    src: "/images/cozyfresh-6.webp",
     alt: "Clean modern bathroom with a freestanding tub",
   },
   {
-    src: "/images/cozyfresh-5.jpg",
+    src: "/images/cozyfresh-5.webp",
     alt: "Freshly cleaned double vanity with brass fixtures",
   },
   {
-    src: "/images/cozyfresh-1.jpg",
+    src: "/images/cozyfresh-1.webp",
     alt: "Tidy bedroom with a made bed and a large window",
   },
   {
-    src: "/images/cozyfresh-9.jpg",
+    src: "/images/cozyfresh-9.webp",
     alt: "Spotless bathroom sink with neatly folded towels",
     position: "center 45%",
   },
   {
-    src: "/images/cozyfresh-3.jpg",
+    src: "/images/cozyfresh-3.webp",
     alt: "Clean, open basement with fresh floors and a laundry area",
   },
   {
-    src: "/images/cozyfresh-7.jpg",
+    src: "/images/cozyfresh-7.webp",
     alt: "Bright bathroom with marble tile, a walk-in shower and a plant",
   },
   {
-    src: "/images/cozyfresh-4.jpg",
+    src: "/images/cozyfresh-4.webp",
     alt: "Gleaming black cooktop and built-in oven",
     position: "center 55%",
   },
   {
-    src: "/images/cozyfresh-10.jpg",
+    src: "/images/cozyfresh-10.webp",
     alt: "Neatly organized walk-in closet with shoes and clothing",
     position: "center 40%",
   },
   {
-    src: "/images/cozyfresh-8.jpg",
+    src: "/images/cozyfresh-8.webp",
     alt: "Tidy laundry room with washer, dryer and utility sink",
   },
   {
-    src: "/images/cozyfresh-11.jpg",
+    src: "/images/cozyfresh-11.webp",
     alt: "Stainless steel stove with spotless backsplash",
     position: "center 62%",
   },

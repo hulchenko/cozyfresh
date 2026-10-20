@@ -21,7 +21,6 @@ export default function ContactConfirmationEmail({
     <EmailShell
       preview="We got your message and will get back to you soon."
       heading={`Thanks for reaching out, ${firstName(name)}`}
-      subheading="We got your message."
     >
       <Text style={body}>
         We&apos;ll get back to you, usually within 24 hours.
