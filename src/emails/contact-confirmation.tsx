@@ -1,10 +1,14 @@
 import { Link, Text } from "@react-email/components";
+import { COMPANY_URL } from "@/lib/constants";
 import {
-  COMPANY_PHONE_DISPLAY,
-  COMPANY_SMS_HREF,
-  COMPANY_URL,
-} from "@/lib/constants";
-import { EmailShell, Tip, body, firstName, link, signoff } from "./layout";
+  EmailShell,
+  PhoneLink,
+  Tip,
+  body,
+  firstName,
+  link,
+  signoff,
+} from "./layout";
 
 interface ContactConfirmationEmailProps {
   name: string;
@@ -23,11 +27,8 @@ export default function ContactConfirmationEmail({
         We&apos;ll get back to you, usually within 24 hours.
       </Text>
       <Text style={{ ...body, margin: "0 0 20px" }}>
-        In a hurry? Text us at{" "}
-        <Link href={COMPANY_SMS_HREF} style={link}>
-          {COMPANY_PHONE_DISPLAY}
-        </Link>{" "}
-        and we&apos;ll reply as soon as we can.
+        In a hurry? Text us at <PhoneLink /> and we&apos;ll reply as soon as we
+        can.
       </Text>
 
       <Tip>

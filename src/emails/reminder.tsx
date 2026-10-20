@@ -2,11 +2,11 @@ import { Button, Section, Text } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
 import { formatLongDate } from "@/lib/booking-utils";
-import { COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 import {
   Callout,
   CalloutLine,
   EmailShell,
+  PhoneLink,
   Tip,
   button,
   firstName,
@@ -50,7 +50,7 @@ export default function ReminderEmail({
       </Section>
 
       <Text style={signoff}>
-        Questions or special requests? Text us at {COMPANY_PHONE_DISPLAY}.
+        Questions or special requests? Text us at <PhoneLink />.
         <br />
         Talk soon,
         <br />

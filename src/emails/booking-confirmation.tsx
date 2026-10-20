@@ -4,13 +4,13 @@ import { Booking } from "@/types/database";
 import { formatLongDate, getServiceTypeLabel } from "@/lib/booking-utils";
 import { formatEstimatedTime } from "@/lib/pricing-calculator";
 import { formatHomeSize } from "@/lib/pricing-config";
-import { COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 import { EstimateLines } from "./estimate-lines";
 import {
   Callout,
   CalloutLine,
   DetailRows,
   EmailShell,
+  PhoneLink,
   SectionLabel,
   ServiceList,
   Tip,
@@ -77,8 +77,8 @@ export default function BookingConfirmationEmail({
       </Button>
 
       <Text style={signoff}>
-        Questions? Text us at {COMPANY_PHONE_DISPLAY} or just reply to this
-        email. We&apos;re happy to help.
+        Questions? Text us at <PhoneLink /> or just reply to this email.
+        We&apos;re happy to help.
         <br />
         Talk soon,
         <br />

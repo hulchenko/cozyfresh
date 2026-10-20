@@ -6,6 +6,7 @@ import {
   Head,
   Heading,
   Html,
+  Link,
   Preview,
   Row,
   Section,
@@ -14,7 +15,12 @@ import {
 import * as React from "react";
 import { Booking } from "@/types/database";
 import { getServiceTypeLabel } from "@/lib/booking-utils";
-import { COMPANY_NAME, COMPANY_URL } from "@/lib/constants";
+import {
+  COMPANY_NAME,
+  COMPANY_PHONE_DISPLAY,
+  COMPANY_SMS_HREF,
+  COMPANY_URL,
+} from "@/lib/constants";
 import { dialable } from "@/lib/phone";
 import { formatHomeSize } from "@/lib/pricing-config";
 
@@ -236,13 +242,26 @@ export function AdminActions({
             </Button>
           </Column>
           <Column style={{ width: "50%", paddingLeft: "4px" }}>
-            <Button href={`sms:${number}`} style={{ ...button, ...block }}>
+            <Button
+              href={`sms:${number}`}
+              target="_self"
+              style={{ ...button, ...block }}
+            >
               Text
             </Button>
           </Column>
         </Row>
       )}
     </Section>
+  );
+}
+
+/** The business number; tapping it opens a text message, as on the website. */
+export function PhoneLink() {
+  return (
+    <Link href={COMPANY_SMS_HREF} target="_self" style={link}>
+      {COMPANY_PHONE_DISPLAY}
+    </Link>
   );
 }
 

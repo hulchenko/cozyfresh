@@ -2,10 +2,11 @@ import { Button, Text } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
 import { formatLongDate } from "@/lib/booking-utils";
-import { COMPANY_PHONE_DISPLAY, COMPANY_URL } from "@/lib/constants";
+import { COMPANY_URL } from "@/lib/constants";
 import {
   DetailRows,
   EmailShell,
+  PhoneLink,
   body,
   firstName,
   green,
@@ -46,8 +47,7 @@ export default function CancellationEmail({ booking }: CancellationEmailProps) {
       </Button>
 
       <Text style={signoff}>
-        Questions? Text us at {COMPANY_PHONE_DISPLAY} or just reply to this
-        email.
+        Questions? Text us at <PhoneLink /> or just reply to this email.
         <br />
         Hope to see you again soon,
         <br />
