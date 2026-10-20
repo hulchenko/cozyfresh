@@ -8,6 +8,7 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
+import { useEmblaSelector } from "@/hooks/useEmblaSelector";
 import { StarRating } from "@/components/StarRating";
 import type { ReviewsSummary } from "@/types/reviews";
 import { getInitials, getReviewSourceLabel } from "@/lib/reviews";
@@ -88,23 +89,11 @@ function ReviewCard({ review }: { review: Review }) {
 export function ReviewCarousel({ reviews }: { reviews: Review[] }) {
   const hasMultipleReviews = reviews.length > 1;
   const [api, setApi] = useState<CarouselApi>();
-  const [selected, setSelected] = useState(0);
-
-  const onSelect = useCallback((embla: NonNullable<CarouselApi>) => {
-    setSelected(embla.selectedScrollSnap());
-  }, []);
-
-  useEffect(() => {
-    if (!api) return;
-
-    api.on("select", onSelect);
-    api.on("reInit", onSelect);
-
-    return () => {
-      api.off("select", onSelect);
-      api.off("reInit", onSelect);
-    };
-  }, [api, onSelect]);
+  const selected = useEmblaSelector(
+    api,
+    (embla) => embla.selectedScrollSnap(),
+    0
+  );
 
   return (
     <section className="min-h-56" aria-labelledby="reviews-heading">

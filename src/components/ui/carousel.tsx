@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useEmblaSelector } from "@/hooks/useEmblaSelector";
 import useEmblaCarousel, {
   type UseEmblaCarouselType,
 } from "embla-carousel-react";
@@ -64,17 +65,16 @@ const Carousel = React.forwardRef<
       },
       plugins
     );
-    const [canScrollPrev, setCanScrollPrev] = React.useState(false);
-    const [canScrollNext, setCanScrollNext] = React.useState(false);
-
-    const onSelect = React.useCallback((api: CarouselApi) => {
-      if (!api) {
-        return;
-      }
-
-      setCanScrollPrev(api.canScrollPrev());
-      setCanScrollNext(api.canScrollNext());
-    }, []);
+    const canScrollPrev = useEmblaSelector(
+      api,
+      (a) => a.canScrollPrev(),
+      false
+    );
+    const canScrollNext = useEmblaSelector(
+      api,
+      (a) => a.canScrollNext(),
+      false
+    );
 
     const scrollPrev = React.useCallback(() => {
       api?.scrollPrev();
@@ -104,20 +104,6 @@ const Carousel = React.forwardRef<
 
       setApi(api);
     }, [api, setApi]);
-
-    React.useEffect(() => {
-      if (!api) {
-        return;
-      }
-
-      onSelect(api);
-      api.on("reInit", onSelect);
-      api.on("select", onSelect);
-
-      return () => {
-        api?.off("select", onSelect);
-      };
-    }, [api, onSelect]);
 
     return (
       <CarouselContext.Provider

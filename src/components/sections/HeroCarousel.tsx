@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useEmblaSelector } from "@/hooks/useEmblaSelector";
 import useEmblaCarousel, {
   type UseEmblaCarouselType,
 } from "embla-carousel-react";
@@ -94,7 +95,11 @@ export function HeroCarousel() {
       }),
     ]
   );
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  const selectedIndex = useEmblaSelector(
+    emblaApi,
+    (api) => api.selectedScrollSnap(),
+    0
+  );
   const tweenNodes = useRef<HTMLElement[]>([]);
 
   const setTweenNodes = useCallback((api: EmblaCarouselType) => {
@@ -153,35 +158,26 @@ export function HeroCarousel() {
     []
   );
 
-  const onSelect = useCallback(() => {
-    if (emblaApi) setSelectedIndex(emblaApi.selectedScrollSnap());
-  }, [emblaApi]);
-
   useEffect(() => {
     if (!emblaApi) return;
 
     setTweenNodes(emblaApi);
     tween(emblaApi);
-    onSelect();
 
     emblaApi
       .on("reInit", setTweenNodes)
       .on("reInit", tween)
-      .on("reInit", onSelect)
       .on("scroll", tween)
-      .on("slideFocus", tween)
-      .on("select", onSelect);
+      .on("slideFocus", tween);
 
     return () => {
       emblaApi
         .off("reInit", setTweenNodes)
         .off("reInit", tween)
-        .off("reInit", onSelect)
         .off("scroll", tween)
-        .off("slideFocus", tween)
-        .off("select", onSelect);
+        .off("slideFocus", tween);
     };
-  }, [emblaApi, setTweenNodes, tween, onSelect]);
+  }, [emblaApi, setTweenNodes, tween]);
 
   // Respect users who ask their OS to reduce motion: no autoplay.
   useEffect(() => {
