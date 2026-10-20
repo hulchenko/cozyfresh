@@ -12,7 +12,7 @@ import {
   EstimateBar,
   EstimateCard,
 } from "@/components/booking/RunningEstimate";
-import { calculateBookingPrice } from "@/lib/pricing-calculator";
+import { buildEstimateView } from "@/lib/estimate-view";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 import { useState, useTransition } from "react";
 import { submitBooking } from "@/actions/booking";
@@ -112,7 +112,7 @@ export function BookingWizard({
 
   const isLastStep = currentStep === BookingStep.REVIEW;
   const isFirstStep = currentStep === BookingStep.SERVICE_DETAILS;
-  const estimate = calculateBookingPrice(formData);
+  const estimate = buildEstimateView(formData);
 
   const primaryAction = isLastStep ? (
     <button
@@ -176,12 +176,12 @@ export function BookingWizard({
           </div>
 
           <div className="hidden xl:block">
-            <EstimateCard breakdown={estimate} />
+            <EstimateCard estimate={estimate} />
           </div>
         </div>
       </div>
 
-      <EstimateBar breakdown={estimate} showEstimate={!isLastStep}>
+      <EstimateBar estimate={estimate} showEstimate={!isLastStep}>
         {!isFirstStep && (
           <button
             type="button"

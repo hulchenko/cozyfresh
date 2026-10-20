@@ -56,7 +56,11 @@ test("the estimate details open from the bar and close again", async ({
     .getByLabel("Home Size *")
     .selectOption({ label: "Under 1,200 sq ft" });
   await page.getByRole("button", { name: "Show details" }).click();
-  await expect(page.getByRole("dialog")).toBeVisible();
+  const sheet = page.getByRole("dialog");
+  await expect(sheet).toBeVisible();
+  await expect(sheet).toContainText("What you pay");
+  await expect(sheet).toContainText("What we'll clean");
+  await expect(sheet).toContainText("+ GST");
   await page.getByRole("button", { name: "Close" }).click();
   await expect(page.getByRole("dialog")).toBeHidden();
 });

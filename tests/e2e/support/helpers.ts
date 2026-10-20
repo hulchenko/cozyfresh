@@ -1,7 +1,7 @@
 import "./env";
 import { expect, type Page } from "@playwright/test";
 import { addDays, businessDate, isBookableDate } from "@/lib/booking-utils";
-import { calculateBookingPrice } from "@/lib/pricing-calculator";
+import { calculateBookingPrice, formatCents } from "@/lib/pricing-calculator";
 import { CITY_LABELS } from "@/lib/pricing-config";
 import type { BookingDetails, City } from "@/types/booking";
 import { getTestDb, truncateAll } from "../../setup/db";
@@ -233,7 +233,7 @@ export async function submitBooking(page: Page) {
 export const storedBookings = async () =>
   (await db().from("bookings").select("*").order("created_at")).data ?? [];
 
-export const dollars = (cents: number) => `$${(cents / 100).toFixed(2)}`;
+export const dollars = formatCents;
 
 let seeded = 0;
 /** A booking straight in the database, for tests that start after the booking was made. */

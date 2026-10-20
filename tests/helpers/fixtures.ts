@@ -45,6 +45,25 @@ const details = {
   termsAccepted: true,
 };
 
+// The big example from the design review: 790 minutes of work, shared by two
+// cleaners, billed as 6 h 45 min.
+export const BIG: Overrides = {
+  bedrooms: 1,
+  bathrooms: 3,
+  kitchens: 2,
+  hasLaundryRoom: true,
+  hasBasement: true,
+  staircases: 7,
+  cleanFridge: true,
+  cleanOven: true,
+  blindsWindows: 5,
+  bedsheetChanges: 6,
+  windows: 4,
+  furnitureCleaning: { oneSeater: 1, twoSeater: 2, threeSeater: 3, chair: 4 },
+  petHairLevel: "light",
+  city: "airdrie",
+};
+
 /** Pricing input. Cast because the intended shape (city, no client flags) is ahead of the types. */
 export function makeDetails(overrides: Overrides = {}): BookingDetails {
   return { ...details, ...overrides } as unknown as BookingDetails;

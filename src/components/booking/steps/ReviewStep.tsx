@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { BookingFormData, BookingStep, FormErrors } from "@/types/booking";
-import { calculateBookingPrice } from "@/lib/pricing-calculator";
+import { buildEstimateView } from "@/lib/estimate-view";
 import { CITY_LABELS } from "@/lib/pricing-config";
 import { formatHomeSize } from "@/lib/pricing-config";
 import {
@@ -84,7 +84,7 @@ export function ReviewStep({
   updateField,
   errors,
 }: ReviewStepProps) {
-  const pricing = calculateBookingPrice(formData);
+  const estimate = buildEstimateView(formData);
   const { furnitureCleaning } = formData;
   const recurring = getRecurringFrequency(formData);
 
@@ -198,7 +198,7 @@ export function ReviewStep({
         )}
       </Section>
 
-      <EstimateSummary breakdown={pricing} />
+      <EstimateSummary estimate={estimate} />
 
       <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border bg-card p-4">
         <input

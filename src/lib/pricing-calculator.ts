@@ -249,7 +249,10 @@ export function calculateBookingPrice(
 }
 
 export function formatCurrency(amount: number): string {
-  return `$${amount.toFixed(2)}`;
+  return `$${amount.toLocaleString("en-CA", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
 }
 
 // Compact form for tight spaces, e.g. "2h" or "3h 15m".
@@ -282,7 +285,7 @@ export function formatEstimatedTime(billableHours: number): string {
 }
 
 export function formatCents(cents: number): string {
-  return `$${(cents / 100).toFixed(2)}`;
+  return formatCurrency(cents / 100);
 }
 
 type StoredEstimateSource = {
