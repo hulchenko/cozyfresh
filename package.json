@@ -9,9 +9,16 @@
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,css,md}\"",
     "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,json,css,md}\"",
-    "validate": "pnpm lint && pnpm build && pnpm format",
+    "validate": "pnpm lint && pnpm build && pnpm format && pnpm test",
     "push:dev": "pnpm validate && git push origin dev",
-    "push:prod": "git switch prod && git merge origin dev && git push && git switch dev"
+    "push:prod": "pnpm test:e2e && git switch prod && git merge origin dev && git push && git switch dev",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "test:unit": "SKIP_DB=1 vitest run tests/unit"
   },
   "engines": {
     "node": "24.x",
@@ -41,6 +48,8 @@
     "zod": "3.23.8"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.64.1",
     "@tailwindcss/typography": "0.5.16",
     "@types/node": "^20",
     "@types/react": "^19.3.0",
@@ -51,8 +60,10 @@
     "eslint-config-prettier": "^10.1.8",
     "postcss": "8.5.6",
     "prettier": "^3.6.2",
+    "supabase": "^2.121.0",
     "tailwindcss": "^3.3.3",
     "tailwindcss-animate": "^1.0.7",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.0.5"
   }
 }
