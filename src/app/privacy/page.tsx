@@ -499,7 +499,7 @@ export default function PrivacyPage() {
                   href="https://www.priv.gc.ca"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary hover:underline"
+                  className="text-primary underline underline-offset-2"
                 >
                   www.priv.gc.ca
                 </a>{" "}

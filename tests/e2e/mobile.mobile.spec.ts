@@ -1,0 +1,105 @@
+import { expect, test } from "@playwright/test";
+import {
+  adminLogin,
+  dollars,
+  expectedPrice,
+  fillBooking,
+  openDate,
+  outbox,
+  resetWorld,
+  seedBooking,
+  storedBookings,
+  submitBooking,
+} from "./support/helpers";
+
+// E2E-11: the same journeys on a phone (Pixel 7, 412 px wide).
+test.beforeEach(resetWorld);
+test.setTimeout(60_000);
+
+const noSideScroll = (page: import("@playwright/test").Page) =>
+  page.evaluate(
+    () => document.documentElement.scrollWidth <= window.innerWidth + 1
+  );
+
+test("a customer books from a phone, using the estimate bar", async ({
+  page,
+}) => {
+  const journey = {
+    city: "airdrie" as const,
+    pets: "light" as const,
+    date: openDate(2),
+  };
+  const price = expectedPrice(journey);
+  await page.goto("/book-service");
+  expect(await noSideScroll(page)).toBe(true);
+
+  const who = await fillBooking(page, journey);
+  expect(await noSideScroll(page)).toBe(true);
+  await expect(page.getByLabel("Your estimate").first()).toBeVisible();
+  await expect(page.getByLabel("Your estimate").first()).toContainText(
+    dollars(price.subtotalCents)
+  );
+
+  await submitBooking(page);
+  await expect(page).toHaveURL(/thank-you/);
+  expect(await noSideScroll(page)).toBe(true);
+  const [booking] = await storedBookings();
+  expect(booking.estimated_total_cents).toBe(price.totalCents);
+  expect(await outbox.to(who.email)).toHaveLength(1);
+});
+
+test("the estimate details open from the bar and close again", async ({
+  page,
+}) => {
+  await page.goto("/book-service");
+  await page
+    .getByLabel("Home Size *")
+    .selectOption({ label: "Under 1,200 sq ft" });
+  await page.getByRole("button", { name: "Show details" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.getByRole("button", { name: "Close" }).click();
+  await expect(page.getByRole("dialog")).toBeHidden();
+});
+
+test("every public page fits the screen", async ({ page }) => {
+  for (const url of [
+    "/",
+    "/faq",
+    "/get-your-price",
+    "/book-service",
+    "/privacy",
+    "/terms",
+  ]) {
+    await page.goto(url);
+    expect(await noSideScroll(page), url).toBe(true);
+  }
+});
+
+test("the admin dashboard and the cancel page fit the screen and work by touch", async ({
+  page,
+}) => {
+  const booking = await seedBooking({
+    booking_date: openDate(2),
+    customer_name: "Mobile Mia",
+  });
+  await page.goto(`/cancel/${booking.cancellation_token}`);
+  expect(await noSideScroll(page)).toBe(true);
+
+  await adminLogin(page);
+  await expect(page.getByText("Mobile Mia")).toBeVisible();
+  expect(await noSideScroll(page)).toBe(true);
+  await page.goto("/admin/dashboard?section=calendar");
+  expect(await noSideScroll(page)).toBe(true);
+});
+
+test("the contact form works on a phone", async ({ page }) => {
+  await page.goto("/#contact");
+  const form = page.getByRole("form", { name: "Contact form" });
+  await form.getByLabel("Full name").fill("Anna Smith");
+  await form.getByLabel("Email").fill("anna@example.com");
+  await form
+    .getByLabel("How can we help?")
+    .fill("Do you clean condos downtown?");
+  await form.getByRole("button", { name: /send message/i }).tap();
+  await expect(page.getByText("Thanks! Your message was sent.")).toBeVisible();
+});
