@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+"use server";
+
 import { Resend } from "resend";
 import { contactSchema } from "@/lib/validation";
 import {
@@ -10,15 +11,41 @@ import ContactConfirmationEmail from "@/emails/contact-confirmation";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-export async function POST(req: Request) {
-  try {
-    const body = await req.json();
-    const parsed = contactSchema.safeParse(body);
-    if (!parsed.success) {
-      return NextResponse.json({ message: "Invalid input" }, { status: 400 });
-    }
-    const { name, email, phone, message } = parsed.data;
+export type ContactFormState = {
+  status: "idle" | "success" | "error";
+  errors?: Partial<Record<"name" | "email" | "phone" | "message", string>>;
+  values?: Record<"name" | "email" | "phone" | "message", string>;
+};
 
+function readField(formData: FormData, key: string): string {
+  const value = formData.get(key);
+  return typeof value === "string" ? value : "";
+}
+
+export async function sendContactMessage(
+  _prev: ContactFormState,
+  formData: FormData
+): Promise<ContactFormState> {
+  const values = {
+    name: readField(formData, "name"),
+    email: readField(formData, "email"),
+    phone: readField(formData, "phone"),
+    message: readField(formData, "message"),
+  };
+
+  const parsed = contactSchema.safeParse(values);
+  if (!parsed.success) {
+    const errors: NonNullable<ContactFormState["errors"]> = {};
+    for (const issue of parsed.error.issues) {
+      const key = issue.path[0] as keyof typeof values;
+      errors[key] ??= issue.message;
+    }
+    return { status: "error", errors, values };
+  }
+
+  const { name, email, phone, message } = parsed.data;
+
+  try {
     await Promise.all([
       resend.emails.send({
         from: `${COMPANY_NAME} <${COMPANY_NOREPLY_EMAIL}>`,
@@ -50,10 +77,10 @@ export async function POST(req: Request) {
         react: ContactConfirmationEmail({ name }),
       }),
     ]);
-
-    return NextResponse.json({ ok: true, message: "Sent" }, { status: 200 });
   } catch (e) {
     console.error(e);
-    return NextResponse.json({ message: "Email send failed" }, { status: 500 });
+    return { status: "error", values };
   }
+
+  return { status: "success" };
 }

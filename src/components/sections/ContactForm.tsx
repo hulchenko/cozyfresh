@@ -1,9 +1,8 @@
 "use client";
 
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { ContactInput, contactSchema } from "@/lib/validation";
-import { useState } from "react";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
+import { sendContactMessage, type ContactFormState } from "@/actions/contact";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -13,45 +12,36 @@ import {
 } from "@/components/FloatingField";
 import { cn } from "@/lib/utils";
 
+const INITIAL_STATE: ContactFormState = { status: "idle" };
+
+function SubmitButton() {
+  const { pending } = useFormStatus();
+  return (
+    <Button
+      type="submit"
+      size="lg"
+      className="h-14 w-full text-lg font-bold"
+      disabled={pending}
+      aria-busy={pending}
+    >
+      {pending ? "Sending…" : "Send Message"}
+    </Button>
+  );
+}
+
 export function ContactForm() {
-  const [status, setStatus] = useState<
-    "idle" | "loading" | "success" | "error"
-  >("idle");
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    reset,
-  } = useForm<ContactInput>({
-    resolver: zodResolver(contactSchema),
-  });
-
-  const onSubmit = async (values: ContactInput) => {
-    setStatus("loading");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data?.message || "Failed to send");
-
-      setStatus("success");
-      reset();
-    } catch {
-      setStatus("error");
-    }
-  };
+  const [state, formAction] = useActionState(sendContactMessage, INITIAL_STATE);
+  const errors = state.errors ?? {};
+  const values = state.values;
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
+      action={formAction}
       noValidate
       className="space-y-3"
       aria-label="Contact form"
     >
-      <FloatingField id="name" label="Full name" error={errors.name?.message}>
+      <FloatingField id="name" label="Full name" error={errors.name}>
         <Input
           className={FLOATING_INPUT_CLASS}
           id="name"
@@ -61,11 +51,12 @@ export function ContactForm() {
           aria-required="true"
           aria-invalid={!!errors.name}
           aria-describedby={errors.name ? "name-error" : undefined}
-          {...register("name")}
+          name="name"
+          defaultValue={values?.name}
         />
       </FloatingField>
 
-      <FloatingField id="email" label="Email" error={errors.email?.message}>
+      <FloatingField id="email" label="Email" error={errors.email}>
         <Input
           className={FLOATING_INPUT_CLASS}
           id="email"
@@ -77,15 +68,12 @@ export function ContactForm() {
           aria-required="true"
           aria-invalid={!!errors.email}
           aria-describedby={errors.email ? "email-error" : undefined}
-          {...register("email")}
+          name="email"
+          defaultValue={values?.email}
         />
       </FloatingField>
 
-      <FloatingField
-        id="phone"
-        label="Phone (optional)"
-        error={errors.phone?.message}
-      >
+      <FloatingField id="phone" label="Phone (optional)" error={errors.phone}>
         <Input
           className={FLOATING_INPUT_CLASS}
           id="phone"
@@ -95,14 +83,15 @@ export function ContactForm() {
           placeholder=" "
           aria-invalid={!!errors.phone}
           aria-describedby={errors.phone ? "phone-error" : undefined}
-          {...register("phone")}
+          name="phone"
+          defaultValue={values?.phone}
         />
       </FloatingField>
 
       <FloatingField
         id="message"
         label="How can we help?"
-        error={errors.message?.message}
+        error={errors.message}
       >
         <Textarea
           className={cn(FLOATING_INPUT_CLASS, "h-auto pt-6")}
@@ -112,28 +101,21 @@ export function ContactForm() {
           aria-required="true"
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? "message-error" : undefined}
-          {...register("message")}
+          name="message"
+          defaultValue={values?.message}
         />
       </FloatingField>
 
-      <Button
-        type="submit"
-        size="lg"
-        className="h-14 w-full text-lg font-bold"
-        disabled={status === "loading"}
-        aria-busy={status === "loading"}
-      >
-        {status === "loading" ? "Sending…" : "Send Message"}
-      </Button>
+      <SubmitButton />
 
       {/* Status messages with aria-live for screen readers */}
       <div aria-live="polite" aria-atomic="true">
-        {status === "success" && (
+        {state.status === "success" && (
           <p className="text-[15px] text-success font-medium" role="status">
             Thanks! Your message was sent.
           </p>
         )}
-        {status === "error" && (
+        {state.status === "error" && !state.errors && (
           <p className="text-[15px] text-destructive font-medium" role="alert">
             Something went wrong. Please try again or call us.
           </p>
