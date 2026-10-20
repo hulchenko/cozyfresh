@@ -8,6 +8,7 @@ import {
   COMPANY_NOREPLY_EMAIL,
 } from "@/lib/constants";
 import ContactConfirmationEmail from "@/emails/contact-confirmation";
+import AdminContactNotification from "@/emails/admin-contact-notification";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -52,23 +53,7 @@ export async function sendContactMessage(
         to: COMPANY_EMAIL,
         replyTo: email,
         subject: `New message from ${name}`,
-        text: [
-          `Hi!`,
-          ``,
-          `You've got a new message from your website:`,
-          ``,
-          `---`,
-          message,
-          `---`,
-          ``,
-          `Contact Info:`,
-          `• Name: ${name}`,
-          `• Email: ${email}`,
-          `• Phone: ${phone || "Not provided"}`,
-          ``,
-          `---`,
-          `Tip: For booking requests, send customers to cozyfresh.ca/book-service`,
-        ].join("\n"),
+        react: AdminContactNotification({ name, email, phone, message }),
       }),
       resend.emails.send({
         from: `${COMPANY_NAME} <${COMPANY_NOREPLY_EMAIL}>`,
