@@ -9,7 +9,6 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 import { StarRating } from "@/components/StarRating";
-import { useReviews } from "@/hooks/useReviews";
 import type { ReviewsSummary } from "@/types/reviews";
 import { getInitials, getReviewSourceLabel } from "@/lib/reviews";
 import { cn } from "@/lib/utils";
@@ -86,8 +85,7 @@ function ReviewCard({ review }: { review: Review }) {
   );
 }
 
-export function ReviewCarousel() {
-  const reviews = useReviews()?.reviews ?? [];
+export function ReviewCarousel({ reviews }: { reviews: Review[] }) {
   const hasMultipleReviews = reviews.length > 1;
   const [api, setApi] = useState<CarouselApi>();
   const [selected, setSelected] = useState(0);

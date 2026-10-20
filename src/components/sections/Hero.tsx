@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,14 +7,12 @@ import {
   UnderlineDecoration,
 } from "@/components/icons";
 import { HeroCarousel } from "@/components/sections/HeroCarousel";
-import { useReviews } from "@/hooks/useReviews";
+import { fallbackReviews } from "@/lib/fallbackReviews";
 import { TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
 import { GOOGLE_BUSINESS_URL, REVIEWS_DEFAULT_RATING } from "@/lib/constants";
 
 export function Hero() {
-  const reviews = useReviews();
-
-  const rating = reviews?.averageRating || REVIEWS_DEFAULT_RATING;
+  const rating = fallbackReviews.averageRating || REVIEWS_DEFAULT_RATING;
   return (
     <section className="relative lg:min-h-screen bg-gradient-to-br from-background via-card to-muted overflow-hidden">
       {/* Background Pattern */}
