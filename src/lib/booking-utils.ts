@@ -56,22 +56,57 @@ export function getRecurringFrequency(
     : formData.frequency;
 }
 
-// The frequency is also stored in its own column. It is repeated as the first
-// line of the booking notes so the admin email, the customer email and the
-// admin dashboard show it without separate rendering.
+/** "monthly", "weekly", or "every 2 weeks" when the customer wants repeat visits. */
+export function regularVisitValue(frequency: string): string | null {
+  if (
+    frequency !== CleaningFrequency.WEEKLY &&
+    frequency !== CleaningFrequency.BIWEEKLY &&
+    frequency !== CleaningFrequency.MONTHLY
+  ) {
+    return null;
+  }
+  return FREQUENCY_LABELS[frequency].toLowerCase();
+}
+
+// "Would like regular visits: monthly" — shown on its own in emails, and stored
+// at the front of the notes so the admin dashboard shows it too.
+export function regularVisitLine(frequency: string): string | null {
+  const value = regularVisitValue(frequency);
+  return value ? `Would like regular visits: ${value}` : null;
+}
+
+// The frequency is also stored in its own column. The same sentence is kept at
+// the front of the notes for the admin dashboard. Emails peel it back off and
+// show it on its own line, so Notes is only what the customer typed.
 export function buildBookingNotes(
   formData: Pick<
     BookingFormData,
     "serviceType" | "frequency" | "additionalNotes"
   >
 ): string | null {
-  const recurring = getRecurringFrequency(formData);
-  const parts = [
-    recurring &&
-      `Would like regular visits: ${FREQUENCY_LABELS[recurring].toLowerCase()}.`,
-    formData.additionalNotes.trim(),
-  ].filter(Boolean);
+  const visit = getRecurringFrequency(formData);
+  const line = visit ? regularVisitLine(visit) : null;
+  const parts = [line && `${line}.`, formData.additionalNotes.trim()].filter(
+    Boolean
+  );
   return parts.length > 0 ? parts.join(" ") : null;
+}
+
+/** The customer's notes, without the visit sentence stored in front of them. */
+export function notesWithoutVisitLine(
+  notes: string | null,
+  frequency: string
+): string | null {
+  const text = notes?.trim() ?? "";
+  if (!text) return null;
+  const visit = regularVisitLine(frequency);
+  if (!visit) return text;
+  const prefix = `${visit}.`;
+  if (text === prefix) return null;
+  if (text.startsWith(`${prefix} `)) {
+    return text.slice(prefix.length).trim() || null;
+  }
+  return text;
 }
 
 /** Local calendar date as YYYY-MM-DD (never shifts across timezones). */

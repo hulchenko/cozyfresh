@@ -205,6 +205,82 @@ describe("EM-05 customer text is escaped", () => {
   });
 });
 
+const underlined = (title: string) =>
+  new RegExp(`<span[^>]*text-decoration:\\s*underline[^>]*>${title}</span>`);
+
+describe("EM-06 instructions are one line each", () => {
+  it("leaves out an empty notes line and keeps the visit preference on its own", async () => {
+    const html = await render(
+      BookingConfirmationEmail({
+        booking: makeBookingRow({
+          access_details: "7214",
+          frequency: "monthly",
+          additional_notes: "Would like regular visits: monthly.",
+        }),
+        cancellationUrl: CANCEL_URL,
+      })
+    );
+
+    expect(html).toMatch(underlined("Access"));
+    expect(html).toContain("7214");
+    expect(html).toMatch(underlined("Would like regular visits"));
+    expect(html).toMatch(/<strong[^>]*>monthly<\/strong>/);
+    expect(html).not.toMatch(underlined("Notes"));
+    expect(html).not.toContain("Access: 7214 ·");
+    const access = html.indexOf("Access");
+    const visit = html.indexOf("Would like regular visits");
+    expect(html.slice(access, visit)).toMatch(/<br\s*\/?>/);
+  });
+
+  it("puts parking, access, notes, and the visit preference on separate lines", async () => {
+    const html = await render(
+      BookingConfirmationEmail({
+        booking: makeBookingRow({
+          parking_instructions: "Visitor stall",
+          access_details: "7214",
+          frequency: "monthly",
+          additional_notes:
+            "Would like regular visits: monthly. Focus on the kitchen",
+        }),
+        cancellationUrl: CANCEL_URL,
+      })
+    );
+
+    const parking = html.indexOf("Parking");
+    const access = html.indexOf("Access");
+    const notes = html.indexOf("Notes");
+    const visit = html.indexOf("Would like regular visits");
+    expect(parking).toBeGreaterThan(-1);
+    expect(parking).toBeLessThan(access);
+    expect(access).toBeLessThan(notes);
+    expect(notes).toBeLessThan(visit);
+    for (const title of ["Parking", "Access", "Notes"]) {
+      expect(html).toMatch(underlined(title));
+    }
+    expect(html).toContain("Visitor stall");
+    expect(html).toContain("Focus on the kitchen");
+    expect(html).toMatch(underlined("Would like regular visits"));
+    expect(html.slice(visit)).toMatch(/<strong[^>]*>monthly<\/strong>/);
+    expect(html).not.toContain("Notes: Would like");
+    expect(html.slice(access, notes)).toMatch(/<br\s*\/?>/);
+  });
+});
+
+describe("EM-08 every email defaults to dark text", () => {
+  it.each([...bookingTemplates, ["contact-confirmation", null] as const])(
+    "%s",
+    async (name, build) => {
+      const html =
+        name === "contact-confirmation"
+          ? await render(ContactConfirmationEmail({ name: "Anna" }))
+          : await render(build!(makeBookingRow()));
+      expect(html).toContain("body h1, body p, body td, body div");
+      expect(html).toContain("color: #1f2937");
+      expect(html).toContain('name="color-scheme" content="light only"');
+    }
+  );
+});
+
 describe("EM-07 the booking date is the stored calendar day in any server timezone", () => {
   it.each([
     "UTC",

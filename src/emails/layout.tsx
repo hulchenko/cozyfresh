@@ -14,7 +14,11 @@ import {
 } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
-import { getServiceTypeLabel } from "@/lib/booking-utils";
+import {
+  getServiceTypeLabel,
+  notesWithoutVisitLine,
+  regularVisitValue,
+} from "@/lib/booking-utils";
 import {
   COMPANY_NAME,
   COMPANY_PHONE_DISPLAY,
@@ -26,6 +30,13 @@ import { formatHomeSize } from "@/lib/pricing-config";
 
 export const green = "#1f7a3a";
 export const red = "#b3261e";
+// Near-black, not #000. Dark-mode mail turns pure black light, which
+// disappears on the white card. Inline colors still override this.
+const ink = "#1f2937";
+const emailCss = `
+  :root { color-scheme: light only; supported-color-schemes: light; }
+  body h1, body p, body td, body div { color: ${ink}; }
+`;
 
 interface EmailShellProps {
   preview: string;
@@ -44,7 +55,11 @@ export function EmailShell({
 }: EmailShellProps) {
   return (
     <Html>
-      <Head />
+      <Head>
+        <meta name="color-scheme" content="light only" />
+        <meta name="supported-color-schemes" content="light only" />
+        <style>{emailCss}</style>
+      </Head>
       <Preview>{preview}</Preview>
       <Body style={main}>
         <Container style={{ ...card, borderTop: `4px solid ${accent}` }}>
@@ -184,29 +199,61 @@ export function ServiceList({
     f && f.threeSeater > 0 ? `3-seater: ${f.threeSeater}` : null,
     f && f.chair > 0 ? `Chair: ${f.chair}` : null,
   ];
-  const instructions = [
+  const notes = notesWithoutVisitLine(
+    booking.additional_notes,
+    booking.frequency
+  );
+  const visitValue = regularVisitValue(booking.frequency);
+  const instructions: React.ReactNode[] = [
     booking.parking_instructions
-      ? `Parking: ${booking.parking_instructions}`
+      ? instruction("Parking", booking.parking_instructions)
       : null,
-    booking.access_details ? `Access: ${booking.access_details}` : null,
-    booking.additional_notes ? `Notes: ${booking.additional_notes}` : null,
-  ];
+    booking.access_details
+      ? instruction("Access", booking.access_details)
+      : null,
+    notes ? instruction("Notes", notes) : null,
+    visitValue
+      ? instruction("Would like regular visits", <strong>{visitValue}</strong>)
+      : null,
+  ].filter((line) => line != null);
 
   const groups: [string, (string | null)[]][] = [
     ["Property", property],
     ["Add-ons", addOns],
     ["Deep cleaning", deep],
     ["Upholstery", upholstery],
-    ["Instructions", instructions],
   ];
-  const rows = groups
+  const rows: [string, React.ReactNode][] = groups
     .map(([name, items]): [string, string] => [
       name,
       items.filter(Boolean).join(" · "),
     ])
     .filter(([, value]) => value !== "");
 
+  if (instructions.length > 0) {
+    rows.push([
+      "Instructions",
+      <span key="instructions" style={{ lineHeight: "1.6" }}>
+        {instructions.map((line, i) => (
+          <span key={i}>
+            {i > 0 && <br />}
+            {line}
+          </span>
+        ))}
+      </span>,
+    ]);
+  }
+
   return <DetailRows rows={rows} />;
+}
+
+/** An instruction label, underlined so it doesn't blend into the value. */
+function instruction(title: string, value: React.ReactNode) {
+  return (
+    <>
+      <span style={{ textDecoration: "underline" }}>{title}</span>: {value}
+    </>
+  );
 }
 
 export const firstName = (name: string): string =>
@@ -269,6 +316,7 @@ export function DashboardButton({ accent = green }: { accent?: string }) {
 
 const main = {
   backgroundColor: "#faf8f3",
+  color: ink,
   fontFamily:
     '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Ubuntu,sans-serif',
   padding: "16px 8px",

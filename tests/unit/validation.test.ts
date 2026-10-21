@@ -4,7 +4,11 @@ import {
   contactSchema,
   stepSchemas,
 } from "@/lib/validation";
-import { buildBookingNotes, getRecurringFrequency } from "@/lib/booking-utils";
+import {
+  buildBookingNotes,
+  getRecurringFrequency,
+  notesWithoutVisitLine,
+} from "@/lib/booking-utils";
 import { BookingStep, CleaningFrequency, ServiceType } from "@/types/booking";
 import { CITIES, makeSubmission, type Overrides } from "../helpers/fixtures";
 
@@ -309,6 +313,21 @@ describe("recurring frequency", () => {
         additionalNotes: "  Gate code 1234 ",
       })
     ).toBe("Would like regular visits: weekly. Gate code 1234");
+  });
+
+  it("BK-04b a visit sentence on its own is not customer notes", () => {
+    expect(
+      notesWithoutVisitLine("Would like regular visits: monthly.", "monthly")
+    ).toBeNull();
+    expect(
+      notesWithoutVisitLine(
+        "Would like regular visits: weekly. Gate code 1234",
+        "weekly"
+      )
+    ).toBe("Gate code 1234");
+    expect(notesWithoutVisitLine("Gate code 1234", "one-time")).toBe(
+      "Gate code 1234"
+    );
   });
 
   it("BK-04 no frequency and no notes gives null", () => {
