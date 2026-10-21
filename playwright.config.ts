@@ -16,7 +16,8 @@ const appEnv = {
   NEXTAUTH_SECRET: loadTestEnv().AUTH_SECRET,
   // Vercel runs in UTC; the app must not depend on the machine's timezone.
   TZ: "UTC",
-  // Tests never report events to Meta.
+  // Tests never report events to Meta: with no dataset the Pixel stays off.
+  NEXT_PUBLIC_META_PIXEL_ID: "",
   META_CAPI_ACCESS_TOKEN: "",
 };
 
@@ -31,12 +32,6 @@ export default defineConfig({
   use: {
     baseURL: BASE_URL,
     trace: "retain-on-failure",
-    // Tests never reach Meta, so the Pixel cannot report their traffic.
-    launchOptions: {
-      args: [
-        "--host-resolver-rules=MAP *.facebook.com ~NOTFOUND, MAP *.facebook.net ~NOTFOUND",
-      ],
-    },
   },
   projects: [
     {

@@ -22,7 +22,7 @@ type LeadEvent = {
  */
 export async function sendLeadEvent({ eventId, email, phone }: LeadEvent) {
   const accessToken = process.env.META_CAPI_ACCESS_TOKEN;
-  if (!accessToken) return;
+  if (!accessToken || !META_PIXEL_ID) return;
 
   try {
     const [cookieStore, headerStore] = await Promise.all([

@@ -37,7 +37,7 @@ export function MetaPixel() {
     if (tracked) window.fbq?.("track", "PageView");
   }, [pathname, tracked]);
 
-  if (!tracked) return null;
+  if (!tracked || !META_PIXEL_ID) return null;
   return (
     <Script id="meta-pixel" strategy="afterInteractive">
       {PIXEL_SNIPPET}

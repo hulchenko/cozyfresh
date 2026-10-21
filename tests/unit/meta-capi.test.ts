@@ -1,6 +1,10 @@
 import { createHash } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+vi.hoisted(() => {
+  process.env.NEXT_PUBLIC_META_PIXEL_ID = "1640922827697134";
+});
+
 vi.mock("next/headers", () => ({
   cookies: async () => ({
     get: (name: string) =>
@@ -81,6 +85,14 @@ describe("sendLeadEvent", () => {
   it("does nothing without an access token", async () => {
     vi.stubEnv("META_CAPI_ACCESS_TOKEN", "");
     await sendLeadEvent(lead);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("does nothing without a Pixel ID", async () => {
+    vi.resetModules();
+    vi.stubEnv("NEXT_PUBLIC_META_PIXEL_ID", "");
+    const { sendLeadEvent: send } = await import("@/lib/meta-capi");
+    await send(lead);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
