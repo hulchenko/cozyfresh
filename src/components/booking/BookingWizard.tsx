@@ -14,9 +14,10 @@ import {
 } from "@/components/booking/RunningEstimate";
 import { buildEstimateView } from "@/lib/estimate-view";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
-import { unstable_rethrow } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { submitBooking } from "@/actions/booking";
+import { trackLead } from "@/lib/meta-pixel";
 import { ContactFallback } from "@/components/booking/StatusCard";
 import { toDateString } from "@/lib/booking-utils";
 import type { DateAvailability } from "@/lib/booking-service";
@@ -37,8 +38,10 @@ export function BookingWizard({
     validateCurrentStep,
   } = useBookingForm();
 
+  const router = useRouter();
   const [submitting, startSubmit] = useTransition();
   const [submitError, setSubmitError] = useState<string>();
+  const [redirecting, setRedirecting] = useState(false);
 
   const handleNext = () => {
     if (validateCurrentStep()) {
@@ -59,11 +62,14 @@ export function BookingWizard({
           ...formData,
           selectedDate: toDateString(selectedDate),
         });
-        // On success the action redirects, so a returned value is an error.
-        setSubmitError(result.error);
+        if ("error" in result) {
+          setSubmitError(result.error);
+          return;
+        }
+        setRedirecting(true);
+        trackLead(result.token);
+        router.push(`/thank-you/${result.token}`);
       } catch (error) {
-        // A redirect after a successful booking rejects the action; it is not a failure.
-        unstable_rethrow(error);
         console.error("[Booking Form] Error:", error);
         setSubmitError("Error submitting booking. Please try again.");
       }
@@ -116,15 +122,16 @@ export function BookingWizard({
   const isLastStep = currentStep === BookingStep.REVIEW;
   const isFirstStep = currentStep === BookingStep.SERVICE_DETAILS;
   const estimate = buildEstimateView(formData);
+  const busy = submitting || redirecting;
 
   const primaryAction = isLastStep ? (
     <button
       type="button"
       onClick={handleSubmit}
-      disabled={submitting}
+      disabled={busy}
       className="flex flex-1 xl:flex-none items-center justify-center gap-2 px-5 sm:px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
     >
-      {submitting ? (
+      {busy ? (
         <>
           <Loader2 className="w-5 h-5 animate-spin" />
           Sending...

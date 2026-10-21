@@ -21,12 +21,7 @@ export default function PrivacyPage() {
         <div className="mb-12">
           <h1 className={TYPOGRAPHY.h2}>Privacy Policy</h1>
           <p className="text-muted-foreground mt-4">
-            Last Updated:{" "}
-            {new Date().toLocaleDateString("en-CA", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
+            Last Updated: October 21, 2026
           </p>
         </div>
 
@@ -88,11 +83,9 @@ export default function PrivacyPage() {
                 <strong className="text-foreground">
                   Cookies and Tracking:
                 </strong>{" "}
-                We use Vercel Web Analytics to understand how visitors use our
-                website. This service collects anonymous usage data to help us
-                improve our website performance and user experience. Vercel
-                Analytics is privacy-friendly and does not use cookies or track
-                personal information.
+                We use Vercel Web Analytics (anonymous, no cookies) and the Meta
+                Pixel, which does use cookies and helps us measure our Facebook
+                and Instagram ads. See section 10 for details.
               </p>
             </div>
           </div>
@@ -167,6 +160,10 @@ export default function PrivacyPage() {
                     </li>
                     <li>
                       <strong>Vercel</strong> - Website hosting and analytics
+                    </li>
+                    <li>
+                      <strong>Meta Platforms</strong> - Advertising measurement
+                      (Meta Pixel and Conversions API)
                     </li>
                     <li>
                       <strong>Payment processors</strong> - Secure payment
@@ -419,6 +416,35 @@ export default function PrivacyPage() {
                 <li>Does not track you across other websites</li>
                 <li>Collects only anonymous, aggregated usage data</li>
               </ul>
+              <p>
+                <strong className="text-foreground">
+                  Meta Pixel and Conversions API:
+                </strong>{" "}
+                We use these to see which of our Facebook and Instagram ads lead
+                to bookings.
+              </p>
+              <ul className="list-disc list-inside space-y-2 ml-4">
+                <li>
+                  When you browse, Meta receives your IP address, browser
+                  details, the pages you view, and whether you tap Message Us or
+                  Text Us or send our contact form.
+                </li>
+                <li>
+                  When you book, we also send Meta your email and phone number
+                  in scrambled (hashed) form so it can match the booking to an
+                  ad. We never send your name, address, or booking details.
+                </li>
+                <li>
+                  We don&apos;t use the Pixel on booking confirmation,
+                  cancellation, or admin pages.
+                </li>
+              </ul>
+              <p>
+                Meta may process this information outside Canada. To opt out,
+                change your ad preferences in your Facebook or Instagram
+                settings, block third-party cookies in your browser, or contact
+                us.
+              </p>
               <p>
                 <strong className="text-foreground">Essential Cookies:</strong>{" "}
                 Our website may use essential cookies required for booking

@@ -10,6 +10,7 @@ export const COMPANY_PHONE_DISPLAY = "825-561-2558";
 export const COMPANY_SMS_HREF = `sms:${COMPANY_PHONE.replace(/[^\d+]/g, "")}`;
 export const COMPANY_URL = "https://www.cozyfresh.ca";
 export const COMPANY_NOREPLY_EMAIL = "noreply@cozyfresh.ca";
+export const META_PIXEL_ID = "1640922827697134";
 
 export const GOOGLE_BUSINESS_URL =
   "https://www.google.com/maps/place/COZYFRESH+CLEANING+CORP/@51.0706133,-114.3930302,9z/data=!4m15!1m8!3m7!1s0xa880a449bd503003:0xcfceb0b4fedd2cc3!2sCOZYFRESH+CLEANING+CORP!8m2!3d51.0706133!4d-114.3930302!10e1!16s%2Fg%2F11mkg2h6gn!3m5!1s0xa880a449bd503003:0xcfceb0b4fedd2cc3!8m2!3d51.0706133!4d-114.3930302!16s%2Fg%2F11mkg2h6gn";

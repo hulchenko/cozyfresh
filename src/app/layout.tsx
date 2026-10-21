@@ -5,6 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { MetaPixel } from "@/components/MetaPixel";
 import { reviews } from "@/lib/reviews";
 import {
   COMPANY_NAME,
@@ -101,6 +102,7 @@ export default function RootLayout({
         <Footer />
         <SpeedInsights />
         <Analytics />
+        <MetaPixel />
       </body>
     </html>
   );

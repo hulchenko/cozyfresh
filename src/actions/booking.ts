@@ -1,10 +1,11 @@
 "use server";
 
-import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { BookingSubmission } from "@/types/booking";
 import { createBooking } from "@/lib/booking-creator";
+import { sendLeadEvent } from "@/lib/meta-capi";
 
-type SubmitBookingResult = { error: string };
+type SubmitBookingResult = { token: string } | { error: string };
 
 export async function submitBooking(
   submission: BookingSubmission
@@ -22,5 +23,12 @@ export async function submitBooking(
     return { error: "Error submitting booking. Please try again." };
   }
 
-  redirect(`/thank-you/${token}`);
+  after(() =>
+    sendLeadEvent({
+      eventId: token,
+      email: submission.email,
+      phone: submission.phone,
+    })
+  );
+  return { token };
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { useFormStatus } from "react-dom";
 import { sendContactMessage, type ContactFormState } from "@/actions/contact";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import {
   FloatingField,
   FLOATING_INPUT_CLASS,
 } from "@/components/FloatingField";
+import { trackContact } from "@/lib/meta-pixel";
 import { LIMITS } from "@/lib/validation";
 import { cn } from "@/lib/utils";
 
@@ -35,6 +36,10 @@ export function ContactForm() {
     sendContactMessage,
     INITIAL_STATE
   );
+  useEffect(() => {
+    if (state.status === "success") trackContact("form");
+  }, [state]);
+
   // The last result stays in `state` until the next submit resolves, so hide it
   // while a retry is in flight.
   const errors = pending ? {} : (state.errors ?? {});

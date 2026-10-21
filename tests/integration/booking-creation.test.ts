@@ -99,12 +99,10 @@ describe("BK-01 happy path", () => {
     ]);
   });
 
-  it("the action redirects to the thank-you page with the token", async () => {
-    const error = await submitBooking(sub() as never).catch((e) => e);
+  it("the action returns the cancellation token of the new booking", async () => {
+    const result = await submitBooking(sub() as never);
     const [row] = await rows();
-    expect(String(error.digest)).toContain(
-      `/thank-you/${row.cancellation_token}`
-    );
+    expect(result).toEqual({ token: row.cancellation_token });
   });
 });
 

@@ -1,6 +1,9 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { MessengerIcon } from "@/components/icons";
 import { SOCIAL_LINKS } from "@/lib/constants";
+import { trackContact } from "@/lib/meta-pixel";
 import { cn } from "@/lib/utils";
 
 export function MessengerCta({ className }: { className?: string }) {
@@ -17,6 +20,7 @@ export function MessengerCta({ className }: { className?: string }) {
         href={SOCIAL_LINKS.messenger}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackContact("messenger")}
       >
         <MessengerIcon />
         Message Us
