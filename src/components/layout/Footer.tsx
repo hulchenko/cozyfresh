@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cacheLife } from "next/cache";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import {
   PhoneIcon,
@@ -29,6 +30,12 @@ const ICON_PILL_CLASS =
 const LINK_CLASS =
   "flex items-center text-muted-foreground hover:text-primary transition-colors";
 
+async function CopyrightYear() {
+  "use cache";
+  cacheLife("max");
+  return new Date().getFullYear();
+}
+
 export function Footer() {
   return (
     <footer className="bg-card border-t border-border mt-auto">
@@ -40,7 +47,7 @@ export function Footer() {
               {COMPANY_NAME}
             </div>
             <p className={TYPOGRAPHY.bodyTiny}>
-              © {new Date().getFullYear()} All rights reserved.
+              © <CopyrightYear /> All rights reserved.
             </p>
           </div>
         </div>

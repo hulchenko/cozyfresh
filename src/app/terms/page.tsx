@@ -22,12 +22,7 @@ export default function TermsPage() {
         <div className="mb-12">
           <h1 className={TYPOGRAPHY.h2}>Terms of Service</h1>
           <p className="text-muted-foreground mt-4">
-            Last Updated:{" "}
-            {new Date().toLocaleDateString("en-CA", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
+            Last Updated: October 21, 2026
           </p>
         </div>
 

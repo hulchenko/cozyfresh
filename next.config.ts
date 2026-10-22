@@ -7,8 +7,9 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "cdn.coverr.co" },
     ],
     formats: ["image/avif", "image/webp"],
-    unoptimized: true,
   },
+  cacheComponents: true,
+  partialPrefetching: true,
   poweredByHeader: false,
   // Strip debug logging from production, but keep errors and warnings: they are
   // how failed emails and database errors show up in the host's logs.
@@ -22,5 +23,6 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },
+  reactCompiler: true,
 };
 export default nextConfig;

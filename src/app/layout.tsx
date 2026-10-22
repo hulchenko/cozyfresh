@@ -1,5 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Manrope } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
@@ -95,14 +96,22 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <Header />
+        <Suspense
+          fallback={
+            <header className="fixed left-0 right-0 z-50 h-[72px] border-b border-border bg-card/95 lg:h-20" />
+          }
+        >
+          <Header />
+        </Suspense>
         <main id="main-content" className="flex-1">
           {children}
         </main>
         <Footer />
         <SpeedInsights />
         <Analytics />
-        <MetaPixel />
+        <Suspense fallback={null}>
+          <MetaPixel />
+        </Suspense>
       </body>
     </html>
   );

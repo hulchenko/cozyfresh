@@ -10,14 +10,26 @@ import {
   storedEstimate,
 } from "@/lib/pricing-calculator";
 import { CleaningFrequency } from "@/types/booking";
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CircleSlash } from "lucide-react";
 import { StatusCard } from "@/components/booking/StatusCard";
+import { ThankYouSkeleton } from "@/components/booking/ThankYouSkeleton";
 
-export default async function ThankYouPage({
+export default function ThankYouPage({
   params,
 }: PageProps<"/thank-you/[token]">) {
+  return (
+    <Suspense fallback={<ThankYouSkeleton />}>
+      <ThankYouContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ThankYouContent({
+  params,
+}: Pick<PageProps<"/thank-you/[token]">, "params">) {
   const { token } = await params;
   const booking = await getBookingByToken(token);
   if (!booking) notFound();

@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import { NextRequest, NextResponse } from "next/server";
 import {
   claimReminder,
@@ -52,6 +53,7 @@ export async function GET(request: NextRequest) {
       failed,
     });
   } catch (error) {
+    unstable_rethrow(error);
     console.error("[Cron] Error running reminder job:", error);
     return NextResponse.json(
       { error: "Failed to send reminders" },

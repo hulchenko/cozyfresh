@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import { NextRequest, NextResponse } from "next/server";
 import { isCronAuthorized } from "@/lib/cron-auth";
 import { getServerSupabaseClient } from "@/lib/supabase-client";
@@ -19,6 +20,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
+    unstable_rethrow(error);
     console.error("[Cron] Keepalive error:", error);
     return NextResponse.json(
       { error: "Failed to run keepalive" },
