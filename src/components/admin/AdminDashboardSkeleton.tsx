@@ -36,10 +36,7 @@ export function AdminDashboardSkeleton() {
         {CARD_VISIBILITY.map((visibility, card) => (
           <Skeleton
             key={card}
-            className={cn(
-              "h-[21.4rem] rounded-lg sm:h-[22.4rem]",
-              visibility
-            )}
+            className={cn("h-[21.4rem] rounded-lg sm:h-[22.4rem]", visibility)}
           />
         ))}
       </div>
