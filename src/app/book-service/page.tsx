@@ -1,18 +1,8 @@
-import { Suspense } from "react";
 import { connection } from "next/server";
 import { BookingWizard } from "@/components/booking/BookingWizard";
-import { BookingWizardSkeleton } from "@/components/booking/BookingWizardSkeleton";
 import { getAvailability } from "@/lib/booking-service";
 
-export default function BookServicePage() {
-  return (
-    <Suspense fallback={<BookingWizardSkeleton />}>
-      <BookingAvailability />
-    </Suspense>
-  );
-}
-
-async function BookingAvailability() {
+export default async function BookServicePage() {
   await connection();
 
   const availability = await getAvailability().catch((error) => {

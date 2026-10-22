@@ -7,6 +7,7 @@ import {
   adminLogin,
   resetWorld,
   seedBooking,
+  openBookingWizard,
 } from "./support/helpers";
 
 test.beforeEach(resetWorld);
@@ -233,7 +234,7 @@ test.describe("E2E-12 accessibility", () => {
   }
 
   test("each booking step has none", async ({ page }) => {
-    await page.goto("/book-service");
+    await openBookingWizard(page);
     await scan(page, "step 1");
     await page
       .getByLabel("Home Size *")

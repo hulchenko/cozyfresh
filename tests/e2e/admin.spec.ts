@@ -10,6 +10,7 @@ import {
   seedBooking,
   storedBookings,
   addOneRoom,
+  openBookingWizard,
 } from "./support/helpers";
 
 test.beforeEach(resetWorld);
@@ -278,7 +279,7 @@ test.describe("E2E-08 busy days", () => {
     await expect(page.getByText("Phone job")).toBeVisible();
 
     const customerPage = await (await browser.newContext()).newPage();
-    await customerPage.goto("/book-service");
+    await openBookingWizard(customerPage);
     await customerPage
       .getByLabel("Home Size *")
       .selectOption({ label: "Under 1,200 sq ft" });

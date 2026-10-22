@@ -4,6 +4,7 @@ import {
   dollars,
   expectedPrice,
   fillBooking,
+  openBookingWizard,
   resetWorld,
   type Journey,
 } from "./support/helpers";
@@ -101,7 +102,7 @@ test("E2E-15 a small clean says it is at the two-hour minimum", async ({
 test("E2E-15 the estimate updates as the customer changes the booking", async ({
   page,
 }) => {
-  await page.goto("/book-service");
+  await openBookingWizard(page);
   const card = page.locator("aside[aria-label='Your estimate']");
   await page
     .getByLabel("Service Type *")

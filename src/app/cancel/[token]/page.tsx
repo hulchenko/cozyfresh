@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import Link from "next/link";
 import { CircleHelp, CircleSlash } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CancelBookingSkeleton } from "@/components/booking/CancelBookingSkeleton";
 import { CancelBookingForm } from "@/components/booking/CancelBookingForm";
 import { ContactFallback, StatusCard } from "@/components/booking/StatusCard";
 import { getBookingByToken } from "@/lib/booking-service";
@@ -17,19 +15,9 @@ export const metadata: Metadata = {
 
 const neutralIcon = "w-12 h-12 text-muted-foreground";
 
-export default function CancelBookingPage({
+export default async function CancelBookingPage({
   params,
 }: PageProps<"/cancel/[token]">) {
-  return (
-    <Suspense fallback={<CancelBookingSkeleton />}>
-      <CancelBooking params={params} />
-    </Suspense>
-  );
-}
-
-async function CancelBooking({
-  params,
-}: Pick<PageProps<"/cancel/[token]">, "params">) {
   const { token } = await params;
   const booking = await getBookingByToken(token);
 

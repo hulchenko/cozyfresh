@@ -144,9 +144,15 @@ export async function pickDate(page: Page, date: string) {
   await cell.click();
 }
 
+/** The wizard streams in behind a skeleton; wait for it to be hydrated before interacting. */
+export async function openBookingWizard(page: Page) {
+  await page.goto("/book-service", { waitUntil: "networkidle" });
+  await expect(page.locator("[data-booking-flow]")).toBeVisible();
+}
+
 export async function fillBooking(page: Page, journey: Journey = {}) {
   const who = journey.who ?? customer();
-  await page.goto("/book-service");
+  await openBookingWizard(page);
 
   await page
     .getByLabel("Service Type *")

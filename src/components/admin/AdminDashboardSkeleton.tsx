@@ -14,18 +14,18 @@ export function AdminDashboardSkeleton() {
       <div className="border-b border-border bg-muted">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between border-b border-border py-4">
-            <Skeleton className="h-7 w-44" />
-            <Skeleton className="h-11 w-28" />
+            <Skeleton className="h-7 w-[10.5rem]" />
+            <Skeleton className="h-10 w-[9.4rem]" />
           </div>
           <div className="flex gap-2 border-b border-border py-3">
-            <Skeleton className="h-11 flex-1 sm:w-36 sm:flex-none" />
-            <Skeleton className="h-11 flex-1 sm:w-36 sm:flex-none" />
+            <Skeleton className="h-11 flex-1 sm:w-[8.8rem] sm:flex-none" />
+            <Skeleton className="h-11 flex-1 sm:w-[8.8rem] sm:flex-none" />
           </div>
           <div className="flex gap-2 py-3">
             {[0, 1, 2].map((tab) => (
               <Skeleton
                 key={tab}
-                className="h-11 flex-1 sm:w-32 sm:flex-none"
+                className="h-11 flex-1 sm:w-[7.5rem] sm:flex-none"
               />
             ))}
           </div>
@@ -36,7 +36,10 @@ export function AdminDashboardSkeleton() {
         {CARD_VISIBILITY.map((visibility, card) => (
           <Skeleton
             key={card}
-            className={cn("h-[22rem] rounded-lg", visibility)}
+            className={cn(
+              "h-[21.4rem] rounded-lg sm:h-[22.4rem]",
+              visibility
+            )}
           />
         ))}
       </div>

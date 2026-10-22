@@ -21,9 +21,15 @@ test("E2E-01 a customer books a regular clean from start to finish", async ({
   await expect(
     page.getByRole("heading", { name: /request received/i })
   ).toBeVisible();
-  await expect(page.getByText("123 Main St SW")).toBeVisible();
-  await expect(page.getByText("$180.00 + GST")).toBeVisible();
-  await expect(page.getByText(who.email)).toBeVisible();
+  await expect(
+    page.getByText("123 Main St SW").filter({ visible: true })
+  ).toBeVisible();
+  await expect(
+    page.getByText("$180.00 + GST").filter({ visible: true })
+  ).toBeVisible();
+  await expect(
+    page.getByText(who.email).filter({ visible: true })
+  ).toBeVisible();
 
   const [booking] = await storedBookings();
   expect(booking).toMatchObject({

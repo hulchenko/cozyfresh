@@ -11,6 +11,7 @@ import {
   seedBooking,
   storedBookings,
   submitBooking,
+  openBookingWizard,
 } from "./support/helpers";
 
 // E2E-11: the same journeys on a phone (Pixel 7, 412 px wide).
@@ -38,7 +39,7 @@ test("a customer books from a phone, using the estimate bar", async ({
     }),
   };
   const price = expectedPrice(journey);
-  await page.goto("/book-service");
+  await openBookingWizard(page);
   expect(await noSideScroll(page)).toBe(true);
 
   const who = await fillBooking(page, journey);
@@ -59,7 +60,7 @@ test("a customer books from a phone, using the estimate bar", async ({
 test("the estimate details open from the bar and close again", async ({
   page,
 }) => {
-  await page.goto("/book-service");
+  await openBookingWizard(page);
   await page
     .getByLabel("Home Size *")
     .selectOption({ label: "Under 1,200 sq ft" });

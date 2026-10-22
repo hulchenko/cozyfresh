@@ -13,6 +13,7 @@ import {
   seedBooking,
   storedBookings,
   submitBooking,
+  openBookingWizard,
 } from "./support/helpers";
 
 test.beforeEach(resetWorld);
@@ -22,7 +23,7 @@ const next = (page: Page) =>
   page.getByRole("button", { name: "Continue" }).first();
 
 async function toDateStep(page: Page) {
-  await page.goto("/book-service");
+  await openBookingWizard(page);
   await page
     .getByLabel("Home Size *")
     .selectOption({ label: "Under 1,200 sq ft" });
@@ -38,7 +39,7 @@ test.describe("E2E-04 wizard navigation", () => {
   test("each step blocks Continue until its own fields are valid", async ({
     page,
   }) => {
-    await page.goto("/book-service");
+    await openBookingWizard(page);
     await next(page).click();
     await expect(page.getByText("Please choose your home size")).toBeVisible();
     await expect(
@@ -101,7 +102,7 @@ test.describe("E2E-04 wizard navigation", () => {
   });
 
   test("going back keeps what was entered", async ({ page }) => {
-    await page.goto("/book-service");
+    await openBookingWizard(page);
     await page
       .getByLabel("Home Size *")
       .selectOption({ label: "1,200 sq ft or more" });
@@ -142,7 +143,7 @@ test.describe("E2E-04 wizard navigation", () => {
   });
 
   test("the progress bar follows the step", async ({ page }) => {
-    await page.goto("/book-service");
+    await openBookingWizard(page);
     await expect(page.locator("li[aria-current='step']")).toContainText(
       "Your home"
     );
@@ -157,7 +158,7 @@ test.describe("E2E-04 wizard navigation", () => {
   });
 
   test("refreshing mid-way starts over without breaking", async ({ page }) => {
-    await page.goto("/book-service");
+    await openBookingWizard(page);
     await page
       .getByLabel("Home Size *")
       .selectOption({ label: "Under 1,200 sq ft" });
@@ -185,7 +186,7 @@ test.describe("E2E-04 wizard navigation", () => {
   });
 
   test("the keyboard can drive a step", async ({ page }) => {
-    await page.goto("/book-service");
+    await openBookingWizard(page);
     await next(page).focus();
     await page.keyboard.press("Enter");
     await expect(page.getByText("Please choose your home size")).toBeVisible();
@@ -264,7 +265,7 @@ test.describe("E2E-05 the calendar agrees with the booking rules", () => {
   test("regular visits are offered only for regular and deep cleans", async ({
     page,
   }) => {
-    await page.goto("/book-service");
+    await openBookingWizard(page);
     await page
       .getByLabel("Service Type *")
       .selectOption({ label: "Airbnb / short-term rental turnover" });

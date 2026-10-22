@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { redirect } from "next/navigation";
-import { AdminDashboardSkeleton } from "@/components/admin/AdminDashboardSkeleton";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { BlockedDays } from "@/components/admin/BlockedDays";
 import { BookingCard } from "@/components/admin/BookingCard";
@@ -15,19 +13,9 @@ export const metadata: Metadata = {
   robots: "noindex",
 };
 
-export default function AdminDashboardPage({
+export default async function AdminDashboardPage({
   searchParams,
 }: PageProps<"/admin/dashboard">) {
-  return (
-    <Suspense fallback={<AdminDashboardSkeleton />}>
-      <AdminDashboard searchParams={searchParams} />
-    </Suspense>
-  );
-}
-
-async function AdminDashboard({
-  searchParams,
-}: Pick<PageProps<"/admin/dashboard">, "searchParams">) {
   const session = await auth();
   if (!session?.user) redirect("/admin/login");
 

@@ -21,10 +21,14 @@ export function BookingWizardSkeleton() {
           Loading available days
         </p>
 
-        <div className="mb-6 flex justify-between">
-          {Array.from({ length: STEP_COUNT }, (_, step) => (
-            <Skeleton key={step} className="size-10 rounded-full" />
-          ))}
+        <div className="w-full py-4">
+          <div className="grid grid-cols-5">
+            {Array.from({ length: STEP_COUNT }, (_, step) => (
+              <div key={step} className="flex justify-center">
+                <Skeleton className="size-8 rounded-full sm:size-10" />
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 items-start gap-8 xl:grid-cols-[minmax(0,1fr)_340px]">
@@ -34,7 +38,7 @@ export function BookingWizardSkeleton() {
             <div className="space-y-5">
               <SkeletonField />
               <SkeletonField />
-              <Skeleton className="h-64 w-full rounded-lg sm:h-44" />
+              <Skeleton className="h-[18.5rem] w-full rounded-lg sm:h-[10.375rem]" />
               <SkeletonField />
             </div>
             <div className="hidden justify-between border-t border-border pt-5 xl:flex">

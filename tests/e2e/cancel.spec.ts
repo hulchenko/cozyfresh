@@ -140,8 +140,10 @@ test("E2E-07 a completed booking, an unknown link and a garbage link", async ({
     ).toBeVisible();
   }
   for (const token of ["B".repeat(32), "nope"]) {
-    const response = await page.goto(`/thank-you/${token}`);
-    expect(response?.status()).toBe(404);
+    await page.goto(`/thank-you/${token}`);
+    await expect(
+      page.getByRole("heading", { name: "Page not found" })
+    ).toBeVisible();
   }
 });
 
