@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
+import { countExtras, countNotes } from "@/lib/booking-form-summary";
 import {
-  countExtras,
-  countNotes,
   formatDayShort,
   fromDateString,
   nextAvailableDate,

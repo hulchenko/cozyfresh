@@ -6,10 +6,7 @@ import {
   PetHairLevel,
   FormErrors,
 } from "@/types/booking";
-import {
-  bookingFormValidator,
-  zodErrorsToFormErrors,
-} from "@/lib/validation";
+import { bookingFormValidator, zodErrorsToFormErrors } from "@/lib/validation";
 import { HOME_SIZE_OPTIONS } from "@/lib/pricing-config";
 
 // Everything the customer can leave alone is already filled in, so an
@@ -48,26 +45,38 @@ const INITIAL_FORM_DATA: BookingFormData = {
   termsAccepted: false,
 };
 
-const ROOM_FIELDS = ["bedrooms", "bathrooms", "kitchens"];
+const ROOM_FIELDS: readonly (keyof BookingFormData)[] = [
+  "bedrooms",
+  "bathrooms",
+  "kitchens",
+];
+
+export type UpdateField = <K extends keyof BookingFormData>(
+  field: K,
+  value: BookingFormData[K]
+) => void;
 
 export function useBookingForm() {
   const [formData, setFormData] = useState<BookingFormData>(INITIAL_FORM_DATA);
   const [errors, setErrors] = useState<FormErrors>({});
 
-  const updateField = useCallback(
-    <K extends keyof BookingFormData>(field: K, value: BookingFormData[K]) => {
+  const clearErrors = useCallback((...keys: string[]) => {
+    setErrors((prev) => {
+      if (!keys.some((key) => key in prev)) return prev;
+      return Object.fromEntries(
+        Object.entries(prev).filter(([key]) => !keys.includes(key))
+      );
+    });
+  }, []);
+
+  const updateField: UpdateField = useCallback(
+    (field, value) => {
       setFormData((prev) => ({ ...prev, [field]: value }));
-      setErrors((prev) => {
-        const cleared = ROOM_FIELDS.includes(field as string)
-          ? [field as string, "rooms"]
-          : [field as string];
-        if (!cleared.some((key) => key in prev)) return prev;
-        return Object.fromEntries(
-          Object.entries(prev).filter(([key]) => !cleared.includes(key))
-        );
-      });
+      clearErrors(
+        ...(ROOM_FIELDS.includes(field) ? [field, "rooms"] : [field])
+      );
     },
-    []
+    [clearErrors]
   );
 
   /** Returns the errors it found, so the caller can scroll to the first one. */
@@ -78,5 +87,5 @@ export function useBookingForm() {
     return found;
   }, []);
 
-  return { formData, errors, updateField, validate };
+  return { formData, errors, updateField, clearErrors, validate };
 }

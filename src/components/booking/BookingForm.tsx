@@ -16,12 +16,8 @@ import {
   EstimateCard,
 } from "@/components/booking/RunningEstimate";
 import type { DateAvailability } from "@/lib/booking-service";
-import {
-  countExtras,
-  countNotes,
-  fromDateString,
-  toDateString,
-} from "@/lib/booking-utils";
+import { fromDateString, toDateString } from "@/lib/booking-utils";
+import { countExtras, countNotes } from "@/lib/booking-form-summary";
 import { buildEstimateView } from "@/lib/estimate-view";
 import { trackLead } from "@/lib/meta-pixel";
 
@@ -34,7 +30,8 @@ export function BookingForm({
   availability: DateAvailability;
   nextAvailable: string | null;
 }) {
-  const { formData, errors, updateField, validate } = useBookingForm();
+  const { formData, errors, updateField, clearErrors, validate } =
+    useBookingForm();
   const router = useRouter();
   const [submitting, startSubmit] = useTransition();
   const [submitError, setSubmitError] = useState<string>();
@@ -52,8 +49,8 @@ export function BookingForm({
 
   const changeDayMode = (mode: DayMode) => {
     setDayMode(mode);
-    // Clears a "pick a day" error the new choice may have resolved.
-    updateField("selectedDate", formData.selectedDate);
+    // The new choice may resolve a "pick a day" error.
+    clearErrors("selectedDate");
   };
 
   const handleSubmit = () => {
@@ -68,14 +65,15 @@ export function BookingForm({
       );
       return;
     }
-    if (!submission.selectedDate) return;
+    const date = submission.selectedDate;
+    if (!date) return;
 
     setSubmitError(undefined);
     startSubmit(async () => {
       try {
         const result = await submitBooking({
           ...submission,
-          selectedDate: toDateString(submission.selectedDate!),
+          selectedDate: toDateString(date),
         });
         if ("error" in result) {
           setSubmitError(result.error);

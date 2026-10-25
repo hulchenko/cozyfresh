@@ -9,6 +9,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { LIMITS } from "@/lib/validation";
 import { cn } from "@/lib/utils";
+import type { UpdateField } from "@/hooks/useBookingForm";
 
 const NOTES = [
   { field: "parking", label: "Parking, e.g. visitor P1 or street (optional)" },
@@ -26,10 +27,7 @@ interface NotesDialogProps {
   open: boolean;
   onClose: () => void;
   formData: BookingFormData;
-  updateField: <K extends keyof BookingFormData>(
-    field: K,
-    value: BookingFormData[K]
-  ) => void;
+  updateField: UpdateField;
 }
 
 export function NotesDialog({

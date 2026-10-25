@@ -191,45 +191,6 @@ export function fromDateString(date: string): Date {
   return new Date(year, month - 1, day);
 }
 
-type Extras = Pick<
-  BookingFormData,
-  | "petHairLevel"
-  | "hasBasement"
-  | "hasLaundryRoom"
-  | "cleanFridge"
-  | "cleanOven"
-  | "windows"
-  | "blindsWindows"
-  | "bedsheetChanges"
-  | "staircases"
-  | "furnitureCleaning"
->;
-
-/** How many optional extras the customer has picked (shown on the "Anything extra?" button). */
-export function countExtras(data: Extras): number {
-  return [
-    data.petHairLevel !== "none",
-    data.hasBasement,
-    data.hasLaundryRoom,
-    data.cleanFridge,
-    data.cleanOven,
-    data.windows > 0,
-    data.blindsWindows > 0,
-    data.bedsheetChanges > 0,
-    data.staircases > 0,
-    ...Object.values(data.furnitureCleaning).map((n) => n > 0),
-  ].filter(Boolean).length;
-}
-
-/** How many of the optional notes fields are filled in. */
-export function countNotes(
-  data: Pick<BookingFormData, "parking" | "accessDetails" | "additionalNotes">
-): number {
-  return [data.parking, data.accessDetails, data.additionalNotes].filter(
-    (value) => value.trim() !== ""
-  ).length;
-}
-
 /** "Fri, Nov 14, 2026" from a YYYY-MM-DD string, independent of timezone. */
 export function formatDateString(date: string): string {
   return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {

@@ -3,16 +3,13 @@
 import type { ReactNode } from "react";
 import { BookingFormData, PetHairLevel } from "@/types/booking";
 import { ChoiceGroup } from "@/components/booking/ChoiceGroup";
+import type { UpdateField } from "@/hooks/useBookingForm";
+import { GroupTitle } from "@/components/booking/GroupTitle";
 import { ModalDialog } from "@/components/booking/ModalDialog";
 import { Stepper } from "@/components/booking/Stepper";
 import { formatCents } from "@/lib/pricing-calculator";
 import { PRICING_CONFIG } from "@/lib/pricing-config";
 import { cn } from "@/lib/utils";
-
-type UpdateField = <K extends keyof BookingFormData>(
-  field: K,
-  value: BookingFormData[K]
-) => void;
 
 interface ExtrasDialogProps {
   open: boolean;
@@ -37,14 +34,6 @@ const AREAS = [
 ] as const;
 
 const price = (dollars: number) => `$${dollars}`;
-
-function Heading({ children }: { children: ReactNode }) {
-  return (
-    <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-      {children}
-    </h3>
-  );
-}
 
 export function ExtrasDialog({
   open,
@@ -72,19 +61,19 @@ export function ExtrasDialog({
       }
     >
       <section>
-        <Heading>Pet hair</Heading>
+        <GroupTitle>Pet hair</GroupTitle>
         <ChoiceGroup
           name="petHairLevel"
           legend="Pet hair"
           value={formData.petHairLevel}
           onChange={(value) => updateField("petHairLevel", value)}
           options={PET_OPTIONS}
-          className="grid-cols-2 min-[380px]:grid-cols-4"
+          className="grid-cols-2 min-[480px]:grid-cols-4"
         />
       </section>
 
       <section>
-        <Heading>Extra areas</Heading>
+        <GroupTitle>Extra areas</GroupTitle>
         <div className="grid grid-cols-2 gap-2">
           {AREAS.map(({ field, label }) => (
             <label
@@ -109,7 +98,7 @@ export function ExtrasDialog({
       </section>
 
       <section className="space-y-3">
-        <Heading>Other services</Heading>
+        <GroupTitle>Other services</GroupTitle>
         <Stepper
           label="Interior windows"
           value={formData.windows}
@@ -137,7 +126,7 @@ export function ExtrasDialog({
       </section>
 
       <section className="space-y-3">
-        <Heading>Upholstery cleaning</Heading>
+        <GroupTitle>Upholstery cleaning</GroupTitle>
         <Stepper
           label={`1-Seater · ${price(PRICING_CONFIG.furniture.oneSeater)}`}
           value={furniture.oneSeater}

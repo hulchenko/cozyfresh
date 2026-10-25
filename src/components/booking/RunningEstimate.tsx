@@ -4,6 +4,8 @@ import Image from "next/image";
 import { Info, X } from "lucide-react";
 import { useRef, type ReactNode } from "react";
 import { CheckIcon } from "@/components/icons";
+import { closeOnBackdropClick } from "@/components/booking/ModalDialog";
+import { GroupTitle } from "@/components/booking/GroupTitle";
 import { formatDuration, type EstimateView } from "@/lib/estimate-view";
 import {
   formatCents,
@@ -79,14 +81,6 @@ function Chips({ items, tone }: { items: string[]; tone: "room" | "extra" }) {
         </li>
       ))}
     </>
-  );
-}
-
-function GroupTitle({ children }: { children: ReactNode }) {
-  return (
-    <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-      {children}
-    </h3>
   );
 }
 
@@ -283,10 +277,7 @@ export function EstimateBar({
         <dialog
           ref={detailsRef}
           aria-label="Your estimate"
-          onClick={(e) => {
-            // Clicks on the backdrop land on the <dialog> itself.
-            if (e.target === e.currentTarget) detailsRef.current?.close();
-          }}
+          onClick={closeOnBackdropClick}
           className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border border-border bg-card p-0 text-foreground backdrop:bg-black/50"
         >
           <div className="space-y-5 p-5">

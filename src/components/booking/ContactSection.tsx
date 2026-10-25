@@ -7,14 +7,12 @@ import {
 } from "@/components/FloatingField";
 import { Input } from "@/components/ui/input";
 import { LIMITS, formatPhoneNumber } from "@/lib/validation";
+import type { UpdateField } from "@/hooks/useBookingForm";
 
 interface ContactSectionProps {
   formData: BookingFormData;
   errors: FormErrors;
-  updateField: <K extends keyof BookingFormData>(
-    field: K,
-    value: BookingFormData[K]
-  ) => void;
+  updateField: UpdateField;
 }
 
 export function ContactSection({

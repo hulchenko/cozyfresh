@@ -1,7 +1,13 @@
 "use client";
 
 import { X } from "lucide-react";
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 
 interface ModalDialogProps {
   open: boolean;
@@ -10,6 +16,11 @@ interface ModalDialogProps {
   description?: string;
   footer?: ReactNode;
   children: ReactNode;
+}
+
+/** Clicks on a native dialog's backdrop land on the <dialog> itself. */
+export function closeOnBackdropClick(e: MouseEvent<HTMLDialogElement>) {
+  if (e.target === e.currentTarget) e.currentTarget.close();
 }
 
 /** A native modal: centred, dimmed backdrop, closes on Escape or a backdrop click. */
@@ -36,10 +47,7 @@ export function ModalDialog({
       ref={ref}
       aria-labelledby={titleId}
       onClose={onClose}
-      onClick={(e) => {
-        // Clicks on the backdrop land on the <dialog> itself.
-        if (e.target === e.currentTarget) onClose();
-      }}
+      onClick={closeOnBackdropClick}
       className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-md flex-col overflow-hidden rounded-2xl border border-border bg-background p-0 text-foreground backdrop:bg-black/50 open:flex"
     >
       <div className="flex items-start justify-between gap-3 border-b border-border px-5 py-4">

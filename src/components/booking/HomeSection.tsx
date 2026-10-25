@@ -11,7 +11,7 @@ import {
 } from "@/types/booking";
 import { ChoiceGroup } from "@/components/booking/ChoiceGroup";
 import { ErrorMessage } from "@/components/booking/ErrorMessage";
-import { RoomCounter } from "@/components/booking/RoomCounter";
+import { Stepper } from "@/components/booking/Stepper";
 import {
   FloatingField,
   FLOATING_INPUT_CLASS,
@@ -21,6 +21,7 @@ import { Select } from "@/components/ui/select";
 import { CITY_LABELS, HOME_SIZE_OPTIONS } from "@/lib/pricing-config";
 import { LIMITS } from "@/lib/validation";
 import { cn } from "@/lib/utils";
+import type { UpdateField } from "@/hooks/useBookingForm";
 
 const SERVICES = [
   { value: ServiceType.REGULAR, label: "Regular" },
@@ -34,10 +35,7 @@ const HOME_SIZE_HINTS = ["Most condos & townhouses", "Most detached houses"];
 interface HomeSectionProps {
   formData: BookingFormData;
   errors: FormErrors;
-  updateField: <K extends keyof BookingFormData>(
-    field: K,
-    value: BookingFormData[K]
-  ) => void;
+  updateField: UpdateField;
   extrasCount: number;
   onOpenExtras: () => void;
 }
@@ -86,19 +84,22 @@ export function HomeSection({
 
       <div data-invalid={errors.rooms ? "true" : undefined}>
         <div role="group" aria-label="Rooms" className="grid grid-cols-3 gap-2">
-          <RoomCounter
+          <Stepper
+            variant="stacked"
             label="Bedrooms"
             value={formData.bedrooms}
             onChange={(value) => updateField("bedrooms", value)}
             max={20}
           />
-          <RoomCounter
+          <Stepper
+            variant="stacked"
             label="Bathrooms"
             value={formData.bathrooms}
             onChange={(value) => updateField("bathrooms", value)}
             max={20}
           />
-          <RoomCounter
+          <Stepper
+            variant="stacked"
             label="Kitchens"
             value={formData.kitchens}
             onChange={(value) => updateField("kitchens", value)}
