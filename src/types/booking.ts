@@ -30,14 +30,6 @@ export const CITIES = [
 
 export type City = (typeof CITIES)[number];
 
-export enum BookingStep {
-  SERVICE_DETAILS = 0,
-  ADD_ONS = 1,
-  DATE_TIME = 2,
-  CONTACT = 3,
-  REVIEW = 4,
-}
-
 interface FurnitureCleaning {
   oneSeater: number;
   twoSeater: number;
@@ -47,7 +39,6 @@ interface FurnitureCleaning {
 
 /** Everything the customer enters except the date. */
 export interface BookingDetails {
-  // Service Details (Step 1)
   serviceType: ServiceType;
   frequency: CleaningFrequency;
   squareFootage: number;
@@ -57,7 +48,6 @@ export interface BookingDetails {
   windows: number;
   petHairLevel: PetHairLevel;
 
-  // Add-Ons (Step 2)
   hasBasement: boolean;
   blindsWindows: number;
   hasLaundryRoom: boolean;
@@ -71,7 +61,6 @@ export interface BookingDetails {
   // Furniture Cleaning
   furnitureCleaning: FurnitureCleaning;
 
-  // Contact Info (Step 4)
   name: string;
   email: string;
   phone: string;
@@ -86,11 +75,11 @@ export interface BookingDetails {
   // Hidden field only bots fill in
   website?: string;
 
-  // Review & Terms (Step 5)
+  // Implied by the consent line under the send button.
   termsAccepted: boolean;
 }
 
-/** Wizard state. Bookings are date-only, no time selection. */
+/** Form state. Bookings are date-only, no time selection. */
 export type BookingFormData = BookingDetails & { selectedDate: Date | null };
 
 /** What the server receives: the date travels as YYYY-MM-DD, never as an instant. */

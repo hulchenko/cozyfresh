@@ -3,22 +3,13 @@ import { MinusIcon, PlusIcon } from "lucide-react";
 interface StepperProps {
   value: number;
   onChange: (value: number) => void;
-  min?: number;
   max?: number;
   label?: string;
-  disabled?: boolean;
 }
 
-export function Stepper({
-  value,
-  onChange,
-  min = 0,
-  max = 99,
-  label,
-  disabled = false,
-}: StepperProps) {
+export function Stepper({ value, onChange, max = 99, label }: StepperProps) {
   const handleDecrement = () => {
-    if (value > min) {
+    if (value > 0) {
       onChange(value - 1);
     }
   };
@@ -40,9 +31,9 @@ export function Stepper({
         <button
           type="button"
           onClick={handleDecrement}
-          disabled={disabled || value <= min}
+          disabled={value <= 0}
           className="flex items-center justify-center size-9 sm:size-10 rounded-lg bg-muted border border-border text-foreground hover:border-primary disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          aria-label="Decrease"
+          aria-label={label ? `Decrease ${label}` : "Decrease"}
         >
           <MinusIcon className="w-4 h-4" />
         </button>
@@ -54,9 +45,9 @@ export function Stepper({
         <button
           type="button"
           onClick={handleIncrement}
-          disabled={disabled || value >= max}
+          disabled={value >= max}
           className="flex items-center justify-center size-9 sm:size-10 rounded-lg bg-muted border border-border text-foreground hover:border-primary disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          aria-label="Increase"
+          aria-label={label ? `Increase ${label}` : "Increase"}
         >
           <PlusIcon className="w-4 h-4" />
         </button>

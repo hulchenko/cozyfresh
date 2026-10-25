@@ -11,7 +11,9 @@ import {
   seedBooking,
   storedBookings,
   submitBooking,
-  openBookingWizard,
+  openBookingForm,
+  openExtras,
+  openNotes,
 } from "./support/helpers";
 
 // E2E-11: the same journeys on a phone (Pixel 7, 412 px wide).
@@ -33,21 +35,20 @@ test("a customer books from a phone, using the estimate bar", async ({
     city: "airdrie" as const,
     pets: "light" as const,
     date: openDate(2),
-    // A long address must wrap on the review step, not push the page sideways.
+    // A long email must wrap, not push the page sideways.
     who: customer({
       email: `a.rather.long.email.address.${Date.now()}@mail.example-company.com`,
     }),
   };
   const price = expectedPrice(journey);
-  await openBookingWizard(page);
+  await openBookingForm(page);
   expect(await noSideScroll(page)).toBe(true);
 
   const who = await fillBooking(page, journey);
   expect(await noSideScroll(page)).toBe(true);
-  await expect(page.getByLabel("Your estimate").first()).toBeVisible();
-  await expect(page.getByLabel("Your estimate").first()).toContainText(
-    dollars(price.subtotalCents)
-  );
+  const bar = page.getByRole("button", { name: /Your estimate/ });
+  await expect(bar).toBeVisible();
+  await expect(bar).toContainText(dollars(price.subtotalCents));
 
   await submitBooking(page);
   await expect(page).toHaveURL(/thank-you/);
@@ -60,10 +61,7 @@ test("a customer books from a phone, using the estimate bar", async ({
 test("the estimate details open from the bar and close again", async ({
   page,
 }) => {
-  await openBookingWizard(page);
-  await page
-    .getByLabel("Home Size *")
-    .selectOption({ label: "Under 1,200 sq ft" });
+  await openBookingForm(page);
   await page.getByRole("button", { name: "Show details" }).click();
   const sheet = page.getByRole("dialog");
   await expect(sheet).toBeVisible();
@@ -72,6 +70,20 @@ test("the estimate details open from the bar and close again", async ({
   await expect(sheet).toContainText("+ GST");
   await page.getByRole("button", { name: "Close" }).click();
   await expect(page.getByRole("dialog")).toBeHidden();
+});
+
+test("the extras and notes dialogs fit a phone and close again", async ({
+  page,
+}) => {
+  await openBookingForm(page);
+  for (const open of [openExtras, openNotes]) {
+    const dialog = await open(page);
+    expect(await noSideScroll(page)).toBe(true);
+    const box = await dialog.boundingBox();
+    expect(box!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+    await dialog.getByRole("button", { name: "Done" }).click();
+    await expect(dialog).toBeHidden();
+  }
 });
 
 test("every public page fits the screen", async ({ page }) => {

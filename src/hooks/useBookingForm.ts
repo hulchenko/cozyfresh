@@ -1,21 +1,26 @@
 import { useState, useCallback } from "react";
 import {
   BookingFormData,
-  BookingStep,
   ServiceType,
   CleaningFrequency,
   PetHairLevel,
   FormErrors,
 } from "@/types/booking";
-import { stepSchemas, zodErrorsToFormErrors } from "@/lib/validation";
+import {
+  bookingFormValidator,
+  zodErrorsToFormErrors,
+} from "@/lib/validation";
+import { HOME_SIZE_OPTIONS } from "@/lib/pricing-config";
 
+// Everything the customer can leave alone is already filled in, so an
+// untouched form still prices a typical home.
 const INITIAL_FORM_DATA: BookingFormData = {
   serviceType: ServiceType.REGULAR,
   frequency: CleaningFrequency.ONE_TIME,
-  squareFootage: 0,
-  bedrooms: 0,
-  bathrooms: 0,
-  kitchens: 0,
+  squareFootage: HOME_SIZE_OPTIONS[0].squareFootage,
+  bedrooms: 2,
+  bathrooms: 1,
+  kitchens: 1,
   windows: 0,
   petHairLevel: PetHairLevel.NONE,
   hasBasement: false,
@@ -43,68 +48,35 @@ const INITIAL_FORM_DATA: BookingFormData = {
   termsAccepted: false,
 };
 
+const ROOM_FIELDS = ["bedrooms", "bathrooms", "kitchens"];
+
 export function useBookingForm() {
-  const [currentStep, setCurrentStep] = useState<BookingStep>(
-    BookingStep.SERVICE_DETAILS
-  );
   const [formData, setFormData] = useState<BookingFormData>(INITIAL_FORM_DATA);
   const [errors, setErrors] = useState<FormErrors>({});
 
   const updateField = useCallback(
     <K extends keyof BookingFormData>(field: K, value: BookingFormData[K]) => {
       setFormData((prev) => ({ ...prev, [field]: value }));
-      if (errors[field as string]) {
-        setErrors((prev) => {
-          const newErrors = { ...prev };
-          delete newErrors[field as string];
-          return newErrors;
-        });
-      }
+      setErrors((prev) => {
+        const cleared = ROOM_FIELDS.includes(field as string)
+          ? [field as string, "rooms"]
+          : [field as string];
+        if (!cleared.some((key) => key in prev)) return prev;
+        return Object.fromEntries(
+          Object.entries(prev).filter(([key]) => !cleared.includes(key))
+        );
+      });
     },
-    [errors]
+    []
   );
 
-  const validateCurrentStep = useCallback((): boolean => {
-    const result = stepSchemas[currentStep].safeParse(formData);
-    if (result.success) {
-      setErrors({});
-      return true;
-    }
-    setErrors(zodErrorsToFormErrors(result.error));
-    return false;
-  }, [currentStep, formData]);
-
-  const nextStep = useCallback(() => {
-    if (validateCurrentStep()) {
-      setCurrentStep((prev) => Math.min(prev + 1, BookingStep.REVIEW));
-    }
-  }, [validateCurrentStep]);
-
-  const prevStep = useCallback(() => {
-    setCurrentStep((prev) => Math.max(prev - 1, BookingStep.SERVICE_DETAILS));
-    setErrors({});
+  /** Returns the errors it found, so the caller can scroll to the first one. */
+  const validate = useCallback((data: BookingFormData): FormErrors => {
+    const result = bookingFormValidator.safeParse(data);
+    const found = result.success ? {} : zodErrorsToFormErrors(result.error);
+    setErrors(found);
+    return found;
   }, []);
 
-  const jumpToStep = useCallback((step: BookingStep) => {
-    setCurrentStep(step);
-    setErrors({});
-  }, []);
-
-  const resetForm = useCallback(() => {
-    setFormData(INITIAL_FORM_DATA);
-    setCurrentStep(BookingStep.SERVICE_DETAILS);
-    setErrors({});
-  }, []);
-
-  return {
-    currentStep,
-    formData,
-    errors,
-    updateField,
-    nextStep,
-    prevStep,
-    jumpToStep,
-    resetForm,
-    validateCurrentStep,
-  };
+  return { formData, errors, updateField, validate };
 }

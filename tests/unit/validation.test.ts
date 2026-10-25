@@ -1,15 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
+  bookingFormValidator,
   bookingSubmissionSchema,
   contactSchema,
-  stepSchemas,
 } from "@/lib/validation";
 import {
   buildBookingNotes,
   getRecurringFrequency,
   notesWithoutVisitLine,
 } from "@/lib/booking-utils";
-import { BookingStep, CleaningFrequency, ServiceType } from "@/types/booking";
+import { CleaningFrequency, ServiceType } from "@/types/booking";
 import { CITIES, makeSubmission, type Overrides } from "../helpers/fixtures";
 
 const parse = (overrides: Overrides = {}) =>
@@ -341,27 +341,47 @@ describe("recurring frequency", () => {
   });
 });
 
-describe("wizard step schemas", () => {
-  it("each step only validates its own fields", () => {
-    expect(
-      stepSchemas[BookingStep.REVIEW].safeParse({ termsAccepted: true }).success
-    ).toBe(true);
-    expect(
-      stepSchemas[BookingStep.REVIEW].safeParse({ termsAccepted: false })
-        .success
-    ).toBe(false);
+describe("booking form validator", () => {
+  const form = (overrides: Overrides = {}) => ({
+    ...makeSubmission(),
+    selectedDate: new Date(2026, 10, 5),
+    ...overrides,
   });
 
-  it("the contact step also requires the city", () => {
-    const contact = stepSchemas[BookingStep.CONTACT];
-    const base = {
-      name: "Anna Smith",
-      email: "anna@example.com",
-      phone: "4035550123",
-      address: "123 Main St",
-    };
-    expect(contact.safeParse({ ...base, city: "airdrie" }).success).toBe(true);
-    expect(contact.safeParse(base).success).toBe(false);
+  it("accepts a form with only the required fields filled in", () => {
+    expect(
+      bookingFormValidator.safeParse(
+        form({ parking: "", accessDetails: "", additionalNotes: "" })
+      ).success
+    ).toBe(true);
+  });
+
+  it.each(["", "   ", "12 A"])(
+    "does not take %j as a street address",
+    (address) => {
+      const result = bookingFormValidator.safeParse(form({ address }));
+      expect(
+        !result.success &&
+          result.error.issues.some((i) => i.path[0] === "address")
+      ).toBe(true);
+    }
+  );
+
+  it("asks for a day before it lets the form send", () => {
+    const result = bookingFormValidator.safeParse(form({ selectedDate: null }));
+    expect(!result.success && result.error.issues[0].path).toEqual([
+      "selectedDate",
+    ]);
+  });
+
+  it("requires the email, the phone and the street address", () => {
+    for (const field of ["email", "phone", "address"]) {
+      const result = bookingFormValidator.safeParse(form({ [field]: "" }));
+      expect(
+        !result.success && result.error.issues.some((i) => i.path[0] === field),
+        field
+      ).toBe(true);
+    }
   });
 });
 
@@ -428,10 +448,11 @@ describe("booking schema: rooms", () => {
     }
   );
 
-  it("VA-04b blocks the service details step with the same error", () => {
-    const result = stepSchemas[BookingStep.SERVICE_DETAILS].safeParse(
-      makeSubmission(none)
-    );
+  it("VA-04b blocks the form with the same error", () => {
+    const result = bookingFormValidator.safeParse({
+      ...makeSubmission(none),
+      selectedDate: new Date(2026, 10, 5),
+    });
     expect(!result.success && result.error.issues[0].path).toEqual(["rooms"]);
   });
 });

@@ -36,15 +36,6 @@ const cases: [string, Journey][] = [
     `regular clean in ${city}`,
     { city },
   ]),
-  ["weekly regular clean", { frequency: "weekly" }],
-  [
-    "every 2 weeks, deep clean",
-    { service: "deep-clean", frequency: "biweekly", size: "large" },
-  ],
-  [
-    "monthly regular clean in Cochrane",
-    { frequency: "monthly", city: "cochrane" },
-  ],
   ...(["light", "moderate", "heavy"] as const).map(
     (pets): [string, Journey] => [`${pets} pet hair`, { pets }]
   ),
@@ -77,7 +68,6 @@ const cases: [string, Journey][] = [
       staircases: 3,
       furniture: { twoSeater: 2, threeSeater: 2, chair: 8 },
       city: "okotoks",
-      frequency: "monthly",
       parking: "Visitor P1",
       access: "Door code 4321",
       notes: "Two cats, one allergic child",
@@ -97,7 +87,7 @@ for (const [name, journey] of cases) {
     const date = journey.date ?? openDate();
     const who = await fillBooking(page, { ...journey, date });
 
-    // 1. The live estimate on the review step (desktop sidebar).
+    // 1. The live estimate (desktop sidebar).
     await expect(
       page.locator("aside[aria-label='Your estimate']")
     ).toContainText(dollars(price.subtotalCents));
@@ -124,10 +114,7 @@ for (const [name, journey] of cases) {
       estimated_total_cents: price.totalCents,
       billable_hours: price.billableHours,
     });
-    const recurring =
-      journey.frequency &&
-      ["regular", "deep-clean", undefined].includes(journey.service);
-    expect(booking.frequency).toBe(recurring ? journey.frequency : "one-time");
+    expect(booking.frequency).toBe("one-time");
     if (journey.parking)
       expect(booking.parking_instructions).toBe(journey.parking);
     if (journey.access) expect(booking.access_details).toBe(journey.access);

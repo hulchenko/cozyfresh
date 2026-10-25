@@ -1,12 +1,11 @@
 import {
-  BookingStep,
   CITIES,
   CleaningFrequency,
   FormErrors,
   PetHairLevel,
   ServiceType,
 } from "@/types/booking";
-import { z, ZodError, ZodTypeAny } from "zod";
+import { z, ZodError } from "zod";
 
 export const LIMITS = {
   name: 100,
@@ -62,8 +61,8 @@ export function formatPhoneNumber(phone: string): string {
   return phone;
 }
 
-// Booking form validation — single source of truth for both the wizard's
-// per-step UI errors and BookingCreator's server-side entry-point gate.
+// Booking form validation — single source of truth for both the form's UI
+// errors and BookingCreator's server-side entry-point gate.
 const furnitureCleaningSchema = z.object({
   oneSeater: z.number().int().min(0).max(10),
   twoSeater: z.number().int().min(0).max(10),
@@ -180,43 +179,8 @@ export const bookingSubmissionSchema = bookingFormSchema
   })
   .superRefine(requireOneRoom);
 
-export const stepSchemas: Record<BookingStep, ZodTypeAny> = {
-  [BookingStep.SERVICE_DETAILS]: bookingFormSchema
-    .pick({
-      serviceType: true,
-      squareFootage: true,
-      bedrooms: true,
-      bathrooms: true,
-      kitchens: true,
-      windows: true,
-      petHairLevel: true,
-    })
-    .superRefine(requireOneRoom),
-  [BookingStep.ADD_ONS]: bookingFormSchema.pick({
-    hasBasement: true,
-    blindsWindows: true,
-    hasLaundryRoom: true,
-    staircases: true,
-    bedsheetChanges: true,
-    cleanFridge: true,
-    cleanOven: true,
-    furnitureCleaning: true,
-  }),
-  [BookingStep.DATE_TIME]: bookingFormSchema.pick({
-    selectedDate: true,
-    frequency: true,
-  }),
-  [BookingStep.CONTACT]: bookingFormSchema.pick({
-    city: true,
-    name: true,
-    email: true,
-    phone: true,
-    address: true,
-  }),
-  [BookingStep.REVIEW]: bookingFormSchema.pick({
-    termsAccepted: true,
-  }),
-};
+/** What the booking form checks before it sends. */
+export const bookingFormValidator = bookingFormSchema.superRefine(requireOneRoom);
 
 export function zodErrorsToFormErrors(error: ZodError): FormErrors {
   const errors: FormErrors = {};

@@ -3,11 +3,13 @@ import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import {
-  addOneRoom,
   adminLogin,
   resetWorld,
   seedBooking,
-  openBookingWizard,
+  openBookingForm,
+  openExtras,
+  openNotes,
+  choose,
 } from "./support/helpers";
 
 test.beforeEach(resetWorld);
@@ -233,17 +235,19 @@ test.describe("E2E-12 accessibility", () => {
     });
   }
 
-  test("each booking step has none", async ({ page }) => {
-    await openBookingWizard(page);
-    await scan(page, "step 1");
-    await page
-      .getByLabel("Home Size *")
-      .selectOption({ label: "Under 1,200 sq ft" });
-    await addOneRoom(page);
-    await page.getByRole("button", { name: "Continue" }).first().click();
-    await scan(page, "step 2");
-    await page.getByRole("button", { name: "Continue" }).first().click();
-    await scan(page, "step 3");
+  test("the booking form, its dialogs and the calendar have none", async ({
+    page,
+  }) => {
+    await openBookingForm(page);
+    await scan(page, "form");
+    const extras = await openExtras(page);
+    await scan(page, "extras dialog");
+    await extras.getByRole("button", { name: "Done" }).click();
+    const notes = await openNotes(page);
+    await scan(page, "notes dialog");
+    await notes.getByRole("button", { name: "Done" }).click();
+    await choose(page, "Day", /Choose a date/);
+    await scan(page, "calendar");
   });
 
   test("the cancel page, thank-you page and login have none", async ({

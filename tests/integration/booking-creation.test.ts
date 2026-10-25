@@ -164,6 +164,25 @@ describe("BK-03 / BK-04 optional details", () => {
   });
 });
 
+describe("BK-04b the street address is required", () => {
+  it.each([
+    ["empty", ""],
+    ["blank", "   "],
+    ["too short", "12 A"],
+  ])("a booking with a %s address is refused", async (_label, address) => {
+    const result = await create({ address });
+    expect(result).toMatchObject({ success: false, status: 400 });
+    expect(await rows()).toHaveLength(0);
+    expect(sentEmails).toHaveLength(0);
+  });
+
+  it("an address that is too long is refused", async () => {
+    const result = await create({ address: "a".repeat(201) });
+    expect(result).toMatchObject({ success: false, status: 400 });
+    expect(await rows()).toHaveLength(0);
+  });
+});
+
 describe("BK-05 / BK-06 rejected submissions leave no trace", () => {
   it.each([
     ["missing city", { city: undefined }],

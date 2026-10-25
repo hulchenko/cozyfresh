@@ -1,0 +1,218 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
+import { ArrowRight, Loader2 } from "lucide-react";
+import { submitBooking } from "@/actions/booking";
+import { useBookingForm } from "@/hooks/useBookingForm";
+import { ContactFallback } from "@/components/booking/StatusCard";
+import { ContactSection } from "@/components/booking/ContactSection";
+import { DaySection, type DayMode } from "@/components/booking/DaySection";
+import { ExtrasDialog } from "@/components/booking/ExtrasDialog";
+import { HomeSection, OptionalButton } from "@/components/booking/HomeSection";
+import { NotesDialog } from "@/components/booking/NotesDialog";
+import {
+  EstimateBar,
+  EstimateCard,
+} from "@/components/booking/RunningEstimate";
+import type { DateAvailability } from "@/lib/booking-service";
+import {
+  countExtras,
+  countNotes,
+  fromDateString,
+  toDateString,
+} from "@/lib/booking-utils";
+import { buildEstimateView } from "@/lib/estimate-view";
+import { trackLead } from "@/lib/meta-pixel";
+
+type Dialog = "extras" | "notes" | null;
+
+export function BookingForm({
+  availability,
+  nextAvailable,
+}: {
+  availability: DateAvailability;
+  nextAvailable: string | null;
+}) {
+  const { formData, errors, updateField, validate } = useBookingForm();
+  const router = useRouter();
+  const [submitting, startSubmit] = useTransition();
+  const [submitError, setSubmitError] = useState<string>();
+  const [redirecting, setRedirecting] = useState(false);
+  const [dayMode, setDayMode] = useState<DayMode>(
+    nextAvailable ? "next" : "date"
+  );
+  const [dialog, setDialog] = useState<Dialog>(null);
+
+  // "Next available" is a real date, so it travels like a picked one.
+  const selectedDate =
+    dayMode === "next" && nextAvailable
+      ? fromDateString(nextAvailable)
+      : formData.selectedDate;
+
+  const changeDayMode = (mode: DayMode) => {
+    setDayMode(mode);
+    // Clears a "pick a day" error the new choice may have resolved.
+    updateField("selectedDate", formData.selectedDate);
+  };
+
+  const handleSubmit = () => {
+    // Agreeing to the terms is the consent line under the button.
+    const submission = { ...formData, selectedDate, termsAccepted: true };
+    const found = validate(submission);
+    if (Object.keys(found).length > 0) {
+      requestAnimationFrame(() =>
+        document
+          .querySelector('[aria-invalid="true"], [data-invalid="true"]')
+          ?.scrollIntoView({ block: "center", behavior: "smooth" })
+      );
+      return;
+    }
+    if (!submission.selectedDate) return;
+
+    setSubmitError(undefined);
+    startSubmit(async () => {
+      try {
+        const result = await submitBooking({
+          ...submission,
+          selectedDate: toDateString(submission.selectedDate!),
+        });
+        if ("error" in result) {
+          setSubmitError(result.error);
+          return;
+        }
+        setRedirecting(true);
+        trackLead(result.token);
+        router.push(`/thank-you/${result.token}`);
+      } catch (error) {
+        console.error("[Booking Form] Error:", error);
+        setSubmitError("Error submitting booking. Please try again.");
+      }
+    });
+  };
+
+  const estimate = buildEstimateView(formData);
+  const busy = submitting || redirecting;
+
+  const sendButton = (
+    <button
+      type="button"
+      onClick={handleSubmit}
+      disabled={busy}
+      aria-label="Send my booking request"
+      className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50 xl:flex-none xl:px-8"
+    >
+      {busy ? (
+        <>
+          <Loader2 className="size-5 animate-spin" />
+          Sending...
+        </>
+      ) : (
+        <>
+          <span className="min-[480px]:hidden">Send request</span>
+          <span className="hidden min-[480px]:inline">
+            Send my booking request
+          </span>
+          <ArrowRight className="hidden size-5 min-[480px]:block" />
+        </>
+      )}
+    </button>
+  );
+
+  return (
+    <div data-booking-flow className="bg-background px-4 pb-28 pt-20 xl:pb-12">
+      <div className="mx-auto max-w-2xl xl:max-w-6xl">
+        <h1 className="sr-only">Book your cleaning</h1>
+
+        <div className="grid grid-cols-1 items-start gap-8 xl:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="space-y-3 rounded-lg bg-muted p-5 shadow-soft md:p-6">
+            <h2 className="text-2xl font-bold text-foreground">
+              Tell us about your home
+            </h2>
+
+            <HomeSection
+              formData={formData}
+              errors={errors}
+              updateField={updateField}
+              extrasCount={countExtras(formData)}
+              onOpenExtras={() => setDialog("extras")}
+            />
+
+            <DaySection
+              mode={dayMode}
+              onModeChange={changeDayMode}
+              nextAvailable={nextAvailable}
+              availability={availability}
+              selectedDate={formData.selectedDate}
+              onSelectDate={(date) => updateField("selectedDate", date)}
+              error={errors.selectedDate}
+            />
+
+            <ContactSection
+              formData={formData}
+              errors={errors}
+              updateField={updateField}
+            />
+
+            <OptionalButton
+              title="Anything we should know?"
+              hint="Parking, access, allergies"
+              count={countNotes(formData)}
+              onClick={() => setDialog("notes")}
+            />
+
+            {submitError && (
+              <p className="text-sm text-error" role="alert">
+                {submitError} <ContactFallback /> to book directly.
+              </p>
+            )}
+
+            <p className="pt-1 text-center text-xs text-muted-foreground">
+              By sending, you agree to our{" "}
+              <a
+                href="/terms"
+                target="_blank"
+                className="text-primary underline underline-offset-2"
+              >
+                Terms of Service
+              </a>{" "}
+              and{" "}
+              <a
+                href="/privacy"
+                target="_blank"
+                className="text-primary underline underline-offset-2"
+              >
+                Privacy Policy
+              </a>
+              .
+            </p>
+
+            <div className="hidden justify-end border-t border-border pt-5 xl:flex">
+              {sendButton}
+            </div>
+          </div>
+
+          <div className="hidden xl:block">
+            <EstimateCard estimate={estimate} />
+          </div>
+        </div>
+      </div>
+
+      <EstimateBar estimate={estimate}>{sendButton}</EstimateBar>
+
+      <ExtrasDialog
+        open={dialog === "extras"}
+        onClose={() => setDialog(null)}
+        formData={formData}
+        updateField={updateField}
+        subtotalCents={estimate.subtotalCents}
+      />
+      <NotesDialog
+        open={dialog === "notes"}
+        onClose={() => setDialog(null)}
+        formData={formData}
+        updateField={updateField}
+      />
+    </div>
+  );
+}

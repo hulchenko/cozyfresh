@@ -1,13 +1,14 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-const STEP_COUNT = 5;
-
-function SkeletonField() {
+function SkeletonRow({ columns = 1 }: { columns?: number }) {
   return (
-    <div className="space-y-2">
-      <Skeleton className="h-4 w-1/3" />
-      <Skeleton className="h-12 w-full" />
-      <Skeleton className="h-3 w-2/3" />
+    <div
+      className="grid gap-2"
+      style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
+    >
+      {Array.from({ length: columns }, (_, i) => (
+        <Skeleton key={i} className="h-12 w-full" />
+      ))}
     </div>
   );
 }
@@ -21,30 +22,18 @@ export function BookingWizardSkeleton() {
           Loading available days
         </p>
 
-        <div className="w-full py-4">
-          <div className="grid grid-cols-5">
-            {Array.from({ length: STEP_COUNT }, (_, step) => (
-              <div key={step} className="flex justify-center">
-                <Skeleton className="size-8 rounded-full sm:size-10" />
-              </div>
-            ))}
-          </div>
-        </div>
-
         <div className="grid grid-cols-1 items-start gap-8 xl:grid-cols-[minmax(0,1fr)_340px]">
-          <div className="space-y-6 rounded-lg bg-muted p-5 shadow-soft md:p-6">
-            <Skeleton className="h-7 w-2/3" />
-            <Skeleton className="h-4 w-full" />
-            <div className="space-y-5">
-              <SkeletonField />
-              <SkeletonField />
-              <Skeleton className="h-[18.5rem] w-full rounded-lg sm:h-[10.375rem]" />
-              <SkeletonField />
-            </div>
-            <div className="hidden justify-between border-t border-border pt-5 xl:flex">
-              <Skeleton className="h-12 w-24" />
-              <Skeleton className="h-12 w-36" />
-            </div>
+          <div className="space-y-3 rounded-lg bg-muted p-5 shadow-soft md:p-6">
+            <Skeleton className="h-8 w-2/3" />
+            <SkeletonRow columns={2} />
+            <SkeletonRow columns={2} />
+            <SkeletonRow columns={3} />
+            <SkeletonRow />
+            <SkeletonRow />
+            <SkeletonRow columns={2} />
+            <SkeletonRow />
+            <SkeletonRow />
+            <SkeletonRow />
           </div>
 
           <Skeleton className="hidden h-72 rounded-2xl xl:block" />

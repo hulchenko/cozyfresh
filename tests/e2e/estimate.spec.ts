@@ -4,7 +4,9 @@ import {
   dollars,
   expectedPrice,
   fillBooking,
-  openBookingWizard,
+  openBookingForm,
+  openExtras,
+  choose,
   resetWorld,
   type Journey,
 } from "./support/helpers";
@@ -102,18 +104,14 @@ test("E2E-15 a small clean says it is at the two-hour minimum", async ({
 test("E2E-15 the estimate updates as the customer changes the booking", async ({
   page,
 }) => {
-  await openBookingWizard(page);
+  await openBookingForm(page);
   const card = page.locator("aside[aria-label='Your estimate']");
-  await page
-    .getByLabel("Service Type *")
-    .selectOption({ label: "Deep cleaning" });
-  await page
-    .getByLabel("Home Size *")
-    .selectOption({ label: "1,200 sq ft or more" });
+  await choose(page, "Type of cleaning", "Deep clean");
+  await choose(page, "Home size", /^1,200 sq ft or more/);
   const before = await card.innerText();
-  await page
-    .getByLabel("Pet Hair Level *")
-    .selectOption({ label: "Heavy pet hair" });
+  const dialog = await openExtras(page);
+  await choose(dialog, "Pet hair", "Heavy");
+  await dialog.getByRole("button", { name: "Done" }).click();
   await expect(card).toContainText("Pet hair");
   await expect(card).toContainText("Heavy");
   expect(await card.innerText()).not.toBe(before);

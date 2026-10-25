@@ -6,11 +6,11 @@ import {
   openDate,
   outbox,
   pickDate,
+  choose,
   resetWorld,
   seedBooking,
   storedBookings,
-  addOneRoom,
-  openBookingWizard,
+  openBookingForm,
 } from "./support/helpers";
 
 test.beforeEach(resetWorld);
@@ -279,19 +279,8 @@ test.describe("E2E-08 busy days", () => {
     await expect(page.getByText("Phone job")).toBeVisible();
 
     const customerPage = await (await browser.newContext()).newPage();
-    await openBookingWizard(customerPage);
-    await customerPage
-      .getByLabel("Home Size *")
-      .selectOption({ label: "Under 1,200 sq ft" });
-    await addOneRoom(customerPage);
-    await customerPage
-      .getByRole("button", { name: "Continue" })
-      .first()
-      .click();
-    await customerPage
-      .getByRole("button", { name: "Continue" })
-      .first()
-      .click();
+    await openBookingForm(customerPage);
+    await choose(customerPage, "Day", /Choose a date/);
     await expect(
       customerPage.locator(`td[data-day="${day}"] button`)
     ).toBeDisabled();

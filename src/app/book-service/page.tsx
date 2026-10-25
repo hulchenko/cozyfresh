@@ -1,6 +1,7 @@
 import { connection } from "next/server";
-import { BookingWizard } from "@/components/booking/BookingWizard";
+import { BookingForm } from "@/components/booking/BookingForm";
 import { getAvailability } from "@/lib/booking-service";
+import { nextAvailableDate } from "@/lib/booking-utils";
 
 export default async function BookServicePage() {
   await connection();
@@ -10,5 +11,10 @@ export default async function BookServicePage() {
     return {};
   });
 
-  return <BookingWizard availability={availability} />;
+  return (
+    <BookingForm
+      availability={availability}
+      nextAvailable={nextAvailableDate(availability)}
+    />
+  );
 }

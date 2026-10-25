@@ -3,7 +3,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import {
   EstimateBar,
   EstimateCard,
-  EstimateSummary,
 } from "@/components/booking/RunningEstimate";
 import { buildEstimateView } from "@/lib/estimate-view";
 import { BIG, makeDetails } from "../helpers/fixtures";
@@ -14,8 +13,6 @@ const plain = buildEstimateView(makeDetails());
 const surfaces = {
   "the desktop card": (e: typeof estimate) =>
     renderToStaticMarkup(<EstimateCard estimate={e} />),
-  "the review summary": (e: typeof estimate) =>
-    renderToStaticMarkup(<EstimateSummary estimate={e} />),
   "the phone sheet": (e: typeof estimate) =>
     renderToStaticMarkup(
       <EstimateBar estimate={e}>

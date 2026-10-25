@@ -205,24 +205,6 @@ function Details({ estimate }: EstimateProps) {
   );
 }
 
-/** Same content as the details modal, shown inline on the review step (below xl). */
-export function EstimateSummary({ estimate }: EstimateProps) {
-  return (
-    <section
-      aria-label="Your estimate"
-      className="space-y-5 rounded-2xl border border-border bg-card p-5 xl:hidden"
-    >
-      <Heading estimate={estimate} />
-      <Details estimate={estimate} />
-      <p className="flex items-center gap-2 rounded-lg bg-accent px-3 py-2.5 text-sm font-bold text-accent-foreground">
-        <CheckIcon className="size-4 shrink-0" /> No deposit. You pay after the
-        clean.
-      </p>
-      <FinePrint />
-    </section>
-  );
-}
-
 export function EstimateCard({ estimate }: EstimateProps) {
   return (
     <aside
@@ -268,68 +250,58 @@ export function EstimateCard({ estimate }: EstimateProps) {
 
 export function EstimateBar({
   estimate,
-  showEstimate = true,
   children,
-}: EstimateProps & { showEstimate?: boolean; children: ReactNode }) {
+}: EstimateProps & { children: ReactNode }) {
   const detailsRef = useRef<HTMLDialogElement>(null);
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(0,0,0,0.06)] xl:hidden">
       <div className="mx-auto flex max-w-xl items-center gap-2 min-[380px]:gap-3">
-        {showEstimate && (
-          <>
-            <button
-              type="button"
-              onClick={() => detailsRef.current?.showModal()}
-              className="min-w-0 flex-1 text-left"
-            >
-              <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                Your estimate
-                <Info
-                  aria-label="Show details"
-                  className="size-3.5 text-primary"
-                />
-              </span>
-              <span
-                aria-live="polite"
-                className="flex flex-wrap items-baseline gap-x-1.5"
-              >
-                <span className="text-xl min-[380px]:text-2xl font-extrabold tracking-tight text-foreground">
-                  {formatCents(estimate.subtotalCents)}
-                </span>
-                <span className="text-sm min-[380px]:text-base font-semibold text-foreground">
-                  for{" "}
-                  {formatEstimatedTimeShort(estimate.time.billableMinutes / 60)}
-                </span>
-              </span>
-            </button>
+        <button
+          type="button"
+          onClick={() => detailsRef.current?.showModal()}
+          className="min-w-0 flex-1 text-left"
+        >
+          <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+            Your estimate
+            <Info aria-label="Show details" className="size-3.5 text-primary" />
+          </span>
+          <span
+            aria-live="polite"
+            className="flex flex-wrap items-baseline gap-x-1.5"
+          >
+            <span className="text-xl min-[380px]:text-2xl font-extrabold tracking-tight text-foreground">
+              {formatCents(estimate.subtotalCents)}
+            </span>
+            <span className="text-sm min-[380px]:text-base font-semibold text-foreground">
+              for {formatEstimatedTimeShort(estimate.time.billableMinutes / 60)}
+            </span>
+          </span>
+        </button>
 
-            {/* Native modal: centred, dimmed backdrop, closes on Escape. */}
-            <dialog
-              ref={detailsRef}
-              aria-label="Your estimate"
-              onClick={(e) => {
-                // Clicks on the backdrop land on the <dialog> itself.
-                if (e.target === e.currentTarget) detailsRef.current?.close();
-              }}
-              className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border border-border bg-card p-0 text-foreground backdrop:bg-black/50"
-            >
-              <div className="space-y-5 p-5">
-                <Heading
-                  estimate={estimate}
-                  onClose={() => detailsRef.current?.close()}
-                />
-                <Details estimate={estimate} />
-                <p className="flex items-center gap-2 rounded-lg bg-accent px-3 py-2.5 text-sm font-bold text-accent-foreground">
-                  <CheckIcon className="size-4 shrink-0" /> No deposit. You pay
-                  after the clean.
-                </p>
-                <FinePrint />
-              </div>
-            </dialog>
-          </>
-        )}
-
+        {/* Native modal: centred, dimmed backdrop, closes on Escape. */}
+        <dialog
+          ref={detailsRef}
+          aria-label="Your estimate"
+          onClick={(e) => {
+            // Clicks on the backdrop land on the <dialog> itself.
+            if (e.target === e.currentTarget) detailsRef.current?.close();
+          }}
+          className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border border-border bg-card p-0 text-foreground backdrop:bg-black/50"
+        >
+          <div className="space-y-5 p-5">
+            <Heading
+              estimate={estimate}
+              onClose={() => detailsRef.current?.close()}
+            />
+            <Details estimate={estimate} />
+            <p className="flex items-center gap-2 rounded-lg bg-accent px-3 py-2.5 text-sm font-bold text-accent-foreground">
+              <CheckIcon className="size-4 shrink-0" /> No deposit. You pay
+              after the clean.
+            </p>
+            <FinePrint />
+          </div>
+        </dialog>
         {children}
       </div>
     </div>

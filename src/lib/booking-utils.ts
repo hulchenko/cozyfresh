@@ -1,25 +1,9 @@
 import { COMPANY_TIMEZONE } from "@/lib/constants";
 import {
   BookingFormData,
-  BookingStep,
   CleaningFrequency,
   ServiceType,
 } from "@/types/booking";
-
-export const STEP_TITLES = {
-  [BookingStep.SERVICE_DETAILS]: "Your home",
-  [BookingStep.ADD_ONS]: "Extras",
-  [BookingStep.DATE_TIME]: "Pick a day",
-  [BookingStep.CONTACT]: "Your details",
-  [BookingStep.REVIEW]: "Review",
-};
-
-export function isStepComplete(
-  step: BookingStep,
-  currentStep: BookingStep
-): boolean {
-  return currentStep > step;
-}
 
 // Includes the two values stored before the form offered four choices
 // ("regular" and "deep-clean"), so older bookings keep a sensible label.
@@ -176,6 +160,74 @@ export function isBookableDate(date: string, now = new Date()) {
   );
   const isSunday = day.getUTCDay() === 0;
   return date >= earliest && date <= addMonths(today, 3) && !isSunday;
+}
+
+/** The earliest bookable day that still has room, or null when none is open. */
+export function nextAvailableDate(
+  availability: Record<string, { full: boolean }>,
+  now = new Date()
+): string | null {
+  const today = businessDate(now);
+  for (let offset = 1; offset <= 100; offset++) {
+    const date = addDays(today, offset);
+    if (isBookableDate(date, now) && !availability[date]?.full) return date;
+  }
+  return null;
+}
+
+/** "Fri, Nov 14" from a YYYY-MM-DD string, independent of timezone. */
+export function formatDayShort(date: string): string {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
+    timeZone: "UTC",
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  });
+}
+
+/** A YYYY-MM-DD string as a local midnight Date, the shape the calendar uses. */
+export function fromDateString(date: string): Date {
+  const [year, month, day] = date.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}
+
+type Extras = Pick<
+  BookingFormData,
+  | "petHairLevel"
+  | "hasBasement"
+  | "hasLaundryRoom"
+  | "cleanFridge"
+  | "cleanOven"
+  | "windows"
+  | "blindsWindows"
+  | "bedsheetChanges"
+  | "staircases"
+  | "furnitureCleaning"
+>;
+
+/** How many optional extras the customer has picked (shown on the "Anything extra?" button). */
+export function countExtras(data: Extras): number {
+  return [
+    data.petHairLevel !== "none",
+    data.hasBasement,
+    data.hasLaundryRoom,
+    data.cleanFridge,
+    data.cleanOven,
+    data.windows > 0,
+    data.blindsWindows > 0,
+    data.bedsheetChanges > 0,
+    data.staircases > 0,
+    ...Object.values(data.furnitureCleaning).map((n) => n > 0),
+  ].filter(Boolean).length;
+}
+
+/** How many of the optional notes fields are filled in. */
+export function countNotes(
+  data: Pick<BookingFormData, "parking" | "accessDetails" | "additionalNotes">
+): number {
+  return [data.parking, data.accessDetails, data.additionalNotes].filter(
+    (value) => value.trim() !== ""
+  ).length;
 }
 
 /** "Fri, Nov 14, 2026" from a YYYY-MM-DD string, independent of timezone. */

@@ -1,5 +1,5 @@
 import "./env";
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import { addDays, businessDate, isBookableDate } from "@/lib/booking-utils";
 import { calculateBookingPrice, formatCents } from "@/lib/pricing-calculator";
 import { CITY_LABELS } from "@/lib/pricing-config";
@@ -37,30 +37,24 @@ export const customer = (overrides: Partial<Record<string, string>> = {}) => ({
 });
 
 export const SERVICE_LABELS = {
-  regular: "Regular cleaning (home or condo)",
-  "deep-clean": "Deep cleaning",
-  "move-in-out": "Move-in / move-out",
-  airbnb: "Airbnb / short-term rental turnover",
+  regular: "Regular",
+  "deep-clean": "Deep clean",
+  "move-in-out": "Move in/out",
+  airbnb: "Airbnb",
 } as const;
 
 const PET_LABELS = {
   none: "No pets",
-  light: "Light pet hair",
-  moderate: "Moderate pet hair",
-  heavy: "Heavy pet hair",
+  light: "Light",
+  moderate: "Moderate",
+  heavy: "Heavy",
 } as const;
 
 const EXTRA_LABELS = {
   basement: "Basement",
-  laundry: "Laundry Room",
-  fridge: "Refrigerator (deep clean)",
+  laundry: "Laundry room",
+  fridge: "Fridge (deep clean)",
   oven: "Oven (deep clean)",
-} as const;
-
-const FREQUENCY = {
-  weekly: "Weekly",
-  biweekly: "Every 2 weeks",
-  monthly: "Monthly",
 } as const;
 
 export type Journey = {
@@ -79,7 +73,6 @@ export type Journey = {
   bedsheets?: number;
   staircases?: number;
   date?: string;
-  frequency?: keyof typeof FREQUENCY;
   city?: City;
   parking?: string;
   access?: string;
@@ -115,13 +108,39 @@ export function expectedPrice(journey: Journey) {
   } as unknown as BookingDetails);
 }
 
-/** The Property Layout step needs at least one room before it lets the customer continue. */
-export async function addOneRoom(page: Page) {
-  await setStepper(page, "Bedrooms", 1);
+type Scope = Page | Locator;
+
+/** Taps one button of a radio group, found by the group's legend. */
+export async function choose(
+  scope: Scope,
+  group: string,
+  option: string | RegExp
+) {
+  await scope
+    .getByRole("group", { name: group, exact: true })
+    .locator("label")
+    .filter({ hasText: option })
+    .click();
 }
 
-async function setStepper(page: Page, label: string, target: number) {
-  const row = page
+/** The bedrooms, bathrooms and kitchens counters sit in the form itself. */
+export async function setRooms(page: Page, label: string, target: number) {
+  const count = page.getByLabel(`${label} count`);
+  for (let guard = 0; guard < 60; guard++) {
+    const current = Number((await count.textContent())?.trim());
+    if (current === target) return;
+    await page
+      .getByRole("button", {
+        name: `${current < target ? "Increase" : "Decrease"} ${label}`,
+      })
+      .click();
+  }
+  throw new Error(`Could not set ${label} to ${target}`);
+}
+
+/** The counters in the "Anything extra?" dialog. */
+async function setStepper(dialog: Locator, label: string, target: number) {
+  const row = dialog
     .locator("label", { hasText: label })
     .first()
     .locator("xpath=..");
@@ -130,7 +149,9 @@ async function setStepper(page: Page, label: string, target: number) {
     const current = Number((await value.textContent())?.trim());
     if (current === target) return;
     await row
-      .getByRole("button", { name: current < target ? "Increase" : "Decrease" })
+      .getByRole("button", {
+        name: new RegExp(`^${current < target ? "Increase" : "Decrease"} `),
+      })
       .click();
   }
   throw new Error(`Could not set ${label} to ${target}`);
@@ -138,6 +159,9 @@ async function setStepper(page: Page, label: string, target: number) {
 
 /** Pages the calendar forward until the given day is shown, and returns its button. */
 export async function showDate(page: Page, date: string) {
+  if (!(await page.locator("td[data-day]").count())) {
+    await choose(page, "Day", /Choose a date/);
+  }
   const cell = page.locator(`td[data-day="${date}"] button`);
   for (let i = 0; i < 4 && !(await cell.count()); i++) {
     await page.getByRole("button", { name: /next month/i }).click();
@@ -149,101 +173,124 @@ export async function pickDate(page: Page, date: string) {
   await (await showDate(page, date)).click();
 }
 
-/** The wizard streams in behind a skeleton; wait for it to be hydrated before interacting. */
-export async function openBookingWizard(page: Page) {
+/** The form streams in behind a skeleton; wait for it to be hydrated before interacting. */
+export async function openBookingForm(page: Page) {
   await page.goto("/book-service", { waitUntil: "networkidle" });
   await expect(page.locator("[data-booking-flow]")).toBeVisible();
 }
 
+export async function openExtras(page: Page) {
+  await page.getByRole("button", { name: /Anything extra\?/ }).click();
+  const dialog = page.getByRole("dialog", { name: "Anything extra?" });
+  await expect(dialog).toBeVisible();
+  return dialog;
+}
+
+export async function openNotes(page: Page) {
+  await page.getByRole("button", { name: /Anything we should know\?/ }).click();
+  const dialog = page.getByRole("dialog", { name: "Anything we should know?" });
+  await expect(dialog).toBeVisible();
+  return dialog;
+}
+
+async function closeDialog(dialog: Locator) {
+  await dialog.getByRole("button", { name: "Done" }).click();
+  await expect(dialog).toBeHidden();
+}
+
 export async function fillBooking(page: Page, journey: Journey = {}) {
   const who = journey.who ?? customer();
-  await openBookingWizard(page);
+  await openBookingForm(page);
 
-  await page
-    .getByLabel("Service Type *")
-    .selectOption({ label: SERVICE_LABELS[journey.service ?? "regular"] });
-  await page.getByLabel("Home Size *").selectOption({
-    label:
-      journey.size === "large" ? "1,200 sq ft or more" : "Under 1,200 sq ft",
-  });
-  await setStepper(page, "Bedrooms", journey.bedrooms ?? 2);
-  await setStepper(page, "Bathrooms", journey.bathrooms ?? 1);
-  await setStepper(page, "Kitchens", journey.kitchens ?? 1);
-  if (journey.windows)
-    await setStepper(page, "Interior windows", journey.windows);
-  if (journey.pets) {
-    await page
-      .getByLabel("Pet Hair Level *")
-      .selectOption({ label: PET_LABELS[journey.pets] });
-  }
-  await page.getByRole("button", { name: "Continue" }).first().click();
-
-  for (const extra of journey.extras ?? []) {
-    await page.getByLabel(EXTRA_LABELS[extra]).check();
-  }
-  const furnitureLabels = {
-    oneSeater: "1-Seater",
-    twoSeater: "2-Seater",
-    threeSeater: "3-Seater",
-    chair: "Chair",
-  } as const;
-  for (const [key, n] of Object.entries(journey.furniture ?? {})) {
-    await setStepper(
-      page,
-      furnitureLabels[key as keyof typeof furnitureLabels],
-      n
-    );
-  }
-  if (journey.blinds) await setStepper(page, "Blinds/Curtains", journey.blinds);
-  if (journey.bedsheets)
-    await setStepper(page, "Bedsheet Changes", journey.bedsheets);
-  if (journey.staircases)
-    await setStepper(page, "Staircases", journey.staircases);
-  await page.getByRole("button", { name: "Continue" }).first().click();
-
-  await pickDate(page, journey.date ?? openDate());
-  if (journey.frequency) {
-    await page.getByText(FREQUENCY[journey.frequency], { exact: true }).click();
-  }
-  await page.getByRole("button", { name: "Continue" }).first().click();
-
-  await page.getByLabel("Full name *").fill(who.name);
-  await page.getByLabel("Email *").fill(who.email);
-  await page.getByLabel("Phone *").fill(who.phone);
+  await choose(
+    page,
+    "Type of cleaning",
+    SERVICE_LABELS[journey.service ?? "regular"]
+  );
+  await choose(
+    page,
+    "Home size",
+    journey.size === "large" ? /^1,200 sq ft or more/ : /^Under 1,200 sq ft/
+  );
+  await setRooms(page, "Bedrooms", journey.bedrooms ?? 2);
+  await setRooms(page, "Bathrooms", journey.bathrooms ?? 1);
+  await setRooms(page, "Kitchens", journey.kitchens ?? 1);
   if (journey.city) {
     await page
-      .getByLabel("City *")
+      .getByLabel(/^City/)
       .selectOption({ label: CITY_LABELS[journey.city] });
   }
-  await page.getByLabel("Property address *").fill(who.address);
-  if (journey.parking) await page.getByLabel(/^Parking/).fill(journey.parking);
-  if (journey.access) await page.getByLabel(/^Access/).fill(journey.access);
-  if (journey.notes) await page.getByLabel(/^Allergies/).fill(journey.notes);
-  await page.getByRole("button", { name: "Continue" }).first().click();
 
-  await expect(
-    page.getByRole("heading", { name: /one last look/i })
-  ).toBeVisible();
+  const hasExtras =
+    journey.windows ||
+    journey.pets ||
+    journey.extras?.length ||
+    journey.furniture ||
+    journey.blinds ||
+    journey.bedsheets ||
+    journey.staircases;
+  if (hasExtras) {
+    const dialog = await openExtras(page);
+    if (journey.pets)
+      await choose(dialog, "Pet hair", PET_LABELS[journey.pets]);
+    for (const extra of journey.extras ?? []) {
+      await dialog
+        .locator("label")
+        .filter({ hasText: EXTRA_LABELS[extra] })
+        .click();
+    }
+    const furnitureLabels = {
+      oneSeater: "1-Seater",
+      twoSeater: "2-Seater",
+      threeSeater: "3-Seater",
+      chair: "Chair",
+    } as const;
+    for (const [key, n] of Object.entries(journey.furniture ?? {})) {
+      await setStepper(
+        dialog,
+        furnitureLabels[key as keyof typeof furnitureLabels],
+        n
+      );
+    }
+    if (journey.windows)
+      await setStepper(dialog, "Interior windows", journey.windows);
+    if (journey.blinds)
+      await setStepper(dialog, "Blinds/Curtains", journey.blinds);
+    if (journey.bedsheets)
+      await setStepper(dialog, "Bedsheet Changes", journey.bedsheets);
+    if (journey.staircases)
+      await setStepper(dialog, "Staircases", journey.staircases);
+    await closeDialog(dialog);
+  }
+
+  await pickDate(page, journey.date ?? openDate());
+
+  await page.getByLabel("Your name *").fill(who.name);
+  await page.getByLabel("Email *").fill(who.email);
+  await page.getByLabel("Phone *").fill(who.phone);
+  await page.getByLabel(/^Street address/).fill(who.address);
+
+  if (journey.parking || journey.access || journey.notes) {
+    const dialog = await openNotes(page);
+    if (journey.parking)
+      await dialog.getByLabel(/^Parking/).fill(journey.parking);
+    if (journey.access) await dialog.getByLabel(/^Access/).fill(journey.access);
+    if (journey.notes)
+      await dialog.getByLabel(/^Allergies/).fill(journey.notes);
+    await closeDialog(dialog);
+  }
   return who;
 }
 
-/** Taps the terms label, as a customer would (works under the phone's fixed bottom bar too). */
-export async function acceptTerms(page: Page) {
-  const box = page.getByLabel(/I agree to the/);
-  if (await box.isChecked()) return;
-  await page
-    .locator("label")
-    .filter({ hasText: /I agree to the/ })
-    .click({ position: { x: 14, y: 14 } });
-  await expect(box).toBeChecked();
-}
+/** Whichever send button is on screen: under the form on desktop, in the bar on a phone. */
+export const sendButton = (page: Page) =>
+  page
+    .getByRole("button", { name: /Send my booking request/ })
+    .filter({ visible: true })
+    .first();
 
 export async function submitBooking(page: Page) {
-  await acceptTerms(page);
-  await page
-    .getByRole("button", { name: /Send my booking request/ })
-    .first()
-    .click();
+  await sendButton(page).click();
 }
 
 export const storedBookings = async () =>

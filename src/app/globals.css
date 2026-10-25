@@ -209,7 +209,8 @@ input[type="number"] {
 }
 
 /* Floating label: sits centered in the (44px) field until it is focused or filled.
-   Inputs need placeholder=" " so :placeholder-shown means "empty". */
+   Inputs need placeholder=" " so :placeholder-shown means "empty"; a select always
+   has a value, so its label stays up. */
 @layer components {
   .floating-field {
     @apply relative;
@@ -219,7 +220,8 @@ input[type="number"] {
   }
   .floating-field
     :is(input, textarea):is(:focus, :not(:placeholder-shown))
-    + label {
+    + label,
+  .floating-field:has(select) label {
     @apply items-start pt-1 text-[11px] font-semibold text-primary;
   }
 }
