@@ -1,12 +1,19 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { MessengerIcon } from "@/components/icons";
-import { SOCIAL_LINKS } from "@/lib/constants";
+import { messengerHref } from "@/lib/messenger";
 import { trackContact } from "@/lib/meta-pixel";
 import { cn } from "@/lib/utils";
 
 export function MessengerCta({ className }: { className?: string }) {
+  // The server renders the default link; the webview-specific one swaps in after hydration.
+  const userAgent = useSyncExternalStore(
+    () => () => {},
+    () => navigator.userAgent,
+    () => ""
+  );
   return (
     <Button
       size="lg"
@@ -17,7 +24,7 @@ export function MessengerCta({ className }: { className?: string }) {
       asChild
     >
       <a
-        href={SOCIAL_LINKS.messenger}
+        href={messengerHref(userAgent)}
         onClick={() => trackContact("messenger")}
       >
         <MessengerIcon />
