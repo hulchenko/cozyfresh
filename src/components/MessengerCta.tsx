@@ -18,8 +18,6 @@ export function MessengerCta({ className }: { className?: string }) {
     >
       <a
         href={SOCIAL_LINKS.messenger}
-        target="_blank"
-        rel="noopener noreferrer"
         onClick={() => trackContact("messenger")}
       >
         <MessengerIcon />

@@ -18,7 +18,8 @@ export const GOOGLE_BUSINESS_URL =
 
 export const SOCIAL_LINKS = {
   facebook: "https://www.facebook.com/profile.php?id=757213910818763",
-  messenger: "https://m.me/757213910818763",
+  // Not m.me: Meta's in-app browsers close on it or stop at an "Open in Messenger" interstitial.
+  messenger: "https://www.messenger.com/t/757213910818763",
   instagram: "https://www.instagram.com/cozyfresh.cleaning",
   google: GOOGLE_BUSINESS_URL,
 } as const;
