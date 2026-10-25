@@ -259,6 +259,8 @@ test.describe("E2E-12 accessibility", () => {
       await scan(page, url);
     }
     await adminLogin(page);
+    // The dashboard streams in behind a skeleton that has no title yet.
+    await expect(page).toHaveTitle(/Admin Dashboard/);
     await scan(page, "dashboard");
   });
 });

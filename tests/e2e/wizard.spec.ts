@@ -9,6 +9,7 @@ import {
   openDate,
   outbox,
   pickDate,
+  showDate,
   resetWorld,
   seedBooking,
   storedBookings,
@@ -245,9 +246,7 @@ test.describe("E2E-05 the calendar agrees with the booking rules", () => {
     let sunday = addDays(businessDate(), 2);
     while (new Date(`${sunday}T00:00:00Z`).getUTCDay() !== 0)
       sunday = addDays(sunday, 1);
-    await expect(
-      page.locator(`td[data-day="${sunday}"] button`)
-    ).toBeDisabled();
+    await expect(await showDate(page, sunday)).toBeDisabled();
   });
 
   test("a day another customer just filled shows as taken after a reload", async ({

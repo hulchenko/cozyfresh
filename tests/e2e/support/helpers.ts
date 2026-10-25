@@ -136,12 +136,17 @@ async function setStepper(page: Page, label: string, target: number) {
   throw new Error(`Could not set ${label} to ${target}`);
 }
 
-export async function pickDate(page: Page, date: string) {
+/** Pages the calendar forward until the given day is shown, and returns its button. */
+export async function showDate(page: Page, date: string) {
   const cell = page.locator(`td[data-day="${date}"] button`);
   for (let i = 0; i < 4 && !(await cell.count()); i++) {
     await page.getByRole("button", { name: /next month/i }).click();
   }
-  await cell.click();
+  return cell;
+}
+
+export async function pickDate(page: Page, date: string) {
+  await (await showDate(page, date)).click();
 }
 
 /** The wizard streams in behind a skeleton; wait for it to be hydrated before interacting. */
