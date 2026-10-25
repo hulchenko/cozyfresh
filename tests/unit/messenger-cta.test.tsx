@@ -4,9 +4,12 @@ import { MessengerCta } from "@/components/MessengerCta";
 import { SOCIAL_LINKS } from "@/lib/constants";
 import { messengerHref } from "@/lib/messenger";
 
-const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)";
-const FACEBOOK_IOS = `${IPHONE} [FBAN/FBIOS;FBAV/500.0.0.0.0;]`;
-const MESSENGER_IOS = `${IPHONE} [FBAN/MessengerForiOS;FBAV/500.0.0.0.0;]`;
+const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 27_0_1 like Mac OS X)";
+// Captured from an iPhone 13 Pro on iOS 27.0.1.
+const MESSENGER_IOS =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 27_0_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/24A446 [FBAN/FBIOS;FBAV/584.0.0.33.109;FBBV/1093507478;FBDV/iPhone14,2;FBMD/iPhone;FBSN/iOS;FBSV/27.0.1;FBSS/3;FBCR/;FBID/phone;FBLC/en_CA;FBOP/80]";
+const FACEBOOK_IOS =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 27_0_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/24A446 Safari/604.1 [FBAN/FBIOS;FBAV/584.1.0.65.70;FBBV/1097955119;FBDV/iPhone14,2;FBMD/iPhone;FBSN/iOS;FBSV/27.0.1;FBSS/3;FBID/phone;FBLC/en_US;FBOP/5;FBRV/0;IABMV/1]";
 const MESSENGER_ANDROID =
   "Mozilla/5.0 (Linux; Android 14; Pixel 8 Build/AP1A; wv) [FB_IAB/MESSENGER;FBAV/500.0.0.0.0;]";
 
