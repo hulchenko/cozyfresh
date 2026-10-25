@@ -94,6 +94,13 @@ export function Footer() {
             <Link href="/privacy" className={LINK_CLASS}>
               Privacy
             </Link>
+            <Link
+              href="/messenger-test"
+              aria-label="Messenger test"
+              className={`${LINK_CLASS} px-3 py-2`}
+            >
+              ·
+            </Link>
           </div>
         </div>
       </div>
