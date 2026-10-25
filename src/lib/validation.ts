@@ -32,7 +32,7 @@ export const contactSchema = z.object({
     .max(LIMITS.phone, "Phone number is too long")
     .refine(
       (value) => value === "" || isValidPhone(value),
-      "Phone number must be at least 10 digits"
+      "Please enter a valid phone number"
     )
     .optional(),
   message: z
@@ -45,10 +45,26 @@ export const contactSchema = z.object({
   website: z.string().optional(),
 });
 
-function isValidPhone(phone: string): boolean {
-  const digitsOnly = phone.replace(/\D/g, "");
-  return digitsOnly.length >= 10;
+/**
+ * A North American number, with or without +1: ten digits, area code and
+ * exchange not starting with 0 or 1, and not one digit repeated.
+ * Punctuation is fine; letters (and "ext 5") are not.
+ */
+export function isValidPhone(phone: string): boolean {
+  if (!/^[\d\s().+-]+$/.test(phone)) return false;
+  let digits = phone.replace(/\D/g, "");
+  if (digits.length === 11 && digits.startsWith("1")) digits = digits.slice(1);
+  return /^[2-9]\d{2}[2-9]\d{6}$/.test(digits) && !/^(\d)\1{9}$/.test(digits);
 }
+
+/** Trims, and turns any run of spaces, tabs and line breaks into one space. */
+const tidy = (value: string) => value.trim().replace(/\s+/g, " ");
+
+const trimmed = (max: number, message: string) =>
+  z
+    .string()
+    .max(max, message)
+    .transform((value) => value.trim());
 
 export function formatPhoneNumber(phone: string): string {
   const digitsOnly = phone.replace(/\D/g, "");
@@ -123,29 +139,38 @@ const bookingFormSchema = z.object({
   name: z
     .string()
     .max(LIMITS.name, `Name must be at most ${LIMITS.name} characters`)
-    .refine((s) => s.trim().length >= 2, {
-      message: "Please enter your full name",
-    }),
+    .transform(tidy)
+    .pipe(
+      z
+        .string()
+        .min(2, "Please enter your full name")
+        .regex(/\p{L}/u, "Please enter your full name")
+    ),
   email: emailField("Please enter a valid email address"),
-  phone: z
-    .string()
-    .max(LIMITS.phone, "Phone number is too long")
-    .refine(isValidPhone, "Please enter a valid phone number"),
+  phone: trimmed(LIMITS.phone, "Phone number is too long").pipe(
+    z.string().refine(isValidPhone, "Please enter a valid phone number")
+  ),
+  // Only the basic shape of a street address: some letters and a number.
   address: z
     .string()
     .max(LIMITS.address, `Address must be at most ${LIMITS.address} characters`)
-    .refine((s) => s.trim().length >= 5, {
-      message: "Please enter your property address",
-    }),
-  parking: z
-    .string()
-    .max(LIMITS.note, `Keep this under ${LIMITS.note} characters`),
-  accessDetails: z
-    .string()
-    .max(LIMITS.note, `Keep this under ${LIMITS.note} characters`),
-  additionalNotes: z
-    .string()
-    .max(LIMITS.note, `Keep this under ${LIMITS.note} characters`),
+    .transform(tidy)
+    .pipe(
+      z
+        .string()
+        .refine((s) => s.length >= 5 && /\d/.test(s) && /\p{L}/u.test(s), {
+          message: "Please enter your street address, like 123 Main St SW",
+        })
+    ),
+  parking: trimmed(LIMITS.note, `Keep this under ${LIMITS.note} characters`),
+  accessDetails: trimmed(
+    LIMITS.note,
+    `Keep this under ${LIMITS.note} characters`
+  ),
+  additionalNotes: trimmed(
+    LIMITS.note,
+    `Keep this under ${LIMITS.note} characters`
+  ),
 
   // Hidden field only bots fill in.
   website: z.string().optional(),
@@ -180,7 +205,8 @@ export const bookingSubmissionSchema = bookingFormSchema
   .superRefine(requireOneRoom);
 
 /** What the booking form checks before it sends. */
-export const bookingFormValidator = bookingFormSchema.superRefine(requireOneRoom);
+export const bookingFormValidator =
+  bookingFormSchema.superRefine(requireOneRoom);
 
 export function zodErrorsToFormErrors(error: ZodError): FormErrors {
   const errors: FormErrors = {};

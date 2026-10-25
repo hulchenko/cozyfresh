@@ -55,7 +55,7 @@ test.describe("E2E-04 the booking form", () => {
       page.getByText("Please enter a valid phone number")
     ).toBeVisible();
     await expect(
-      page.getByText("Please enter your property address")
+      page.getByText("Please enter your street address")
     ).toBeVisible();
     expect(await storedBookings()).toHaveLength(0);
   });
@@ -177,17 +177,96 @@ test.describe("E2E-04 the booking form", () => {
     await page.getByLabel("Phone *").fill("(403) 555-0123");
     await submitBooking(page);
     await expect(
-      page.getByText("Please enter your property address")
+      page.getByText("Please enter your street address")
     ).toBeVisible();
     expect(await storedBookings()).toHaveLength(0);
 
     await page.getByLabel(/^Street address/).fill("123 Main St SW");
     await expect(
-      page.getByText("Please enter your property address")
+      page.getByText("Please enter your street address")
     ).toBeHidden();
     await submitBooking(page);
     await expect(page).toHaveURL(/thank-you/);
     expect((await storedBookings())[0].customer_address).toBe("123 Main St SW");
+  });
+});
+
+test.describe("E2E-04c basic checks on what the customer types", () => {
+  const send = async (page: Page, o: Record<string, string>) => {
+    await openBookingForm(page);
+    const who = { ...customer(), ...o };
+    await page.getByLabel("Your name *").fill(who.name);
+    await page.getByLabel("Email *").fill(who.email);
+    await page.getByLabel("Phone *").fill(who.phone);
+    await page.getByLabel(/^Street address/).fill(who.address);
+    await submitBooking(page);
+    return who;
+  };
+
+  for (const phone of [
+    "000-000-0000",
+    "1111111111",
+    "403-555-CLEAN",
+    "403 555 0123 ext 5",
+    "4444444444444444444444444",
+    "+44 20 7946 0958",
+  ]) {
+    test(`a phone number like ${JSON.stringify(phone)} is refused`, async ({
+      page,
+    }) => {
+      await send(page, { phone });
+      await expect(
+        page.getByText("Please enter a valid phone number")
+      ).toBeVisible();
+      expect(await storedBookings()).toHaveLength(0);
+    });
+  }
+
+  for (const address of ["Calgary", "xxxxx", "12345", "12 A", "     "]) {
+    test(`a street address like ${JSON.stringify(address)} is refused`, async ({
+      page,
+    }) => {
+      await send(page, { address });
+      await expect(
+        page.getByText("Please enter your street address")
+      ).toBeVisible();
+      expect(await storedBookings()).toHaveLength(0);
+    });
+  }
+
+  for (const name of ["     ", "A", "1234", "--", "\u{1F436}\u{1F436}"]) {
+    test(`a name like ${JSON.stringify(name)} is refused`, async ({ page }) => {
+      await send(page, { name });
+      await expect(page.getByText("Please enter your full name")).toBeVisible();
+      expect(await storedBookings()).toHaveLength(0);
+    });
+  }
+
+  test("spaces around and inside the text are cleaned up before saving", async ({
+    page,
+  }) => {
+    const who = await send(page, {
+      name: "  anna    Smith ",
+      address: "   12   Oak  Street SW   ",
+      phone: "  4035550123  ",
+    });
+    await expect(page).toHaveURL(/thank-you/, { timeout: 15000 });
+    const [row] = await storedBookings();
+    expect(row).toMatchObject({
+      customer_name: "anna Smith",
+      customer_address: "12 Oak Street SW",
+      customer_phone: "(403) 555-0123",
+      customer_email: who.email.toLowerCase(),
+    });
+  });
+
+  test("a note with only spaces is not saved", async ({ page }) => {
+    await fillBooking(page, { parking: "   ", notes: "   " });
+    await submitBooking(page);
+    await expect(page).toHaveURL(/thank-you/, { timeout: 15000 });
+    expect(await storedBookings()).toMatchObject([
+      { parking_instructions: null, additional_notes: null },
+    ]);
   });
 });
 

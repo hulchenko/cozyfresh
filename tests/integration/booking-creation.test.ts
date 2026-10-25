@@ -183,6 +183,43 @@ describe("BK-04b the street address is required", () => {
   });
 });
 
+describe("BK-04c what is stored is trimmed", () => {
+  it("names, addresses and notes lose stray spaces; empty notes become null", async () => {
+    const result = await create({
+      name: "  Anna \t  Smith ",
+      address: "  12   Oak Street  SW ",
+      phone: " (403) 555-0123 ",
+      parking: "   ",
+      accessDetails: "  Door code 4321 ",
+      additionalNotes: "   ",
+    });
+    expect(result.success).toBe(true);
+    expect(await rows()).toMatchObject([
+      {
+        customer_name: "Anna Smith",
+        customer_address: "12 Oak Street SW",
+        customer_phone: "(403) 555-0123",
+        parking_instructions: null,
+        access_details: "Door code 4321",
+        additional_notes: null,
+      },
+    ]);
+  });
+
+  it.each([
+    ["a phone that is not a real number", { phone: "000-000-0000" }],
+    ["an address that is only a city", { address: "Calgary" }],
+    ["a name with no letters", { name: "1234" }],
+  ])("refuses %s", async (_label, overrides) => {
+    expect(await create(overrides)).toMatchObject({
+      success: false,
+      status: 400,
+    });
+    expect(await rows()).toHaveLength(0);
+    expect(sentEmails).toHaveLength(0);
+  });
+});
+
 describe("BK-05 / BK-06 rejected submissions leave no trace", () => {
   it.each([
     ["missing city", { city: undefined }],
@@ -447,10 +484,14 @@ describe("BK-21 / BK-22 storage failures", () => {
 describe("BK-23 / BK-24 hostile input", () => {
   it("BK-23 markup in text fields is stored as typed", async () => {
     const markup = `<script>alert("x")</script>`;
-    await create({ name: markup, address: markup, additionalNotes: markup });
+    await create({
+      name: markup,
+      address: `1 ${markup}`,
+      additionalNotes: markup,
+    });
     const [row] = await rows();
     expect(row.customer_name).toBe(markup);
-    expect(row.customer_address).toBe(markup);
+    expect(row.customer_address).toBe(`1 ${markup}`);
   });
 
   it("BK-24 the server decides status, token, prices and travel fee", async () => {

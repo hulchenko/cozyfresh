@@ -193,11 +193,73 @@ describe("booking schema: text fields", () => {
     ["nine digits", "403555012", false],
     ["ten digits", "4035550123", true],
     ["formatted", "(403) 555-0123", true],
+    ["dotted and dashed", "403.555.0123", true],
     ["with country code", "+1 403 555 0123", true],
+    ["with a bare 1", "1-403-555-0123", true],
+    ["padded with spaces", "  403 555 0123  ", true],
     ["letters only", "abcdefghij", false],
+    ["letters in the number", "403-555-CLEAN", false],
+    ["an extension", "403 555 0123 ext 5", false],
+    ["area code starting with 0", "000-000-0000", false],
+    ["area code starting with 1", "1111111111", false],
+    ["one digit repeated", "2222222222", false],
+    ["exchange starting with 1", "403 155 0123", false],
+    ["too many digits", "4".repeat(25), false],
+    ["another country", "+44 20 7946 0958", false],
+    ["twelve digits", "140355501234", false],
     ["empty", "", false],
+    ["only spaces", "          ", false],
   ])("VA-08 phone: %s", (_label, phone, ok) => {
     expect(accepted({ phone }, "phone")).toBe(ok);
+  });
+
+  it.each([
+    ["a street", "123 Main St SW", true],
+    ["a unit and street", "1204 - 1 Street SE", true],
+    ["a rural road", "Range Road 30", true],
+    ["accents", "5 Rue Saint-Émile", true],
+    ["only a city", "Calgary", false],
+    ["repeated letters", "xxxxx", false],
+    ["only digits", "12345", false],
+    ["too short", "12 A", false],
+    ["only spaces", "          ", false],
+    ["empty", "", false],
+  ])("VA-08b address: %s", (_label, address, ok) => {
+    expect(accepted({ address }, "address")).toBe(ok);
+  });
+
+  it.each([
+    ["only spaces", "      ", false],
+    ["a single letter", "A", false],
+    ["only digits", "1234", false],
+    ["only punctuation", "--", false],
+    ["only emoji", "🐶🐶", false],
+    ["a first name", "Anna", true],
+    ["accents and an apostrophe", "Zoë O'Brien-Müller", true],
+    ["non-Latin letters", "李 雷", true],
+  ])("VA-08c name: %s", (_label, name, ok) => {
+    expect(accepted({ name }, "name")).toBe(ok);
+  });
+
+  it("VA-08d text is trimmed and runs of spaces collapse", () => {
+    const result = parse({
+      name: "  Anna \t  Smith ",
+      address: "   12  Oak \n Street   SW  ",
+      phone: " (403) 555-0123 ",
+      parking: "  Visitor P1  ",
+      accessDetails: "   ",
+      additionalNotes: " Two cats ",
+    });
+    expect(result.success).toBe(true);
+    if (!result.success) return;
+    expect(result.data).toMatchObject({
+      name: "Anna Smith",
+      address: "12 Oak Street SW",
+      phone: "(403) 555-0123",
+      parking: "Visitor P1",
+      accessDetails: "",
+      additionalNotes: "Two cats",
+    });
   });
 
   it("VA-09 terms must be exactly true", () => {
@@ -214,8 +276,8 @@ describe("booking schema: length limits", () => {
   it.each([
     ["name", 100, (n: number) => "n".repeat(n)],
     ["email", 254, makeEmail],
-    ["phone", 30, (n: number) => "4".repeat(n)],
-    ["address", 200, (n: number) => "a".repeat(n)],
+    ["phone", 30, (n: number) => "4035550123".padEnd(n, " ")],
+    ["address", 200, (n: number) => "1 ".padEnd(n, "a")],
     ["parking", 500, (n: number) => "p".repeat(n)],
     ["accessDetails", 500, (n: number) => "d".repeat(n)],
     ["additionalNotes", 500, (n: number) => "x".repeat(n)],

@@ -111,7 +111,7 @@ describe("AB-04 database metacharacters are just text", () => {
     const result = await createBooking(
       sub({
         name: nasty,
-        address: `${nasty} Street`,
+        address: `1 ${nasty} Street`,
         additionalNotes: nasty,
         parking: "%_\\",
       }) as never
