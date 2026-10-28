@@ -10,7 +10,7 @@ import {
 
 // ADR-0001: booking rules are enforced by Postgres, so they hold for every
 // writer and under concurrency. Custom SQLSTATEs the app can map to messages:
-//   CF001 date is full     CF002 date is a Busy day
+//   CF001 date is booked   CF002 date is a Busy day
 //   CF003 date has active bookings (cannot become a Busy day)
 //   CF004 illegal status change
 const DATE = "2026-11-05";
@@ -58,16 +58,13 @@ describe("DB-02 final statuses never change", () => {
   });
 });
 
-describe("DB-03 capacity of two active bookings per date", () => {
-  it("accepts two, rejects the third", async () => {
+describe("DB-03 capacity of one active booking per date", () => {
+  it("accepts one, rejects the second", async () => {
     expect((await insertBooking()).error).toBeNull();
-    expect((await insertBooking()).error).toBeNull();
-    const third = await insertBooking();
-    expect(third.error?.code).toBe("CF001");
+    expect((await insertBooking()).error?.code).toBe("CF001");
   });
 
   it("other dates are unaffected", async () => {
-    await insertBooking();
     await insertBooking();
     expect(
       (await insertBooking({ booking_date: "2026-11-06" })).error
@@ -78,19 +75,16 @@ describe("DB-03 capacity of two active bookings per date", () => {
     await insertBooking({ status: "cancelled" });
     await insertBooking({ status: "completed" });
     expect((await insertBooking()).error).toBeNull();
-    expect((await insertBooking()).error).toBeNull();
     expect((await insertBooking()).error?.code).toBe("CF001");
   });
 
-  it("a freed slot can be taken again", async () => {
+  it("a freed date can be taken again", async () => {
     const first = await insertBooking();
-    await insertBooking();
     await setStatus(first.data!.id, "cancelled");
     expect((await insertBooking()).error).toBeNull();
   });
 
-  it("moving a booking onto a full date is rejected", async () => {
-    await insertBooking();
+  it("moving a booking onto a booked date is rejected", async () => {
     await insertBooking();
     const other = await insertBooking({ booking_date: "2026-11-06" });
     const { error } = await getTestDb()
@@ -100,25 +94,17 @@ describe("DB-03 capacity of two active bookings per date", () => {
     expect(error?.code).toBe("CF001");
   });
 
-  it("10 parallel inserts into an empty date create exactly two", async () => {
-    const results = await Promise.all(
-      Array.from({ length: 10 }, () => insertBooking())
-    );
-    expect(results.filter((r) => !r.error)).toHaveLength(2);
-    expect(results.filter((r) => r.error?.code === "CF001")).toHaveLength(8);
-    const { count } = await getTestDb()
-      .from("bookings")
-      .select("*", { count: "exact", head: true })
-      .eq("booking_date", DATE);
-    expect(count).toBe(2);
-  });
-
-  it("10 parallel inserts with one slot left create exactly one more", async () => {
-    await insertBooking();
+  it("10 parallel inserts into an empty date create exactly one", async () => {
     const results = await Promise.all(
       Array.from({ length: 10 }, () => insertBooking())
     );
     expect(results.filter((r) => !r.error)).toHaveLength(1);
+    expect(results.filter((r) => r.error?.code === "CF001")).toHaveLength(9);
+    const { count } = await getTestDb()
+      .from("bookings")
+      .select("*", { count: "exact", head: true })
+      .eq("booking_date", DATE);
+    expect(count).toBe(1);
   });
 });
 
@@ -173,44 +159,6 @@ describe("DB-04 busy days and bookings exclude each other", () => {
         `round ${round}`
       ).toBe(false);
     }
-  });
-});
-
-describe("DB-05 one active booking per email per date", () => {
-  it.each([
-    ["same", "anna@example.com", "anna@example.com"],
-    ["different case", "anna@example.com", "ANNA@Example.com"],
-    ["surrounding spaces", "anna@example.com", "  anna@example.com "],
-  ])("%s email is rejected", async (_label, first, second) => {
-    await insertBooking({ customer_email: first });
-    const { error } = await insertBooking({ customer_email: second });
-    expect(error?.code).toBe("23505");
-  });
-
-  it("the same email on another date is fine", async () => {
-    await insertBooking({ customer_email: "anna@example.com" });
-    const { error } = await insertBooking({
-      customer_email: "anna@example.com",
-      booking_date: "2026-11-06",
-    });
-    expect(error).toBeNull();
-  });
-
-  it("a cancelled booking does not block rebooking the same date", async () => {
-    const first = await insertBooking({ customer_email: "anna@example.com" });
-    await setStatus(first.data!.id, "cancelled");
-    expect(
-      (await insertBooking({ customer_email: "anna@example.com" })).error
-    ).toBeNull();
-  });
-
-  it("5 parallel identical submits create exactly one booking", async () => {
-    const results = await Promise.all(
-      Array.from({ length: 5 }, () =>
-        insertBooking({ customer_email: "anna@example.com" })
-      )
-    );
-    expect(results.filter((r) => !r.error)).toHaveLength(1);
   });
 });
 
@@ -282,6 +230,7 @@ describe("DB-09 estimate columns hold whole, non-negative cents", () => {
       await truncateAll();
       expect((await insertBooking({ city })).error, city).toBeNull();
     }
+    await truncateAll();
     expect((await insertBooking({ city: "toronto" })).error?.code).toBe(
       "23514"
     );

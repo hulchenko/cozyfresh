@@ -15,7 +15,6 @@ import {
   EstimateBar,
   EstimateCard,
 } from "@/components/booking/RunningEstimate";
-import type { DateAvailability } from "@/lib/booking-service";
 import { fromDateString, toDateString } from "@/lib/booking-utils";
 import { countExtras, countNotes } from "@/lib/booking-form-summary";
 import { buildEstimateView } from "@/lib/estimate-view";
@@ -24,10 +23,10 @@ import { trackLead } from "@/lib/meta-pixel";
 type Dialog = "extras" | "notes" | null;
 
 export function BookingForm({
-  availability,
+  unavailableDates,
   nextAvailable,
 }: {
-  availability: DateAvailability;
+  unavailableDates: string[];
   nextAvailable: string | null;
 }) {
   const { formData, errors, updateField, clearErrors, validate } =
@@ -140,7 +139,7 @@ export function BookingForm({
               mode={dayMode}
               onModeChange={changeDayMode}
               nextAvailable={nextAvailable}
-              availability={availability}
+              unavailableDates={unavailableDates}
               selectedDate={formData.selectedDate}
               onSelectDate={(date) => updateField("selectedDate", date)}
               error={errors.selectedDate}

@@ -166,7 +166,6 @@ test("E2E-07 double-clicking Cancel cancels once and emails once", async ({
 test("E2E-07 cancelling frees the day for someone else", async ({ page }) => {
   const day = openDate(2);
   const first = await seedBooking({ booking_date: day });
-  await seedBooking({ booking_date: day });
   await page.goto(`/cancel/${first.cancellation_token}`);
   await cancelButton(page).click();
   await expect(

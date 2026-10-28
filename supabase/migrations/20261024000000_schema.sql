@@ -4,7 +4,7 @@
 -- policies, so only the service role (which bypasses it) can read or write.
 -- Booking rules live here, not only in app code, so they hold for every writer
 -- and under concurrent requests. Custom error codes the app maps to messages:
---   CF001 date is full            CF002 date is a busy day
+--   CF001 date is booked          CF002 date is a busy day
 --   CF003 date has active bookings (cannot become a busy day)
 --   CF004 illegal status change
 
@@ -78,11 +78,6 @@ CREATE INDEX IF NOT EXISTS idx_bookings_cancellation_token ON bookings(cancellat
 CREATE INDEX IF NOT EXISTS idx_bookings_created_at ON bookings(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_bookings_date_status ON bookings(booking_date, status);
 
--- One active booking per customer email per date (case and edge spaces ignored).
-CREATE UNIQUE INDEX IF NOT EXISTS idx_bookings_one_active_per_email_date
-  ON bookings (lower(btrim(customer_email)), booking_date)
-  WHERE status = 'active';
-
 CREATE OR REPLACE FUNCTION update_updated_at_column()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -147,7 +142,7 @@ CREATE TRIGGER bookings_status_transition
   FOR EACH ROW
   EXECUTE FUNCTION enforce_booking_status_transition();
 
--- Capacity (2 active bookings per date) and busy days. A per-date advisory lock
+-- Capacity (1 active booking per date) and busy days. A per-date advisory lock
 -- serialises every writer of that date, so concurrent requests cannot both pass.
 CREATE OR REPLACE FUNCTION enforce_booking_capacity()
 RETURNS TRIGGER AS $$
@@ -166,10 +161,10 @@ BEGIN
       USING ERRCODE = 'CF002';
   END IF;
 
-  IF (
-    SELECT count(*) FROM bookings
+  IF EXISTS (
+    SELECT 1 FROM bookings
     WHERE booking_date = NEW.booking_date AND status = 'active' AND id <> NEW.id
-  ) >= 2 THEN
+  ) THEN
     RAISE EXCEPTION 'That date is fully booked'
       USING ERRCODE = 'CF001';
   END IF;

@@ -174,31 +174,6 @@ describe("CR-05 / CR-06 a failed send is retried next run", () => {
     expect(second).toEqual({ success: true, total: 1, sent: 1, failed: 0 });
     expect((await row(booking.id)).reminder_sent_at).not.toBeNull();
   });
-
-  it("one failure does not stop the other booking, and only the failed one is retried", async () => {
-    const anna = await seed({ customer_email: "anna@example.com" });
-    const bob = await seed({ customer_email: "bob@example.com" });
-    failFor("bob@example.com");
-
-    expect(await (await runReminders()).json()).toEqual({
-      success: true,
-      total: 2,
-      sent: 1,
-      failed: 1,
-    });
-    expect((await row(anna.id)).reminder_sent_at).not.toBeNull();
-    expect((await row(bob.id)).reminder_sent_at).toBeNull();
-
-    resetEmails();
-    expect(await (await runReminders()).json()).toEqual({
-      success: true,
-      total: 1,
-      sent: 1,
-      failed: 0,
-    });
-    expect(emailsTo("anna@example.com")).toHaveLength(0);
-    expect(emailsTo("bob@example.com")).toHaveLength(1);
-  });
 });
 
 describe("CR-07 who gets a reminder", () => {

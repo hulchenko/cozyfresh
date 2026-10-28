@@ -6,7 +6,7 @@ import { sendContactMessage } from "@/actions/contact";
 import { cancelBookingAction, completeBookingAction } from "@/actions/admin";
 import { GET as reminders } from "@/app/api/cron/reminders/route";
 import { createBooking } from "@/lib/booking-creator";
-import { getAvailability } from "@/lib/booking-service";
+import { getUnavailableDates } from "@/lib/booking-service";
 import { authConfig } from "@/lib/auth.config";
 import { getServerSupabaseClient } from "@/lib/supabase-client";
 import { freezeClock, unfreezeClock } from "../setup/clock";
@@ -170,8 +170,8 @@ describe("AB-08 when the database is unreachable", () => {
     expect(sentEmails).toHaveLength(0);
   });
 
-  it("availability fails loudly so the booking page can fall back", async () => {
+  it("unavailable dates fail loudly so the booking page can fall back", async () => {
     goDown();
-    await expect(getAvailability()).rejects.toThrow();
+    await expect(getUnavailableDates()).rejects.toThrow();
   });
 });

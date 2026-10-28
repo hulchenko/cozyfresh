@@ -14,43 +14,32 @@ afterEach(() => unfreezeClock());
 describe("nextAvailableDate", () => {
   it("is tomorrow when the schedule is open", () => {
     freezeClock();
-    expect(nextAvailableDate({})).toBe("2026-11-04");
+    expect(nextAvailableDate([])).toBe("2026-11-04");
   });
 
   it("moves a day on after the 5pm cutoff", () => {
     freezeClock("2026-11-03T23:00:00Z"); // 17:00 Edmonton
-    expect(nextAvailableDate({})).toBe("2026-11-05");
+    expect(nextAvailableDate([])).toBe("2026-11-05");
   });
 
-  it("skips a full day", () => {
+  it("skips an unavailable day", () => {
     freezeClock();
-    expect(nextAvailableDate({ "2026-11-04": { full: true } })).toBe(
-      "2026-11-05"
-    );
-  });
-
-  it("ignores a day that has bookings but is not full", () => {
-    freezeClock();
-    expect(nextAvailableDate({ "2026-11-04": { full: false } })).toBe(
-      "2026-11-04"
-    );
+    expect(nextAvailableDate(["2026-11-04"])).toBe("2026-11-05");
   });
 
   it("skips Sunday", () => {
     freezeClock("2026-11-07T16:00:00Z"); // Sat 10:00, Sunday is the 8th
-    expect(nextAvailableDate({ "2026-11-09": { full: true } })).toBe(
-      "2026-11-10"
-    );
-    expect(nextAvailableDate({})).toBe("2026-11-09");
+    expect(nextAvailableDate(["2026-11-09"])).toBe("2026-11-10");
+    expect(nextAvailableDate([])).toBe("2026-11-09");
   });
 
-  it("is null when every bookable day is full", () => {
+  it("is null when every bookable day is unavailable", () => {
     freezeClock();
-    const everyDay: Record<string, { full: boolean }> = {};
+    const everyDay: string[] = [];
     const start = new Date("2026-11-01T00:00:00Z");
     for (let i = 0; i < 130; i++) {
       const day = new Date(start.getTime() + i * 86_400_000);
-      everyDay[day.toISOString().slice(0, 10)] = { full: true };
+      everyDay.push(day.toISOString().slice(0, 10));
     }
     expect(nextAvailableDate(everyDay)).toBeNull();
   });
@@ -58,13 +47,10 @@ describe("nextAvailableDate", () => {
   it("only returns days the server would accept", async () => {
     const { isBookableDate } = await import("@/lib/booking-utils");
     freezeClock();
-    const full: Record<string, { full: boolean }> = {
-      "2026-11-04": { full: true },
-      "2026-11-05": { full: true },
-    };
-    const next = nextAvailableDate(full)!;
+    const unavailable = ["2026-11-04", "2026-11-05"];
+    const next = nextAvailableDate(unavailable)!;
     expect(isBookableDate(next)).toBe(true);
-    expect(full[next]).toBeUndefined();
+    expect(unavailable).not.toContain(next);
   });
 });
 

@@ -206,6 +206,7 @@ describe("CN-11 a token only reaches its own booking", () => {
     const b = await seed({
       cancellation_token: "B".repeat(32),
       customer_email: "bob@example.com",
+      booking_date: "2026-11-06",
     });
 
     await cancelBookingByToken(TOKEN);

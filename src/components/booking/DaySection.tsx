@@ -4,7 +4,6 @@ import { CalendarDays } from "lucide-react";
 import { ChoiceGroup } from "@/components/booking/ChoiceGroup";
 import { ErrorMessage } from "@/components/booking/ErrorMessage";
 import { Calendar, getBookableRange } from "@/components/ui/calendar";
-import type { DateAvailability } from "@/lib/booking-service";
 import {
   formatDayShort,
   isBookableDate,
@@ -18,7 +17,7 @@ interface DaySectionProps {
   onModeChange: (mode: DayMode) => void;
   /** YYYY-MM-DD of the earliest open day, or null when nothing is open. */
   nextAvailable: string | null;
-  availability: DateAvailability;
+  unavailableDates: string[];
   selectedDate: Date | null;
   onSelectDate: (date: Date | null) => void;
   error?: string;
@@ -28,7 +27,7 @@ export function DaySection({
   mode,
   onModeChange,
   nextAvailable,
-  availability,
+  unavailableDates,
   selectedDate,
   onSelectDate,
   error,
@@ -38,7 +37,7 @@ export function DaySection({
   // The same rule the server enforces: notice cutoff, range and no Sundays.
   const disabledDates = (date: Date) => {
     const day = toDateString(date);
-    return !isBookableDate(day) || (availability[day]?.full ?? false);
+    return !isBookableDate(day) || unavailableDates.includes(day);
   };
 
   const handleDateChange = (date: Date | undefined) => {

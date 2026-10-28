@@ -89,14 +89,6 @@ function describeRejection(error: unknown): BookingFailure | null {
   if (error.code === "CF001" || error.code === "CF002") {
     return reject("This date is fully booked. Please select another date.");
   }
-  if (
-    error.code === "23505" &&
-    error.details?.includes("idx_bookings_one_active_per_email_date")
-  ) {
-    return reject(
-      "A booking for this email already exists on that date. Check your confirmation email or text us to make changes."
-    );
-  }
   return null;
 }
 

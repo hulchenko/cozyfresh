@@ -162,15 +162,16 @@ export function isBookableDate(date: string, now = new Date()) {
   return date >= earliest && date <= addMonths(today, 3) && !isSunday;
 }
 
-/** The earliest bookable day that still has room, or null when none is open. */
+/** The earliest bookable day that is not unavailable, or null when none is open. */
 export function nextAvailableDate(
-  availability: Record<string, { full: boolean }>,
+  unavailableDates: readonly string[],
   now = new Date()
 ): string | null {
   const today = businessDate(now);
   for (let offset = 1; offset <= 100; offset++) {
     const date = addDays(today, offset);
-    if (isBookableDate(date, now) && !availability[date]?.full) return date;
+    if (isBookableDate(date, now) && !unavailableDates.includes(date))
+      return date;
   }
   return null;
 }

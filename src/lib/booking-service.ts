@@ -355,13 +355,6 @@ export async function getTomorrowBookings(): Promise<Booking[]> {
   return data || [];
 }
 
-const MAX_BOOKINGS_PER_DAY = 2;
-
-export type DateAvailability = Record<
-  string,
-  { bookings: number; blocked: boolean; full: boolean }
->;
-
 /** Manual day blocks from today onwards, soonest first. */
 export async function getManualDayBlocks(): Promise<ManualDayBlock[]> {
   const supabase = getServerSupabaseClient();
@@ -381,11 +374,10 @@ export async function getManualDayBlocks(): Promise<ManualDayBlock[]> {
 }
 
 /**
- * Availability for every upcoming date that has an active booking or a
- * manual block. A date is full once it hits MAX_BOOKINGS_PER_DAY or is blocked.
- * Dates not in the map are fully open.
+ * Upcoming dates closed to new bookings: a day holds one active booking, and a
+ * busy day holds none. Every other date is open.
  */
-export async function getAvailability(): Promise<DateAvailability> {
+export async function getUnavailableDates(): Promise<string[]> {
   const supabase = getServerSupabaseClient();
 
   const [bookings, blocks] = await Promise.all([
@@ -402,19 +394,8 @@ export async function getAvailability(): Promise<DateAvailability> {
     throw new Error("Failed to fetch bookings");
   }
 
-  const availability: DateAvailability = {};
-  const entry = (date: string) =>
-    (availability[date] ??= { bookings: 0, blocked: false, full: false });
-
-  for (const { booking_date } of bookings.data ?? []) {
-    entry(booking_date).bookings += 1;
-  }
-  for (const { booking_date } of blocks) {
-    entry(booking_date).blocked = true;
-  }
-  for (const day of Object.values(availability)) {
-    day.full = day.blocked || day.bookings >= MAX_BOOKINGS_PER_DAY;
-  }
-
-  return availability;
+  const dates = new Set<string>();
+  for (const { booking_date } of bookings.data ?? []) dates.add(booking_date);
+  for (const { booking_date } of blocks) dates.add(booking_date);
+  return [...dates];
 }

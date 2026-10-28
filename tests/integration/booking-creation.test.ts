@@ -260,12 +260,11 @@ describe("BK-05 / BK-06 rejected submissions leave no trace", () => {
 });
 
 describe("BK-07 to BK-10 availability", () => {
-  it("BK-07 a date with two active bookings is fully booked", async () => {
-    await insertBooking();
+  it("BK-07 a date with an active booking is fully booked", async () => {
     await insertBooking();
     const result = await create({});
     expect(!result.success && result.error).toMatch(/fully booked/i);
-    expect(await rows()).toHaveLength(2);
+    expect(await rows()).toHaveLength(1);
     expect(sentEmails).toHaveLength(0);
   });
 
@@ -276,17 +275,15 @@ describe("BK-07 to BK-10 availability", () => {
     expect(await rows()).toHaveLength(0);
   });
 
-  it("BK-09 cancelled bookings free their slot", async () => {
+  it("BK-09 a cancelled booking frees its date", async () => {
     const first = await insertBooking();
-    await insertBooking();
     await setStatus(first.data!.id, "cancelled");
     expect(await create({})).toMatchObject({ success: true });
   });
 });
 
 describe("BK-11 / BK-12 concurrency", () => {
-  it("BK-11 ten parallel submits for the last slot create exactly one booking", async () => {
-    await insertBooking();
+  it("BK-11 ten parallel submits for one date create exactly one booking", async () => {
     const results = await Promise.all(
       Array.from({ length: 10 }, () => create({}))
     );
@@ -294,7 +291,7 @@ describe("BK-11 / BK-12 concurrency", () => {
     for (const r of results.filter((r) => !r.success)) {
       expect(r.success === false && r.error).toMatch(/fully booked/i);
     }
-    expect(await rows()).toHaveLength(2);
+    expect(await rows()).toHaveLength(1);
     expect(sentEmails).toHaveLength(2); // one confirmation and one admin notice
   });
 
@@ -319,55 +316,13 @@ describe("BK-11 / BK-12 concurrency", () => {
   });
 });
 
-describe("BK-13 to BK-15 one active booking per email per date", () => {
-  it("BK-13 a second submit for the same email and date is refused", async () => {
-    await create({ email: "anna@example.com" });
-    resetEmails();
-    const again = await create({ email: "anna@example.com" });
-    expect(!again.success && again.error).toMatch(/already/i);
-    expect(JSON.stringify(again)).not.toMatch(/token/i);
-    expect(await rows()).toHaveLength(1);
-    expect(sentEmails).toHaveLength(0);
-  });
-
-  it("BK-13 five parallel identical submits create one booking and one email pair", async () => {
-    const same = sub({ email: "anna@example.com" });
-    const results = await Promise.all(
-      Array.from({ length: 5 }, () =>
-        createBooking({ ...same, phone: same.phone } as never)
-      )
-    );
-    expect(results.filter((r) => r.success)).toHaveLength(1);
-    expect(await rows()).toHaveLength(1);
-    expect(sentEmails).toHaveLength(2);
-  });
-
-  it.each(["ANNA@Example.com", "  anna@example.com "])(
-    "BK-14 %j counts as the same customer",
-    async (variant) => {
-      await create({ email: "anna@example.com" });
-      expect(await create({ email: variant })).toMatchObject({
-        success: false,
-      });
-      expect(await rows()).toHaveLength(1);
-    }
-  );
-
-  it("BK-14 the email is stored trimmed and lower-cased", async () => {
+describe("BK-14 customer email", () => {
+  it("the email is stored trimmed and lower-cased", async () => {
     await create({ email: "  Anna@Example.COM " });
     expect(await rows()).toMatchObject([
       { customer_email: "anna@example.com" },
     ]);
     expect(emailsTo("anna@example.com")).toHaveLength(1);
-  });
-
-  it("BK-15 the same email can rebook the date after cancelling", async () => {
-    await create({ email: "anna@example.com" });
-    const [first] = await rows();
-    await setStatus(first.id, "cancelled");
-    expect(await create({ email: "anna@example.com" })).toMatchObject({
-      success: true,
-    });
   });
 });
 

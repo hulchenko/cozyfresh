@@ -280,7 +280,7 @@ test.describe("E2E-04b next available day", () => {
   test("shows the real date, selected by default, and books it", async ({
     page,
   }) => {
-    const expected = nextAvailableDate({})!;
+    const expected = nextAvailableDate([])!;
     await fillBookingExceptDay(page);
     await expect(nextCard(page)).toContainText(formatDayShort(expected));
     await expect(nextCard(page).getByRole("radio")).toBeChecked();
@@ -289,16 +289,12 @@ test.describe("E2E-04b next available day", () => {
     expect((await storedBookings())[0].booking_date).toBe(expected);
   });
 
-  test("skips a day that is full or marked busy", async ({ page }) => {
-    const first = nextAvailableDate({})!;
+  test("skips a day that is booked or marked busy", async ({ page }) => {
+    const first = nextAvailableDate([])!;
     await seedBooking({ booking_date: first });
-    await seedBooking({ booking_date: first });
-    const second = nextAvailableDate({ [first]: { full: true } })!;
+    const second = nextAvailableDate([first])!;
     await db().from("manual_day_blocks").insert({ booking_date: second });
-    const expected = nextAvailableDate({
-      [first]: { full: true },
-      [second]: { full: true },
-    })!;
+    const expected = nextAvailableDate([first, second])!;
 
     await openBookingForm(page);
     await expect(nextCard(page)).toContainText(formatDayShort(expected));
@@ -347,20 +343,19 @@ test.describe("E2E-04b next available day", () => {
 
 test.describe("E2E-05 the calendar agrees with the booking rules", () => {
   test("every day offered is one the server would accept", async ({ page }) => {
-    const full = openDate(3);
+    const booked = openDate(3);
     const busy = openDate(4);
-    await seedBooking({ booking_date: full });
-    await seedBooking({ booking_date: full });
+    await seedBooking({ booking_date: booked });
     await db().from("manual_day_blocks").insert({ booking_date: busy });
 
     await openBookingForm(page);
-    await showDate(page, full);
+    await showDate(page, booked);
     let checked = 0;
     for (let month = 0; month < 4; month++) {
       for (const cell of await page.locator("td[data-day]:has(button)").all()) {
         const day = (await cell.getAttribute("data-day"))!;
         const expectedOpen =
-          isBookableDate(day) && day !== full && day !== busy;
+          isBookableDate(day) && day !== booked && day !== busy;
         expect(await cell.locator("button").isEnabled(), day).toBe(
           expectedOpen
         );
@@ -372,17 +367,16 @@ test.describe("E2E-05 the calendar agrees with the booking rules", () => {
     expect(checked).toBeGreaterThan(80);
   });
 
-  test("today, Sundays, a full day and a busy day cannot be picked", async ({
+  test("today, Sundays, a booked day and a busy day cannot be picked", async ({
     page,
   }) => {
-    const full = openDate(2);
-    await seedBooking({ booking_date: full });
-    await seedBooking({ booking_date: full });
+    const booked = openDate(2);
+    await seedBooking({ booking_date: booked });
     const busy = openDate(5);
     await db().from("manual_day_blocks").insert({ booking_date: busy });
     await openBookingForm(page);
     await choose(page, "Day", /Choose a date/);
-    for (const day of [businessDate(), full, busy]) {
+    for (const day of [businessDate(), booked, busy]) {
       const button = page.locator(`td[data-day="${day}"] button`);
       if (await button.count()) await expect(button).toBeDisabled();
     }
@@ -392,14 +386,13 @@ test.describe("E2E-05 the calendar agrees with the booking rules", () => {
     await expect(await showDate(page, sunday)).toBeDisabled();
   });
 
-  test("a day another customer just filled shows as taken after a reload", async ({
+  test("a day another customer just booked shows as taken after a reload", async ({
     page,
   }) => {
     const day = openDate(2);
     await openBookingForm(page);
     await choose(page, "Day", /Choose a date/);
     await expect(page.locator(`td[data-day="${day}"] button`)).toBeEnabled();
-    await seedBooking({ booking_date: day });
     await seedBooking({ booking_date: day });
     await openBookingForm(page);
     await choose(page, "Day", /Choose a date/);
@@ -408,11 +401,10 @@ test.describe("E2E-05 the calendar agrees with the booking rules", () => {
 });
 
 test.describe("E2E-06 / E2E-09 competing for a day", () => {
-  test("two customers race for the last slot: one books, the other picks another day", async ({
+  test("two customers race for the same day: one books, the other picks another day", async ({
     browser,
   }) => {
     const day = openDate(1);
-    await seedBooking({ booking_date: day }); // one slot left
 
     const pages = await Promise.all(
       [0, 1].map(async () => {
@@ -430,7 +422,7 @@ test.describe("E2E-06 / E2E-09 competing for a day", () => {
         async () =>
           (await storedBookings()).filter((b) => b.booking_date === day).length
       )
-      .toBe(2);
+      .toBe(1);
     await Promise.all(
       pages.map((page) =>
         expect(
@@ -451,7 +443,7 @@ test.describe("E2E-06 / E2E-09 competing for a day", () => {
     await pickDate(loser, openDate(8));
     await submitBooking(loser);
     await expect(loser).toHaveURL(/thank-you/);
-    expect(await storedBookings()).toHaveLength(3);
+    expect(await storedBookings()).toHaveLength(2);
   });
 
   test("a day marked busy while the customer is filling in the form is refused politely", async ({
