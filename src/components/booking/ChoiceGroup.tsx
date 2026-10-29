@@ -14,6 +14,8 @@ interface ChoiceGroupProps<T extends string | number> {
   value: T | null;
   onChange: (value: T) => void;
   options: ChoiceOption<T>[];
+  /** "tiles" centres short labels; "cards" left-aligns a title and a subtitle. */
+  layout?: "tiles" | "cards";
   className?: string;
 }
 
@@ -24,6 +26,7 @@ export function ChoiceGroup<T extends string | number>({
   value,
   onChange,
   options,
+  layout = "tiles",
   className,
 }: ChoiceGroupProps<T>) {
   return (
@@ -35,9 +38,10 @@ export function ChoiceGroup<T extends string | number>({
           <label
             key={option.value}
             className={cn(
-              "flex cursor-pointer flex-col justify-center rounded-lg border px-3 py-2.5 text-center text-sm leading-tight transition-colors has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary",
+              layout === "cards" ? "items-start text-left" : "text-center",
+              "flex cursor-pointer flex-col justify-center rounded-lg border px-3 py-2.5 text-sm leading-tight transition-colors has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary",
               selected
-                ? "border-primary bg-primary/10 font-semibold text-primary"
+                ? "border-primary bg-tint font-semibold text-primary"
                 : "border-border bg-card text-foreground hover:border-primary"
             )}
           >
@@ -50,7 +54,12 @@ export function ChoiceGroup<T extends string | number>({
               onChange={() => onChange(option.value)}
               className="sr-only"
             />
-            {option.label}
+            {/* {option.label} */}
+            {layout === "cards" ? (
+              <span className="text-base">{option.label}</span>
+            ) : (
+              option.label
+            )}
             {option.description && (
               <span className="mt-0.5 text-xs font-normal text-muted-foreground">
                 {option.description}

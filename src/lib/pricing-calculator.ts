@@ -27,7 +27,7 @@ export function calculateBookingPrice(
     // Deep cleaning: always 60 min/room, not affected by square footage
     minutesPerRoom = PRICING_CONFIG.roomTimes.deepCleaning.minutesPerRoom;
   } else {
-    // Regular/AirBnb: 45 min for <1200 sqft, 55 min for >=1200 sqft
+    // Regular: 45 min for <1200 sqft, 55 min for >=1200 sqft
     minutesPerRoom = isSmallProperty
       ? PRICING_CONFIG.roomTimes.regular.smallProperty.minutesPerRoom
       : PRICING_CONFIG.roomTimes.regular.largeProperty.minutesPerRoom;

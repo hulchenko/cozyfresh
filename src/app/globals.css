@@ -153,6 +153,9 @@ input[type="number"] {
     --accent: 108 35% 83%; /* Soft sage #C9E2C3 */
     --accent-foreground: 144 61% 20%; /* Deep green #14532D */
 
+    /* Background of a selected choice button; lighten this one value to lighten them all */
+    --tint: 142 40% 95%; /* #EBF5EE */
+
     --destructive: 0 74% 42%; /* #B91C1C */
     --destructive-foreground: 0 0% 100%;
 
@@ -169,33 +172,6 @@ input[type="number"] {
     --chart-5: 0 74% 42%;
 
     color-scheme: light;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 347 89% 75%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 347 89% 75%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
   }
 }
 

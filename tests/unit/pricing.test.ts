@@ -58,31 +58,17 @@ describe("pricing: room time by service and home size", () => {
     expect(large.subtotalCents).toBe(47250); // 5.083 h rounds up to 5.25 h
   });
 
-  it.each(["deep-clean", "move-in-out"])(
-    "PR-04 %s ignores square footage: 60 min/room, 90 min kitchen",
-    (serviceType) => {
-      for (const squareFootage of [1199, 1200]) {
-        const p = price({
-          serviceType,
-          squareFootage,
-          bedrooms: 3,
-          bathrooms: 2,
-        });
-        expect(p.totalMinutes).toBe(390);
-        expect(p.subtotalCents).toBe(29250);
-      }
+  it("PR-04 deep-clean ignores square footage: 60 min/room, 90 min kitchen", () => {
+    for (const squareFootage of [1199, 1200]) {
+      const p = price({
+        serviceType: "deep-clean",
+        squareFootage,
+        bedrooms: 3,
+        bathrooms: 2,
+      });
+      expect(p.totalMinutes).toBe(390);
+      expect(p.subtotalCents).toBe(29250);
     }
-  );
-
-  it("PR-05 airbnb is priced like a regular clean", () => {
-    const airbnb = price({
-      ...big,
-      serviceType: "airbnb",
-      squareFootage: 1200,
-    });
-    const regular = price({ ...big, squareFootage: 1200 });
-    expect(airbnb.totalMinutes).toBe(610);
-    expect(airbnb.subtotalCents).toBe(regular.subtotalCents);
   });
 });
 

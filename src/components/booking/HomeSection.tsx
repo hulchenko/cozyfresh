@@ -24,10 +24,18 @@ import { cn } from "@/lib/utils";
 import type { UpdateField } from "@/hooks/useBookingForm";
 
 const SERVICES = [
-  { value: ServiceType.REGULAR, label: "Regular" },
-  { value: ServiceType.DEEP_CLEAN, label: "Deep clean" },
-  { value: ServiceType.MOVE_IN_OUT, label: "Move in/out" },
-  { value: ServiceType.AIRBNB, label: "Airbnb" },
+  {
+    value: ServiceType.REGULAR,
+    label: "Regular cleaning",
+    description:
+      "Weekly, bi-weekly, monthly, maintenance, or an Airbnb turnover",
+  },
+  {
+    value: ServiceType.DEEP_CLEAN,
+    label: "Deep clean",
+    description:
+      "First-time, not cleaned in a while, move-in/out, seasonal reset, post-renovation, or a big event",
+  },
 ];
 
 const HOME_SIZE_HINTS = ["Most condos & townhouses", "Most detached houses"];
@@ -56,7 +64,8 @@ export function HomeSection({
           value={formData.serviceType}
           onChange={(value) => updateField("serviceType", value)}
           options={SERVICES}
-          className="grid-cols-2 sm:grid-cols-4"
+          layout="cards"
+          className="grid-cols-1 sm:grid-cols-2"
         />
         <p className="mt-1.5 text-xs text-muted-foreground">
           Office or post-construction?{" "}

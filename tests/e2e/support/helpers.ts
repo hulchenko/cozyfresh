@@ -39,8 +39,6 @@ export const customer = (overrides: Partial<Record<string, string>> = {}) => ({
 export const SERVICE_LABELS = {
   regular: "Regular",
   "deep-clean": "Deep clean",
-  "move-in-out": "Move in/out",
-  airbnb: "Airbnb",
 } as const;
 
 const PET_LABELS = {

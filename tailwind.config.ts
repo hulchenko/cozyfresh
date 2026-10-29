@@ -4,7 +4,6 @@ import type { Config } from "tailwindcss";
 const withAlpha = (name: string) => `hsl(var(--${name}) / <alpha-value>)`;
 
 const config: Config = {
-  darkMode: ["class"],
   content: [
     "./src/app/**/*.{ts,tsx}",
     "./src/components/**/*.{ts,tsx}",
@@ -42,6 +41,7 @@ const config: Config = {
   				DEFAULT: withAlpha('accent'),
   				foreground: withAlpha('accent-foreground')
   			},
+  			tint: withAlpha('tint'),
   			popover: {
   				DEFAULT: withAlpha('popover'),
   				foreground: withAlpha('popover-foreground')

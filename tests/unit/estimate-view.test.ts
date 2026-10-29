@@ -171,8 +171,8 @@ describe("across many journeys", () => {
       bedrooms: 4,
       bathrooms: 3,
     },
-    { serviceType: "move-in-out", staircases: 3, cleanOven: true },
-    { serviceType: "airbnb", petHairLevel: "heavy" },
+    { serviceType: "deep-clean", staircases: 3, cleanOven: true },
+    { petHairLevel: "heavy" },
     ...CITIES.map((city) => ({ city })),
     {
       furnitureCleaning: {

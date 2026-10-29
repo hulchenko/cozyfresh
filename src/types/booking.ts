@@ -1,8 +1,6 @@
 export enum ServiceType {
   REGULAR = "regular",
-  AIRBNB = "airbnb",
   DEEP_CLEAN = "deep-clean",
-  MOVE_IN_OUT = "move-in-out",
 }
 
 export enum CleaningFrequency {

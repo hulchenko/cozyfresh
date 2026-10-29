@@ -93,13 +93,8 @@ export const HOME_SIZE_OPTIONS = [
   label: formatHomeSize(squareFootage),
 }));
 
-// Move-in/out is priced like a deep clean; Airbnb turnovers like a regular one.
-export const isDeepCleaning = (serviceType: ServiceType): boolean => {
-  return (
-    serviceType === ServiceType.DEEP_CLEAN ||
-    serviceType === ServiceType.MOVE_IN_OUT
-  );
-};
+export const isDeepCleaning = (serviceType: ServiceType): boolean =>
+  serviceType === ServiceType.DEEP_CLEAN;
 
 export const CITY_LABELS: Record<City, string> = {
   calgary: "Calgary",

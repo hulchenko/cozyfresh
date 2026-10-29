@@ -81,7 +81,7 @@ export function ExtrasDialog({
               className={cn(
                 "flex cursor-pointer items-center justify-center rounded-lg border px-3 py-2.5 text-center text-sm transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary",
                 formData[field]
-                  ? "border-primary bg-primary/10 font-semibold text-primary"
+                  ? "border-primary bg-tint font-semibold text-primary"
                   : "border-border bg-card text-foreground hover:border-primary"
               )}
             >

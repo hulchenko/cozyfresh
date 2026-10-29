@@ -354,17 +354,11 @@ describe("booking schema: untrusted input", () => {
 
 describe("recurring frequency", () => {
   it.each([
-    [ServiceType.REGULAR, CleaningFrequency.WEEKLY, CleaningFrequency.WEEKLY],
-    [
-      ServiceType.DEEP_CLEAN,
-      CleaningFrequency.MONTHLY,
-      CleaningFrequency.MONTHLY,
-    ],
-    [ServiceType.REGULAR, CleaningFrequency.ONE_TIME, null],
-    [ServiceType.AIRBNB, CleaningFrequency.WEEKLY, null],
-    [ServiceType.MOVE_IN_OUT, CleaningFrequency.BIWEEKLY, null],
-  ])("VA-13 %s + %s -> %s", (serviceType, frequency, expected) => {
-    expect(getRecurringFrequency({ serviceType, frequency })).toBe(expected);
+    [CleaningFrequency.WEEKLY, CleaningFrequency.WEEKLY],
+    [CleaningFrequency.MONTHLY, CleaningFrequency.MONTHLY],
+    [CleaningFrequency.ONE_TIME, null],
+  ])("VA-13 %s -> %s", (frequency, expected) => {
+    expect(getRecurringFrequency({ frequency })).toBe(expected);
   });
 
   it("BK-03 the notes start with the recurring line, then the customer's notes", () => {

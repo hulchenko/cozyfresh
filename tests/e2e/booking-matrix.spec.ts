@@ -18,7 +18,7 @@ import {
 // rules, then checked in four places: the live estimate, the thank-you page,
 // the stored booking and the confirmation email.
 
-const services = ["regular", "deep-clean", "move-in-out", "airbnb"] as const;
+const services = ["regular", "deep-clean"] as const;
 
 const cases: [string, Journey][] = [
   ...services.flatMap((service) =>

@@ -5,13 +5,9 @@ import {
   ServiceType,
 } from "@/types/booking";
 
-// Includes the two values stored before the form offered four choices
-// ("regular" and "deep-clean"), so older bookings keep a sensible label.
 const SERVICE_TYPE_LABELS: Record<string, string> = {
   [ServiceType.REGULAR]: "Regular cleaning",
-  [ServiceType.AIRBNB]: "Airbnb / short-term rental",
   [ServiceType.DEEP_CLEAN]: "Deep cleaning",
-  [ServiceType.MOVE_IN_OUT]: "Move-in / move-out",
 };
 
 export const getServiceTypeLabel = (serviceType: string): string =>
@@ -24,16 +20,10 @@ export const FREQUENCY_LABELS: Record<CleaningFrequency, string> = {
   [CleaningFrequency.MONTHLY]: "Monthly",
 };
 
-// Only these services lead naturally into regular visits.
-export const supportsFrequency = (serviceType: ServiceType): boolean =>
-  serviceType === ServiceType.REGULAR || serviceType === ServiceType.DEEP_CLEAN;
-
-// The frequency the customer asked for, or null when it doesn't apply
-// (one-time, or a service type that has no repeat option).
+// The frequency the customer asked for, or null for a one-time visit.
 export function getRecurringFrequency(
-  formData: Pick<BookingFormData, "serviceType" | "frequency">
+  formData: Pick<BookingFormData, "frequency">
 ): CleaningFrequency | null {
-  if (!supportsFrequency(formData.serviceType)) return null;
   return !formData.frequency ||
     formData.frequency === CleaningFrequency.ONE_TIME
     ? null
