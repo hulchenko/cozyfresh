@@ -162,9 +162,12 @@ export function Tip({
 export function ServiceList({
   booking,
   withType = false,
+  withVisit = true,
 }: {
   booking: Booking;
   withType?: boolean;
+  /** Repeat-visit preference as an instruction line; off where it is shown elsewhere. */
+  withVisit?: boolean;
 }) {
   const f = booking.furniture_cleaning;
   const property = [
@@ -203,7 +206,7 @@ export function ServiceList({
     booking.additional_notes,
     booking.frequency
   );
-  const visitValue = regularVisitValue(booking.frequency);
+  const visitValue = withVisit ? regularVisitValue(booking.frequency) : null;
   const instructions: React.ReactNode[] = [
     booking.parking_instructions
       ? instruction("Parking", booking.parking_instructions)

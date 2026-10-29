@@ -364,7 +364,6 @@ describe("recurring frequency", () => {
   it("BK-03 the notes start with the recurring line, then the customer's notes", () => {
     expect(
       buildBookingNotes({
-        serviceType: ServiceType.REGULAR,
         frequency: CleaningFrequency.WEEKLY,
         additionalNotes: "  Gate code 1234 ",
       })
@@ -389,7 +388,6 @@ describe("recurring frequency", () => {
   it("BK-04 no frequency and no notes gives null", () => {
     expect(
       buildBookingNotes({
-        serviceType: ServiceType.REGULAR,
         frequency: CleaningFrequency.ONE_TIME,
         additionalNotes: "   ",
       })

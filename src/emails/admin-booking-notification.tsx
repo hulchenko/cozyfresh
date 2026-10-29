@@ -1,7 +1,7 @@
 import { Link, Text } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
-import { formatLongDate } from "@/lib/booking-utils";
+import { formatLongDate, regularVisitValue } from "@/lib/booking-utils";
 import { dialable } from "@/lib/phone";
 import { formatEstimatedTime } from "@/lib/pricing-calculator";
 import { EstimateLines } from "./estimate-lines";
@@ -26,6 +26,7 @@ export default function AdminBookingNotification({
   booking,
 }: AdminBookingNotificationProps) {
   const bookingDate = formatLongDate(booking.booking_date);
+  const repeat = regularVisitValue(booking.frequency);
 
   return (
     <EmailShell
@@ -35,6 +36,9 @@ export default function AdminBookingNotification({
       <Callout>
         <CalloutLine strong>{bookingDate}</CalloutLine>
         <CalloutLine>{booking.customer_address}</CalloutLine>
+        <CalloutLine strong={repeat !== null}>
+          {repeat ? `↻ Repeats: ${repeat}` : "Single visit"}
+        </CalloutLine>
       </Callout>
 
       <DetailRows
@@ -70,7 +74,7 @@ export default function AdminBookingNotification({
       </Text>
 
       <SectionLabel>Service list</SectionLabel>
-      <ServiceList booking={booking} withType />
+      <ServiceList booking={booking} withType withVisit={false} />
 
       <AdminActions
         name={booking.customer_name}

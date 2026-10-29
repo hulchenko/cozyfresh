@@ -333,9 +333,10 @@ export async function completeBooking(id: string): Promise<Booking | null> {
 }
 
 /**
- * Get bookings scheduled for tomorrow (for reminder emails)
+ * Get tomorrow's booking that still needs its reminder email. A date holds at
+ * most one active booking, so there is at most one.
  */
-export async function getTomorrowBookings(): Promise<Booking[]> {
+export async function getTomorrowBooking(): Promise<Booking | null> {
   const supabase = getServerSupabaseClient();
 
   const tomorrowDate = addDays(businessDate(), 1);
@@ -345,14 +346,15 @@ export async function getTomorrowBookings(): Promise<Booking[]> {
     .select("*")
     .eq("booking_date", tomorrowDate)
     .eq("status", "active")
-    .is("reminder_sent_at", null);
+    .is("reminder_sent_at", null)
+    .maybeSingle();
 
   if (error) {
-    console.error("[Booking Service] Error fetching tomorrow bookings:", error);
-    throw new Error("Failed to fetch tomorrow bookings");
+    console.error("[Booking Service] Error fetching tomorrow booking:", error);
+    throw new Error("Failed to fetch tomorrow booking");
   }
 
-  return data || [];
+  return data;
 }
 
 /** Manual day blocks from today onwards, soonest first. */

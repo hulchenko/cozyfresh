@@ -196,9 +196,10 @@ export default function TermsPage() {
                 schedule.
               </p>
               <p>
-                <strong className="text-foreground">Maximum Daily Jobs:</strong>{" "}
-                We handle a maximum of 4 jobs per day (up to 12 hours total) to
-                ensure quality service.
+                <strong className="text-foreground">
+                  One Booking Per Day:
+                </strong>{" "}
+                We take one booking per day to ensure quality service.
               </p>
             </div>
           </div>

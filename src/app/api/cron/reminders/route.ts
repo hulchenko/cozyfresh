@@ -2,11 +2,35 @@ import { unstable_rethrow } from "next/navigation";
 import { NextRequest, NextResponse } from "next/server";
 import {
   claimReminder,
-  getTomorrowBookings,
+  getTomorrowBooking,
   releaseReminder,
 } from "@/lib/booking-service";
 import { sendReminderEmail } from "@/lib/email-service";
 import { isCronAuthorized } from "@/lib/cron-auth";
+
+type ReminderResult = "none" | "skipped" | "sent" | "failed";
+
+async function sendTomorrowReminder(): Promise<ReminderResult> {
+  const booking = await getTomorrowBooking();
+  if (!booking) return "none";
+
+  // Another run may have taken it since we looked it up.
+  if (!(await claimReminder(booking.id))) return "skipped";
+
+  try {
+    await sendReminderEmail(booking);
+    return "sent";
+  } catch (error) {
+    console.error(`[Cron] Reminder failed for booking ${booking.id}:`, error);
+    await releaseReminder(booking.id).catch((releaseError) =>
+      console.error(
+        `[Cron] Could not release reminder for booking ${booking.id}:`,
+        releaseError
+      )
+    );
+    return "failed";
+  }
+}
 
 export async function GET(request: NextRequest) {
   try {
@@ -14,44 +38,10 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    console.log("[Cron] Running reminder email job...");
+    const result = await sendTomorrowReminder();
+    console.log(`[Cron] Reminder job complete: ${result}`);
 
-    const bookings = await getTomorrowBookings();
-    console.log(`[Cron] Found ${bookings.length} bookings for tomorrow`);
-
-    const results = await Promise.all(
-      bookings.map(async (booking) => {
-        // Another run may have taken this one since we listed it.
-        if (!(await claimReminder(booking.id))) return "skipped" as const;
-        try {
-          await sendReminderEmail(booking);
-          return "sent" as const;
-        } catch (error) {
-          console.error(
-            `[Cron] Reminder failed for booking ${booking.id}:`,
-            error
-          );
-          await releaseReminder(booking.id).catch((releaseError) =>
-            console.error(
-              `[Cron] Could not release reminder for booking ${booking.id}:`,
-              releaseError
-            )
-          );
-          return "failed" as const;
-        }
-      })
-    );
-
-    const sent = results.filter((r) => r === "sent").length;
-    const failed = results.filter((r) => r === "failed").length;
-    console.log(`[Cron] Reminder job complete: ${sent} sent, ${failed} failed`);
-
-    return NextResponse.json({
-      success: true,
-      total: bookings.length,
-      sent,
-      failed,
-    });
+    return NextResponse.json({ success: true, result });
   } catch (error) {
     unstable_rethrow(error);
     console.error("[Cron] Error running reminder job:", error);

@@ -53,10 +53,7 @@ export function regularVisitLine(frequency: string): string | null {
 // the front of the notes for the admin dashboard. Emails peel it back off and
 // show it on its own line, so Notes is only what the customer typed.
 export function buildBookingNotes(
-  formData: Pick<
-    BookingFormData,
-    "serviceType" | "frequency" | "additionalNotes"
-  >
+  formData: Pick<BookingFormData, "frequency" | "additionalNotes">
 ): string | null {
   const visit = getRecurringFrequency(formData);
   const line = visit ? regularVisitLine(visit) : null;

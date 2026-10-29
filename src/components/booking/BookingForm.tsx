@@ -10,6 +10,7 @@ import { ContactSection } from "@/components/booking/ContactSection";
 import { DaySection, type DayMode } from "@/components/booking/DaySection";
 import { ExtrasDialog } from "@/components/booking/ExtrasDialog";
 import { HomeSection, OptionalButton } from "@/components/booking/HomeSection";
+import { RepeatSection } from "@/components/booking/RepeatSection";
 import { NotesDialog } from "@/components/booking/NotesDialog";
 import {
   EstimateBar,
@@ -144,6 +145,13 @@ export function BookingForm({
               onSelectDate={(date) => updateField("selectedDate", date)}
               error={errors.selectedDate}
             />
+
+            <RepeatSection
+              frequency={formData.frequency}
+              onChange={(value) => updateField("frequency", value)}
+            />
+
+            <hr className="border-border" />
 
             <ContactSection
               formData={formData}

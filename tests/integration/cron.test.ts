@@ -17,7 +17,7 @@ import { insertBooking, type Row } from "../helpers/db-rows";
 
 vi.mock("@/lib/booking-service", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/booking-service")>();
-  return { ...actual, getTomorrowBookings: vi.fn(actual.getTomorrowBookings) };
+  return { ...actual, getTomorrowBooking: vi.fn(actual.getTomorrowBooking) };
 });
 
 const SECRET = process.env.CRON_SECRET!;
@@ -109,12 +109,7 @@ describe("CR-03 / CR-09 sending reminders", () => {
     const booking = await seed({ customer_email: "anna@example.com" });
     const res = await runReminders();
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({
-      success: true,
-      total: 1,
-      sent: 1,
-      failed: 0,
-    });
+    expect(await res.json()).toEqual({ success: true, result: "sent" });
 
     const [email] = emailsTo("anna@example.com");
     expect(email.subject).toMatch(/reminder/i);
@@ -131,12 +126,7 @@ describe("CR-03 / CR-09 sending reminders", () => {
 
   it("CR-09 with nothing to send it still succeeds", async () => {
     const res = await runReminders();
-    expect(await res.json()).toEqual({
-      success: true,
-      total: 0,
-      sent: 0,
-      failed: 0,
-    });
+    expect(await res.json()).toEqual({ success: true, result: "none" });
   });
 });
 
@@ -145,12 +135,7 @@ describe("CR-04 never twice", () => {
     await seed({ customer_email: "anna@example.com" });
     await runReminders();
     const second = await runReminders();
-    expect(await second.json()).toEqual({
-      success: true,
-      total: 0,
-      sent: 0,
-      failed: 0,
-    });
+    expect(await second.json()).toEqual({ success: true, result: "none" });
     expect(sentEmails).toHaveLength(1);
   });
 
@@ -166,12 +151,12 @@ describe("CR-05 / CR-06 a failed send is retried next run", () => {
     const booking = await seed({ customer_email: "anna@example.com" });
     failFor("anna@example.com");
     const first = await (await runReminders()).json();
-    expect(first).toEqual({ success: true, total: 1, sent: 0, failed: 1 });
+    expect(first).toEqual({ success: true, result: "failed" });
     expect((await row(booking.id)).reminder_sent_at).toBeNull();
 
     resetEmails();
     const second = await (await runReminders()).json();
-    expect(second).toEqual({ success: true, total: 1, sent: 1, failed: 0 });
+    expect(second).toEqual({ success: true, result: "sent" });
     expect((await row(booking.id)).reminder_sent_at).not.toBeNull();
   });
 });
@@ -187,9 +172,7 @@ describe("CR-07 who gets a reminder", () => {
     await seed({ booking_date, ...extra });
     expect(await (await runReminders()).json()).toEqual({
       success: true,
-      total: 0,
-      sent: 0,
-      failed: 0,
+      result: "none",
     });
     expect(sentEmails).toHaveLength(0);
   });
@@ -197,20 +180,30 @@ describe("CR-07 who gets a reminder", () => {
 
 describe("CR-08 'tomorrow' follows the Edmonton calendar", () => {
   it.each([
-    ["03:00 on the 3rd (the cron)", "2026-11-03T09:00:00Z", "2026-11-04", 1],
-    ["23:59 on the 3rd", "2026-11-04T05:59:00Z", "2026-11-04", 1],
-    ["00:00 on the 4th", "2026-11-04T06:00:00Z", "2026-11-04", 0],
-    ["00:00 on the 4th, for the 5th", "2026-11-04T06:00:00Z", "2026-11-05", 1],
+    [
+      "03:00 on the 3rd (the cron)",
+      "2026-11-03T09:00:00Z",
+      "2026-11-04",
+      "sent",
+    ],
+    ["23:59 on the 3rd", "2026-11-04T05:59:00Z", "2026-11-04", "sent"],
+    ["00:00 on the 4th", "2026-11-04T06:00:00Z", "2026-11-04", "none"],
+    [
+      "00:00 on the 4th, for the 5th",
+      "2026-11-04T06:00:00Z",
+      "2026-11-05",
+      "sent",
+    ],
   ])("%s", async (_label, now, bookingDate, expected) => {
     freezeClock(now);
     await seed({ booking_date: bookingDate });
-    expect((await (await runReminders()).json()).total).toBe(expected);
+    expect((await (await runReminders()).json()).result).toBe(expected);
   });
 });
 
 describe("CR-10 storage trouble", () => {
   it("a database error is a 500 and sends nothing", async () => {
-    vi.mocked(bookingService.getTomorrowBookings).mockRejectedValueOnce(
+    vi.mocked(bookingService.getTomorrowBooking).mockRejectedValueOnce(
       new Error("db down")
     );
     const res = await runReminders();

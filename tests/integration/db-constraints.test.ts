@@ -240,6 +240,23 @@ describe("DB-09 estimate columns hold whole, non-negative cents", () => {
   });
 });
 
+describe("DB-10 frequency", () => {
+  it.each(["one-time", "weekly", "biweekly", "monthly"])(
+    "accepts %s",
+    async (frequency) => {
+      expect((await insertBooking({ frequency })).error).toBeNull();
+    }
+  );
+
+  it("rejects any other value", async () => {
+    for (const frequency of ["daily", "Weekly", ""]) {
+      expect((await insertBooking({ frequency })).error?.code, frequency).toBe(
+        "23514"
+      );
+    }
+  });
+});
+
 describe("every booking carries its estimate in whole cents", () => {
   it.each([
     "travel_fee_cents",

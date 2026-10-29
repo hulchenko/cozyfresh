@@ -266,6 +266,30 @@ describe("EM-06 instructions are one line each", () => {
   });
 });
 
+describe("EM-09 the cleaner sees the repeat preference with the date", () => {
+  it("shows a repeat booking in the callout, once", async () => {
+    const html = await render(
+      AdminBookingNotification({
+        booking: makeBookingRow({
+          frequency: "biweekly",
+          additional_notes: "Would like regular visits: every 2 weeks.",
+        }),
+      })
+    );
+    expect(html).toContain("↻ Repeats: every 2 weeks");
+    expect(html.match(/every 2 weeks/g)).toHaveLength(1);
+    expect(html).not.toContain("Would like regular visits");
+  });
+
+  it("shows a single visit in the callout", async () => {
+    const html = await render(
+      AdminBookingNotification({ booking: makeBookingRow() })
+    );
+    expect(html).toContain("Single visit");
+    expect(html).not.toContain("Repeats");
+  });
+});
+
 describe("EM-08 every email defaults to dark text", () => {
   it.each([...bookingTemplates, ["contact-confirmation", null] as const])(
     "%s",
