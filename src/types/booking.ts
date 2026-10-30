@@ -17,6 +17,13 @@ export enum PetHairLevel {
   HEAVY = "heavy",
 }
 
+/** How the fridge is when we arrive. Full means we empty it first. */
+export enum FridgeCondition {
+  NONE = "none",
+  EMPTIED = "emptied",
+  FULL = "full",
+}
+
 export const CITIES = [
   "calgary",
   "airdrie",
@@ -52,8 +59,8 @@ export interface BookingDetails {
   staircases: number;
   bedsheetChanges: number;
 
-  // Deep Cleaning Options
-  cleanFridge: boolean;
+  // Appliances
+  fridge: FridgeCondition;
   cleanOven: boolean;
 
   // Furniture Cleaning

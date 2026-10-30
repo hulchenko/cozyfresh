@@ -31,7 +31,7 @@ export interface Database {
           staircases: number;
           blinds_windows: number;
           bedsheet_changes: number;
-          clean_fridge: boolean;
+          fridge: string;
           clean_oven: boolean;
           furniture_cleaning: FurnitureCleaningData;
           customer_name: string;
@@ -74,7 +74,7 @@ export interface Database {
           staircases?: number;
           blinds_windows?: number;
           bedsheet_changes?: number;
-          clean_fridge?: boolean;
+          fridge?: string;
           clean_oven?: boolean;
           furniture_cleaning?: FurnitureCleaningData;
           customer_name: string;

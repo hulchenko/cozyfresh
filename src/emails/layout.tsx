@@ -15,6 +15,7 @@ import {
 import * as React from "react";
 import { Booking } from "@/types/database";
 import {
+  fridgeLabel,
   getServiceTypeLabel,
   notesWithoutVisitLine,
   regularVisitValue,
@@ -193,7 +194,7 @@ export function ServiceList({
       : null,
   ];
   const deep = [
-    booking.clean_fridge ? "Inside fridge" : null,
+    fridgeLabel(booking.fridge),
     booking.clean_oven ? "Inside oven" : null,
   ];
   const upholstery = [

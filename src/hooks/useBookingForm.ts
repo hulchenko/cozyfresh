@@ -3,6 +3,7 @@ import {
   BookingFormData,
   ServiceType,
   CleaningFrequency,
+  FridgeCondition,
   PetHairLevel,
   FormErrors,
 } from "@/types/booking";
@@ -25,7 +26,7 @@ const INITIAL_FORM_DATA: BookingFormData = {
   hasLaundryRoom: false,
   staircases: 0,
   bedsheetChanges: 0,
-  cleanFridge: false,
+  fridge: FridgeCondition.NONE,
   cleanOven: false,
   furnitureCleaning: {
     oneSeater: 0,

@@ -33,9 +33,9 @@ describe.each(Object.entries(surfaces))("%s", (_name, render) => {
   const html = render(estimate);
 
   it("leads with the estimate, before GST, and one time figure", () => {
-    expect(html).toContain("$1,427.50");
+    expect(html).toContain("$1,472.50");
     expect(html).toContain("+ GST");
-    expect(html).toContain("About 6 h 45 min");
+    expect(html).toContain("About 7 h 15 min");
     expect(html).toContain("with 2 cleaners");
     expect(html).not.toContain("$1427.50");
   });
@@ -57,7 +57,7 @@ describe.each(Object.entries(surfaces))("%s", (_name, render) => {
   it("prices each group in dollars", () => {
     for (const text of [
       "Cleaning",
-      "$607.50",
+      "$652.50",
       "Upholstery",
       "$750.00",
       "Pet hair",
@@ -79,9 +79,9 @@ describe.each(Object.entries(surfaces))("%s", (_name, render) => {
 
   it("keeps the working one tap away", () => {
     expect(html).toContain("How is the time worked out?");
-    expect(html).toContain("13 h 10 min");
-    expect(html).toContain("6 h 35 min");
-    expect(html).toContain("$607.50");
+    expect(html).toContain("14 h 10 min");
+    expect(html).toContain("7 h 5 min");
+    expect(html).toContain("$652.50");
   });
 
   it("does not show GST lines or a total unless asked", () => {

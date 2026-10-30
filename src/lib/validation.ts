@@ -2,6 +2,7 @@ import {
   CITIES,
   CleaningFrequency,
   FormErrors,
+  FridgeCondition,
   PetHairLevel,
   ServiceType,
 } from "@/types/booking";
@@ -125,7 +126,9 @@ const bookingFormSchema = z.object({
   staircases: z.number().int().min(0).max(10),
   bedsheetChanges: z.number().int().min(0).max(20),
 
-  cleanFridge: z.boolean(),
+  fridge: z.nativeEnum(FridgeCondition, {
+    errorMap: () => ({ message: "Please choose how full the fridge is" }),
+  }),
   cleanOven: z.boolean(),
 
   furnitureCleaning: furnitureCleaningSchema,

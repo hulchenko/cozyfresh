@@ -1,4 +1,4 @@
-import { ServiceType, type City } from "@/types/booking";
+import { FridgeCondition, ServiceType, type City } from "@/types/booking";
 
 export const PRICING_CONFIG = {
   hourlyRate: {
@@ -33,7 +33,10 @@ export const PRICING_CONFIG = {
     kitchen: 60, // Regular cleaning
     laundryRoom: 15,
     staircase: 15,
-    fridge: 60,
+    fridge: {
+      [FridgeCondition.EMPTIED]: 90,
+      [FridgeCondition.FULL]: 120,
+    },
     oven: 120,
     window: 15,
     blindsPerWindow: 5,

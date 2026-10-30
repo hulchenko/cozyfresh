@@ -31,7 +31,7 @@ const details = {
   hasLaundryRoom: false,
   staircases: 0,
   bedsheetChanges: 0,
-  cleanFridge: false,
+  fridge: "none",
   cleanOven: false,
   furnitureCleaning: { oneSeater: 0, twoSeater: 0, threeSeater: 0, chair: 0 },
   city: "calgary",
@@ -45,8 +45,8 @@ const details = {
   termsAccepted: true,
 };
 
-// The big example from the design review: 790 minutes of work, shared by two
-// cleaners, billed as 6 h 45 min.
+// The big example from the design review: 850 minutes of work, shared by two
+// cleaners, billed as 7 h 15 min.
 export const BIG: Overrides = {
   bedrooms: 1,
   bathrooms: 3,
@@ -54,7 +54,7 @@ export const BIG: Overrides = {
   hasLaundryRoom: true,
   hasBasement: true,
   staircases: 7,
-  cleanFridge: true,
+  fridge: "full",
   cleanOven: true,
   blindsWindows: 5,
   bedsheetChanges: 6,
@@ -94,7 +94,7 @@ export function makeBookingRow(overrides: Overrides = {}): Booking {
     staircases: 0,
     blinds_windows: 0,
     bedsheet_changes: 0,
-    clean_fridge: false,
+    fridge: "none",
     clean_oven: false,
     furniture_cleaning: {
       oneSeater: 0,

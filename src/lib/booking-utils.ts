@@ -2,6 +2,7 @@ import { COMPANY_TIMEZONE } from "@/lib/constants";
 import {
   BookingFormData,
   CleaningFrequency,
+  FridgeCondition,
   ServiceType,
 } from "@/types/booking";
 
@@ -19,6 +20,19 @@ export const FREQUENCY_LABELS: Record<CleaningFrequency, string> = {
   [CleaningFrequency.BIWEEKLY]: "Every 2 weeks",
   [CleaningFrequency.MONTHLY]: "Monthly",
 };
+
+const FRIDGE_LABELS: Record<
+  Exclude<FridgeCondition, FridgeCondition.NONE>,
+  string
+> = {
+  [FridgeCondition.EMPTIED]: "Fridge, emptied out",
+  [FridgeCondition.FULL]: "Fridge, full",
+};
+
+/** How the fridge is worded to the customer and the cleaner, or null when there is none. */
+export function fridgeLabel(fridge: string): string | null {
+  return FRIDGE_LABELS[fridge as keyof typeof FRIDGE_LABELS] ?? null;
+}
 
 // The frequency the customer asked for, or null for a one-time visit.
 export function getRecurringFrequency(

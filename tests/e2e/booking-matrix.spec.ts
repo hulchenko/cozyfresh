@@ -40,7 +40,11 @@ const cases: [string, Journey][] = [
     (pets): [string, Journey] => [`${pets} pet hair`, { pets }]
   ),
   ["basement and laundry room", { extras: ["basement", "laundry"] }],
-  ["fridge and oven", { service: "deep-clean", extras: ["fridge", "oven"] }],
+  ["an emptied fridge and the oven", { extras: ["oven"], fridge: "emptied" }],
+  [
+    "a full fridge and the oven",
+    { service: "deep-clean", extras: ["oven"], fridge: "full" },
+  ],
   [
     "blinds, bedsheets, stairs and windows",
     { blinds: 6, bedsheets: 3, staircases: 2, windows: 8 },
@@ -62,7 +66,8 @@ const cases: [string, Journey][] = [
       kitchens: 2,
       windows: 12,
       pets: "heavy",
-      extras: ["basement", "laundry", "fridge", "oven"],
+      extras: ["basement", "laundry", "oven"],
+      fridge: "full",
       blinds: 10,
       bedsheets: 5,
       staircases: 3,

@@ -58,8 +58,12 @@ const PET_LABELS = {
 const EXTRA_LABELS = {
   basement: "Basement",
   laundry: "Laundry room",
-  fridge: "Fridge (deep clean)",
   oven: "Oven (deep clean)",
+} as const;
+
+export const FRIDGE_LABELS = {
+  emptied: /^Emptied out/,
+  full: /^Full/,
 } as const;
 
 export type Journey = {
@@ -71,6 +75,8 @@ export type Journey = {
   windows?: number;
   pets?: keyof typeof PET_LABELS;
   extras?: (keyof typeof EXTRA_LABELS)[];
+  /** Whether the customer empties the fridge first; no fridge when left out. */
+  fridge?: keyof typeof FRIDGE_LABELS;
   furniture?: Partial<
     Record<"oneSeater" | "twoSeater" | "threeSeater" | "chair", number>
   >;
@@ -99,7 +105,7 @@ export function expectedPrice(journey: Journey) {
     petHairLevel: journey.pets ?? "none",
     hasBasement: !!journey.extras?.includes("basement"),
     hasLaundryRoom: !!journey.extras?.includes("laundry"),
-    cleanFridge: !!journey.extras?.includes("fridge"),
+    fridge: journey.fridge ?? "none",
     cleanOven: !!journey.extras?.includes("oven"),
     blindsWindows: journey.blinds ?? 0,
     bedsheetChanges: journey.bedsheets ?? 0,
@@ -232,6 +238,7 @@ export async function fillBooking(page: Page, journey: Journey = {}) {
     journey.windows ||
     journey.pets ||
     journey.extras?.length ||
+    journey.fridge ||
     journey.furniture ||
     journey.blinds ||
     journey.bedsheets ||
@@ -245,6 +252,17 @@ export async function fillBooking(page: Page, journey: Journey = {}) {
         .locator("label")
         .filter({ hasText: EXTRA_LABELS[extra] })
         .click();
+    }
+    if (journey.fridge) {
+      await dialog
+        .locator("label")
+        .filter({ hasText: /^Fridge$/ })
+        .click();
+      await choose(
+        dialog,
+        "How full is the fridge?",
+        FRIDGE_LABELS[journey.fridge]
+      );
     }
     const furnitureLabels = {
       oneSeater: "1-Seater",

@@ -257,6 +257,33 @@ describe("DB-10 frequency", () => {
   });
 });
 
+describe("DB-11 fridge", () => {
+  it.each(["none", "emptied", "full"])("accepts %s", async (fridge) => {
+    expect((await insertBooking({ fridge })).error).toBeNull();
+  });
+
+  it("is none unless the customer asks for it", async () => {
+    const { data } = await insertBooking();
+    expect(data?.fridge).toBe("none");
+  });
+
+  it("rejects any other value", async () => {
+    for (const fridge of ["dirty", "Full", ""]) {
+      expect((await insertBooking({ fridge })).error?.code, fridge).toBe(
+        "23514"
+      );
+    }
+  });
+
+  it("the old yes-or-no column is gone", async () => {
+    const { error } = await getTestDb()
+      .from("bookings")
+      .select("clean_fridge")
+      .limit(1);
+    expect(error).not.toBeNull();
+  });
+});
+
 describe("every booking carries its estimate in whole cents", () => {
   it.each([
     "travel_fee_cents",

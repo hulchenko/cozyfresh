@@ -1,7 +1,11 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { BookingFormData, PetHairLevel } from "@/types/booking";
+import {
+  BookingFormData,
+  FridgeCondition,
+  PetHairLevel,
+} from "@/types/booking";
 import { ChoiceGroup } from "@/components/booking/ChoiceGroup";
 import type { UpdateField } from "@/hooks/useBookingForm";
 import { GroupTitle } from "@/components/booking/GroupTitle";
@@ -26,12 +30,18 @@ const PET_OPTIONS = [
   { value: PetHairLevel.HEAVY, label: "Heavy" },
 ];
 
-const AREAS = [
-  { field: "hasBasement", label: "Basement" },
-  { field: "hasLaundryRoom", label: "Laundry room" },
-  { field: "cleanFridge", label: "Fridge (deep clean)" },
-  { field: "cleanOven", label: "Oven (deep clean)" },
-] as const;
+const FRIDGE_OPTIONS = [
+  {
+    value: FridgeCondition.EMPTIED,
+    label: "Emptied out",
+    description: "Nothing inside, ready to clean",
+  },
+  {
+    value: FridgeCondition.FULL,
+    label: "Full",
+    description: "We empty it first",
+  },
+];
 
 const price = (dollars: number) => `$${dollars}`;
 
@@ -43,6 +53,7 @@ export function ExtrasDialog({
   subtotalCents,
 }: ExtrasDialogProps) {
   const { furnitureCleaning: furniture } = formData;
+  const hasFridge = formData.fridge !== FridgeCondition.NONE;
   const setFurniture = (key: keyof typeof furniture, value: number) =>
     updateField("furnitureCleaning", { ...furniture, [key]: value });
 
@@ -75,26 +86,46 @@ export function ExtrasDialog({
       <section>
         <GroupTitle>Extra areas</GroupTitle>
         <div className="grid grid-cols-2 gap-2">
-          {AREAS.map(({ field, label }) => (
-            <label
-              key={field}
-              className={cn(
-                "flex cursor-pointer items-center justify-center rounded-lg border px-3 py-2.5 text-center text-sm transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary",
-                formData[field]
-                  ? "border-primary bg-tint font-semibold text-primary"
-                  : "border-border bg-card text-foreground hover:border-primary"
-              )}
-            >
-              <input
-                type="checkbox"
-                checked={formData[field]}
-                onChange={(e) => updateField(field, e.target.checked)}
-                className="sr-only"
-              />
-              {label}
-            </label>
-          ))}
+          <AreaTile
+            label="Basement"
+            checked={formData.hasBasement}
+            onChange={(checked) => updateField("hasBasement", checked)}
+          />
+          <AreaTile
+            label="Laundry room"
+            checked={formData.hasLaundryRoom}
+            onChange={(checked) => updateField("hasLaundryRoom", checked)}
+          />
+          <AreaTile
+            label="Fridge"
+            checked={hasFridge}
+            onChange={(checked) =>
+              updateField(
+                "fridge",
+                checked ? FridgeCondition.EMPTIED : FridgeCondition.NONE
+              )
+            }
+          />
+          <AreaTile
+            label="Oven (deep clean)"
+            checked={formData.cleanOven}
+            onChange={(checked) => updateField("cleanOven", checked)}
+          />
         </div>
+        {hasFridge && (
+          <div className="mt-3">
+            <GroupTitle>How full is the fridge?</GroupTitle>
+            <ChoiceGroup
+              name="fridge"
+              legend="How full is the fridge?"
+              value={formData.fridge}
+              onChange={(value) => updateField("fridge", value)}
+              options={FRIDGE_OPTIONS}
+              layout="cards"
+              className="grid-cols-1 min-[480px]:grid-cols-2"
+            />
+          </div>
+        )}
       </section>
 
       <section className="space-y-3">
@@ -153,5 +184,35 @@ export function ExtrasDialog({
         />
       </section>
     </ModalDialog>
+  );
+}
+
+/** A tick box drawn as a button. */
+function AreaTile({
+  label,
+  checked,
+  onChange,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}) {
+  return (
+    <label
+      className={cn(
+        "flex cursor-pointer items-center justify-center rounded-lg border px-3 py-2.5 text-center text-sm transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary",
+        checked
+          ? "border-primary bg-tint font-semibold text-primary"
+          : "border-border bg-card text-foreground hover:border-primary"
+      )}
+    >
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+        className="sr-only"
+      />
+      {label}
+    </label>
   );
 }

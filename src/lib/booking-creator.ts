@@ -148,7 +148,7 @@ export async function createBooking(
     blinds_windows: formData.blindsWindows,
     bedsheet_changes: formData.bedsheetChanges,
 
-    clean_fridge: formData.cleanFridge,
+    fridge: formData.fridge,
     clean_oven: formData.cleanOven,
 
     furniture_cleaning: formData.furnitureCleaning,

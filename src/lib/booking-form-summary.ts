@@ -1,11 +1,11 @@
-import type { BookingFormData } from "@/types/booking";
+import { FridgeCondition, type BookingFormData } from "@/types/booking";
 
 type Extras = Pick<
   BookingFormData,
   | "petHairLevel"
   | "hasBasement"
   | "hasLaundryRoom"
-  | "cleanFridge"
+  | "fridge"
   | "cleanOven"
   | "windows"
   | "blindsWindows"
@@ -20,7 +20,7 @@ export function countExtras(data: Extras): number {
     data.petHairLevel !== "none",
     data.hasBasement,
     data.hasLaundryRoom,
-    data.cleanFridge,
+    data.fridge !== FridgeCondition.NONE,
     data.cleanOven,
     data.windows > 0,
     data.blindsWindows > 0,

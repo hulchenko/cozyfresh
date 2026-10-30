@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS bookings (
   staircases INTEGER DEFAULT 0,
   blinds_windows INTEGER DEFAULT 0,
   bedsheet_changes INTEGER DEFAULT 0,
-  clean_fridge BOOLEAN DEFAULT FALSE,
+  fridge TEXT NOT NULL DEFAULT 'none' CHECK (fridge IN ('none', 'emptied', 'full')),
   clean_oven BOOLEAN DEFAULT FALSE,
   furniture_cleaning JSONB DEFAULT '{"oneSeater":0,"twoSeater":0,"threeSeater":0,"chair":0}'::jsonb,
 

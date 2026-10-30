@@ -13,6 +13,7 @@ import { cancelBookingAction, completeBookingAction } from "@/actions/admin";
 import { ActionButton } from "@/components/admin/ActionButton";
 import {
   formatDateString,
+  fridgeLabel,
   getServiceTypeLabel,
   businessDate,
 } from "@/lib/booking-utils";
@@ -192,13 +193,15 @@ export function BookingCard({ booking }: { booking: Booking }) {
           )}
 
           {/* Deep Cleaning */}
-          {(booking.clean_fridge || booking.clean_oven) && (
+          {(fridgeLabel(booking.fridge) || booking.clean_oven) && (
             <div>
               <p className="text-muted-foreground font-medium mb-1">
                 Deep Cleaning
               </p>
               <div className="text-muted-foreground space-y-0.5 pl-2">
-                {booking.clean_fridge && <p>• Inside Fridge</p>}
+                {fridgeLabel(booking.fridge) && (
+                  <p>• {fridgeLabel(booking.fridge)}</p>
+                )}
                 {booking.clean_oven && <p>• Inside Oven</p>}
               </div>
             </div>

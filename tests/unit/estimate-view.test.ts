@@ -39,17 +39,17 @@ describe("the big example", () => {
   const v = view(BIG);
 
   it("keeps the totals in cents", () => {
-    expect(v.subtotalCents).toBe(142750);
-    expect(v.gstCents).toBe(7138);
-    expect(v.totalCents).toBe(149888);
+    expect(v.subtotalCents).toBe(147250);
+    expect(v.gstCents).toBe(7363);
+    expect(v.totalCents).toBe(154613);
   });
 
   it("explains the time without per-item minutes", () => {
     expect(v.time).toEqual({
       cleaners: 2,
-      workMinutes: 790,
-      perCleanerMinutes: 395,
-      billableMinutes: 405,
+      workMinutes: 850,
+      perCleanerMinutes: 425,
+      billableMinutes: 435,
       atMinimum: false,
       minimumMinutes: 120,
       hourlyRateCents: 9000,
@@ -62,7 +62,7 @@ describe("the big example", () => {
       "Laundry room",
       "Basement",
       "7 staircases",
-      "Fridge",
+      "Fridge, full",
       "Oven",
       "Blinds · 5 windows",
       "6 bedsheet changes",
@@ -75,8 +75,8 @@ describe("the big example", () => {
       {
         key: "cleaning",
         label: "Cleaning",
-        detail: "2 cleaners · about 6 h 45 min",
-        cents: 60750,
+        detail: "2 cleaners · about 7 h 15 min",
+        cents: 65250,
       },
       {
         key: "upholstery",

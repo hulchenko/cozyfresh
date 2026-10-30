@@ -72,7 +72,7 @@ describe("what the optional buttons count", () => {
     petHairLevel: "none",
     hasBasement: false,
     hasLaundryRoom: false,
-    cleanFridge: false,
+    fridge: "none",
     cleanOven: false,
     windows: 0,
     blindsWindows: 0,
@@ -101,6 +101,13 @@ describe("what the optional buttons count", () => {
       } as never)
     ).toBe(5);
   });
+
+  it.each(["emptied", "full"])(
+    "counts the fridge once when it is %s",
+    (fridge) => {
+      expect(countExtras({ ...(none as object), fridge } as never)).toBe(1);
+    }
+  );
 
   it("counts only the notes fields that have text", () => {
     expect(

@@ -3,11 +3,13 @@ import {
   isDeepCleaning,
   travelFeeDollars,
 } from "./pricing-config";
-import type {
-  BookingDetails,
-  PriceBreakdown,
-  PriceLineItem,
-  ServiceType,
+import { fridgeLabel } from "./booking-utils";
+import {
+  FridgeCondition,
+  type BookingDetails,
+  type PriceBreakdown,
+  type PriceLineItem,
+  type ServiceType,
 } from "@/types/booking";
 
 export function calculateBookingPrice(
@@ -103,11 +105,11 @@ export function calculateBookingPrice(
   }
 
   // Fridge
-  if (formData.cleanFridge) {
-    const minutes = PRICING_CONFIG.fixedTimes.fridge;
+  if (formData.fridge !== FridgeCondition.NONE) {
+    const minutes = PRICING_CONFIG.fixedTimes.fridge[formData.fridge];
     totalMinutes += minutes;
     lineItems.push({
-      description: "Fridge Deep Clean",
+      description: fridgeLabel(formData.fridge) ?? "Fridge",
       minutes,
       price: 0,
     });

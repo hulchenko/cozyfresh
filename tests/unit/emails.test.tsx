@@ -31,7 +31,7 @@ const maxBooking = () =>
     bedsheet_changes: 20,
     has_basement: true,
     has_laundry_room: true,
-    clean_fridge: true,
+    fridge: "full",
     clean_oven: true,
     frequency: "weekly",
     service_type: "deep-clean",
@@ -320,5 +320,29 @@ describe("EM-07 the booking date is the stored calendar day in any server timezo
       expect(html, tz).toMatch(/November 5, 2026|Nov 5, 2026/);
       expect(html, tz).not.toMatch(/November 4|November 6|Nov 4|Nov 6/);
     }
+  });
+});
+
+describe("EM-10 both emails name the fridge the way the estimate does", () => {
+  it.each([
+    ["emptied", "Fridge, emptied out"],
+    ["full", "Fridge, full"],
+  ])("a %s fridge reads %j", async (fridge, copy) => {
+    const booking = makeBookingRow({ fridge });
+    for (const email of [
+      AdminBookingNotification({ booking }),
+      BookingConfirmationEmail({ booking, cancellationUrl: CANCEL_URL }),
+    ]) {
+      const html = await render(email);
+      expect(html).toContain(copy);
+      expect(html).not.toContain("Inside fridge");
+    }
+  });
+
+  it("says nothing about the fridge when there is none", async () => {
+    const html = await render(
+      AdminBookingNotification({ booking: makeBookingRow({ fridge: "none" }) })
+    );
+    expect(html).not.toMatch(/fridge/i);
   });
 });

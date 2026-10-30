@@ -1,8 +1,14 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import ThankYouPage from "@/app/thank-you/[token]/page";
 import { getTestDb, truncateAll } from "../setup/db";
 import { insertBooking, type Row } from "../helpers/db-rows";
+
+// The page waits for a request; there is none when a test calls it directly.
+vi.mock("next/server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/server")>()),
+  connection: async () => {},
+}));
 
 const TOKEN = "A".repeat(32);
 const SENT = "2026-11-03T16:00:00Z";
