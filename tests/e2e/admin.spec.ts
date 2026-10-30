@@ -6,6 +6,7 @@ import {
   openDate,
   outbox,
   pickDate,
+  showDate,
   choose,
   resetWorld,
   seedBooking,
@@ -281,9 +282,7 @@ test.describe("E2E-08 busy days", () => {
     const customerPage = await (await browser.newContext()).newPage();
     await openBookingForm(customerPage);
     await choose(customerPage, "Day", /Choose a date/);
-    await expect(
-      customerPage.locator(`td[data-day="${day}"] button`)
-    ).toBeDisabled();
+    await expect(await showDate(customerPage, day)).toBeDisabled();
 
     await page.getByRole("button", { name: "Remove" }).click();
     await page.getByRole("button", { name: "Yes" }).click();

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { CircleHelp, CircleSlash } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CancelBookingForm } from "@/components/booking/CancelBookingForm";
@@ -18,6 +19,7 @@ const neutralIcon = "w-12 h-12 text-muted-foreground";
 export default async function CancelBookingPage({
   params,
 }: PageProps<"/cancel/[token]">) {
+  await connection();
   const { token } = await params;
   const booking = await getBookingByToken(token);
 

@@ -392,11 +392,11 @@ test.describe("E2E-05 the calendar agrees with the booking rules", () => {
     const day = openDate(2);
     await openBookingForm(page);
     await choose(page, "Day", /Choose a date/);
-    await expect(page.locator(`td[data-day="${day}"] button`)).toBeEnabled();
+    await expect(await showDate(page, day)).toBeEnabled();
     await seedBooking({ booking_date: day });
     await openBookingForm(page);
     await choose(page, "Day", /Choose a date/);
-    await expect(page.locator(`td[data-day="${day}"] button`)).toBeDisabled();
+    await expect(await showDate(page, day)).toBeDisabled();
   });
 });
 

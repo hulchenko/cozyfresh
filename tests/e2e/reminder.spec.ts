@@ -24,17 +24,15 @@ test("E2E-14 the reminder goes out once, and its link opens the cancel page", as
 
   const first = await cron(request, "/api/cron/reminders");
   expect(first.status()).toBe(200);
-  expect(await first.json()).toEqual({
-    success: true,
-    total: 1,
-    sent: 1,
-    failed: 0,
-  });
+  expect(await first.json()).toEqual({ success: true, result: "sent" });
   const [email] = await outbox.to("remind@example.com");
   expect(email.subject).toMatch(/reminder/i);
 
   const again = await cron(request, "/api/cron/reminders");
-  expect(await again.json()).toMatchObject({ total: 0, sent: 0 });
+  expect(await again.json()).toEqual({
+    success: true,
+    result: "none",
+  });
   expect(await outbox.to("remind@example.com")).toHaveLength(1);
 
   const link = email.html.match(/href="([^"]*\/cancel\/[\w-]{32})"/)![1];

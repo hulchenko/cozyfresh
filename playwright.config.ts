@@ -46,9 +46,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: process.env.E2E_SKIP_BUILD
-      ? `pnpm exec next start -p ${PORT}`
-      : `pnpm build && pnpm exec next start -p ${PORT}`,
+    command: `${process.env.E2E_SKIP_BUILD ? "" : "pnpm build && "}pnpm exec next start -p ${PORT} 2>&1 | tee .next/e2e-server.log`,
     url: BASE_URL,
     reuseExistingServer: false,
     timeout: 300_000,

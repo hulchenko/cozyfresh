@@ -128,3 +128,22 @@ test("the contact form works on a phone", async ({ page }) => {
   await form.getByRole("button", { name: /send message/i }).tap();
   await expect(page.getByText("Thanks! Your message was sent.")).toBeVisible();
 });
+
+test("on a phone the type cards stack and the repeat choices fit", async ({
+  page,
+}) => {
+  await openBookingForm(page);
+  const cards = page
+    .getByRole("group", { name: "Type of cleaning", exact: true })
+    .locator("label");
+  const [first, second] = await Promise.all(
+    [0, 1].map((i) => cards.nth(i).boundingBox())
+  );
+  expect(second!.y).toBeGreaterThan(first!.y + first!.height - 1);
+  const repeat = page.getByRole("group", {
+    name: "Repeat this visit",
+    exact: true,
+  });
+  await expect(repeat.locator("label")).toHaveCount(4);
+  expect(await noSideScroll(page)).toBe(true);
+});

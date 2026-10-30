@@ -73,6 +73,15 @@ const cases: [string, Journey][] = [
       notes: "Two cats, one allergic child",
     },
   ],
+  ["a weekly regular clean", { frequency: "weekly" }],
+  [
+    "a deep clean that repeats every 2 weeks",
+    { service: "deep-clean", size: "large", frequency: "biweekly" },
+  ],
+  [
+    "a monthly regular clean in Cochrane",
+    { frequency: "monthly", city: "cochrane" },
+  ],
   ["a bachelor suite", { bedrooms: 1, bathrooms: 1, kitchens: 1 }],
   ["booked far ahead", { date: openDate(60) }],
   ["booked for the last day on offer", { date: lastBookableDate() }],
@@ -114,7 +123,7 @@ for (const [name, journey] of cases) {
       estimated_total_cents: price.totalCents,
       billable_hours: price.billableHours,
     });
-    expect(booking.frequency).toBe("one-time");
+    expect(booking.frequency).toBe(journey.frequency ?? "one-time");
     if (journey.parking)
       expect(booking.parking_instructions).toBe(journey.parking);
     if (journey.access) expect(booking.access_details).toBe(journey.access);

@@ -41,6 +41,13 @@ export const SERVICE_LABELS = {
   "deep-clean": "Deep clean",
 } as const;
 
+export const FREQUENCY_LABELS = {
+  "one-time": "Just this once",
+  weekly: "Weekly",
+  biweekly: "Every 2 weeks",
+  monthly: "Monthly",
+} as const;
+
 const PET_LABELS = {
   none: "No pets",
   light: "Light",
@@ -71,6 +78,8 @@ export type Journey = {
   bedsheets?: number;
   staircases?: number;
   date?: string;
+  /** How often the customer wants the visit; one time when left out. */
+  frequency?: keyof typeof FREQUENCY_LABELS;
   city?: City;
   parking?: string;
   access?: string;
@@ -262,6 +271,13 @@ export async function fillBooking(page: Page, journey: Journey = {}) {
   }
 
   await pickDate(page, journey.date ?? openDate());
+  if (journey.frequency) {
+    await choose(
+      page,
+      "Repeat this visit",
+      FREQUENCY_LABELS[journey.frequency]
+    );
+  }
 
   await page.getByLabel("Your name *").fill(who.name);
   await page.getByLabel("Email *").fill(who.email);

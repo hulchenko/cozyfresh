@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { BlockedDays } from "@/components/admin/BlockedDays";
 import { BookingCard } from "@/components/admin/BookingCard";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 export default async function AdminDashboardPage({
   searchParams,
 }: PageProps<"/admin/dashboard">) {
+  await connection();
   const session = await auth();
   if (!session?.user) redirect("/admin/login");
 

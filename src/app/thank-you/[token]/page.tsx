@@ -11,6 +11,7 @@ import {
 } from "@/lib/pricing-calculator";
 import { CleaningFrequency } from "@/types/booking";
 import Link from "next/link";
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { CircleSlash } from "lucide-react";
 import { StatusCard } from "@/components/booking/StatusCard";
@@ -18,6 +19,7 @@ import { StatusCard } from "@/components/booking/StatusCard";
 export default async function ThankYouPage({
   params,
 }: PageProps<"/thank-you/[token]">) {
+  await connection();
   const { token } = await params;
   const booking = await getBookingByToken(token);
   if (!booking) notFound();
