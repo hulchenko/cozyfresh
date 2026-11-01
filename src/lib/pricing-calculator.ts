@@ -9,7 +9,7 @@ import {
   type BookingDetails,
   type PriceBreakdown,
   type PriceLineItem,
-  type ServiceType,
+  ServiceType,
 } from "@/types/booking";
 
 export function calculateBookingPrice(
@@ -18,147 +18,85 @@ export function calculateBookingPrice(
   const lineItems: PriceLineItem[] = [];
   let totalMinutes = 0;
 
-  const isDeep = isDeepCleaning(formData.serviceType as ServiceType);
-  const isSmallProperty =
-    formData.squareFootage <
-    PRICING_CONFIG.roomTimes.regular.smallProperty.threshold;
+  const service = isDeepCleaning(formData.serviceType as ServiceType)
+    ? ServiceType.DEEP_CLEAN
+    : ServiceType.REGULAR;
+  const size =
+    formData.squareFootage < PRICING_CONFIG.homeSizeThreshold
+      ? "small"
+      : "large";
+  const rooms = PRICING_CONFIG.roomTimes[service][size];
+  const items = PRICING_CONFIG.itemTimes[service];
+  const { fixedTimes } = PRICING_CONFIG;
 
-  // Determine minutes per room based on service type
-  let minutesPerRoom: number;
-  if (isDeep) {
-    // Deep cleaning: always 60 min/room, not affected by square footage
-    minutesPerRoom = PRICING_CONFIG.roomTimes.deepCleaning.minutesPerRoom;
-  } else {
-    // Regular: 45 min for <1200 sqft, 55 min for >=1200 sqft
-    minutesPerRoom = isSmallProperty
-      ? PRICING_CONFIG.roomTimes.regular.smallProperty.minutesPerRoom
-      : PRICING_CONFIG.roomTimes.regular.largeProperty.minutesPerRoom;
-  }
+  const addTime = (description: string, minutes: number) => {
+    totalMinutes += minutes;
+    lineItems.push({ description, minutes, price: 0 });
+  };
+  const counted = (count: number, word: string) =>
+    `${count} ${word}${count > 1 ? "s" : ""}`;
 
-  // Bedrooms
   if (formData.bedrooms > 0) {
-    const minutes = formData.bedrooms * minutesPerRoom;
-    totalMinutes += minutes;
-    lineItems.push({
-      description: `${formData.bedrooms} Bedroom${formData.bedrooms > 1 ? "s" : ""}`,
-      minutes,
-      price: 0,
-    });
+    addTime(
+      counted(formData.bedrooms, "Bedroom"),
+      formData.bedrooms * rooms.bedroom
+    );
   }
 
-  // Bathrooms
   if (formData.bathrooms > 0) {
-    const minutes = formData.bathrooms * minutesPerRoom;
-    totalMinutes += minutes;
-    lineItems.push({
-      description: `${formData.bathrooms} Bathroom${formData.bathrooms > 1 ? "s" : ""}`,
-      minutes,
-      price: 0,
-    });
+    addTime(
+      counted(formData.bathrooms, "Bathroom"),
+      formData.bathrooms * rooms.bathroom
+    );
   }
 
-  // Kitchens (90 min for deep clean, 60 min for regular)
-  if (formData.kitchens > 0) {
-    const kitchenMinutes = isDeep
-      ? PRICING_CONFIG.roomTimes.deepCleaning.kitchen
-      : PRICING_CONFIG.fixedTimes.kitchen;
-    const minutes = formData.kitchens * kitchenMinutes;
-    totalMinutes += minutes;
-    lineItems.push({
-      description: `${formData.kitchens} Kitchen${formData.kitchens > 1 ? "s" : ""}`,
-      minutes,
-      price: 0,
-    });
+  const mainFloor = new Set(formData.mainFloor);
+  if (mainFloor.size > 0) {
+    addTime(
+      "Main floor",
+      [...mainFloor].reduce((sum, area) => sum + rooms.mainFloor[area], 0)
+    );
   }
 
-  // Laundry Room
-  if (formData.hasLaundryRoom) {
-    const minutes = PRICING_CONFIG.fixedTimes.laundryRoom;
-    totalMinutes += minutes;
-    lineItems.push({
-      description: "Laundry Room",
-      minutes,
-      price: 0,
-    });
-  }
+  if (formData.hasBasement) addTime("Basement", rooms.basement);
 
-  // Basement (uses same minutesPerRoom logic as bedrooms/bathrooms)
-  if (formData.hasBasement) {
-    const minutes = minutesPerRoom;
-    totalMinutes += minutes;
-    lineItems.push({
-      description: "Basement",
-      minutes,
-      price: 0,
-    });
-  }
+  if (formData.hasLaundryRoom) addTime("Laundry Room", fixedTimes.laundryRoom);
 
-  // Staircases
   if (formData.staircases > 0) {
-    const minutes = formData.staircases * PRICING_CONFIG.fixedTimes.staircase;
-    totalMinutes += minutes;
-    lineItems.push({
-      description: `${formData.staircases} Staircase${formData.staircases > 1 ? "s" : ""}`,
-      minutes,
-      price: 0,
-    });
+    addTime(
+      counted(formData.staircases, "Staircase"),
+      formData.staircases * fixedTimes.staircase
+    );
   }
 
-  // Fridge
   if (formData.fridge !== FridgeCondition.NONE) {
-    const minutes = PRICING_CONFIG.fixedTimes.fridge[formData.fridge];
-    totalMinutes += minutes;
-    lineItems.push({
-      description: fridgeLabel(formData.fridge) ?? "Fridge",
-      minutes,
-      price: 0,
-    });
+    addTime(
+      fridgeLabel(formData.fridge) ?? "Fridge",
+      fixedTimes.fridge[formData.fridge]
+    );
   }
 
-  // Oven
-  if (formData.cleanOven) {
-    const minutes = PRICING_CONFIG.fixedTimes.oven;
-    totalMinutes += minutes;
-    lineItems.push({
-      description: "Oven Deep Clean",
-      minutes,
-      price: 0,
-    });
-  }
+  if (formData.cleanOven) addTime("Oven Deep Clean", fixedTimes.oven);
 
-  // Blinds/Curtains
   if (formData.blindsWindows > 0) {
-    const minutes =
-      formData.blindsWindows * PRICING_CONFIG.fixedTimes.blindsPerWindow;
-    totalMinutes += minutes;
-    lineItems.push({
-      description: `Blinds/Curtains (${formData.blindsWindows} windows)`,
-      minutes,
-      price: 0,
-    });
+    addTime(
+      `Blinds/Curtains (${formData.blindsWindows} windows)`,
+      formData.blindsWindows * items.blindsPerWindow
+    );
   }
 
-  // Bedsheet Changes
   if (formData.bedsheetChanges > 0) {
-    const minutes =
-      formData.bedsheetChanges * PRICING_CONFIG.fixedTimes.bedsheetChange;
-    totalMinutes += minutes;
-    lineItems.push({
-      description: `${formData.bedsheetChanges} Bedsheet Change${formData.bedsheetChanges > 1 ? "s" : ""}`,
-      minutes,
-      price: 0,
-    });
+    addTime(
+      counted(formData.bedsheetChanges, "Bedsheet Change"),
+      formData.bedsheetChanges * items.bedsheetChange
+    );
   }
 
-  // Windows (time-based)
   if (formData.windows > 0) {
-    const minutes = formData.windows * PRICING_CONFIG.fixedTimes.window;
-    totalMinutes += minutes;
-    lineItems.push({
-      description: `${formData.windows} Window${formData.windows > 1 ? "s" : ""}`,
-      minutes,
-      price: 0,
-    });
+    addTime(
+      counted(formData.windows, "Window"),
+      formData.windows * items.window
+    );
   }
 
   // Furniture Cleaning

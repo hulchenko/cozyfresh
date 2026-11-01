@@ -1,4 +1,4 @@
-import { fridgeLabel } from "@/lib/booking-utils";
+import { fridgeLabel, mainFloorValue } from "@/lib/booking-utils";
 import type { BookingDetails } from "@/types/booking";
 import { calculateBookingPrice } from "@/lib/pricing-calculator";
 import { CITY_LABELS, PRICING_CONFIG } from "@/lib/pricing-config";
@@ -51,10 +51,11 @@ export function buildEstimateView(details: BookingDetails): EstimateView {
   const price = calculateBookingPrice(details);
   const { furnitureCleaning: furniture } = details;
 
+  const mainFloor = mainFloorValue(details.mainFloor);
   const rooms = [
     details.bedrooms > 0 && count(details.bedrooms, "bedroom"),
     details.bathrooms > 0 && count(details.bathrooms, "bathroom"),
-    details.kitchens > 0 && count(details.kitchens, "kitchen"),
+    mainFloor && `Main floor: ${mainFloor}`,
   ].filter((room): room is string => !!room);
 
   const extras = [

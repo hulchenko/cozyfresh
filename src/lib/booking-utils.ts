@@ -3,6 +3,7 @@ import {
   BookingFormData,
   CleaningFrequency,
   FridgeCondition,
+  MainFloorArea,
   ServiceType,
 } from "@/types/booking";
 
@@ -28,6 +29,28 @@ const FRIDGE_LABELS: Record<
   [FridgeCondition.EMPTIED]: "Fridge, emptied out",
   [FridgeCondition.FULL]: "Fridge, full",
 };
+
+const MAIN_FLOOR_LABELS: Record<MainFloorArea, string> = {
+  [MainFloorArea.KITCHEN]: "Kitchen",
+  [MainFloorArea.LIVING_ROOM]: "Living room",
+  [MainFloorArea.DINING_ROOM]: "Dining room",
+  [MainFloorArea.PANTRY]: "Pantry",
+  [MainFloorArea.ENTRANCE_HALLWAYS]: "Entrance and hallways",
+};
+
+const MAIN_FLOOR_ORDER = Object.values(MainFloorArea);
+
+/** The areas in the price table's order, whatever order they were picked in. */
+export const sortMainFloor = (areas: readonly string[]): MainFloorArea[] =>
+  MAIN_FLOOR_ORDER.filter((area) => areas.includes(area));
+
+/** "All areas" or the areas by name, or null when none were picked. */
+export function mainFloorValue(areas: readonly string[]): string | null {
+  const picked = sortMainFloor(areas);
+  if (picked.length === 0) return null;
+  if (picked.length === MAIN_FLOOR_ORDER.length) return "All areas";
+  return picked.map((area) => MAIN_FLOOR_LABELS[area]).join(", ");
+}
 
 /** How the fridge is worded to the customer and the cleaner, or null when there is none. */
 export function fridgeLabel(fridge: string): string | null {

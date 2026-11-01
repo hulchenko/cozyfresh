@@ -147,3 +147,32 @@ test("on a phone the type cards stack and the repeat choices fit", async ({
   await expect(repeat.locator("label")).toHaveCount(4);
   expect(await noSideScroll(page)).toBe(true);
 });
+
+test("on a phone the home size buttons share a row, as do 'Pick areas' and 'Skip main floor'", async ({
+  page,
+}) => {
+  await openBookingForm(page);
+  const box = (group: string, label: RegExp) =>
+    page
+      .getByRole("group", { name: group, exact: true })
+      .locator("label")
+      .filter({ hasText: label })
+      .boundingBox();
+
+  const [small, large] = await Promise.all([
+    box("Home size", /^Under 1,200/),
+    box("Home size", /^1,200 sq ft or more/),
+  ]);
+  expect(large!.y).toBeCloseTo(small!.y, 0);
+  expect(large!.x).toBeGreaterThan(small!.x + small!.width - 1);
+
+  const [whole, pick, skip] = await Promise.all([
+    box("Main floor", /^Whole main floor/),
+    box("Main floor", /^Pick areas/),
+    box("Main floor", /^Skip main floor/),
+  ]);
+  expect(pick!.y).toBeGreaterThan(whole!.y + whole!.height - 1);
+  expect(skip!.y).toBeCloseTo(pick!.y, 0);
+  expect(skip!.x).toBeGreaterThan(pick!.x + pick!.width - 1);
+  expect(await noSideScroll(page)).toBe(true);
+});

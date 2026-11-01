@@ -82,10 +82,7 @@ export default function TermsPage() {
                 <li>Actual property size and layout</li>
                 <li>Number of rooms, bathrooms, and levels</li>
                 <li>Property condition and cleaning requirements</li>
-                <li>
-                  Type of service requested (standard, deep clean, move-in/out,
-                  etc.)
-                </li>
+                <li>Type of service requested (regular or deep clean)</li>
                 <li>Any additional services or special requests</li>
               </ul>
               <p>

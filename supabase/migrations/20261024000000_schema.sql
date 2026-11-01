@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS bookings (
   square_footage INTEGER NOT NULL,
   bedrooms INTEGER NOT NULL,
   bathrooms INTEGER NOT NULL,
-  kitchens INTEGER NOT NULL,
+  main_floor TEXT[] NOT NULL DEFAULT '{}' CHECK (main_floor <@ ARRAY['kitchen', 'living-room', 'dining-room', 'pantry', 'entrance-hallways']),
   windows INTEGER NOT NULL DEFAULT 0,
   pet_hair_level TEXT NOT NULL,
 

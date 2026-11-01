@@ -10,6 +10,7 @@ import { ChoiceGroup } from "@/components/booking/ChoiceGroup";
 import type { UpdateField } from "@/hooks/useBookingForm";
 import { GroupTitle } from "@/components/booking/GroupTitle";
 import { ModalDialog } from "@/components/booking/ModalDialog";
+import { ToggleTile } from "@/components/booking/ToggleTile";
 import { Stepper } from "@/components/booking/Stepper";
 import { formatCents } from "@/lib/pricing-calculator";
 import { PRICING_CONFIG } from "@/lib/pricing-config";
@@ -86,17 +87,17 @@ export function ExtrasDialog({
       <section>
         <GroupTitle>Extra areas</GroupTitle>
         <div className="grid grid-cols-2 gap-2">
-          <AreaTile
+          <ToggleTile
             label="Basement"
             checked={formData.hasBasement}
             onChange={(checked) => updateField("hasBasement", checked)}
           />
-          <AreaTile
+          <ToggleTile
             label="Laundry room"
             checked={formData.hasLaundryRoom}
             onChange={(checked) => updateField("hasLaundryRoom", checked)}
           />
-          <AreaTile
+          <ToggleTile
             label="Fridge"
             checked={hasFridge}
             onChange={(checked) =>
@@ -106,7 +107,7 @@ export function ExtrasDialog({
               )
             }
           />
-          <AreaTile
+          <ToggleTile
             label="Oven (deep clean)"
             checked={formData.cleanOven}
             onChange={(checked) => updateField("cleanOven", checked)}
@@ -184,35 +185,5 @@ export function ExtrasDialog({
         />
       </section>
     </ModalDialog>
-  );
-}
-
-/** A tick box drawn as a button. */
-function AreaTile({
-  label,
-  checked,
-  onChange,
-}: {
-  label: string;
-  checked: boolean;
-  onChange: (checked: boolean) => void;
-}) {
-  return (
-    <label
-      className={cn(
-        "flex cursor-pointer items-center justify-center rounded-lg border px-3 py-2.5 text-center text-sm transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary",
-        checked
-          ? "border-primary bg-tint font-semibold text-primary"
-          : "border-border bg-card text-foreground hover:border-primary"
-      )}
-    >
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={(e) => onChange(e.target.checked)}
-        className="sr-only"
-      />
-      {label}
-    </label>
   );
 }

@@ -3,6 +3,8 @@ import {
   CleaningFrequency,
   FormErrors,
   FridgeCondition,
+  MainFloorArea,
+  MainFloorChoice,
   PetHairLevel,
   ServiceType,
 } from "@/types/booking";
@@ -114,7 +116,12 @@ const bookingFormSchema = z.object({
   squareFootage: z.number().int().min(1, "Please choose your home size"),
   bedrooms: z.number().int().min(0).max(20),
   bathrooms: z.number().int().min(0).max(20),
-  kitchens: z.number().int().min(0).max(10),
+  mainFloor: z
+    .array(z.nativeEnum(MainFloorArea))
+    .refine(
+      (areas) => new Set(areas).size === areas.length,
+      "Each main floor area can only be picked once"
+    ),
   windows: z.number().int().min(0).max(50),
   petHairLevel: z.nativeEnum(PetHairLevel, {
     errorMap: () => ({ message: "Please select pet hair level" }),
@@ -187,15 +194,15 @@ const requireOneRoom = (
   {
     bedrooms,
     bathrooms,
-    kitchens,
-  }: { bedrooms: number; bathrooms: number; kitchens: number },
+    mainFloor,
+  }: { bedrooms: number; bathrooms: number; mainFloor: MainFloorArea[] },
   ctx: z.RefinementCtx
 ) => {
-  if (bedrooms + bathrooms + kitchens === 0) {
+  if (bedrooms + bathrooms + mainFloor.length === 0) {
     ctx.addIssue({
       code: z.ZodIssueCode.custom,
       path: ["rooms"],
-      message: "Please add at least one bedroom, bathroom or kitchen",
+      message: "Please add at least one bedroom, bathroom or main floor area",
     });
   }
 };
@@ -208,8 +215,15 @@ export const bookingSubmissionSchema = bookingFormSchema
   .superRefine(requireOneRoom);
 
 /** What the booking form checks before it sends. */
-export const bookingFormValidator =
-  bookingFormSchema.superRefine(requireOneRoom);
+export const bookingFormValidator = bookingFormSchema
+  .extend({
+    mainFloorChoice: z.nativeEnum(MainFloorChoice, {
+      errorMap: () => ({
+        message: "Please choose an option for the main floor",
+      }),
+    }),
+  })
+  .superRefine(requireOneRoom);
 
 export function zodErrorsToFormErrors(error: ZodError): FormErrors {
   const errors: FormErrors = {};

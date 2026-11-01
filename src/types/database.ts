@@ -22,7 +22,7 @@ export interface Database {
           square_footage: number;
           bedrooms: number;
           bathrooms: number;
-          kitchens: number;
+          main_floor: string[];
           windows: number;
           pet_hair_level: string;
           frequency: string;
@@ -65,7 +65,7 @@ export interface Database {
           square_footage: number;
           bedrooms: number;
           bathrooms: number;
-          kitchens: number;
+          main_floor?: string[];
           windows?: number;
           pet_hair_level: string;
           frequency?: string;

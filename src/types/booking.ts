@@ -17,6 +17,22 @@ export enum PetHairLevel {
   HEAVY = "heavy",
 }
 
+/** The areas of the main floor, in the order the price table lists them. */
+export enum MainFloorArea {
+  KITCHEN = "kitchen",
+  LIVING_ROOM = "living-room",
+  DINING_ROOM = "dining-room",
+  PANTRY = "pantry",
+  ENTRANCE_HALLWAYS = "entrance-hallways",
+}
+
+/** The card the customer chose for the main floor. */
+export enum MainFloorChoice {
+  WHOLE = "whole",
+  PICK = "pick",
+  SKIP = "skip",
+}
+
 /** How the fridge is when we arrive. Full means we empty it first. */
 export enum FridgeCondition {
   NONE = "none",
@@ -49,7 +65,8 @@ export interface BookingDetails {
   squareFootage: number;
   bedrooms: number;
   bathrooms: number;
-  kitchens: number;
+  /** The main floor areas to clean; empty when none. */
+  mainFloor: MainFloorArea[];
   windows: number;
   petHairLevel: PetHairLevel;
 
@@ -85,7 +102,11 @@ export interface BookingDetails {
 }
 
 /** Form state. Bookings are date-only, no time selection. */
-export type BookingFormData = BookingDetails & { selectedDate: Date | null };
+export type BookingFormData = BookingDetails & {
+  selectedDate: Date | null;
+  /** Null until the customer chooses a main floor card; the form cannot be sent before. */
+  mainFloorChoice: MainFloorChoice | null;
+};
 
 /** What the server receives: the date travels as YYYY-MM-DD, never as an instant. */
 export type BookingSubmission = BookingDetails & { selectedDate: string };

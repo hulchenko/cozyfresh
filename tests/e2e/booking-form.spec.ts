@@ -17,6 +17,8 @@ import {
   openNotes,
   outbox,
   pickDate,
+  pickMainFloor,
+  WHOLE_FLOOR,
   resetWorld,
   seedBooking,
   sendButton,
@@ -37,8 +39,9 @@ test.describe("E2E-04 the booking form", () => {
     await openBookingForm(page);
     await expect(page.getByLabel("Bedrooms count")).toHaveText("2");
     await expect(page.getByLabel("Bathrooms count")).toHaveText("1");
-    await expect(page.getByLabel("Kitchens count")).toHaveText("1");
-    await expect(estimate(page)).toContainText("$180.00");
+    await expect(page.getByLabel("Kitchens count")).toHaveCount(0);
+    await expect(page.getByLabel(/^Whole main floor/)).not.toBeChecked();
+    await expect(estimate(page)).toContainText("$180.00"); // the 2 h minimum
     await expect(estimate(page)).toContainText("+ GST");
   });
 
@@ -57,6 +60,9 @@ test.describe("E2E-04 the booking form", () => {
     await expect(
       page.getByText("Please enter your street address")
     ).toBeVisible();
+    await expect(
+      page.getByText("Please choose an option for the main floor")
+    ).toBeVisible();
     expect(await storedBookings()).toHaveLength(0);
   });
 
@@ -64,14 +70,18 @@ test.describe("E2E-04 the booking form", () => {
     await openBookingForm(page);
     await setRooms(page, "Bedrooms", 0);
     await setRooms(page, "Bathrooms", 0);
-    await setRooms(page, "Kitchens", 0);
+    await pickMainFloor(page, []);
     await submitBooking(page);
     await expect(
-      page.getByText("Please add at least one bedroom, bathroom or kitchen")
+      page.getByText(
+        "Please add at least one bedroom, bathroom or main floor area"
+      )
     ).toBeVisible();
-    await setRooms(page, "Kitchens", 1);
+    await choose(page, "Main floor", /^Whole main floor/);
     await expect(
-      page.getByText("Please add at least one bedroom, bathroom or kitchen")
+      page.getByText(
+        "Please add at least one bedroom, bathroom or main floor area"
+      )
     ).toBeHidden();
   });
 
@@ -172,6 +182,7 @@ test.describe("E2E-04 the booking form", () => {
     page,
   }) => {
     await openBookingForm(page);
+    await pickMainFloor(page, WHOLE_FLOOR);
     await page.getByLabel("Your name *").fill("Anna Smith");
     await page.getByLabel("Email *").fill("anna@example.com");
     await page.getByLabel("Phone *").fill("(403) 555-0123");
@@ -194,6 +205,7 @@ test.describe("E2E-04 the booking form", () => {
 test.describe("E2E-04c basic checks on what the customer types", () => {
   const send = async (page: Page, o: Record<string, string>) => {
     await openBookingForm(page);
+    await pickMainFloor(page, WHOLE_FLOOR);
     const who = { ...customer(), ...o };
     await page.getByLabel("Your name *").fill(who.name);
     await page.getByLabel("Email *").fill(who.email);
@@ -334,6 +346,7 @@ test.describe("E2E-04b next available day", () => {
   async function fillBookingExceptDay(page: Page) {
     const who = customer();
     await openBookingForm(page);
+    await pickMainFloor(page, WHOLE_FLOOR);
     await page.getByLabel("Your name *").fill(who.name);
     await page.getByLabel("Email *").fill(who.email);
     await page.getByLabel("Phone *").fill(who.phone);

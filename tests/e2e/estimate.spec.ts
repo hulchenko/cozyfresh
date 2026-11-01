@@ -14,16 +14,15 @@ import {
 test.beforeEach(resetWorld);
 test.setTimeout(60_000);
 
-// The big example from the design review: 850 minutes of work, billed as 7 h 15 min.
+// The big example from the design review: 1,080 minutes of work, billed as 9 h.
 const journey: Journey = {
   bedrooms: 1,
   bathrooms: 3,
-  kitchens: 2,
   windows: 4,
   extras: ["laundry", "basement", "oven"],
   fridge: "full",
   staircases: 7,
-  blinds: 5,
+  blinds: 6,
   bedsheets: 6,
   furniture: { oneSeater: 1, twoSeater: 2, threeSeater: 3, chair: 4 },
   pets: "light",
@@ -39,25 +38,25 @@ test("E2E-15 the estimate card explains the price without per-item minutes", asy
 
   const card = page.locator("aside[aria-label='Your estimate']");
   await expect(card).toContainText(dollars(price.subtotalCents));
-  await expect(card).toContainText("$1,472.50");
+  await expect(card).toContainText("$1,630.00");
   await expect(card).toContainText("+ GST");
-  await expect(card).toContainText("About 7 h 15 min with 2 cleaners");
+  await expect(card).toContainText("About 9 h with 2 cleaners");
 
   await expect(card.getByText("What we'll clean")).toBeVisible();
   await expect(card.getByText("What you pay")).toBeVisible();
   for (const chip of [
     "1 bedroom",
     "3 bathrooms",
-    "2 kitchens",
+    "Main floor: All areas",
     "Laundry room",
     "7 staircases",
-    "Blinds · 5 windows",
+    "Blinds · 6 windows",
     "6 bedsheet changes",
   ]) {
     await expect(card.getByText(chip, { exact: true })).toBeVisible();
   }
   for (const [label, amount] of [
-    ["Cleaning", "$652.50"],
+    ["Cleaning", "$810.00"],
     ["Upholstery", "$750.00"],
     ["Pet hair", "$20.00"],
     ["Travel fee", "$50.00"],
@@ -82,17 +81,17 @@ test("E2E-15 the estimate card explains the price without per-item minutes", asy
 test("E2E-15 the working is one tap away and adds up", async ({ page }) => {
   await fillBooking(page, journey);
   const card = page.locator("aside[aria-label='Your estimate']");
-  await expect(card.getByText("14 h 10 min")).toBeHidden();
+  await expect(card.getByText("18 h", { exact: true })).toBeHidden();
   await card.getByText("How is the time worked out?").click();
-  await expect(card.getByText("14 h 10 min")).toBeVisible();
-  await expect(card.getByText("7 h 5 min")).toBeVisible();
-  await expect(card.locator("details")).toContainText("$652.50");
+  await expect(card.getByText("18 h", { exact: true })).toBeVisible();
+  await expect(card.getByText("9 h", { exact: true }).first()).toBeVisible();
+  await expect(card.locator("details")).toContainText("$810.00");
 });
 
 test("E2E-15 a small clean says it is at the two-hour minimum", async ({
   page,
 }) => {
-  await fillBooking(page, {});
+  await fillBooking(page, { bedrooms: 1, bathrooms: 1, mainFloor: [] });
   const card = page.locator("aside[aria-label='Your estimate']");
   await expect(card).toContainText("$180.00");
   await expect(card).toContainText("(minimum)");

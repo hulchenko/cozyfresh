@@ -19,6 +19,7 @@ import {
   buildBookingNotes,
   getRecurringFrequency,
   isBookableDate,
+  sortMainFloor,
 } from "@/lib/booking-utils";
 
 const MAX_UPCOMING_BOOKINGS_PER_CUSTOMER = 3;
@@ -137,7 +138,7 @@ export async function createBooking(
     square_footage: formData.squareFootage,
     bedrooms: formData.bedrooms,
     bathrooms: formData.bathrooms,
-    kitchens: formData.kitchens,
+    main_floor: sortMainFloor(formData.mainFloor),
     windows: formData.windows,
     pet_hair_level: formData.petHairLevel,
     frequency: getRecurringFrequency(formData) ?? CleaningFrequency.ONE_TIME,

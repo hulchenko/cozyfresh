@@ -39,17 +39,17 @@ describe("the big example", () => {
   const v = view(BIG);
 
   it("keeps the totals in cents", () => {
-    expect(v.subtotalCents).toBe(147250);
-    expect(v.gstCents).toBe(7363);
-    expect(v.totalCents).toBe(154613);
+    expect(v.subtotalCents).toBe(163000);
+    expect(v.gstCents).toBe(8150);
+    expect(v.totalCents).toBe(171150);
   });
 
   it("explains the time without per-item minutes", () => {
     expect(v.time).toEqual({
       cleaners: 2,
-      workMinutes: 850,
-      perCleanerMinutes: 425,
-      billableMinutes: 435,
+      workMinutes: 1080,
+      perCleanerMinutes: 540,
+      billableMinutes: 540,
       atMinimum: false,
       minimumMinutes: 120,
       hourlyRateCents: 9000,
@@ -57,14 +57,18 @@ describe("the big example", () => {
   });
 
   it("lists what gets cleaned, in plain words", () => {
-    expect(v.rooms).toEqual(["1 bedroom", "3 bathrooms", "2 kitchens"]);
+    expect(v.rooms).toEqual([
+      "1 bedroom",
+      "3 bathrooms",
+      "Main floor: All areas",
+    ]);
     expect(v.extras).toEqual([
       "Laundry room",
       "Basement",
       "7 staircases",
       "Fridge, full",
       "Oven",
-      "Blinds · 5 windows",
+      "Blinds · 6 windows",
       "6 bedsheet changes",
       "4 windows",
     ]);
@@ -75,8 +79,8 @@ describe("the big example", () => {
       {
         key: "cleaning",
         label: "Cleaning",
-        detail: "2 cleaners · about 7 h 15 min",
-        cents: 65250,
+        detail: "2 cleaners · about 9 h",
+        cents: 81000,
       },
       {
         key: "upholstery",
@@ -99,11 +103,20 @@ describe("the big example", () => {
 describe("what is left out", () => {
   it("a plain clean has one line and no extras", () => {
     const v = view();
-    expect(v.rooms).toEqual(["2 bedrooms", "1 bathroom", "1 kitchen"]);
+    expect(v.rooms).toEqual(["2 bedrooms", "1 bathroom"]);
     expect(v.extras).toEqual([]);
     expect(v.lines.map((l) => l.key)).toEqual(["cleaning"]);
     expect(v.lines[0].cents).toBe(18000);
     expect(v.lines[0].detail).toBe("2 cleaners · about 2 h");
+  });
+
+  it("names the main floor areas that were picked, in the table's order", () => {
+    expect(view({ mainFloor: ["pantry", "kitchen"] }).rooms).toContain(
+      "Main floor: Kitchen, Pantry"
+    );
+    expect(view({ mainFloor: ["entrance-hallways"] }).rooms).toContain(
+      "Main floor: Entrance and hallways"
+    );
   });
 
   it("no travel line in Calgary, no pet line without pets", () => {
@@ -152,7 +165,7 @@ describe("the two-hour minimum", () => {
   it("is flagged when the work is shorter", () => {
     const v = view();
     expect(v.time.atMinimum).toBe(true);
-    expect(v.time.workMinutes).toBe(195);
+    expect(v.time.workMinutes).toBe(180);
     expect(v.time.billableMinutes).toBe(120);
   });
 

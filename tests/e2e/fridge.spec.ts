@@ -58,9 +58,14 @@ test.describe("E2E-17 the fridge choice", () => {
   test("the estimate follows the choice: none, emptied out, full", async ({
     page,
   }) => {
-    const none = expectedPrice({}).subtotalCents;
-    const emptied = expectedPrice({ fridge: "emptied" }).subtotalCents;
-    const full = expectedPrice({ fridge: "full" }).subtotalCents;
+    // The form opens with no main floor chosen, so only the rooms are priced.
+    const rooms = { mainFloor: [] };
+    const none = expectedPrice(rooms).subtotalCents;
+    const emptied = expectedPrice({
+      ...rooms,
+      fridge: "emptied",
+    }).subtotalCents;
+    const full = expectedPrice({ ...rooms, fridge: "full" }).subtotalCents;
     expect(emptied).toBeGreaterThan(none);
     expect(full).toBeGreaterThan(emptied);
 

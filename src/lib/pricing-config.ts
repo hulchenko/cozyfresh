@@ -1,4 +1,9 @@
-import { FridgeCondition, ServiceType, type City } from "@/types/booking";
+import {
+  FridgeCondition,
+  MainFloorArea,
+  ServiceType,
+  type City,
+} from "@/types/booking";
 
 export const PRICING_CONFIG = {
   hourlyRate: {
@@ -13,24 +18,82 @@ export const PRICING_CONFIG = {
 
   billingIncrement: 15, // minutes
 
+  // Homes under this size are "small"; this size and over are "large".
+  homeSizeThreshold: 1200, // sq ft
+
+  // Work minutes, both cleaners' time added up. One column per service and
+  // home size. The main floor total is the sum of its five areas.
   roomTimes: {
-    regular: {
-      smallProperty: {
-        threshold: 1200, // sq ft
-        minutesPerRoom: 45,
+    [ServiceType.REGULAR]: {
+      small: {
+        bedroom: 60,
+        bathroom: 60,
+        basement: 60,
+        mainFloor: {
+          [MainFloorArea.KITCHEN]: 120,
+          [MainFloorArea.LIVING_ROOM]: 30,
+          [MainFloorArea.DINING_ROOM]: 20,
+          [MainFloorArea.PANTRY]: 25,
+          [MainFloorArea.ENTRANCE_HALLWAYS]: 15,
+        },
       },
-      largeProperty: {
-        minutesPerRoom: 55,
+      large: {
+        bedroom: 60,
+        bathroom: 90,
+        basement: 90,
+        mainFloor: {
+          [MainFloorArea.KITCHEN]: 180,
+          [MainFloorArea.LIVING_ROOM]: 45,
+          [MainFloorArea.DINING_ROOM]: 25,
+          [MainFloorArea.PANTRY]: 30,
+          [MainFloorArea.ENTRANCE_HALLWAYS]: 20,
+        },
       },
     },
-    deepCleaning: {
-      minutesPerRoom: 60,
-      kitchen: 90, // Deep clean has longer kitchen time
+    [ServiceType.DEEP_CLEAN]: {
+      small: {
+        bedroom: 90,
+        bathroom: 90,
+        basement: 90,
+        mainFloor: {
+          [MainFloorArea.KITCHEN]: 180,
+          [MainFloorArea.LIVING_ROOM]: 45,
+          [MainFloorArea.DINING_ROOM]: 30,
+          [MainFloorArea.PANTRY]: 35,
+          [MainFloorArea.ENTRANCE_HALLWAYS]: 25,
+        },
+      },
+      large: {
+        bedroom: 90,
+        bathroom: 135,
+        basement: 135,
+        mainFloor: {
+          [MainFloorArea.KITCHEN]: 270,
+          [MainFloorArea.LIVING_ROOM]: 70,
+          [MainFloorArea.DINING_ROOM]: 40,
+          [MainFloorArea.PANTRY]: 40,
+          [MainFloorArea.ENTRANCE_HALLWAYS]: 30,
+        },
+      },
     },
   },
 
+  // Items whose time depends on the service but not on the home size.
+  itemTimes: {
+    [ServiceType.REGULAR]: {
+      window: 15,
+      blindsPerWindow: 5,
+      bedsheetChange: 20,
+    },
+    [ServiceType.DEEP_CLEAN]: {
+      window: 30,
+      blindsPerWindow: 30,
+      bedsheetChange: 20,
+    },
+  },
+
+  // Items that take the same time everywhere.
   fixedTimes: {
-    kitchen: 60, // Regular cleaning
     laundryRoom: 15,
     staircase: 15,
     fridge: {
@@ -38,9 +101,6 @@ export const PRICING_CONFIG = {
       [FridgeCondition.FULL]: 120,
     },
     oven: 120,
-    window: 15,
-    blindsPerWindow: 5,
-    bedsheetChange: 10,
   },
 
   furniture: {
@@ -73,12 +133,9 @@ export const PRICING_DISPLAY = {
   minimumCharge: `$${PRICING_CONFIG.minimums.charge}`,
   minimumHours: PRICING_CONFIG.minimums.hours,
   travelFee: `$${PRICING_CONFIG.travelFees.nearbyTown}`,
-  typicalRangeLow: `$${PRICING_CONFIG.minimums.charge}`,
-  typicalRangeHigh: `$${PRICING_CONFIG.minimums.charge * 2}`,
 };
 
-const HOME_SIZE_THRESHOLD =
-  PRICING_CONFIG.roomTimes.regular.smallProperty.threshold;
+const HOME_SIZE_THRESHOLD = PRICING_CONFIG.homeSizeThreshold;
 const HOME_SIZE_THRESHOLD_LABEL = HOME_SIZE_THRESHOLD.toLocaleString("en-CA");
 
 export const formatHomeSize = (squareFootage: number): string =>

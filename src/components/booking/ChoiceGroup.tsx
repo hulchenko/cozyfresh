@@ -6,6 +6,7 @@ interface ChoiceOption<T extends string | number> {
   label: ReactNode;
   description?: string;
   disabled?: boolean;
+  className?: string;
 }
 
 interface ChoiceGroupProps<T extends string | number> {
@@ -42,7 +43,8 @@ export function ChoiceGroup<T extends string | number>({
               "flex cursor-pointer flex-col justify-center rounded-lg border px-3 py-2.5 text-base leading-tight transition-colors has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary",
               selected
                 ? "border-primary bg-tint font-semibold text-primary"
-                : "border-border bg-card text-foreground hover:border-primary"
+                : "border-border bg-card text-foreground hover:border-primary",
+              option.className
             )}
           >
             <input

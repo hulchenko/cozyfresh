@@ -15,6 +15,7 @@ import {
   formatDateString,
   fridgeLabel,
   getServiceTypeLabel,
+  mainFloorValue,
   businessDate,
 } from "@/lib/booking-utils";
 import {
@@ -27,6 +28,7 @@ import type { Booking } from "@/types/database";
 
 export function BookingCard({ booking }: { booking: Booking }) {
   const estimate = storedEstimate(booking);
+  const mainFloor = mainFloorValue(booking.main_floor);
   const warnings = [
     booking.status === "cancelled" &&
       booking.late_cancellation &&
@@ -149,10 +151,12 @@ export function BookingCard({ booking }: { booking: Booking }) {
                 Bathrooms:{" "}
                 <span className="text-foreground">{booking.bathrooms}</span>
               </p>
-              <p>
-                Kitchens:{" "}
-                <span className="text-foreground">{booking.kitchens}</span>
-              </p>
+              {mainFloor && (
+                <p>
+                  Main floor:{" "}
+                  <span className="text-foreground">{mainFloor}</span>
+                </p>
+              )}
               <p>
                 Windows:{" "}
                 <span className="text-foreground">{booking.windows}</span>

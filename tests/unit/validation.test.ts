@@ -44,7 +44,7 @@ describe("booking schema: valid payload", () => {
       "squareFootage",
       "bedrooms",
       "bathrooms",
-      "kitchens",
+      "mainFloor",
       "windows",
       "petHairLevel",
       "hasBasement",
@@ -75,6 +75,10 @@ describe("booking schema: enums", () => {
     ["serviceType", "Regular"],
     ["serviceType", ""],
     ["frequency", "daily"],
+    ["mainFloor", ["garage"]],
+    ["mainFloor", ["Kitchen"]],
+    ["mainFloor", "kitchen"],
+    ["mainFloor", ["kitchen", "kitchen"]],
     ["fridge", "dirty"],
     ["fridge", "Full"],
     ["fridge", ""],
@@ -107,7 +111,6 @@ describe("booking schema: numbers", () => {
   it.each([
     ["bedrooms", 0, 20],
     ["bathrooms", 0, 20],
-    ["kitchens", 0, 10],
     ["windows", 0, 50],
     ["blindsWindows", 0, 50],
     ["staircases", 0, 10],
@@ -402,6 +405,7 @@ describe("recurring frequency", () => {
 describe("booking form validator", () => {
   const form = (overrides: Overrides = {}) => ({
     ...makeSubmission(),
+    mainFloorChoice: "skip",
     selectedDate: new Date(2026, 10, 5),
     ...overrides,
   });
@@ -493,24 +497,82 @@ describe("contact schema", () => {
 });
 
 describe("booking schema: rooms", () => {
-  const none = { bedrooms: 0, bathrooms: 0, kitchens: 0 };
+  const none = { bedrooms: 0, bathrooms: 0, mainFloor: [] };
 
-  it("VA-04b rejects a booking with no bedrooms, bathrooms or kitchens", () => {
+  it("VA-04b rejects a booking with no bedrooms, bathrooms or main floor areas", () => {
     expect(rejectedAt(none, "rooms")).toBe(true);
   });
 
-  it.each(["bedrooms", "bathrooms", "kitchens"])(
-    "VA-04b accepts when only %s is set",
-    (field) => {
-      expect(accepted({ ...none, [field]: 1 }, "rooms")).toBe(true);
-    }
-  );
+  it.each([
+    ["bedrooms", 1],
+    ["bathrooms", 1],
+    ["mainFloor", ["pantry"]],
+  ])("VA-04b accepts when only %s is set", (field, value) => {
+    expect(accepted({ ...none, [field]: value }, "rooms")).toBe(true);
+  });
+
+  it.each([
+    "kitchen",
+    "living-room",
+    "dining-room",
+    "pantry",
+    "entrance-hallways",
+  ])("VA-04b the main floor area %s is accepted", (area) => {
+    expect(accepted({ mainFloor: [area] }, "mainFloor")).toBe(true);
+  });
+
+  it("VA-04b the whole main floor is accepted", () => {
+    expect(
+      accepted(
+        {
+          mainFloor: [
+            "kitchen",
+            "living-room",
+            "dining-room",
+            "pantry",
+            "entrance-hallways",
+          ],
+        },
+        "mainFloor"
+      )
+    ).toBe(true);
+  });
 
   it("VA-04b blocks the form with the same error", () => {
     const result = bookingFormValidator.safeParse({
       ...makeSubmission(none),
+      mainFloorChoice: "skip",
       selectedDate: new Date(2026, 10, 5),
     });
     expect(!result.success && result.error.issues[0].path).toEqual(["rooms"]);
+  });
+});
+
+describe("booking form: the main floor needs a choice", () => {
+  const form = (overrides: Overrides = {}) =>
+    bookingFormValidator.safeParse({
+      ...makeSubmission(overrides),
+      selectedDate: new Date(2026, 10, 5),
+    });
+
+  it.each([undefined, null, "", "maybe"])(
+    "VA-04c %j is refused, with its own message",
+    (mainFloorChoice) => {
+      const result = form({ mainFloorChoice });
+      expect(!result.success && result.error.issues[0]).toMatchObject({
+        path: ["mainFloorChoice"],
+        message: "Please choose an option for the main floor",
+      });
+    }
+  );
+
+  it.each(["whole", "pick", "skip"])("VA-04c %s is accepted", (choice) => {
+    const result = form({ mainFloorChoice: choice });
+    expect(result.success).toBe(true);
+  });
+
+  it("VA-04c the server does not need the choice, only the areas", () => {
+    expect(parse({ mainFloor: [] }).success).toBe(true);
+    expect(parse({ mainFloorChoice: undefined }).success).toBe(true);
   });
 });

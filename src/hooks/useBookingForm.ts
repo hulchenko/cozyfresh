@@ -18,7 +18,8 @@ const INITIAL_FORM_DATA: BookingFormData = {
   squareFootage: HOME_SIZE_OPTIONS[0].squareFootage,
   bedrooms: 2,
   bathrooms: 1,
-  kitchens: 1,
+  mainFloor: [],
+  mainFloorChoice: null,
   windows: 0,
   petHairLevel: PetHairLevel.NONE,
   hasBasement: false,
@@ -49,7 +50,7 @@ const INITIAL_FORM_DATA: BookingFormData = {
 const ROOM_FIELDS: readonly (keyof BookingFormData)[] = [
   "bedrooms",
   "bathrooms",
-  "kitchens",
+  "mainFloor",
 ];
 
 export type UpdateField = <K extends keyof BookingFormData>(

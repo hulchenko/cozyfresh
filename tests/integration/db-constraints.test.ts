@@ -284,6 +284,45 @@ describe("DB-11 fridge", () => {
   });
 });
 
+describe("DB-12 main floor", () => {
+  const whole = [
+    "kitchen",
+    "living-room",
+    "dining-room",
+    "pantry",
+    "entrance-hallways",
+  ];
+
+  it.each([[[]], [["kitchen"]], [["pantry", "living-room"]], [whole]])(
+    "accepts %j",
+    async (main_floor) => {
+      expect((await insertBooking({ main_floor })).error).toBeNull();
+    }
+  );
+
+  it("is empty unless the customer picks areas", async () => {
+    const { data } = await insertBooking({ main_floor: undefined });
+    expect(data?.main_floor).toEqual([]);
+  });
+
+  it("rejects an area that is not on the main floor list", async () => {
+    for (const main_floor of [["garage"], ["Kitchen"], ["kitchen", ""]]) {
+      expect(
+        (await insertBooking({ main_floor })).error?.code,
+        main_floor.join()
+      ).toBe("23514");
+    }
+  });
+
+  it("the old kitchens count is gone", async () => {
+    const { error } = await getTestDb()
+      .from("bookings")
+      .select("kitchens")
+      .limit(1);
+    expect(error).not.toBeNull();
+  });
+});
+
 describe("every booking carries its estimate in whole cents", () => {
   it.each([
     "travel_fee_cents",

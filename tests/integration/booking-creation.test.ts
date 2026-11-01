@@ -74,16 +74,31 @@ describe("BK-01 happy path", () => {
       booking_date: DATE,
       city: "airdrie",
       service_type: "deep-clean",
-      billable_hours: 3.25,
+      billable_hours: 4.5,
       travel_fee_cents: 5000,
-      estimated_subtotal_cents: 46250,
-      gst_cents: 2313,
-      estimated_total_cents: 48563,
+      estimated_subtotal_cents: 57500,
+      gst_cents: 2875,
+      estimated_total_cents: 60375,
     });
     expect(row.cancellation_token).toHaveLength(32);
     expect(result.success && result.booking.cancellation_token).toBe(
       row.cancellation_token
     );
+  });
+
+  it("stores the main floor areas in the price table's order and prices them", async () => {
+    // Regular, under 1,200 sq ft: 2 bedrooms 120 + 1 bathroom 60 + kitchen 120 + pantry 25.
+    await create({ mainFloor: ["pantry", "kitchen"] });
+    const [row] = await rows();
+    expect(row.main_floor).toEqual(["kitchen", "pantry"]);
+    expect(row.billable_hours).toBe(2.75); // 325 / 2 = 162.5 min, rounded up to 2.75 h
+    expect(row.estimated_subtotal_cents).toBe(24750);
+  });
+
+  it("refuses an area that is not on the main floor", async () => {
+    const result = await create({ mainFloor: ["garage"] });
+    expect(result.success).toBe(false);
+    expect(await rows()).toHaveLength(0);
   });
 
   it("a Calgary regular clean has no travel fee", async () => {

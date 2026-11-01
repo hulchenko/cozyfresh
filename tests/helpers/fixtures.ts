@@ -23,7 +23,7 @@ const details = {
   squareFootage: 1199,
   bedrooms: 2,
   bathrooms: 1,
-  kitchens: 1,
+  mainFloor: [],
   windows: 0,
   petHairLevel: PetHairLevel.NONE,
   hasBasement: false,
@@ -45,18 +45,24 @@ const details = {
   termsAccepted: true,
 };
 
-// The big example from the design review: 850 minutes of work, shared by two
-// cleaners, billed as 7 h 15 min.
+// The big example from the design review: 1,080 minutes of work, shared by two
+// cleaners, billed as 9 h.
 export const BIG: Overrides = {
   bedrooms: 1,
   bathrooms: 3,
-  kitchens: 2,
+  mainFloor: [
+    "kitchen",
+    "living-room",
+    "dining-room",
+    "pantry",
+    "entrance-hallways",
+  ],
   hasLaundryRoom: true,
   hasBasement: true,
   staircases: 7,
   fridge: "full",
   cleanOven: true,
-  blindsWindows: 5,
+  blindsWindows: 6,
   bedsheetChanges: 6,
   windows: 4,
   furnitureCleaning: { oneSeater: 1, twoSeater: 2, threeSeater: 3, chair: 4 },
@@ -85,7 +91,7 @@ export function makeBookingRow(overrides: Overrides = {}): Booking {
     square_footage: 1199,
     bedrooms: 2,
     bathrooms: 1,
-    kitchens: 1,
+    main_floor: [],
     windows: 0,
     pet_hair_level: "none",
     frequency: "one-time",

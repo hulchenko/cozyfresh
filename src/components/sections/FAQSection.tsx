@@ -21,7 +21,7 @@ const faqData: Record<string, FAQItem[]> = {
   pricing: [
     {
       q: "How much do your cleaning services cost?",
-      a: `Our standard rate is ${PRICING_DISPLAY.perCleaner} per hour per cleaner, with a 2-cleaner minimum (total ${PRICING_DISPLAY.totalHourly}/hour). We require a ${PRICING_DISPLAY.minimumHours}-hour minimum for all services, making the minimum charge ${PRICING_DISPLAY.minimumCharge}. Final cost depends on the size of your space, number of bedrooms and bathrooms, type of service (Move In/Out, Deep Cleaning, Post-Renovation, etc.), and location within our service area. Most residential cleanings take 2-4 hours, with typical costs ranging from ${PRICING_DISPLAY.typicalRangeLow}-${PRICING_DISPLAY.typicalRangeHigh}.`,
+      a: `Our standard rate is ${PRICING_DISPLAY.perCleaner} per hour per cleaner, with a 2-cleaner minimum (total ${PRICING_DISPLAY.totalHourly}/hour). We require a ${PRICING_DISPLAY.minimumHours}-hour minimum for all services, making the minimum charge ${PRICING_DISPLAY.minimumCharge}. Final cost depends on the size of your space, number of bedrooms and bathrooms, the main floor areas you choose, type of service (Regular or Deep clean), and location within our service area. Prices start at the ${PRICING_DISPLAY.minimumCharge} minimum, and the booking form shows your price as you choose.`,
     },
     {
       q: "How is time calculated and billed?",
@@ -51,7 +51,7 @@ const faqData: Record<string, FAQItem[]> = {
     },
     {
       q: "What services do you offer?",
-      a: "We provide a comprehensive range of cleaning services including regular cleaning (our most popular), deep cleaning, move-in/move-out cleaning, condo and apartment cleaning, Airbnb turnovers, commercial cleaning, and post-construction cleanup.\n\nFor detailed descriptions of each service, please see the Services section on our home page.",
+      a: "We offer two types of cleaning. Regular cleaning covers weekly, bi-weekly and monthly visits, maintenance, and Airbnb turnovers. Deep cleaning covers first-time cleans, homes not cleaned in a while, move-in/out, seasonal resets, and big events.\n\nFor offices and post-construction cleanups, ask us for a quote. For detailed descriptions of each service, please see the Services section on our home page.",
       link: { href: "/#services", label: "View our services →" },
     },
     {

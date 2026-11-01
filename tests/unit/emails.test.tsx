@@ -346,3 +346,35 @@ describe("EM-10 both emails name the fridge the way the estimate does", () => {
     expect(html).not.toMatch(/fridge/i);
   });
 });
+
+describe("EM-11 both emails say which main floor areas to clean", () => {
+  const templates = (booking: ReturnType<typeof makeBookingRow>) => [
+    AdminBookingNotification({ booking }),
+    BookingConfirmationEmail({ booking, cancellationUrl: CANCEL_URL }),
+  ];
+
+  it.each([
+    [
+      ["kitchen", "living-room", "dining-room", "pantry", "entrance-hallways"],
+      "Main floor: All areas",
+    ],
+    [["pantry", "kitchen"], "Main floor: Kitchen, Pantry"],
+    [["entrance-hallways"], "Main floor: Entrance and hallways"],
+  ])("%j reads %j", async (main_floor, copy) => {
+    for (const email of templates(makeBookingRow({ main_floor }))) {
+      expect(await render(email)).toContain(copy);
+    }
+  });
+
+  it("says nothing about the main floor when none was picked", async () => {
+    for (const email of templates(makeBookingRow({ main_floor: [] }))) {
+      expect(await render(email)).not.toContain("Main floor");
+    }
+  });
+
+  it("no longer counts kitchens", async () => {
+    for (const email of templates(makeBookingRow())) {
+      expect(await render(email)).not.toMatch(/kitchens/i);
+    }
+  });
+});

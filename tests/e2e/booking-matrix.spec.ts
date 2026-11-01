@@ -12,6 +12,7 @@ import {
   storedBookings,
   submitBooking,
   type Journey,
+  WHOLE_FLOOR,
 } from "./support/helpers";
 
 // E2E-02 / E2E-03: many realistic journeys. Each one is priced by the pricing
@@ -63,7 +64,6 @@ const cases: [string, Journey][] = [
       size: "large",
       bedrooms: 5,
       bathrooms: 4,
-      kitchens: 2,
       windows: 12,
       pets: "heavy",
       extras: ["basement", "laundry", "oven"],
@@ -87,7 +87,21 @@ const cases: [string, Journey][] = [
     "a monthly regular clean in Cochrane",
     { frequency: "monthly", city: "cochrane" },
   ],
-  ["a bachelor suite", { bedrooms: 1, bathrooms: 1, kitchens: 1 }],
+  [
+    "a bachelor suite, kitchen only",
+    { bedrooms: 1, bathrooms: 1, mainFloor: ["kitchen"] },
+  ],
+  [
+    "the kitchen and living room, in a large home",
+    { size: "large", mainFloor: ["kitchen", "living-room"] },
+  ],
+  [
+    "a deep clean of the pantry and hallways only",
+    {
+      service: "deep-clean",
+      mainFloor: ["pantry", "entrance-hallways"],
+    },
+  ],
   ["booked far ahead", { date: openDate(60) }],
   ["booked for the last day on offer", { date: lastBookableDate() }],
   ["booked for a Saturday", { date: nextSaturday() }],
@@ -129,6 +143,11 @@ for (const [name, journey] of cases) {
       billable_hours: price.billableHours,
     });
     expect(booking.frequency).toBe(journey.frequency ?? "one-time");
+    expect(booking.main_floor).toEqual(
+      WHOLE_FLOOR.filter((area) =>
+        (journey.mainFloor ?? WHOLE_FLOOR).includes(area)
+      )
+    );
     if (journey.parking)
       expect(booking.parking_instructions).toBe(journey.parking);
     if (journey.access) expect(booking.access_details).toBe(journey.access);

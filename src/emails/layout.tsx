@@ -17,6 +17,7 @@ import { Booking } from "@/types/database";
 import {
   fridgeLabel,
   getServiceTypeLabel,
+  mainFloorValue,
   notesWithoutVisitLine,
   regularVisitValue,
 } from "@/lib/booking-utils";
@@ -171,11 +172,12 @@ export function ServiceList({
   withVisit?: boolean;
 }) {
   const f = booking.furniture_cleaning;
+  const mainFloor = mainFloorValue(booking.main_floor);
   const property = [
     withType ? getServiceTypeLabel(booking.service_type) : null,
     `${booking.bedrooms} bedrooms`,
     `${booking.bathrooms} bathrooms`,
-    `${booking.kitchens} kitchens`,
+    mainFloor ? `Main floor: ${mainFloor}` : null,
     `${booking.windows} windows`,
     formatHomeSize(booking.square_footage),
     booking.pet_hair_level !== "none"

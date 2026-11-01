@@ -25,7 +25,7 @@ test("E2E-01 a customer books a regular clean from start to finish", async ({
     page.getByText("123 Main St SW").filter({ visible: true })
   ).toBeVisible();
   await expect(
-    page.getByText("$180.00 + GST").filter({ visible: true })
+    page.getByText("$292.50 + GST").filter({ visible: true })
   ).toBeVisible();
   await expect(
     page.getByText(who.email).filter({ visible: true })
@@ -37,7 +37,7 @@ test("E2E-01 a customer books a regular clean from start to finish", async ({
     booking_date: date,
     customer_email: who.email.toLowerCase(),
     city: "calgary",
-    estimated_total_cents: 18900,
+    estimated_total_cents: 30713, // 29250 + 1463 GST
   });
   expect(await outbox.to(who.email)).toHaveLength(1);
 });

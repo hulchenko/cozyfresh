@@ -42,7 +42,6 @@ test.describe("E2E-12 type of cleaning", () => {
       "not cleaned in a while",
       "move-in/out",
       "seasonal reset",
-      "post-renovation",
       "big event",
     ]) {
       await expect(deep).toContainText(text, { ignoreCase: true });

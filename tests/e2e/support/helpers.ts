@@ -61,6 +61,19 @@ const EXTRA_LABELS = {
   oven: "Oven (deep clean)",
 } as const;
 
+export const MAIN_FLOOR_LABELS = {
+  kitchen: "Kitchen",
+  "living-room": "Living room",
+  "dining-room": "Dining room",
+  pantry: "Pantry",
+  "entrance-hallways": "Entrance and hallways",
+} as const;
+
+export type MainFloorArea = keyof typeof MAIN_FLOOR_LABELS;
+
+/** The areas in the table's order; the form starts with all of them. */
+export const WHOLE_FLOOR = Object.keys(MAIN_FLOOR_LABELS) as MainFloorArea[];
+
 export const FRIDGE_LABELS = {
   emptied: /^Emptied out/,
   full: /^Full/,
@@ -71,7 +84,11 @@ export type Journey = {
   size?: "small" | "large";
   bedrooms?: number;
   bathrooms?: number;
-  kitchens?: number;
+  /**
+   * The main floor areas to clean: the whole floor when left out, nothing
+   * ("Skip main floor") when empty, and no card touched when null.
+   */
+  mainFloor?: readonly MainFloorArea[] | null;
   windows?: number;
   pets?: keyof typeof PET_LABELS;
   extras?: (keyof typeof EXTRA_LABELS)[];
@@ -100,7 +117,8 @@ export function expectedPrice(journey: Journey) {
     squareFootage: journey.size === "large" ? 1200 : 1199,
     bedrooms: journey.bedrooms ?? 2,
     bathrooms: journey.bathrooms ?? 1,
-    kitchens: journey.kitchens ?? 1,
+    mainFloor:
+      journey.mainFloor === null ? [] : (journey.mainFloor ?? WHOLE_FLOOR),
     windows: journey.windows ?? 0,
     petHairLevel: journey.pets ?? "none",
     hasBasement: !!journey.extras?.includes("basement"),
@@ -136,7 +154,7 @@ export async function choose(
     .click();
 }
 
-/** The bedrooms, bathrooms and kitchens counters sit in the form itself. */
+/** The bedrooms and bathrooms counters sit in the form itself. */
 export async function setRooms(page: Page, label: string, target: number) {
   const count = page.getByLabel(`${label} count`);
   for (let guard = 0; guard < 60; guard++) {
@@ -151,9 +169,38 @@ export async function setRooms(page: Page, label: string, target: number) {
   throw new Error(`Could not set ${label} to ${target}`);
 }
 
+/** The Main floor block: the whole floor, nothing, or just the areas given. */
+export async function pickMainFloor(
+  page: Page,
+  areas: readonly MainFloorArea[]
+) {
+  if (areas.length === 0) {
+    await choose(page, "Main floor", /^Skip main floor/);
+    return;
+  }
+  if (WHOLE_FLOOR.every((area) => areas.includes(area))) {
+    await choose(page, "Main floor", /^Whole main floor/);
+    return;
+  }
+  await choose(page, "Main floor", /^Pick areas/);
+  // Picking areas starts with every tile ticked.
+  for (const area of WHOLE_FLOOR) {
+    if (!areas.includes(area)) await mainFloorTile(page, area).click();
+  }
+}
+
+export const mainFloorTile = (page: Page, area: MainFloorArea) =>
+  page
+    .getByRole("group", { name: "Main floor areas", exact: true })
+    .locator("label")
+    .filter({ hasText: new RegExp(`^${MAIN_FLOOR_LABELS[area]}$`) });
+
 /** The counters in the "Anything extra?" dialog. */
 async function setStepper(dialog: Locator, label: string, target: number) {
-  const row = dialog.getByRole("group", { name: label, exact: true });
+  // Furniture counters carry their price after the name: "1-Seater · $60".
+  const row = dialog.getByRole("group", {
+    name: new RegExp(`^${label}( · |$)`),
+  });
   const value = row.locator("output");
   for (let guard = 0; guard < 60; guard++) {
     const current = Number((await value.textContent())?.trim());
@@ -185,6 +232,8 @@ export async function pickDate(page: Page, date: string) {
 
 /** The form streams in behind a skeleton; wait for it to be hydrated before interacting. */
 export async function openBookingForm(page: Page) {
+  // Vercel's analytics scripts do not exist off Vercel
+  await page.route("**/_vercel/**", (route) => route.abort());
   await page.goto("/book-service", { waitUntil: "networkidle" });
   await expect(page.locator("[data-booking-flow]")).toBeVisible();
 }
@@ -224,7 +273,9 @@ export async function fillBooking(page: Page, journey: Journey = {}) {
   );
   await setRooms(page, "Bedrooms", journey.bedrooms ?? 2);
   await setRooms(page, "Bathrooms", journey.bathrooms ?? 1);
-  await setRooms(page, "Kitchens", journey.kitchens ?? 1);
+  if (journey.mainFloor !== null) {
+    await pickMainFloor(page, journey.mainFloor ?? WHOLE_FLOOR);
+  }
   if (journey.city) {
     await page
       .getByLabel(/^City/)
@@ -341,7 +392,7 @@ export async function seedBooking(overrides: Record<string, unknown> = {}) {
       square_footage: 1199,
       bedrooms: 2,
       bathrooms: 1,
-      kitchens: 1,
+      main_floor: [],
       pet_hair_level: "none",
       customer_name: "Seeded Customer",
       customer_email: `seed${seeded}@example.com`,
