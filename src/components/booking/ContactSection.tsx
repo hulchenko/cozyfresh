@@ -58,7 +58,7 @@ export function ContactSection({
         </FloatingField>
         <p
           id="email-hint"
-          className="mt-1 px-0.5 text-xs text-muted-foreground"
+          className="mt-1 px-0.5 text-sm text-muted-foreground"
         >
           Your booking confirmation and updates go here.
         </p>

@@ -71,7 +71,7 @@ export function DaySection({
                     ? formatDayShort(nextAvailable)
                     : "None online"}
                 </span>
-                <span className="mt-0.5 text-xs font-normal text-muted-foreground">
+                <span className="mt-0.5 text-sm font-normal text-muted-foreground">
                   {nextAvailable ? "Earliest we can come" : "Call or text us"}
                 </span>
               </>
@@ -90,7 +90,7 @@ export function DaySection({
                     ? formatDayShort(toDateString(selectedDate))
                     : "Pick another day"}
                 </span>
-                <span className="mt-0.5 text-xs font-normal text-muted-foreground">
+                <span className="mt-0.5 text-sm font-normal text-muted-foreground">
                   Mon to Sat
                 </span>
               </>

@@ -118,13 +118,16 @@ export function BookingForm({
   );
 
   return (
-    <div data-booking-flow className="bg-background px-4 pb-28 pt-20 xl:pb-12">
+    <div
+      data-booking-flow
+      className="min-h-dvh bg-muted px-4 pb-28 pt-24 xl:pb-12"
+    >
       <div className="mx-auto max-w-2xl xl:max-w-6xl">
         <h1 className="sr-only">Book your cleaning</h1>
 
         <div className="grid grid-cols-1 items-start gap-8 xl:grid-cols-[minmax(0,1fr)_340px]">
-          <div className="space-y-3 rounded-lg bg-muted p-5 shadow-soft md:p-6">
-            <h2 className="text-2xl font-bold text-foreground">
+          <div className="space-y-3">
+            <h2 className="text-2xl font-bold leading-tight text-foreground">
               Tell us about your home
             </h2>
 
@@ -172,7 +175,7 @@ export function BookingForm({
               </p>
             )}
 
-            <p className="pt-1 text-center text-xs text-muted-foreground">
+            <p className="pt-1 text-center text-sm text-muted-foreground">
               By sending, you agree to our{" "}
               <a
                 href="/terms"

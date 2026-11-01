@@ -79,7 +79,7 @@ export function HomeSection({
           layout="cards"
           className="grid-cols-1 sm:grid-cols-2"
         />
-        <p className="mt-1.5 px-0.5 text-xs text-muted-foreground">
+        <p className="mt-1.5 px-0.5 text-sm text-muted-foreground">
           Office or post-construction?{" "}
           <Link
             href="/#contact"
@@ -138,7 +138,7 @@ export function HomeSection({
           aria-invalid={errors.city ? true : undefined}
           value={formData.city}
           onChange={(e) => updateField("city", e.target.value as City)}
-          className="h-12 py-0 pl-3 text-[15px] font-semibold"
+          className="h-12 py-0 pl-3 text-base font-semibold"
         >
           {CITIES.map((city) => (
             <option key={city} value={city}>
@@ -146,7 +146,10 @@ export function HomeSection({
             </option>
           ))}
         </Select>
-        <p id="city-fee" className="mt-1.5 px-0.5 text-[13px] text-muted-foreground">
+        <p
+          id="city-fee"
+          className="mt-1.5 px-0.5 text-sm text-muted-foreground"
+        >
           {cityFee}
         </p>
         {errors.city && (
@@ -213,10 +216,10 @@ export function OptionalButton({
       )}
     >
       <span>
-        <span className="block text-sm font-semibold text-foreground">
+        <span className="block text-base font-semibold text-foreground">
           {title}
         </span>
-        <span className="block text-xs text-muted-foreground">{hint}</span>
+        <span className="block text-sm text-muted-foreground">{hint}</span>
       </span>
       <span className="flex shrink-0 items-center gap-2">
         {count > 0 && (

@@ -37,7 +37,7 @@ export function Stepper({
       className="flex items-center justify-between gap-3 py-2"
     >
       {label && (
-        <span className="min-w-0 text-sm font-medium leading-tight text-foreground">
+        <span className="min-w-0 text-base font-medium leading-tight text-foreground">
           {label}
         </span>
       )}
