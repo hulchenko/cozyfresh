@@ -1,11 +1,17 @@
 "use client";
 
-import { BookingFormData, FormErrors } from "@/types/booking";
+import { BookingFormData, CITIES, City, FormErrors } from "@/types/booking";
 import {
   FloatingField,
   FLOATING_INPUT_CLASS,
 } from "@/components/FloatingField";
 import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import {
+  CITY_LABELS,
+  PRICING_DISPLAY,
+  travelFeeDollars,
+} from "@/lib/pricing-config";
 import { LIMITS, formatPhoneNumber } from "@/lib/validation";
 import type { UpdateField } from "@/hooks/useBookingForm";
 
@@ -20,6 +26,12 @@ export function ContactSection({
   errors,
   updateField,
 }: ContactSectionProps) {
+  const cityName = CITY_LABELS[formData.city];
+  const cityFee =
+    travelFeeDollars(formData.city) === 0
+      ? `No travel fee in ${cityName}.`
+      : `${PRICING_DISPLAY.travelFee} travel fee for ${cityName}.`;
+
   return (
     <div className="space-y-3">
       <FloatingField id="name" label="Your name *" error={errors.name}>
@@ -80,6 +92,58 @@ export function ContactSection({
           onChange={(e) =>
             updateField("phone", formatPhoneNumber(e.target.value))
           }
+        />
+      </FloatingField>
+
+      <div>
+        <Select
+          id="city"
+          aria-label="City"
+          aria-describedby={errors.city ? "city-fee city-error" : "city-fee"}
+          aria-invalid={errors.city ? true : undefined}
+          value={formData.city}
+          onChange={(e) => updateField("city", e.target.value as City)}
+          className="h-12 py-0 pl-3 text-base font-semibold"
+        >
+          {CITIES.map((city) => (
+            <option key={city} value={city}>
+              {CITY_LABELS[city]}
+            </option>
+          ))}
+        </Select>
+        <p
+          id="city-fee"
+          className="mt-1.5 px-0.5 text-sm text-muted-foreground"
+        >
+          {cityFee}
+        </p>
+        {errors.city && (
+          <p
+            id="city-error"
+            role="alert"
+            className="mt-1 text-[13px] text-destructive"
+          >
+            {errors.city}
+          </p>
+        )}
+      </div>
+
+      <FloatingField
+        id="address"
+        label="Street address, with unit # if any *"
+        error={errors.address}
+      >
+        <Input
+          className={FLOATING_INPUT_CLASS}
+          id="address"
+          maxLength={LIMITS.address}
+          autoComplete="street-address"
+          placeholder=" "
+          aria-required="true"
+          aria-invalid={!!errors.address}
+          aria-describedby={errors.address ? "address-error" : undefined}
+          value={formData.address}
+          onChange={(e) => updateField("address", e.target.value)}
         />
       </FloatingField>
 
