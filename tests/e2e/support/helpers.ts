@@ -153,11 +153,8 @@ export async function setRooms(page: Page, label: string, target: number) {
 
 /** The counters in the "Anything extra?" dialog. */
 async function setStepper(dialog: Locator, label: string, target: number) {
-  const row = dialog
-    .locator("label", { hasText: label })
-    .first()
-    .locator("xpath=..");
-  const value = row.locator("div.min-w-10, div.sm\\:min-w-16").first();
+  const row = dialog.getByRole("group", { name: label, exact: true });
+  const value = row.locator("output");
   for (let guard = 0; guard < 60; guard++) {
     const current = Number((await value.textContent())?.trim());
     if (current === target) return;

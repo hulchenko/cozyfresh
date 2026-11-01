@@ -10,6 +10,7 @@ import {
   ServiceType,
 } from "@/types/booking";
 import { ChoiceGroup } from "@/components/booking/ChoiceGroup";
+import { IconCircle } from "@/components/booking/IconCircle";
 import { ErrorMessage } from "@/components/booking/ErrorMessage";
 import { Stepper } from "@/components/booking/Stepper";
 import {
@@ -18,7 +19,12 @@ import {
 } from "@/components/FloatingField";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
-import { CITY_LABELS, HOME_SIZE_OPTIONS } from "@/lib/pricing-config";
+import {
+  CITY_LABELS,
+  HOME_SIZE_OPTIONS,
+  PRICING_DISPLAY,
+  travelFeeDollars,
+} from "@/lib/pricing-config";
 import { LIMITS } from "@/lib/validation";
 import { cn } from "@/lib/utils";
 import type { UpdateField } from "@/hooks/useBookingForm";
@@ -55,6 +61,12 @@ export function HomeSection({
   extrasCount,
   onOpenExtras,
 }: HomeSectionProps) {
+  const cityName = CITY_LABELS[formData.city];
+  const cityFee =
+    travelFeeDollars(formData.city) === 0
+      ? `No travel fee in ${cityName}.`
+      : `${PRICING_DISPLAY.travelFee} travel fee for ${cityName}.`;
+
   return (
     <div className="space-y-3">
       <div>
@@ -67,7 +79,7 @@ export function HomeSection({
           layout="cards"
           className="grid-cols-1 sm:grid-cols-2"
         />
-        <p className="mt-1.5 text-xs text-muted-foreground">
+        <p className="mt-1.5 px-0.5 text-xs text-muted-foreground">
           Office or post-construction?{" "}
           <Link
             href="/#contact"
@@ -92,23 +104,23 @@ export function HomeSection({
       />
 
       <div data-invalid={errors.rooms ? "true" : undefined}>
-        <div role="group" aria-label="Rooms" className="grid grid-cols-3 gap-2">
+        <div className="divide-y divide-border rounded-lg border border-border bg-card px-3">
           <Stepper
-            variant="stacked"
+            tone="accent"
             label="Bedrooms"
             value={formData.bedrooms}
             onChange={(value) => updateField("bedrooms", value)}
             max={20}
           />
           <Stepper
-            variant="stacked"
+            tone="accent"
             label="Bathrooms"
             value={formData.bathrooms}
             onChange={(value) => updateField("bathrooms", value)}
             max={20}
           />
           <Stepper
-            variant="stacked"
+            tone="accent"
             label="Kitchens"
             value={formData.kitchens}
             onChange={(value) => updateField("kitchens", value)}
@@ -118,16 +130,15 @@ export function HomeSection({
         <ErrorMessage message={errors.rooms} />
       </div>
 
-      <FloatingField
-        id="city"
-        label="City · $50 travel fee outside Calgary"
-        error={errors.city}
-      >
+      <div>
         <Select
           id="city"
+          aria-label="City"
+          aria-describedby={errors.city ? "city-fee city-error" : "city-fee"}
+          aria-invalid={errors.city ? true : undefined}
           value={formData.city}
           onChange={(e) => updateField("city", e.target.value as City)}
-          className="h-11 pb-1 pl-3 pt-[18px] text-[15px] leading-5"
+          className="h-12 py-0 pl-3 text-[15px] font-semibold"
         >
           {CITIES.map((city) => (
             <option key={city} value={city}>
@@ -135,7 +146,19 @@ export function HomeSection({
             </option>
           ))}
         </Select>
-      </FloatingField>
+        <p id="city-fee" className="mt-1.5 px-0.5 text-[13px] text-muted-foreground">
+          {cityFee}
+        </p>
+        {errors.city && (
+          <p
+            id="city-error"
+            role="alert"
+            className="mt-1 text-[13px] text-destructive"
+          >
+            {errors.city}
+          </p>
+        )}
+      </div>
 
       <FloatingField
         id="address"
@@ -201,13 +224,9 @@ export function OptionalButton({
             {count}
           </span>
         )}
-        <span className="flex size-7 items-center justify-center rounded-full bg-accent text-accent-foreground">
-          {count > 0 ? (
-            <ChevronRight className="size-4" aria-hidden />
-          ) : (
-            <Plus className="size-4" aria-hidden />
-          )}
-        </span>
+        <IconCircle>
+          {count > 0 ? <ChevronRight aria-hidden /> : <Plus aria-hidden />}
+        </IconCircle>
       </span>
     </button>
   );
