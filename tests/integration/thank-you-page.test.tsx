@@ -69,7 +69,8 @@ describe("PG-03 the summary", () => {
     expect(html).toContain("Thu, Nov 5, 2026");
     expect(html).toContain("123 Main St SW");
     expect(html).toContain("$462.50 + GST");
-    expect(html).toContain("about 3 hours 15 minutes");
+    expect(html).toContain("About 3 h 15 min");
+    expect(html).not.toContain("hours 15 minutes");
     expect(html).toContain(`/cancel/${TOKEN}`);
   });
 
@@ -100,6 +101,43 @@ describe("PG-03 the summary", () => {
   it("mentions the regular schedule for a recurring booking", async () => {
     await seed({ service_type: "regular", frequency: "weekly" });
     expect(await page()).toMatch(/regular visits \(weekly\)/);
+  });
+
+  it("shows a Repeat row for a recurring booking, and none for a single visit", async () => {
+    await seed({ frequency: "biweekly" });
+    const recurring = await page();
+    expect(recurring).toContain("Repeat");
+    expect(recurring).toContain("Every 2 weeks");
+
+    await truncateAll();
+    await seed({ frequency: "one-time" });
+    expect(await page()).not.toContain("Repeat");
+  });
+
+  it("keeps the estimate and the time on their own short rows", async () => {
+    await seed();
+    const html = await page();
+    expect(html).toMatch(/Estimate<[\s\S]*?\$462\.50 \+ GST/);
+    expect(html).toMatch(/Time<[\s\S]*?About 3 h 15 min/);
+    expect(html).not.toContain("+ GST · about");
+  });
+
+  it("stays a short acknowledgement: it does not list the service or the extras", async () => {
+    await seed({
+      service_type: "deep-clean",
+      main_floor: ["kitchen"],
+      fridge: "full",
+      parking_instructions: "Visitor stall P12",
+    });
+    const html = await page();
+    for (const text of [
+      "Deep cleaning",
+      "Fridge",
+      "Visitor stall",
+      "Cleaning",
+    ]) {
+      expect(html, text).not.toContain(text);
+    }
   });
 });
 

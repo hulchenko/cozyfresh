@@ -92,6 +92,8 @@ export type Journey = {
   windows?: number;
   pets?: keyof typeof PET_LABELS;
   extras?: (keyof typeof EXTRA_LABELS)[];
+  /** A task the form does not list, and the work minutes it needs. */
+  customService?: { description: string; minutes: number };
   /** Whether the customer empties the fridge first; no fridge when left out. */
   fridge?: keyof typeof FRIDGE_LABELS;
   furniture?: Partial<
@@ -124,6 +126,8 @@ export function expectedPrice(journey: Journey) {
     hasBasement: !!journey.extras?.includes("basement"),
     hasLaundryRoom: !!journey.extras?.includes("laundry"),
     fridge: journey.fridge ?? "none",
+    customServiceDescription: journey.customService?.description ?? "",
+    customServiceMinutes: journey.customService?.minutes ?? 0,
     cleanOven: !!journey.extras?.includes("oven"),
     blindsWindows: journey.blinds ?? 0,
     bedsheetChanges: journey.bedsheets ?? 0,
@@ -194,6 +198,18 @@ export const mainFloorTile = (page: Page, area: MainFloorArea) =>
     .getByRole("group", { name: "Main floor areas", exact: true })
     .locator("label")
     .filter({ hasText: new RegExp(`^${MAIN_FLOOR_LABELS[area]}$`) });
+
+/** The custom service starts as one dashed row; tapping it opens the fields. */
+export async function openCustomService(dialog: Locator) {
+  await dialog.getByRole("button", { name: /Add a custom service/ }).click();
+  await expect(dialog.getByLabel(/^Describe the task/)).toBeVisible();
+}
+
+/** The custom service time moves in 15-minute steps and shows as "1 h 30 min". */
+export async function setCustomServiceTime(dialog: Locator, minutes: number) {
+  const plus = dialog.getByRole("button", { name: "Increase Time needed" });
+  for (let step = 0; step < minutes / 15; step++) await plus.click();
+}
 
 /** The counters in the "Anything extra?" dialog. */
 async function setStepper(dialog: Locator, label: string, target: number) {
@@ -287,6 +303,7 @@ export async function fillBooking(page: Page, journey: Journey = {}) {
     journey.pets ||
     journey.extras?.length ||
     journey.fridge ||
+    journey.customService ||
     journey.furniture ||
     journey.blinds ||
     journey.bedsheets ||
@@ -311,6 +328,13 @@ export async function fillBooking(page: Page, journey: Journey = {}) {
         "How full is the fridge?",
         FRIDGE_LABELS[journey.fridge]
       );
+    }
+    if (journey.customService) {
+      await openCustomService(dialog);
+      await dialog
+        .getByLabel(/^Describe the task/)
+        .fill(journey.customService.description);
+      await setCustomServiceTime(dialog, journey.customService.minutes);
     }
     const furnitureLabels = {
       oneSeater: "1-Seater",

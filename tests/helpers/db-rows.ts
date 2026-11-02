@@ -25,6 +25,8 @@ export function bookingRow(overrides: Row = {}): Row {
     bedrooms: 2,
     bathrooms: 1,
     main_floor: [],
+    custom_service_description: "",
+    custom_service_minutes: 0,
     pet_hair_level: "none",
     customer_name: "Anna Smith",
     customer_email: `anna${counter}@example.com`,

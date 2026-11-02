@@ -103,6 +103,12 @@ export const PRICING_CONFIG = {
     oven: 120,
   },
 
+  // A task the form does not list: the customer sets its work minutes.
+  customService: {
+    stepMinutes: 15,
+    maxMinutes: 480,
+  },
+
   furniture: {
     oneSeater: 60,
     twoSeater: 100,

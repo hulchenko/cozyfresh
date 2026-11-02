@@ -6,6 +6,10 @@ interface StepperProps {
   value: number;
   onChange: (value: number) => void;
   max?: number;
+  /** How much one tap adds or removes. */
+  step?: number;
+  /** How the value is shown, for values that are not plain counts. */
+  format?: (value: number) => string;
   label?: string;
   /** Accent on the booking form. Muted inside the extras dialog. */
   tone?: "accent" | "muted";
@@ -20,14 +24,16 @@ export function Stepper({
   value,
   onChange,
   max = 99,
+  step = 1,
+  format,
   label,
   tone = "muted",
 }: StepperProps) {
   const decrease = () => {
-    if (value > 0) onChange(value - 1);
+    if (value - step >= 0) onChange(value - step);
   };
   const increase = () => {
-    if (value < max) onChange(value + 1);
+    if (value + step <= max) onChange(value + step);
   };
 
   return (
@@ -44,7 +50,7 @@ export function Stepper({
       <div className="flex shrink-0 items-center gap-2">
         <StepButton
           tone={tone}
-          disabled={value <= 0}
+          disabled={value - step < 0}
           onClick={decrease}
           label={label ? `Decrease ${label}` : "Decrease"}
         >
@@ -52,13 +58,16 @@ export function Stepper({
         </StepButton>
         <output
           aria-label={label ? `${label} count` : undefined}
-          className="min-w-7 text-center text-lg font-semibold text-foreground"
+          className={cn(
+            "text-center text-lg font-semibold text-foreground",
+            format ? "min-w-24" : "min-w-7"
+          )}
         >
-          {value}
+          {format ? format(value) : value}
         </output>
         <StepButton
           tone={tone}
-          disabled={value >= max}
+          disabled={value + step > max}
           onClick={increase}
           label={label ? `Increase ${label}` : "Increase"}
         >

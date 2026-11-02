@@ -13,14 +13,6 @@ import {
   Text,
 } from "@react-email/components";
 import * as React from "react";
-import { Booking } from "@/types/database";
-import {
-  fridgeLabel,
-  getServiceTypeLabel,
-  mainFloorValue,
-  notesWithoutVisitLine,
-  regularVisitValue,
-} from "@/lib/booking-utils";
 import {
   COMPANY_NAME,
   COMPANY_PHONE_DISPLAY,
@@ -28,7 +20,6 @@ import {
   COMPANY_URL,
 } from "@/lib/constants";
 import { dialable } from "@/lib/phone";
-import { formatHomeSize } from "@/lib/pricing-config";
 
 export const green = "#1f7a3a";
 export const red = "#b3261e";
@@ -157,108 +148,6 @@ export function Tip({
     <Section style={warn ? tipWarn : tip}>
       <Text style={tipText}>{children}</Text>
     </Section>
-  );
-}
-
-/** Everything the customer asked for, grouped, as label/value rows. */
-export function ServiceList({
-  booking,
-  withType = false,
-  withVisit = true,
-}: {
-  booking: Booking;
-  withType?: boolean;
-  /** Repeat-visit preference as an instruction line; off where it is shown elsewhere. */
-  withVisit?: boolean;
-}) {
-  const f = booking.furniture_cleaning;
-  const mainFloor = mainFloorValue(booking.main_floor);
-  const property = [
-    withType ? getServiceTypeLabel(booking.service_type) : null,
-    `${booking.bedrooms} bedrooms`,
-    `${booking.bathrooms} bathrooms`,
-    mainFloor ? `Main floor: ${mainFloor}` : null,
-    `${booking.windows} windows`,
-    formatHomeSize(booking.square_footage),
-    booking.pet_hair_level !== "none"
-      ? `Pet hair (${booking.pet_hair_level})`
-      : null,
-  ];
-  const addOns = [
-    booking.has_basement ? "Basement" : null,
-    booking.has_laundry_room ? "Laundry room" : null,
-    booking.staircases > 0 ? `Staircases: ${booking.staircases}` : null,
-    booking.blinds_windows > 0
-      ? `Blinds/curtains: ${booking.blinds_windows} windows`
-      : null,
-    booking.bedsheet_changes > 0
-      ? `Bed sheet changes: ${booking.bedsheet_changes}`
-      : null,
-  ];
-  const deep = [
-    fridgeLabel(booking.fridge),
-    booking.clean_oven ? "Inside oven" : null,
-  ];
-  const upholstery = [
-    f && f.oneSeater > 0 ? `1-seater: ${f.oneSeater}` : null,
-    f && f.twoSeater > 0 ? `2-seater: ${f.twoSeater}` : null,
-    f && f.threeSeater > 0 ? `3-seater: ${f.threeSeater}` : null,
-    f && f.chair > 0 ? `Chair: ${f.chair}` : null,
-  ];
-  const notes = notesWithoutVisitLine(
-    booking.additional_notes,
-    booking.frequency
-  );
-  const visitValue = withVisit ? regularVisitValue(booking.frequency) : null;
-  const instructions: React.ReactNode[] = [
-    booking.parking_instructions
-      ? instruction("Parking", booking.parking_instructions)
-      : null,
-    booking.access_details
-      ? instruction("Access", booking.access_details)
-      : null,
-    notes ? instruction("Notes", notes) : null,
-    visitValue
-      ? instruction("Would like regular visits", <strong>{visitValue}</strong>)
-      : null,
-  ].filter((line) => line != null);
-
-  const groups: [string, (string | null)[]][] = [
-    ["Property", property],
-    ["Add-ons", addOns],
-    ["Deep cleaning", deep],
-    ["Upholstery", upholstery],
-  ];
-  const rows: [string, React.ReactNode][] = groups
-    .map(([name, items]): [string, string] => [
-      name,
-      items.filter(Boolean).join(" · "),
-    ])
-    .filter(([, value]) => value !== "");
-
-  if (instructions.length > 0) {
-    rows.push([
-      "Instructions",
-      <span key="instructions" style={{ lineHeight: "1.6" }}>
-        {instructions.map((line, i) => (
-          <span key={i}>
-            {i > 0 && <br />}
-            {line}
-          </span>
-        ))}
-      </span>,
-    ]);
-  }
-
-  return <DetailRows rows={rows} />;
-}
-
-/** An instruction label, underlined so it doesn't blend into the value. */
-function instruction(title: string, value: React.ReactNode) {
-  return (
-    <>
-      <span style={{ textDecoration: "underline" }}>{title}</span>: {value}
-    </>
   );
 }
 

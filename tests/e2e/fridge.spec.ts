@@ -17,8 +17,8 @@ import {
 test.beforeEach(resetWorld);
 
 const COPY = {
-  emptied: "Fridge, emptied out",
-  full: "Fridge, full",
+  emptied: "Fridge (emptied out)",
+  full: "Fridge (full)",
 } as const;
 
 test.describe("E2E-17 the fridge choice", () => {

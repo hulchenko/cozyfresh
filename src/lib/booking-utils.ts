@@ -26,8 +26,8 @@ const FRIDGE_LABELS: Record<
   Exclude<FridgeCondition, FridgeCondition.NONE>,
   string
 > = {
-  [FridgeCondition.EMPTIED]: "Fridge, emptied out",
-  [FridgeCondition.FULL]: "Fridge, full",
+  [FridgeCondition.EMPTIED]: "Fridge (emptied out)",
+  [FridgeCondition.FULL]: "Fridge (full)",
 };
 
 const MAIN_FLOOR_LABELS: Record<MainFloorArea, string> = {
@@ -55,6 +55,27 @@ export function mainFloorValue(areas: readonly string[]): string | null {
 /** How the fridge is worded to the customer and the cleaner, or null when there is none. */
 export function fridgeLabel(fridge: string): string | null {
   return FRIDGE_LABELS[fridge as keyof typeof FRIDGE_LABELS] ?? null;
+}
+
+/** "1 × 1-seater", "4 × chairs": each kind of upholstery that was asked for. */
+export function upholsteryParts(furniture: {
+  oneSeater: number;
+  twoSeater: number;
+  threeSeater: number;
+  chair: number;
+}): string[] {
+  const kinds: [number, string, string][] = [
+    [furniture.oneSeater, "1-seater", "1-seater"],
+    [furniture.twoSeater, "2-seater", "2-seater"],
+    [furniture.threeSeater, "3-seater", "3-seater"],
+    [furniture.chair, "chair", "chairs"],
+  ];
+  return kinds
+    .filter(([count]) => count > 0)
+    .map(
+      ([count, singular, plural]) =>
+        `${count} × ${count === 1 ? singular : plural}`
+    );
 }
 
 // The frequency the customer asked for, or null for a one-time visit.

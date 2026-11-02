@@ -1,15 +1,24 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   BookingFormData,
+  FormErrors,
   FridgeCondition,
   PetHairLevel,
 } from "@/types/booking";
 import { ChoiceGroup } from "@/components/booking/ChoiceGroup";
+import {
+  FloatingField,
+  FLOATING_INPUT_CLASS,
+} from "@/components/FloatingField";
+import { Input } from "@/components/ui/input";
+import { formatDuration } from "@/lib/estimate-view";
+import { customServiceProblem, LIMITS } from "@/lib/validation";
 import type { UpdateField } from "@/hooks/useBookingForm";
 import { GroupTitle } from "@/components/booking/GroupTitle";
 import { ModalDialog } from "@/components/booking/ModalDialog";
+import { OptionalButton } from "@/components/booking/HomeSection";
 import { ToggleTile } from "@/components/booking/ToggleTile";
 import { Stepper } from "@/components/booking/Stepper";
 import { formatCents } from "@/lib/pricing-calculator";
@@ -21,6 +30,7 @@ interface ExtrasDialogProps {
   onClose: () => void;
   formData: BookingFormData;
   updateField: UpdateField;
+  errors: FormErrors;
   subtotalCents: number;
 }
 
@@ -51,17 +61,53 @@ export function ExtrasDialog({
   onClose,
   formData,
   updateField,
+  errors,
   subtotalCents,
 }: ExtrasDialogProps) {
   const { furnitureCleaning: furniture } = formData;
   const hasFridge = formData.fridge !== FridgeCondition.NONE;
+  const [adding, setAdding] = useState(false);
+  const [triedDone, setTriedDone] = useState(false);
+
+  // The card shows once opened, and whenever it holds something.
+  const showCard =
+    adding ||
+    formData.customServiceDescription !== "" ||
+    formData.customServiceMinutes > 0;
+  // A half-filled service is flagged only after Done, or after a send that failed on it.
+  const flagged =
+    triedDone ||
+    Boolean(errors.customServiceDescription || errors.customServiceMinutes);
+  const problem = flagged ? customServiceProblem(formData) : null;
+
+  const startCustomService = () => {
+    setAdding(true);
+    requestAnimationFrame(() =>
+      document.getElementById("customServiceDescription")?.focus()
+    );
+  };
+  const removeCustomService = () => {
+    updateField("customServiceDescription", "");
+    updateField("customServiceMinutes", 0);
+    setAdding(false);
+    setTriedDone(false);
+  };
+  const close = () => {
+    setTriedDone(false);
+    onClose();
+  };
+  const finish = () => {
+    if (customServiceProblem(formData)) setTriedDone(true);
+    else close();
+  };
   const setFurniture = (key: keyof typeof furniture, value: number) =>
     updateField("furnitureCleaning", { ...furniture, [key]: value });
 
   return (
     <ModalDialog
       open={open}
-      onClose={onClose}
+      onClose={close}
+      onDone={finish}
       title="Anything extra?"
       description="Optional. Skip this if you just need the basics."
       footer={
@@ -183,6 +229,69 @@ export function ExtrasDialog({
           onChange={(value) => setFurniture("chair", value)}
           max={20}
         />
+      </section>
+      <section>
+        {showCard ? (
+          <div className="space-y-3 rounded-lg border border-border bg-card p-3">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-sm font-semibold text-foreground">
+                Custom service
+              </h3>
+              <button
+                type="button"
+                onClick={removeCustomService}
+                className="text-[13px] font-semibold text-destructive underline underline-offset-2"
+              >
+                Remove
+              </button>
+            </div>
+            <FloatingField
+              id="customServiceDescription"
+              label="Describe the task, e.g. garbage removal"
+              error={
+                problem?.field === "customServiceDescription"
+                  ? problem.message
+                  : undefined
+              }
+            >
+              <Input
+                className={FLOATING_INPUT_CLASS}
+                id="customServiceDescription"
+                maxLength={LIMITS.customService}
+                placeholder=" "
+                aria-invalid={problem?.field === "customServiceDescription"}
+                value={formData.customServiceDescription}
+                onChange={(e) =>
+                  updateField("customServiceDescription", e.target.value)
+                }
+              />
+            </FloatingField>
+            <Stepper
+              label="Time needed"
+              value={formData.customServiceMinutes}
+              onChange={(value) => updateField("customServiceMinutes", value)}
+              step={PRICING_CONFIG.customService.stepMinutes}
+              max={PRICING_CONFIG.customService.maxMinutes}
+              format={formatDuration}
+            />
+            {problem?.field === "customServiceMinutes" && (
+              <p
+                className="text-[13px] text-destructive"
+                role="alert"
+                data-invalid="true"
+              >
+                {problem.message}
+              </p>
+            )}
+          </div>
+        ) : (
+          <OptionalButton
+            title="Add a custom service"
+            hint="A task we do not list, like removing garbage"
+            count={0}
+            onClick={startCustomService}
+          />
+        )}
       </section>
     </ModalDialog>
   );

@@ -4,11 +4,8 @@ import { FREQUENCY_LABELS, formatDateString } from "@/lib/booking-utils";
 import { getBookingByToken } from "@/lib/booking-service";
 import { COMPANY_SMS_HREF } from "@/lib/constants";
 import { HIGHLIGHT, TYPOGRAPHY } from "@/lib/styles";
-import {
-  formatCents,
-  formatEstimatedTime,
-  storedEstimate,
-} from "@/lib/pricing-calculator";
+import { formatDuration } from "@/lib/estimate-view";
+import { formatCents, storedEstimate } from "@/lib/pricing-calculator";
 import { CleaningFrequency } from "@/types/booking";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -50,14 +47,19 @@ export default async function ThankYouPage({
   const summary = [
     { label: "Date", value: formatDateString(booking.booking_date) },
     { label: "Address", value: booking.customer_address },
+    ...(frequency ? [{ label: "Repeat", value: frequency }] : []),
     {
       label: "Estimate",
-      value:
-        `${formatCents(storedEstimate(booking).subtotalCents)} + GST` +
-        (booking.billable_hours > 0
-          ? ` · about ${formatEstimatedTime(booking.billable_hours)}`
-          : ""),
+      value: `${formatCents(storedEstimate(booking).subtotalCents)} + GST`,
     },
+    ...(booking.billable_hours > 0
+      ? [
+          {
+            label: "Time",
+            value: `About ${formatDuration(Math.round(booking.billable_hours * 60))}`,
+          },
+        ]
+      : []),
     ...(booking.confirmation_sent_at
       ? [{ label: "Confirmation sent to", value: booking.customer_email }]
       : []),

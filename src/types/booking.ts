@@ -80,6 +80,10 @@ export interface BookingDetails {
   fridge: FridgeCondition;
   cleanOven: boolean;
 
+  // A task the form does not list: what it is, and its work minutes.
+  customServiceDescription: string;
+  customServiceMinutes: number;
+
   // Furniture Cleaning
   furnitureCleaning: FurnitureCleaning;
 

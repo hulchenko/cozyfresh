@@ -32,6 +32,8 @@ export interface Database {
           blinds_windows: number;
           bedsheet_changes: number;
           fridge: string;
+          custom_service_description: string;
+          custom_service_minutes: number;
           clean_oven: boolean;
           furniture_cleaning: FurnitureCleaningData;
           customer_name: string;
@@ -75,6 +77,8 @@ export interface Database {
           blinds_windows?: number;
           bedsheet_changes?: number;
           fridge?: string;
+          custom_service_description?: string;
+          custom_service_minutes?: number;
           clean_oven?: boolean;
           furniture_cleaning?: FurnitureCleaningData;
           customer_name: string;

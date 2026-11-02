@@ -6,29 +6,27 @@ import {
   Mail,
   MapPin,
   Phone,
+  Repeat,
   User,
   XCircle,
 } from "lucide-react";
 import { cancelBookingAction, completeBookingAction } from "@/actions/admin";
 import { ActionButton } from "@/components/admin/ActionButton";
+import { BookingSummaryView } from "@/components/admin/BookingSummaryView";
 import {
-  formatDateString,
-  fridgeLabel,
-  getServiceTypeLabel,
-  mainFloorValue,
   businessDate,
+  formatDateString,
+  regularVisitValue,
 } from "@/lib/booking-utils";
-import {
-  formatCents,
-  formatEstimatedTime,
-  storedEstimate,
-} from "@/lib/pricing-calculator";
-import { CITY_LABELS, formatHomeSize } from "@/lib/pricing-config";
+import { summarizeBooking } from "@/lib/booking-summary";
+import { formatCents, storedEstimate } from "@/lib/pricing-calculator";
+import { CITY_LABELS } from "@/lib/pricing-config";
 import type { Booking } from "@/types/database";
 
 export function BookingCard({ booking }: { booking: Booking }) {
   const estimate = storedEstimate(booking);
-  const mainFloor = mainFloorValue(booking.main_floor);
+  const summary = summarizeBooking(booking);
+  const repeat = regularVisitValue(booking.frequency);
   const warnings = [
     booking.status === "cancelled" &&
       booking.late_cancellation &&
@@ -105,12 +103,19 @@ export function BookingCard({ booking }: { booking: Booking }) {
           </span>
         </div>
 
+        {repeat && (
+          <div className="flex items-start gap-2">
+            <Repeat className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
+            <span className="font-bold text-primary-dark">
+              Repeats {repeat}
+            </span>
+          </div>
+        )}
+
         <div className="flex items-start gap-2">
           <DollarSign className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
           <span className="text-foreground font-semibold">
             {formatCents(estimate.subtotalCents)} + GST
-            {estimate.travelFeeCents > 0 &&
-              ` (incl. ${formatCents(estimate.travelFeeCents)} travel)`}
           </span>
         </div>
       </div>
@@ -124,176 +129,11 @@ export function BookingCard({ booking }: { booking: Booking }) {
           <ChevronDown className="w-4 h-4 text-muted-foreground transition-transform group-open:rotate-180" />
         </summary>
 
-        <div className="mt-3 text-[13px] space-y-3">
-          {/* Property Layout */}
-          <div>
-            <p className="text-muted-foreground font-medium mb-1">
-              Property Layout
-            </p>
-            <div className="text-muted-foreground space-y-0.5 pl-2">
-              <p>
-                Type:{" "}
-                <span className="text-foreground">
-                  {getServiceTypeLabel(booking.service_type)}
-                </span>
-              </p>
-              <p>
-                Size:{" "}
-                <span className="text-foreground">
-                  {formatHomeSize(booking.square_footage)}
-                </span>
-              </p>
-              <p>
-                Bedrooms:{" "}
-                <span className="text-foreground">{booking.bedrooms}</span>
-              </p>
-              <p>
-                Bathrooms:{" "}
-                <span className="text-foreground">{booking.bathrooms}</span>
-              </p>
-              {mainFloor && (
-                <p>
-                  Main floor:{" "}
-                  <span className="text-foreground">{mainFloor}</span>
-                </p>
-              )}
-              <p>
-                Windows:{" "}
-                <span className="text-foreground">{booking.windows}</span>
-              </p>
-              {booking.pet_hair_level !== "none" && (
-                <p>
-                  Pet Hair:{" "}
-                  <span className="text-foreground capitalize">
-                    {booking.pet_hair_level}
-                  </span>
-                </p>
-              )}
-            </div>
-          </div>
-
-          {/* Add-Ons */}
-          {(booking.has_basement ||
-            booking.has_laundry_room ||
-            booking.staircases > 0 ||
-            booking.blinds_windows > 0 ||
-            booking.bedsheet_changes > 0) && (
-            <div>
-              <p className="text-muted-foreground font-medium mb-1">Add-Ons</p>
-              <div className="text-muted-foreground space-y-0.5 pl-2">
-                {booking.has_basement && <p>• Basement</p>}
-                {booking.has_laundry_room && <p>• Laundry Room</p>}
-                {booking.staircases > 0 && (
-                  <p>• Staircases: {booking.staircases}</p>
-                )}
-                {booking.blinds_windows > 0 && (
-                  <p>• Blinds/Curtains: {booking.blinds_windows} windows</p>
-                )}
-                {booking.bedsheet_changes > 0 && (
-                  <p>• Bed Sheet Changes: {booking.bedsheet_changes}</p>
-                )}
-              </div>
-            </div>
-          )}
-
-          {/* Deep Cleaning */}
-          {(fridgeLabel(booking.fridge) || booking.clean_oven) && (
-            <div>
-              <p className="text-muted-foreground font-medium mb-1">
-                Deep Cleaning
-              </p>
-              <div className="text-muted-foreground space-y-0.5 pl-2">
-                {fridgeLabel(booking.fridge) && (
-                  <p>• {fridgeLabel(booking.fridge)}</p>
-                )}
-                {booking.clean_oven && <p>• Inside Oven</p>}
-              </div>
-            </div>
-          )}
-
-          {/* Furniture Cleaning */}
-          {booking.furniture_cleaning &&
-            (booking.furniture_cleaning.oneSeater > 0 ||
-              booking.furniture_cleaning.twoSeater > 0 ||
-              booking.furniture_cleaning.threeSeater > 0 ||
-              booking.furniture_cleaning.chair > 0) && (
-              <div>
-                <p className="text-muted-foreground font-medium mb-1">
-                  Upholstery Cleaning
-                </p>
-                <div className="text-muted-foreground space-y-0.5 pl-2">
-                  {booking.furniture_cleaning.oneSeater > 0 && (
-                    <p>• 1-Seater: {booking.furniture_cleaning.oneSeater}</p>
-                  )}
-                  {booking.furniture_cleaning.twoSeater > 0 && (
-                    <p>• 2-Seater: {booking.furniture_cleaning.twoSeater}</p>
-                  )}
-                  {booking.furniture_cleaning.threeSeater > 0 && (
-                    <p>• 3-Seater: {booking.furniture_cleaning.threeSeater}</p>
-                  )}
-                  {booking.furniture_cleaning.chair > 0 && (
-                    <p>• Chair: {booking.furniture_cleaning.chair}</p>
-                  )}
-                </div>
-              </div>
-            )}
-
-          {/* Special Instructions */}
-          {(booking.parking_instructions ||
-            booking.access_details ||
-            booking.additional_notes) && (
-            <div>
-              <p className="text-muted-foreground font-medium mb-1">
-                Special Instructions
-              </p>
-              <div className="text-muted-foreground space-y-0.5 pl-2">
-                {booking.parking_instructions && (
-                  <p>
-                    Parking:{" "}
-                    <span className="text-foreground">
-                      {booking.parking_instructions}
-                    </span>
-                  </p>
-                )}
-                {booking.access_details && (
-                  <p>
-                    Access:{" "}
-                    <span className="text-foreground">
-                      {booking.access_details}
-                    </span>
-                  </p>
-                )}
-                {booking.additional_notes && (
-                  <p>
-                    Notes:{" "}
-                    <span className="text-foreground">
-                      {booking.additional_notes}
-                    </span>
-                  </p>
-                )}
-              </div>
-            </div>
-          )}
-
-          {/* Pricing */}
-          <div>
-            <p className="text-muted-foreground font-medium mb-1">Pricing</p>
-            <div className="text-muted-foreground space-y-0.5 pl-2">
-              <p>
-                Estimated Time:{" "}
-                <span className="text-foreground">
-                  {formatEstimatedTime(booking.billable_hours)}
-                </span>
-              </p>
-              <p>
-                Subtotal:{" "}
-                <span className="text-foreground">
-                  {formatCents(estimate.subtotalCents)} before GST,{" "}
-                  {formatCents(estimate.totalCents)} with GST
-                </span>
-              </p>
-            </div>
-          </div>
+        <div className="mt-3 text-[13px]">
+          <BookingSummaryView
+            summary={summary}
+            groups={["cleaning", "instructions", "estimate"]}
+          />
         </div>
       </details>
 

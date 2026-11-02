@@ -1,18 +1,12 @@
 import { Button, Section, Text } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
-import { formatLongDate, getServiceTypeLabel } from "@/lib/booking-utils";
-import { formatEstimatedTime } from "@/lib/pricing-calculator";
-import { formatHomeSize } from "@/lib/pricing-config";
-import { EstimateLines } from "./estimate-lines";
+import { formatLongDate } from "@/lib/booking-utils";
+import { summarizeBooking } from "@/lib/booking-summary";
+import { BookingSummaryView } from "./summary";
 import {
-  Callout,
-  CalloutLine,
-  DetailRows,
   EmailShell,
   PhoneLink,
-  SectionLabel,
-  ServiceList,
   Tip,
   button,
   firstName,
@@ -37,31 +31,14 @@ export default function BookingConfirmationEmail({
       heading={`We got your request, ${firstName(booking.customer_name)}`}
       subheading="Thanks for choosing CozyFresh. Here is a summary of what you asked for."
     >
-      <Callout>
-        <CalloutLine strong>{bookingDate}</CalloutLine>
-        <CalloutLine>{booking.customer_address}</CalloutLine>
-      </Callout>
-
-      <DetailRows
-        rows={[
-          ["Service", getServiceTypeLabel(booking.service_type)],
-          [
-            "Property",
-            `${booking.bedrooms} bedrooms · ${booking.bathrooms} bathrooms · ${formatHomeSize(booking.square_footage)}`,
-          ],
-          ["Duration", `About ${formatEstimatedTime(booking.billable_hours)}`],
-        ]}
+      <BookingSummaryView
+        summary={summarizeBooking(booking)}
+        groups={["visit", "cleaning", "instructions", "estimate"]}
       />
-
-      <SectionLabel>Estimate</SectionLabel>
-      <EstimateLines booking={booking} />
       <Text style={note}>
         These are estimates. The final price and time can shift a little
         depending on your home on the day.
       </Text>
-
-      <SectionLabel>Service list</SectionLabel>
-      <ServiceList booking={booking} />
 
       <Section style={{ margin: "24px 0" }}>
         <Tip>

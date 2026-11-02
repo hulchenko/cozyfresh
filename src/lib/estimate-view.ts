@@ -1,4 +1,8 @@
-import { fridgeLabel, mainFloorValue } from "@/lib/booking-utils";
+import {
+  fridgeLabel,
+  mainFloorValue,
+  upholsteryParts,
+} from "@/lib/booking-utils";
 import type { BookingDetails } from "@/types/booking";
 import { calculateBookingPrice } from "@/lib/pricing-calculator";
 import { CITY_LABELS, PRICING_CONFIG } from "@/lib/pricing-config";
@@ -64,6 +68,7 @@ export function buildEstimateView(details: BookingDetails): EstimateView {
     details.staircases > 0 && count(details.staircases, "staircase"),
     fridgeLabel(details.fridge),
     details.cleanOven && "Oven",
+    details.customServiceMinutes > 0 && "Custom service",
     details.blindsWindows > 0 &&
       `Blinds · ${count(details.blindsWindows, "window")}`,
     details.bedsheetChanges > 0 &&
@@ -107,9 +112,7 @@ export function buildEstimateView(details: BookingDetails): EstimateView {
     lines.push({
       key: "upholstery",
       label: "Upholstery",
-      detail: chosen
-        .map(([n, singular, plural]) => `${n} × ${n === 1 ? singular : plural}`)
-        .join(" · "),
+      detail: upholsteryParts(furniture).join(" · "),
       cents: chosen.reduce((sum, [n, , , each]) => sum + n * each * 100, 0),
     });
   }

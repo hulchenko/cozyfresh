@@ -73,6 +73,7 @@ describe("what the optional buttons count", () => {
     hasBasement: false,
     hasLaundryRoom: false,
     fridge: "none",
+    customServiceMinutes: 0,
     cleanOven: false,
     windows: 0,
     blindsWindows: 0,
@@ -108,6 +109,12 @@ describe("what the optional buttons count", () => {
       expect(countExtras({ ...(none as object), fridge } as never)).toBe(1);
     }
   );
+
+  it("counts a custom service once, when it has a time", () => {
+    expect(
+      countExtras({ ...(none as object), customServiceMinutes: 90 } as never)
+    ).toBe(1);
+  });
 
   it("counts only the notes fields that have text", () => {
     expect(

@@ -8,6 +8,7 @@ import {
   PetHairLevel,
   ServiceType,
 } from "@/types/booking";
+import { PRICING_CONFIG } from "@/lib/pricing-config";
 import { z, ZodError } from "zod";
 
 export const LIMITS = {
@@ -16,6 +17,7 @@ export const LIMITS = {
   phone: 30,
   address: 200,
   note: 500,
+  customService: 200,
   message: 2000,
 } as const;
 
@@ -138,6 +140,26 @@ const bookingFormSchema = z.object({
   }),
   cleanOven: z.boolean(),
 
+  // Defaults so a page loaded before these fields existed can still submit.
+  customServiceDescription: z
+    .string()
+    .max(
+      LIMITS.customService,
+      `Keep this under ${LIMITS.customService} characters`
+    )
+    .transform(tidy)
+    .default(""),
+  customServiceMinutes: z
+    .number()
+    .int()
+    .min(0)
+    .max(PRICING_CONFIG.customService.maxMinutes)
+    .refine(
+      (minutes) => minutes % PRICING_CONFIG.customService.stepMinutes === 0,
+      "The time moves in steps of 15 minutes"
+    )
+    .default(0),
+
   furnitureCleaning: furnitureCleaningSchema,
 
   selectedDate: selectedDateSchema,
@@ -207,12 +229,46 @@ const requireOneRoom = (
   }
 };
 
+/** What a half-filled custom service is missing; null when it is empty or complete. */
+export function customServiceProblem(data: {
+  customServiceDescription: string;
+  customServiceMinutes: number;
+}): {
+  field: "customServiceDescription" | "customServiceMinutes";
+  message: string;
+} | null {
+  const hasDescription = data.customServiceDescription.trim() !== "";
+  const hasTime = data.customServiceMinutes > 0;
+  if (hasDescription && !hasTime) {
+    return { field: "customServiceMinutes", message: "Add how long it takes" };
+  }
+  if (hasTime && !hasDescription) {
+    return { field: "customServiceDescription", message: "Describe the task" };
+  }
+  return null;
+}
+
+const requireCompleteCustomService = (
+  data: { customServiceDescription: string; customServiceMinutes: number },
+  ctx: z.RefinementCtx
+) => {
+  const problem = customServiceProblem(data);
+  if (problem) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: [problem.field],
+      message: problem.message,
+    });
+  }
+};
+
 // The server receives the date as a plain YYYY-MM-DD string.
 export const bookingSubmissionSchema = bookingFormSchema
   .extend({
     selectedDate: z.string().refine(isCalendarDate, "Please select a date"),
   })
-  .superRefine(requireOneRoom);
+  .superRefine(requireOneRoom)
+  .superRefine(requireCompleteCustomService);
 
 /** What the booking form checks before it sends. */
 export const bookingFormValidator = bookingFormSchema
@@ -223,7 +279,8 @@ export const bookingFormValidator = bookingFormSchema
       }),
     }),
   })
-  .superRefine(requireOneRoom);
+  .superRefine(requireOneRoom)
+  .superRefine(requireCompleteCustomService);
 
 export function zodErrorsToFormErrors(error: ZodError): FormErrors {
   const errors: FormErrors = {};

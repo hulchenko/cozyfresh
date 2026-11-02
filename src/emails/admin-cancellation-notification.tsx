@@ -2,8 +2,9 @@ import { Link, Text } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
 import { formatLongDate } from "@/lib/booking-utils";
+import { summarizeBooking } from "@/lib/booking-summary";
 import { dialable } from "@/lib/phone";
-import { EstimateLines } from "./estimate-lines";
+import { BookingSummaryView } from "./summary";
 import {
   AdminActions,
   Callout,
@@ -11,8 +12,6 @@ import {
   DashboardButton,
   DetailRows,
   EmailShell,
-  SectionLabel,
-  ServiceList,
   Tip,
   link,
   red,
@@ -72,11 +71,10 @@ export default function AdminCancellationNotification({
         ]}
       />
 
-      <SectionLabel>Estimate</SectionLabel>
-      <EstimateLines booking={booking} />
-
-      <SectionLabel>Service list</SectionLabel>
-      <ServiceList booking={booking} withType />
+      <BookingSummaryView
+        summary={summarizeBooking(booking)}
+        groups={["cleaning", "instructions", "estimate"]}
+      />
 
       <AdminActions
         name={booking.customer_name}

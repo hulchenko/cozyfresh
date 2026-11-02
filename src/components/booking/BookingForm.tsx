@@ -57,6 +57,9 @@ export function BookingForm({
     // Agreeing to the terms is the consent line under the button.
     const submission = { ...formData, selectedDate, termsAccepted: true };
     const found = validate(submission);
+    if (found.customServiceDescription || found.customServiceMinutes) {
+      setDialog("extras");
+    }
     if (Object.keys(found).length > 0) {
       requestAnimationFrame(() =>
         document
@@ -213,6 +216,7 @@ export function BookingForm({
         onClose={() => setDialog(null)}
         formData={formData}
         updateField={updateField}
+        errors={errors}
         subtotalCents={estimate.subtotalCents}
       />
       <NotesDialog

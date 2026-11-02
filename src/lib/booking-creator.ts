@@ -150,6 +150,8 @@ export async function createBooking(
     bedsheet_changes: formData.bedsheetChanges,
 
     fridge: formData.fridge,
+    custom_service_description: formData.customServiceDescription,
+    custom_service_minutes: formData.customServiceMinutes,
     clean_oven: formData.cleanOven,
 
     furniture_cleaning: formData.furnitureCleaning,

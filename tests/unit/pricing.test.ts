@@ -85,6 +85,7 @@ const TABLE: [string, Overrides, [number, number, number, number]][] = [
   ["an interior window", { windows: 1 }, [15, 15, 30, 30]],
   ["blinds on one window", { blindsWindows: 1 }, [5, 5, 30, 30]],
   ["a bedsheet change", { bedsheetChanges: 1 }, [20, 20, 20, 20]],
+  ["a custom service of 1 h", { customServiceMinutes: 60 }, [60, 60, 60, 60]],
 ];
 
 describe("pricing: the price table", () => {
@@ -175,6 +176,7 @@ describe("pricing: extras add the expected minutes", () => {
     ["2 windows", { windows: 2 }, 30],
     ["blinds on 4 windows", { blindsWindows: 4 }, 20],
     ["3 bedsheet changes", { bedsheetChanges: 3 }, 60],
+    ["a custom service of 2 h", { customServiceMinutes: 120 }, 120],
   ])("PR-08 %s", (_label, overrides, minutes) => {
     expect(price(overrides).totalMinutes - base).toBe(minutes);
   });

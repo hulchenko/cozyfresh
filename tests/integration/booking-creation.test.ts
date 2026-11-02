@@ -95,6 +95,31 @@ describe("BK-01 happy path", () => {
     expect(row.estimated_subtotal_cents).toBe(24750);
   });
 
+  it("stores the custom service, tidied, and prices its time like any other item", async () => {
+    // Regular, under 1,200 sq ft: 2 bedrooms 120 + 1 bathroom 60 + 120 minutes of custom service.
+    await create({
+      customServiceDescription: "  Bag up   the garbage ",
+      customServiceMinutes: 120,
+    });
+    const [row] = await rows();
+    expect(row).toMatchObject({
+      custom_service_description: "Bag up the garbage",
+      custom_service_minutes: 120,
+      billable_hours: 2.5, // 300 / 2 = 150 min
+      estimated_subtotal_cents: 22500,
+    });
+  });
+
+  it("refuses a custom service that has only one half", async () => {
+    for (const half of [
+      { customServiceDescription: "Bag up the garbage" },
+      { customServiceMinutes: 60 },
+    ]) {
+      expect((await create(half)).success).toBe(false);
+    }
+    expect(await rows()).toHaveLength(0);
+  });
+
   it("refuses an area that is not on the main floor", async () => {
     const result = await create({ mainFloor: ["garage"] });
     expect(result.success).toBe(false);

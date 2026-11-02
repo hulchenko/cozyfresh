@@ -576,3 +576,95 @@ describe("booking form: the main floor needs a choice", () => {
     expect(parse({ mainFloorChoice: undefined }).success).toBe(true);
   });
 });
+
+describe("booking schema: the custom service", () => {
+  const issueAt = (overrides: Overrides) => {
+    const result = parse(overrides);
+    return result.success ? undefined : result.error.issues[0];
+  };
+
+  it("VA-05 is optional: with neither a description nor a time the booking is fine", () => {
+    expect(parse({}).success).toBe(true);
+    expect(
+      parse({ customServiceDescription: "", customServiceMinutes: 0 }).success
+    ).toBe(true);
+  });
+
+  it.each([15, 30, 120, 480])(
+    "VA-05 %i minutes with a description is accepted",
+    (minutes) => {
+      expect(
+        parse({
+          customServiceDescription: "Bag up the garbage",
+          customServiceMinutes: minutes,
+        }).success
+      ).toBe(true);
+    }
+  );
+
+  it("VA-05 a description without a time is refused at the time", () => {
+    expect(
+      issueAt({ customServiceDescription: "Bag up the garbage" })
+    ).toMatchObject({
+      path: ["customServiceMinutes"],
+      message: "Add how long it takes",
+    });
+  });
+
+  it("VA-05 a time without a description is refused at the description", () => {
+    expect(issueAt({ customServiceMinutes: 60 })).toMatchObject({
+      path: ["customServiceDescription"],
+      message: "Describe the task",
+    });
+  });
+
+  it("VA-05 a description of only spaces counts as no description", () => {
+    expect(
+      issueAt({ customServiceDescription: "   ", customServiceMinutes: 60 })
+    ).toMatchObject({ path: ["customServiceDescription"] });
+  });
+
+  it.each([-15, 10, 20, 7.5, 495, 500, Number.NaN, "60", null])(
+    "VA-05 a time of %j is refused",
+    (minutes) => {
+      expect(
+        rejectedAt(
+          {
+            customServiceDescription: "Bag up the garbage",
+            customServiceMinutes: minutes,
+          },
+          "customServiceMinutes"
+        )
+      ).toBe(true);
+    }
+  );
+
+  it("VA-05 the description is tidied and limited to 200 characters", () => {
+    const tidy = parse({
+      customServiceDescription: "  Bag   up the\n garbage  ",
+      customServiceMinutes: 60,
+    });
+    expect(tidy.success && tidy.data.customServiceDescription).toBe(
+      "Bag up the garbage"
+    );
+    expect(
+      accepted(
+        { customServiceDescription: "x".repeat(200), customServiceMinutes: 60 },
+        "customServiceDescription"
+      )
+    ).toBe(true);
+    expect(
+      rejectedAt(
+        { customServiceDescription: "x".repeat(201), customServiceMinutes: 60 },
+        "customServiceDescription"
+      )
+    ).toBe(true);
+  });
+
+  it("VA-05 a page loaded before this field existed can still send", () => {
+    const old = makeSubmission();
+    delete old.customServiceDescription;
+    delete old.customServiceMinutes;
+    expect(bookingSubmissionSchema.safeParse(old).success).toBe(true);
+  });
+});

@@ -99,6 +99,10 @@ export function calculateBookingPrice(
     );
   }
 
+  if (formData.customServiceMinutes > 0) {
+    addTime("Custom service", formData.customServiceMinutes);
+  }
+
   // Furniture Cleaning
   const { oneSeater, twoSeater, threeSeater, chair } =
     formData.furnitureCleaning;

@@ -7,6 +7,7 @@ type Extras = Pick<
   | "hasLaundryRoom"
   | "fridge"
   | "cleanOven"
+  | "customServiceMinutes"
   | "windows"
   | "blindsWindows"
   | "bedsheetChanges"
@@ -22,6 +23,7 @@ export function countExtras(data: Extras): number {
     data.hasLaundryRoom,
     data.fridge !== FridgeCondition.NONE,
     data.cleanOven,
+    data.customServiceMinutes > 0,
     data.windows > 0,
     data.blindsWindows > 0,
     data.bedsheetChanges > 0,

@@ -39,6 +39,10 @@ CREATE TABLE IF NOT EXISTS bookings (
   bedsheet_changes INTEGER DEFAULT 0,
   fridge TEXT NOT NULL DEFAULT 'none' CHECK (fridge IN ('none', 'emptied', 'full')),
   clean_oven BOOLEAN DEFAULT FALSE,
+  -- A task the form does not list: what it is, and its work minutes.
+  custom_service_description TEXT NOT NULL DEFAULT '' CHECK (char_length(custom_service_description) <= 200),
+  custom_service_minutes INTEGER NOT NULL DEFAULT 0 CHECK (custom_service_minutes BETWEEN 0 AND 480 AND custom_service_minutes % 15 = 0),
+  CONSTRAINT bookings_custom_service_complete CHECK ((custom_service_minutes = 0) = (custom_service_description = '')),
   furniture_cleaning JSONB DEFAULT '{"oneSeater":0,"twoSeater":0,"threeSeater":0,"chair":0}'::jsonb,
 
   -- Contact

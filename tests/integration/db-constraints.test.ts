@@ -323,6 +323,81 @@ describe("DB-12 main floor", () => {
   });
 });
 
+describe("DB-13 custom service", () => {
+  it("is empty unless the customer adds one", async () => {
+    const { data } = await insertBooking({
+      custom_service_description: undefined,
+      custom_service_minutes: undefined,
+    });
+    expect(data).toMatchObject({
+      custom_service_description: "",
+      custom_service_minutes: 0,
+    });
+  });
+
+  it.each([15, 60, 480])(
+    "accepts %i minutes with a description",
+    async (minutes) => {
+      const { error } = await insertBooking({
+        custom_service_description: "Bag up the garbage",
+        custom_service_minutes: minutes,
+      });
+      expect(error).toBeNull();
+    }
+  );
+
+  it("refuses a time that is not a multiple of 15, below 0 or above 8 hours", async () => {
+    for (const minutes of [10, -15, 495, 500]) {
+      expect(
+        (
+          await insertBooking({
+            custom_service_description: "Bag up the garbage",
+            custom_service_minutes: minutes,
+          })
+        ).error?.code,
+        String(minutes)
+      ).toBe("23514");
+    }
+  });
+
+  it("refuses a description without a time, and a time without a description", async () => {
+    expect(
+      (
+        await insertBooking({
+          custom_service_description: "Bag up the garbage",
+          custom_service_minutes: 0,
+        })
+      ).error?.code
+    ).toBe("23514");
+    expect(
+      (
+        await insertBooking({
+          custom_service_description: "",
+          custom_service_minutes: 60,
+        })
+      ).error?.code
+    ).toBe("23514");
+  });
+
+  it("refuses a description of more than 200 characters", async () => {
+    const long = (
+      await insertBooking({
+        custom_service_description: "x".repeat(201),
+        custom_service_minutes: 60,
+      })
+    ).error;
+    expect(long?.code).toBe("23514");
+    expect(
+      (
+        await insertBooking({
+          custom_service_description: "x".repeat(200),
+          custom_service_minutes: 60,
+        })
+      ).error
+    ).toBeNull();
+  });
+});
+
 describe("every booking carries its estimate in whole cents", () => {
   it.each([
     "travel_fee_cents",

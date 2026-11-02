@@ -20,6 +20,8 @@ const INITIAL_FORM_DATA: BookingFormData = {
   bathrooms: 1,
   mainFloor: [],
   mainFloorChoice: null,
+  customServiceDescription: "",
+  customServiceMinutes: 0,
   windows: 0,
   petHairLevel: PetHairLevel.NONE,
   hasBasement: false,

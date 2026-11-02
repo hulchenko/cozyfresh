@@ -125,14 +125,17 @@ test.describe("E2E-13 repeat visits", () => {
       expect(booking.frequency).toBe(frequency);
 
       const [cleaner] = await outbox.to(process.env.ADMIN_EMAIL!);
-      expect(cleaner.html).toContain(`Repeats: ${spoken}`);
-      expect(cleaner.html.match(new RegExp(spoken, "g"))).toHaveLength(1);
-      expect(cleaner.html).not.toContain("Single visit");
-      expect(cleaner.html).not.toContain("Would like regular visits");
-
+      // Both emails give it as the Repeat row of the Visit group, in bold.
+      const label = FREQUENCY_LABELS[frequency];
       const [customerEmail] = await outbox.to(who.email);
-      expect(customerEmail.html).toContain("Would like regular visits");
-      expect(customerEmail.html).toContain(spoken);
+      for (const email of [cleaner, customerEmail]) {
+        expect(email.html).toMatch(
+          new RegExp(`Repeat<[\\s\\S]*?<strong[^>]*>${label}</strong>`, "i")
+        );
+        expect(email.html.match(new RegExp(spoken, "gi"))).toHaveLength(1);
+        expect(email.html).not.toContain("Just this once");
+        expect(email.html).not.toContain("Would like regular visits");
+      }
     });
   }
 
@@ -144,7 +147,7 @@ test.describe("E2E-13 repeat visits", () => {
     await expect(page).toHaveURL(/thank-you/);
     expect((await storedBookings())[0].frequency).toBe("one-time");
     const [cleaner] = await outbox.to(process.env.ADMIN_EMAIL!);
-    expect(cleaner.html).toContain("Single visit");
-    expect(cleaner.html).not.toContain("Repeats");
+    expect(cleaner.html).toContain("Just this once");
+    expect(cleaner.html).not.toContain("Every 2 weeks");
   });
 });

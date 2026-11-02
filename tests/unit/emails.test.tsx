@@ -205,69 +205,135 @@ describe("EM-05 customer text is escaped", () => {
   });
 });
 
-const underlined = (title: string) =>
-  new RegExp(`<span[^>]*text-decoration:\\s*underline[^>]*>${title}</span>`);
+const groupTitles = (html: string) =>
+  ["Visit", "Cleaning", "Instructions", "Estimate"].map((title) =>
+    html.indexOf(`>${title}<`)
+  );
 
-describe("EM-06 instructions are one line each", () => {
-  it("leaves out an empty notes line and keeps the visit preference on its own", async () => {
-    const html = await render(
-      BookingConfirmationEmail({
-        booking: makeBookingRow({
-          access_details: "7214",
-          frequency: "monthly",
-          additional_notes: "Would like regular visits: monthly.",
-        }),
-        cancellationUrl: CANCEL_URL,
-      })
-    );
-
-    expect(html).toMatch(underlined("Access"));
-    expect(html).toContain("7214");
-    expect(html).toMatch(underlined("Would like regular visits"));
-    expect(html).toMatch(/<strong[^>]*>monthly<\/strong>/);
-    expect(html).not.toMatch(underlined("Notes"));
-    expect(html).not.toContain("Access: 7214 ·");
-    const access = html.indexOf("Access");
-    const visit = html.indexOf("Would like regular visits");
-    expect(html.slice(access, visit)).toMatch(/<br\s*\/?>/);
-  });
-
-  it("puts parking, access, notes, and the visit preference on separate lines", async () => {
+describe("EM-06 the instructions", () => {
+  it("puts parking and access on two lines of one Arrival row, and the notes in their own row", async () => {
     const html = await render(
       BookingConfirmationEmail({
         booking: makeBookingRow({
           parking_instructions: "Visitor stall",
           access_details: "7214",
-          frequency: "monthly",
-          additional_notes:
-            "Would like regular visits: monthly. Focus on the kitchen",
+          additional_notes: "Focus on the kitchen",
         }),
         cancellationUrl: CANCEL_URL,
       })
     );
-
-    const parking = html.indexOf("Parking");
-    const access = html.indexOf("Access");
-    const notes = html.indexOf("Notes");
-    const visit = html.indexOf("Would like regular visits");
-    expect(parking).toBeGreaterThan(-1);
-    expect(parking).toBeLessThan(access);
-    expect(access).toBeLessThan(notes);
-    expect(notes).toBeLessThan(visit);
-    for (const title of ["Parking", "Access", "Notes"]) {
-      expect(html).toMatch(underlined(title));
-    }
-    expect(html).toContain("Visitor stall");
+    expect(html).toContain("Arrival");
+    expect(html).toMatch(/Parking: Visitor stall<br\/?>Access: 7214/);
+    expect(html).toContain("Notes");
     expect(html).toContain("Focus on the kitchen");
-    expect(html).toMatch(underlined("Would like regular visits"));
-    expect(html.slice(visit)).toMatch(/<strong[^>]*>monthly<\/strong>/);
-    expect(html).not.toContain("Notes: Would like");
-    expect(html.slice(access, notes)).toMatch(/<br\s*\/?>/);
+    expect(html).not.toMatch(/text-decoration:\s*underline/);
+  });
+
+  it("has no Instructions group when nothing was written", async () => {
+    const html = await render(
+      BookingConfirmationEmail({
+        booking: makeBookingRow(),
+        cancellationUrl: CANCEL_URL,
+      })
+    );
+    expect(html).not.toContain(">Instructions<");
+    expect(html).not.toContain("Arrival");
+  });
+
+  it("never shows the stored visit line as a note", async () => {
+    const html = await render(
+      BookingConfirmationEmail({
+        booking: makeBookingRow({
+          frequency: "monthly",
+          additional_notes:
+            "Would like regular visits: monthly. Gate code 1234",
+        }),
+        cancellationUrl: CANCEL_URL,
+      })
+    );
+    expect(html).not.toContain("Would like regular visits");
+    expect(html).toContain("Gate code 1234");
+    expect(html).toContain("Monthly");
   });
 });
 
-describe("EM-09 the cleaner sees the repeat preference with the date", () => {
-  it("shows a repeat booking in the callout, once", async () => {
+describe("EM-13 one layout for both emails, with nothing listed twice", () => {
+  const row = () =>
+    makeBookingRow({ main_floor: ["kitchen"], parking_instructions: "P12" });
+  const customerHtml = () =>
+    render(
+      BookingConfirmationEmail({ booking: row(), cancellationUrl: CANCEL_URL })
+    );
+  const cleanerHtml = () =>
+    render(AdminBookingNotification({ booking: row() }));
+
+  it.each([
+    ["customer", customerHtml],
+    ["cleaner", cleanerHtml],
+  ])("the %s email has the groups in order", async (_who, html) => {
+    const found = groupTitles(await html());
+    expect(found.every((at) => at > -1)).toBe(true);
+    expect([...found].sort((a, b) => a - b)).toEqual(found);
+  });
+
+  it.each([
+    ["customer", customerHtml],
+    ["cleaner", cleanerHtml],
+  ])("the %s email lists the rooms and the size once", async (_who, html) => {
+    const body = await html();
+    expect(body.match(/2 bedrooms/g)).toHaveLength(1);
+    expect(body.match(/Under 1,200 sq ft/g)).toHaveLength(1);
+    expect(body).not.toMatch(/Service list|Duration|Property/);
+  });
+
+  it("the date and address are rows of the Visit group, not a separate box", async () => {
+    for (const html of [await customerHtml(), await cleanerHtml()]) {
+      expect(html).toContain("Date");
+      expect(html).toContain("Thursday, November 5, 2026");
+      expect(html).toContain("123 Main St SW");
+      expect(html).not.toMatch(/border-left:\s*4px/);
+    }
+  });
+
+  it("the cleaner email adds the customer's name, email and phone above the visit", async () => {
+    const html = await cleanerHtml();
+    expect(html).toContain(">Customer<");
+    expect(html).toContain("mailto:anna@example.com");
+    expect(html).toContain("tel:");
+    expect(html.indexOf(">Customer<")).toBeLessThan(html.indexOf(">Visit<"));
+    expect(await customerHtml()).not.toContain(">Customer<");
+  });
+
+  it("the estimate is one strip, with no 'included' on the travel fee", async () => {
+    for (const html of [await customerHtml(), await cleanerHtml()]) {
+      for (const label of ["Before GST", "Travel fee", "GST (5%)", "Total"]) {
+        expect(html, label).toContain(label);
+      }
+      expect(html).not.toMatch(/included/i);
+      expect(html).toContain("About 3 h 15 min");
+    }
+  });
+});
+
+describe("EM-14 the reminder shows the date and address as Visit rows", () => {
+  it("has the two rows, no repeat row and no coloured box", async () => {
+    const html = await render(
+      ReminderEmail({
+        booking: makeBookingRow({ frequency: "weekly" }),
+        cancellationUrl: CANCEL_URL,
+      })
+    );
+    expect(html).toContain(">Visit<");
+    expect(html).toContain("Thursday, November 5, 2026");
+    expect(html).toContain("123 Main St SW");
+    expect(html).not.toContain("Repeat");
+    expect(html).not.toMatch(/border-left:\s*4px/);
+    expect(html).toContain("A few things that help");
+  });
+});
+
+describe("EM-09 the cleaner sees the repeat choice in the Visit group", () => {
+  it("shows a repeat booking once, in bold", async () => {
     const html = await render(
       AdminBookingNotification({
         booking: makeBookingRow({
@@ -276,17 +342,17 @@ describe("EM-09 the cleaner sees the repeat preference with the date", () => {
         }),
       })
     );
-    expect(html).toContain("↻ Repeats: every 2 weeks");
-    expect(html.match(/every 2 weeks/g)).toHaveLength(1);
+    expect(html).toMatch(/Repeat<[\s\S]*?<strong[^>]*>Every 2 weeks<\/strong>/);
+    expect(html.match(/Every 2 weeks/g)).toHaveLength(1);
     expect(html).not.toContain("Would like regular visits");
   });
 
-  it("shows a single visit in the callout", async () => {
+  it("says 'Just this once' for a single visit", async () => {
     const html = await render(
       AdminBookingNotification({ booking: makeBookingRow() })
     );
-    expect(html).toContain("Single visit");
-    expect(html).not.toContain("Repeats");
+    expect(html).toContain("Just this once");
+    expect(html).not.toContain("Every 2 weeks");
   });
 });
 
@@ -325,8 +391,8 @@ describe("EM-07 the booking date is the stored calendar day in any server timezo
 
 describe("EM-10 both emails name the fridge the way the estimate does", () => {
   it.each([
-    ["emptied", "Fridge, emptied out"],
-    ["full", "Fridge, full"],
+    ["emptied", "Fridge (emptied out)"],
+    ["full", "Fridge (full)"],
   ])("a %s fridge reads %j", async (fridge, copy) => {
     const booking = makeBookingRow({ fridge });
     for (const email of [
@@ -356,10 +422,10 @@ describe("EM-11 both emails say which main floor areas to clean", () => {
   it.each([
     [
       ["kitchen", "living-room", "dining-room", "pantry", "entrance-hallways"],
-      "Main floor: All areas",
+      "All areas",
     ],
-    [["pantry", "kitchen"], "Main floor: Kitchen, Pantry"],
-    [["entrance-hallways"], "Main floor: Entrance and hallways"],
+    [["pantry", "kitchen"], "Kitchen, Pantry"],
+    [["entrance-hallways"], "Entrance and hallways"],
   ])("%j reads %j", async (main_floor, copy) => {
     for (const email of templates(makeBookingRow({ main_floor }))) {
       expect(await render(email)).toContain(copy);
@@ -375,6 +441,47 @@ describe("EM-11 both emails say which main floor areas to clean", () => {
   it("no longer counts kitchens", async () => {
     for (const email of templates(makeBookingRow())) {
       expect(await render(email)).not.toMatch(/kitchens/i);
+    }
+  });
+});
+
+describe("EM-12 both emails give the custom service and its time", () => {
+  const templates = (booking: ReturnType<typeof makeBookingRow>) => [
+    AdminBookingNotification({ booking }),
+    BookingConfirmationEmail({ booking, cancellationUrl: CANCEL_URL }),
+  ];
+
+  it.each([
+    [120, "2 h"],
+    [45, "45 min"],
+    [90, "1 h 30 min"],
+  ])("%i minutes reads %s", async (custom_service_minutes, time) => {
+    const booking = makeBookingRow({
+      custom_service_description: "Bag up the garbage and take it out",
+      custom_service_minutes,
+    });
+    for (const email of templates(booking)) {
+      const html = await render(email);
+      expect(html).toContain(">Custom<");
+      expect(html).toContain(`Bag up the garbage and take it out (${time})`);
+    }
+  });
+
+  it("shows the description as text, never as markup", async () => {
+    const booking = makeBookingRow({
+      custom_service_description: "<script>alert(1)</script>",
+      custom_service_minutes: 30,
+    });
+    for (const email of templates(booking)) {
+      const html = await render(email);
+      expect(html).not.toContain("<script>");
+      expect(html).toContain("&lt;script&gt;");
+    }
+  });
+
+  it("says nothing when there is no custom service", async () => {
+    for (const email of templates(makeBookingRow())) {
+      expect(await render(email)).not.toMatch(/>Custom</);
     }
   });
 });

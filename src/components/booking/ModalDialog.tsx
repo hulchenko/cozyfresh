@@ -12,6 +12,8 @@ import {
 interface ModalDialogProps {
   open: boolean;
   onClose: () => void;
+  /** What the Done button does; closing the dialog when left out. */
+  onDone?: () => void;
   title: string;
   description?: string;
   footer?: ReactNode;
@@ -27,6 +29,7 @@ export function closeOnBackdropClick(e: MouseEvent<HTMLDialogElement>) {
 export function ModalDialog({
   open,
   onClose,
+  onDone = onClose,
   title,
   description,
   footer,
@@ -80,7 +83,7 @@ export function ModalDialog({
             <div className="text-sm text-muted-foreground">{footer}</div>
             <button
               type="button"
-              onClick={onClose}
+              onClick={onDone}
               className="rounded-lg bg-primary px-6 py-2.5 font-semibold text-primary-foreground hover:bg-primary/90"
             >
               Done

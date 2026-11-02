@@ -1,10 +1,9 @@
 import { Button, Section, Text } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
-import { formatLongDate } from "@/lib/booking-utils";
+import { summarizeBooking } from "@/lib/booking-summary";
+import { SummaryGroup } from "./summary";
 import {
-  Callout,
-  CalloutLine,
   EmailShell,
   PhoneLink,
   Tip,
@@ -22,7 +21,7 @@ export default function ReminderEmail({
   booking,
   cancellationUrl,
 }: ReminderEmailProps) {
-  const bookingDate = formatLongDate(booking.booking_date);
+  const { visit } = summarizeBooking(booking);
 
   return (
     <EmailShell
@@ -30,10 +29,12 @@ export default function ReminderEmail({
       heading={`See you tomorrow, ${firstName(booking.customer_name)}`}
       subheading="Just a friendly reminder about your cleaning."
     >
-      <Callout>
-        <CalloutLine strong>{bookingDate}</CalloutLine>
-        <CalloutLine>{booking.customer_address}</CalloutLine>
-      </Callout>
+      <SummaryGroup
+        group={{
+          ...visit,
+          rows: visit.rows.filter((row) => row.label !== "Repeat"),
+        }}
+      />
 
       <Tip>
         <strong>A few things that help</strong>

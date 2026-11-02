@@ -197,9 +197,9 @@ test.describe("E2E-18 the main floor block", () => {
   });
 
   const picks: [string, readonly MainFloorArea[], string][] = [
-    ["the whole floor", WHOLE_FLOOR, "Main floor: All areas"],
-    ["two areas", ["living-room", "pantry"], "Main floor: Living room, Pantry"],
-    ["one area", ["entrance-hallways"], "Main floor: Entrance and hallways"],
+    ["the whole floor", WHOLE_FLOOR, "All areas"],
+    ["two areas", ["living-room", "pantry"], "Living room, Pantry"],
+    ["one area", ["entrance-hallways"], "Entrance and hallways"],
   ];
   for (const [name, mainFloor, copy] of picks) {
     test(`${name} is stored in the table's order and worded the same in both emails`, async ({

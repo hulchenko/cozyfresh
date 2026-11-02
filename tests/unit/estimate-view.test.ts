@@ -66,7 +66,7 @@ describe("the big example", () => {
       "Laundry room",
       "Basement",
       "7 staircases",
-      "Fridge, full",
+      "Fridge (full)",
       "Oven",
       "Blinds · 6 windows",
       "6 bedsheet changes",
@@ -117,6 +117,16 @@ describe("what is left out", () => {
     expect(view({ mainFloor: ["entrance-hallways"] }).rooms).toContain(
       "Main floor: Entrance and hallways"
     );
+  });
+
+  it("lists a custom service by name only once it has a time", () => {
+    expect(view().extras).not.toContain("Custom service");
+    expect(
+      view({
+        customServiceDescription: "Bag up the garbage",
+        customServiceMinutes: 60,
+      }).extras
+    ).toContain("Custom service");
   });
 
   it("no travel line in Calgary, no pet line without pets", () => {
