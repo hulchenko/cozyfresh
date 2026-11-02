@@ -1,7 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useTransition,
+} from "react";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { submitBooking } from "@/actions/booking";
 import { useBookingForm } from "@/hooks/useBookingForm";
@@ -23,13 +29,34 @@ import { trackLead } from "@/lib/meta-pixel";
 
 type Dialog = "extras" | "notes" | null;
 
-export function BookingForm({
-  unavailableDates,
-  nextAvailable,
-}: {
+interface BookingFormProps {
   unavailableDates: string[];
   nextAvailable: string | null;
-}) {
+}
+
+/**
+ * Next.js keeps a page the customer has left in memory, hidden, with all of
+ * its state. A booking form must not work that way: leaving it throws the form
+ * away, and coming back shows a new one, with the days as they are now.
+ */
+export function BookingForm(props: BookingFormProps) {
+  const router = useRouter();
+  const [visit, setVisit] = useState(0);
+  const shown = useRef(false);
+
+  useLayoutEffect(() => () => setVisit((count) => count + 1), []);
+  useEffect(() => {
+    if (shown.current) router.refresh();
+    shown.current = true;
+  }, [router]);
+
+  return <BookingFormFields key={visit} {...props} />;
+}
+
+function BookingFormFields({
+  unavailableDates,
+  nextAvailable,
+}: BookingFormProps) {
   const { formData, errors, updateField, clearErrors, validate } =
     useBookingForm();
   const router = useRouter();
