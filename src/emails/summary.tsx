@@ -42,9 +42,8 @@ export function SummaryGroup({ group }: { group: Group }) {
   );
 }
 
-/** Before GST, travel fee, GST and total in one row of cells. */
-function EstimateStrip({ estimate }: { estimate: BookingSummary["estimate"] }) {
-  const { cells } = estimate;
+/** Before GST, travel fee and GST as rows, then the total. */
+function EstimateRows({ estimate }: { estimate: BookingSummary["estimate"] }) {
   return (
     <>
       <Text style={groupTitle}>
@@ -52,26 +51,19 @@ function EstimateStrip({ estimate }: { estimate: BookingSummary["estimate"] }) {
         <span style={estimateTime}> · {estimate.time}</span>
       </Text>
       <Section style={{ margin: "6px 0 0" }}>
-        <Row>
-          {cells.map((cellData, i) => (
-            <Column
-              key={cellData.label}
-              style={{
-                paddingRight: i < cells.length - 1 ? "6px" : "0",
-                verticalAlign: "top",
-                width: `${100 / cells.length}%`,
-              }}
-            >
-              <div style={cellData.total ? totalCell : stripCell}>
-                <span style={stripLabel}>{cellData.label}</span>
-                <br />
-                <span style={cellData.total ? totalValue : stripValue}>
-                  {cellData.value}
-                </span>
-              </div>
+        {estimate.cells.map((cellData) => (
+          <Row
+            key={cellData.label}
+            style={cellData.total ? totalRow : undefined}
+          >
+            <Column style={cellData.total ? totalLabel : estimateLabel}>
+              {cellData.label}
             </Column>
-          ))}
-        </Row>
+            <Column style={cellData.total ? totalValue : estimateValue}>
+              {cellData.value}
+            </Column>
+          </Row>
+        ))}
       </Section>
     </>
   );
@@ -88,7 +80,7 @@ export function BookingSummaryView({
     <>
       {groups.map((name) =>
         name === "estimate" ? (
-          <EstimateStrip key={name} estimate={summary.estimate} />
+          <EstimateRows key={name} estimate={summary.estimate} />
         ) : (
           <SummaryGroup key={name} group={summary[name]} />
         )
@@ -128,16 +120,32 @@ const label = {
 
 const cell = { fontSize: "14px", lineHeight: "1.4", padding: "8px 0" };
 
-const stripCell = {
-  backgroundColor: "#faf8f3",
-  borderRadius: "8px",
-  padding: "6px 8px",
+const estimateLabel = {
+  color: "#6b7280",
+  fontSize: "14px",
+  padding: "6px 0",
 };
 
-const totalCell = { ...stripCell, backgroundColor: "#e8f3ea" };
+const estimateValue = {
+  fontSize: "14px",
+  fontWeight: "600",
+  padding: "6px 0",
+  textAlign: "right" as const,
+};
 
-const stripLabel = { color: "#6b7280", fontSize: "11px" };
+const totalRow = { borderTop: "1px solid #d1d5db" };
 
-const stripValue = { fontSize: "14px", fontWeight: "700" };
+const totalLabel = {
+  ...estimateLabel,
+  color: "#14532d",
+  fontWeight: "700",
+  padding: "10px 0 6px",
+};
 
-const totalValue = { color: "#14532d", fontSize: "15px", fontWeight: "700" };
+const totalValue = {
+  ...estimateValue,
+  color: "#14532d",
+  fontSize: "18px",
+  fontWeight: "700",
+  padding: "10px 0 6px",
+};

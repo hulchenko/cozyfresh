@@ -1,6 +1,6 @@
 /** Where booking and contact emails come from and where the business is notified. */
 export const FROM_EMAIL =
-  process.env.EMAIL_FROM ?? "CozyFresh <noreply@cozyfresh.ca>";
+  process.env.EMAIL_FROM ?? "CozyFresh <admin@cozyfresh.ca>";
 
 /**
  * Important: Gmail groups messages with the same sender and subject into one thread and

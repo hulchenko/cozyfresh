@@ -1,15 +1,14 @@
-import { Button, Section, Text } from "@react-email/components";
+import { Button, Section } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
 import { summarizeBooking } from "@/lib/booking-summary";
 import { SummaryGroup } from "./summary";
 import {
+  CustomerSignoff,
   EmailShell,
-  PhoneLink,
   Tip,
   blockButton,
   firstName,
-  signoff,
 } from "./layout";
 
 interface ReminderEmailProps {
@@ -50,13 +49,7 @@ export default function ReminderEmail({
         </Button>
       </Section>
 
-      <Text style={signoff}>
-        Questions or special requests? Text us at <PhoneLink />.
-        <br />
-        Talk soon,
-        <br />
-        <strong>Natalia &amp; Olena</strong>
-      </Text>
+      <CustomerSignoff />
     </EmailShell>
   );
 }

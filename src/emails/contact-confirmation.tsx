@@ -1,13 +1,13 @@
 import { Link, Text } from "@react-email/components";
 import { COMPANY_URL } from "@/lib/constants";
 import {
+  CustomerSignoff,
   EmailShell,
   PhoneLink,
   Tip,
   body,
   firstName,
   link,
-  signoff,
 } from "./layout";
 
 interface ContactConfirmationEmailProps {
@@ -39,11 +39,7 @@ export default function ContactConfirmationEmail({
         .
       </Tip>
 
-      <Text style={signoff}>
-        Warmly,
-        <br />
-        <strong>Natalia &amp; Olena</strong>
-      </Text>
+      <CustomerSignoff />
     </EmailShell>
   );
 }

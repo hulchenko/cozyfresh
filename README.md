@@ -49,7 +49,7 @@ Production values live in the Vercel dashboard. Locally, put development values 
 | `NEXT_PUBLIC_SUPABASE_URL`         | Supabase project URL                                                     |
 | `SUPABASE_SERVICE_ROLE_KEY`        | Server-side database access (never exposed to the browser)               |
 | `RESEND_API_KEY`                   | Sending email                                                            |
-| `EMAIL_FROM`                       | Optional sender, defaults to `CozyFresh <noreply@cozyfresh.ca>`          |
+| `EMAIL_FROM`                       | Optional sender, defaults to `CozyFresh <admin@cozyfresh.ca>`          |
 | `ADMIN_EMAIL`                      | Where booking, cancellation and contact notifications go                 |
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD` | The admin login                                                          |
 | `NEXTAUTH_SECRET`, `NEXTAUTH_URL`  | Auth.js session signing and the site URL                                 |

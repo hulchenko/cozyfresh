@@ -189,6 +189,27 @@ export function AdminActions({
   );
 }
 
+/** Closing block shared by every email sent to a customer. */
+export function CustomerSignoff() {
+  return (
+    <>
+      <Text style={signoff}>
+        Questions? Text us at <PhoneLink /> or just reply to this email.
+        We&apos;re happy to help.
+        <br />
+        Talk soon,
+        <br />
+        <strong>Natalia &amp; Olena</strong>
+      </Text>
+      <Text style={safetyNotice}>
+        To keep our team and our equipment safe, we cannot clean homes with
+        pests, human or animal waste, mold, or biohazards. Thank you for your
+        help.
+      </Text>
+    </>
+  );
+}
+
 /** The business number; tapping it opens a text message, as on the website. */
 export function PhoneLink() {
   return (
@@ -320,6 +341,13 @@ const tipText = { fontSize: "13px", lineHeight: "1.5", margin: "0" };
 export const note = { color: "#6b7280", fontSize: "12px", margin: "8px 0 0" };
 
 export const body = { fontSize: "15px", lineHeight: "1.6", margin: "0 0 14px" };
+
+const safetyNotice = {
+  ...note,
+  fontSize: "11px",
+  lineHeight: "1.5",
+  margin: "24px 0 0",
+};
 
 export const signoff = {
   color: "#6b7280",

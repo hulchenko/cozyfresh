@@ -4,15 +4,14 @@ import { Booking } from "@/types/database";
 import { formatLongDate, formatStartHour } from "@/lib/booking-utils";
 import { COMPANY_URL } from "@/lib/constants";
 import {
+  CustomerSignoff,
   DetailRows,
   EmailShell,
-  PhoneLink,
   body,
   firstName,
   green,
   blockPrimaryButton,
   red,
-  signoff,
 } from "./layout";
 
 interface CancellationEmailProps {
@@ -47,13 +46,7 @@ export default function CancellationEmail({ booking }: CancellationEmailProps) {
         Pick a new day
       </Button>
 
-      <Text style={signoff}>
-        Questions? Text us at <PhoneLink /> or just reply to this email.
-        <br />
-        Hope to see you again soon,
-        <br />
-        <strong>Natalia &amp; Olena</strong>
-      </Text>
+      <CustomerSignoff />
     </EmailShell>
   );
 }

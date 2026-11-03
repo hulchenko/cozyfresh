@@ -5,12 +5,11 @@ import { formatLongDate } from "@/lib/booking-utils";
 import { summarizeBooking } from "@/lib/booking-summary";
 import { BookingSummaryView } from "./summary";
 import {
+  CustomerSignoff,
   EmailShell,
-  PhoneLink,
   blockButton,
   firstName,
   note,
-  signoff,
 } from "./layout";
 
 interface BookingConfirmationEmailProps {
@@ -45,28 +44,7 @@ export default function BookingConfirmationEmail({
         </Button>
       </Section>
 
-      <Text style={signoff}>
-        Questions? Text us at <PhoneLink /> or just reply to this email.
-        We&apos;re happy to help.
-        <br />
-        Talk soon,
-        <br />
-        <strong>Natalia &amp; Olena</strong>
-      </Text>
-
-      <Text
-        style={{
-          ...note,
-          fontSize: "11px",
-          lineHeight: "1.5",
-          margin: "24px 0 0",
-        }}
-      >
-        Please keep your home safe for our team. If we find a hazard when we
-        arrive, we may need to deny the service. Examples are pests, human or
-        animal waste, mold, or biohazards. Our team uses the same equipment in
-        many homes, so we must keep it clean.
-      </Text>
+      <CustomerSignoff />
     </EmailShell>
   );
 }
