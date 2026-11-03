@@ -156,7 +156,7 @@ const bookingFormSchema = z.object({
     .max(PRICING_CONFIG.customService.maxMinutes)
     .refine(
       (minutes) => minutes % PRICING_CONFIG.customService.stepMinutes === 0,
-      "The time moves in steps of 15 minutes"
+      `The time moves in steps of ${PRICING_CONFIG.customService.stepMinutes} minutes`
     )
     .default(0),
 

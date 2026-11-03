@@ -7,7 +7,6 @@ import type {
 
 type GroupName = "visit" | "cleaning" | "instructions" | "estimate";
 
-/** Label and value rows: one style for every group of every email. */
 export function Rows({ rows }: { rows: [string, React.ReactNode][] }) {
   return (
     <Section>
@@ -25,7 +24,6 @@ export function GroupTitle({ children }: { children: React.ReactNode }) {
   return <Text style={groupTitle}>{children}</Text>;
 }
 
-/** A group's rows under its title; nothing when it has no rows. */
 export function SummaryGroup({ group }: { group: Group }) {
   if (group.rows.length === 0) return null;
   return (
@@ -79,7 +77,6 @@ function EstimateStrip({ estimate }: { estimate: BookingSummary["estimate"] }) {
   );
 }
 
-/** The booking's groups, in the order given. */
 export function BookingSummaryView({
   summary,
   groups,

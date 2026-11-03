@@ -15,7 +15,8 @@ import { ContactFallback } from "@/components/booking/StatusCard";
 import { ContactSection } from "@/components/booking/ContactSection";
 import { DaySection, type DayMode } from "@/components/booking/DaySection";
 import { ExtrasDialog } from "@/components/booking/ExtrasDialog";
-import { HomeSection, OptionalButton } from "@/components/booking/HomeSection";
+import { HomeSection } from "@/components/booking/HomeSection";
+import { OptionalButton } from "@/components/booking/OptionalButton";
 import { RepeatSection } from "@/components/booking/RepeatSection";
 import { NotesDialog } from "@/components/booking/NotesDialog";
 import {

@@ -30,7 +30,7 @@ const FRIDGE_LABELS: Record<
   [FridgeCondition.FULL]: "Fridge (full)",
 };
 
-const MAIN_FLOOR_LABELS: Record<MainFloorArea, string> = {
+export const MAIN_FLOOR_LABELS: Record<MainFloorArea, string> = {
   [MainFloorArea.KITCHEN]: "Kitchen",
   [MainFloorArea.LIVING_ROOM]: "Living room",
   [MainFloorArea.DINING_ROOM]: "Dining room",
@@ -44,7 +44,6 @@ const MAIN_FLOOR_ORDER = Object.values(MainFloorArea);
 export const sortMainFloor = (areas: readonly string[]): MainFloorArea[] =>
   MAIN_FLOOR_ORDER.filter((area) => areas.includes(area));
 
-/** "All areas" or the areas by name, or null when none were picked. */
 export function mainFloorValue(areas: readonly string[]): string | null {
   const picked = sortMainFloor(areas);
   if (picked.length === 0) return null;
@@ -293,3 +292,6 @@ export function businessDayStart(date: string): Date {
     utcMidnight.getTime() - businessOffsetMinutes(first) * 60_000
   );
 }
+
+export const counted = (count: number, word: string) =>
+  `${count} ${word}${count === 1 ? "" : "s"}`;

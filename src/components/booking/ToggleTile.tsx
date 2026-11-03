@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils";
 
-/** A tick box drawn as a button. */
 export function ToggleTile({
   label,
   checked,

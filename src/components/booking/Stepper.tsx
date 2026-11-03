@@ -6,9 +6,7 @@ interface StepperProps {
   value: number;
   onChange: (value: number) => void;
   max?: number;
-  /** How much one tap adds or removes. */
   step?: number;
-  /** How the value is shown, for values that are not plain counts. */
   format?: (value: number) => string;
   label?: string;
   /** Accent on the booking form. Muted inside the extras dialog. */

@@ -3,7 +3,7 @@ import {
   isDeepCleaning,
   travelFeeDollars,
 } from "./pricing-config";
-import { fridgeLabel } from "./booking-utils";
+import { counted, fridgeLabel } from "./booking-utils";
 import {
   FridgeCondition,
   type BookingDetails,
@@ -33,8 +33,6 @@ export function calculateBookingPrice(
     totalMinutes += minutes;
     lineItems.push({ description, minutes, price: 0 });
   };
-  const counted = (count: number, word: string) =>
-    `${count} ${word}${count > 1 ? "s" : ""}`;
 
   if (formData.bedrooms > 0) {
     addTime(

@@ -18,7 +18,7 @@ import { customServiceProblem, LIMITS } from "@/lib/validation";
 import type { UpdateField } from "@/hooks/useBookingForm";
 import { GroupTitle } from "@/components/booking/GroupTitle";
 import { ModalDialog } from "@/components/booking/ModalDialog";
-import { OptionalButton } from "@/components/booking/HomeSection";
+import { OptionalButton } from "@/components/booking/OptionalButton";
 import { ToggleTile } from "@/components/booking/ToggleTile";
 import { Stepper } from "@/components/booking/Stepper";
 import { formatCents } from "@/lib/pricing-calculator";
@@ -69,7 +69,6 @@ export function ExtrasDialog({
   const [adding, setAdding] = useState(false);
   const [triedDone, setTriedDone] = useState(false);
 
-  // The card shows once opened, and whenever it holds something.
   const showCard =
     adding ||
     formData.customServiceDescription !== "" ||

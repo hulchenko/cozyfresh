@@ -3,6 +3,7 @@
 import { ChoiceGroup } from "@/components/booking/ChoiceGroup";
 import { ErrorMessage } from "@/components/booking/ErrorMessage";
 import { ToggleTile } from "@/components/booking/ToggleTile";
+import { MAIN_FLOOR_LABELS } from "@/lib/booking-utils";
 import {
   chooseMainFloor,
   toggleMainFloorArea,
@@ -10,13 +11,10 @@ import {
 } from "@/lib/main-floor";
 import { MainFloorArea, MainFloorChoice } from "@/types/booking";
 
-const AREAS = [
-  { value: MainFloorArea.KITCHEN, label: "Kitchen" },
-  { value: MainFloorArea.LIVING_ROOM, label: "Living room" },
-  { value: MainFloorArea.DINING_ROOM, label: "Dining room" },
-  { value: MainFloorArea.PANTRY, label: "Pantry" },
-  { value: MainFloorArea.ENTRANCE_HALLWAYS, label: "Entrance and hallways" },
-];
+const AREAS = Object.values(MainFloorArea).map((value) => ({
+  value,
+  label: MAIN_FLOOR_LABELS[value],
+}));
 
 // On a phone the whole floor has a row to itself and the other two share one.
 const CHOICES = [

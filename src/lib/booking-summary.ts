@@ -7,6 +7,7 @@ import {
   notesWithoutVisitLine,
   upholsteryParts,
 } from "@/lib/booking-utils";
+import { counted } from "@/lib/booking-utils";
 import { formatDuration } from "@/lib/estimate-view";
 import { formatCents, storedEstimate } from "@/lib/pricing-calculator";
 import { formatHomeSize } from "@/lib/pricing-config";
@@ -38,9 +39,6 @@ export interface BookingSummary {
   instructions: SummaryGroup;
   estimate: { time: string; cells: EstimateCell[] };
 }
-
-const counted = (count: number, word: string) =>
-  `${count} ${word}${count === 1 ? "" : "s"}`;
 
 const capitalised = (text: string) =>
   text.charAt(0).toUpperCase() + text.slice(1);
@@ -146,7 +144,6 @@ export function summarizeBooking(booking: Booking): BookingSummary {
   };
 }
 
-/** A one-line row, or nothing when there is no value. */
 function optional(label: string, value: string | null): SummaryRow[] {
   return value ? [{ label, lines: [value] }] : [];
 }
