@@ -120,39 +120,6 @@ export default async function ThankYouPage({
           )}
         </div>
 
-        <div className="mb-8 text-left">
-          <h2 className="text-base font-semibold text-foreground mb-4">
-            What happens next
-          </h2>
-          <ol className="space-y-3 text-[15px] text-muted-foreground">
-            <li className="flex gap-3">
-              <span className="flex-none w-6 h-6 rounded-full bg-accent text-accent-foreground text-xs font-bold flex items-center justify-center">
-                1
-              </span>
-              <span>
-                <strong className="text-foreground">
-                  We review your request
-                </strong>{" "}
-                and call or text to confirm the exact time
-                {frequency &&
-                  `, and to talk through your schedule for regular visits (${frequency.toLowerCase()})`}
-                .
-              </span>
-            </li>
-            <li className="flex gap-3">
-              <span className="flex-none w-6 h-6 rounded-full bg-accent text-accent-foreground text-xs font-bold flex items-center justify-center">
-                2
-              </span>
-              <span>
-                <strong className="text-foreground">
-                  You get a reminder email
-                </strong>{" "}
-                24 hours before your visit.
-              </span>
-            </li>
-          </ol>
-        </div>
-
         <div className="space-y-4">
           <Button size="lg" className="text-lg px-8" asChild>
             <Link href="/">Back to Home</Link>

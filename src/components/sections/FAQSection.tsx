@@ -70,6 +70,10 @@ const faqData: Record<string, FAQItem[]> = {
       a: `Rescheduling to another day is always welcome if done with advance notice. However, we respectfully ask for the same consideration we show you:\n\n• Free rescheduling with 24+ hours notice\n\n• Cancellations with less than 24 hours notice incur the ${PRICING_DISPLAY.minimumHours}-hour minimum charge (${PRICING_DISPLAY.minimumCharge})\n\n• Same-day cancellations or denied property access will be charged the full ${PRICING_DISPLAY.minimumHours}-hour minimum, as our team has already allocated time and traveled to your location\n\nWe value your time and ask for mutual respect of ours.`,
     },
     {
+      q: "Can you refuse to clean my home?",
+      a: "Rarely, yes. Our team may refuse or stop a service on arrival if the home has unsafe or unsanitary conditions. These include, but are not limited to: dead animals or pests, human or animal waste, biohazards, and mold. This protects our staff and our equipment, which we use in other customers' homes.\n\nWe will tell you the reason. If you think we made a mistake, please contact us.",
+    },
+    {
       q: "Do I need to be home during the cleaning?",
       a: "No, you don't need to be home. Many of our clients provide access and go about their day.\n\nWe just need:\n\n• Access to your home (key, code, or you let us in)\n\n• Clear instructions on any specific areas of focus\n\n• A way to reach you if questions arise",
     },

@@ -1,4 +1,4 @@
-import { Button, Section, Text } from "@react-email/components";
+import { Button, Text } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
 import { formatLongDate } from "@/lib/booking-utils";
@@ -7,7 +7,6 @@ import { BookingSummaryView } from "./summary";
 import {
   EmailShell,
   PhoneLink,
-  Tip,
   button,
   firstName,
   note,
@@ -40,15 +39,6 @@ export default function BookingConfirmationEmail({
         depending on your home on the day.
       </Text>
 
-      <Section style={{ margin: "24px 0" }}>
-        <Tip>
-          <strong>What happens next</strong>
-          <br />• We&apos;ll review your request within 24 hours.
-          <br />• We&apos;ll reach out to confirm your exact time.
-          <br />• You&apos;ll get a friendly reminder the day before.
-        </Tip>
-      </Section>
-
       <Button href={cancellationUrl} style={button}>
         Cancel or reschedule
       </Button>
@@ -60,6 +50,13 @@ export default function BookingConfirmationEmail({
         Talk soon,
         <br />
         <strong>Natalia &amp; Olena</strong>
+      </Text>
+
+      <Text style={{ ...note, fontSize: "11px", lineHeight: "1.5", margin: "24px 0 0" }}>
+        Please keep your home safe for our team. If we find a hazard when we
+        arrive, we may need to deny the service. Examples are pests, human or
+        animal waste, mold, or biohazards. Our team uses the same equipment in
+        many homes, so we must keep it clean.
       </Text>
     </EmailShell>
   );
