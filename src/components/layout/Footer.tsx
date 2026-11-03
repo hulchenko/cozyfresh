@@ -94,6 +94,9 @@ export function Footer() {
             <Link href="/privacy" className={LINK_CLASS}>
               Privacy
             </Link>
+            <Link href="/admin/dashboard" className={LINK_CLASS}>
+              Admin
+            </Link>
           </div>
         </div>
       </div>

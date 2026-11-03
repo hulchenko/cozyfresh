@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS bookings (
   status TEXT NOT NULL CHECK (status IN ('active', 'completed', 'cancelled')),
   cancellation_token TEXT UNIQUE NOT NULL,
   frequency TEXT NOT NULL DEFAULT 'one-time' CHECK (frequency IN ('one-time', 'weekly', 'biweekly', 'monthly')),
+  start_hour INTEGER NOT NULL DEFAULT 9 CHECK (start_hour BETWEEN 9 AND 11),
 
   -- Service details
   service_type TEXT NOT NULL,

@@ -1,2 +1,0 @@
-ALTER TABLE bookings
-  ADD COLUMN start_hour INTEGER NOT NULL DEFAULT 9 CHECK (start_hour BETWEEN 9 AND 11);
