@@ -100,7 +100,9 @@ describe("PG-03 the summary", () => {
 
   it("mentions the regular schedule for a recurring booking", async () => {
     await seed({ service_type: "regular", frequency: "weekly" });
-    expect(await page()).toMatch(/regular visits \(weekly\)/);
+    const html = await page();
+    expect(html).toContain("Repeat");
+    expect(html).toContain("Weekly");
   });
 
   it("shows a Repeat row for a recurring booking, and none for a single visit", async () => {

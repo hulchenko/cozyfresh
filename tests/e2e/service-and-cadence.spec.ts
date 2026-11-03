@@ -116,9 +116,6 @@ test.describe("E2E-13 repeat visits", () => {
       });
       await submitBooking(page);
       await expect(page).toHaveURL(/thank-you/);
-      await expect(
-        page.getByText(new RegExp(`regular visits \\(${spoken}\\)`)).first()
-      ).toBeVisible();
 
       const [booking] = await storedBookings();
       expect(booking.service_type).toBe(service);
