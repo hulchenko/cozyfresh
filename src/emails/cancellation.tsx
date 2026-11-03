@@ -10,7 +10,7 @@ import {
   body,
   firstName,
   green,
-  primaryButton,
+  blockPrimaryButton,
   red,
   signoff,
 } from "./layout";
@@ -43,7 +43,7 @@ export default function CancellationEmail({ booking }: CancellationEmailProps) {
         you&apos;re ready.
       </Text>
 
-      <Button href={`${COMPANY_URL}/book-service`} style={primaryButton(green)}>
+      <Button href={`${COMPANY_URL}/book-service`} style={blockPrimaryButton(green)}>
         Pick a new day
       </Button>
 

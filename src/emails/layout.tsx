@@ -291,6 +291,13 @@ const block = {
   width: "100%",
 };
 
+export const blockButton = { ...button, ...block };
+
+export const blockPrimaryButton = (accent = green) => ({
+  ...primaryButton(accent),
+  ...block,
+});
+
 const fullWidth = {
   boxSizing: "border-box" as const,
   display: "block",

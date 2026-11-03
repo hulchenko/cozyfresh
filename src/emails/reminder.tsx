@@ -7,7 +7,7 @@ import {
   EmailShell,
   PhoneLink,
   Tip,
-  button,
+  blockButton,
   firstName,
   signoff,
 } from "./layout";
@@ -45,7 +45,7 @@ export default function ReminderEmail({
       </Tip>
 
       <Section style={{ margin: "24px 0 0" }}>
-        <Button href={cancellationUrl} style={button}>
+        <Button href={cancellationUrl} style={blockButton}>
           Need to cancel or reschedule?
         </Button>
       </Section>

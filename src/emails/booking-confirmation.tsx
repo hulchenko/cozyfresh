@@ -1,4 +1,4 @@
-import { Button, Text } from "@react-email/components";
+import { Button, Section, Text } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
 import { formatLongDate } from "@/lib/booking-utils";
@@ -7,7 +7,7 @@ import { BookingSummaryView } from "./summary";
 import {
   EmailShell,
   PhoneLink,
-  button,
+  blockButton,
   firstName,
   note,
   signoff,
@@ -39,9 +39,11 @@ export default function BookingConfirmationEmail({
         depending on your home on the day.
       </Text>
 
-      <Button href={cancellationUrl} style={button}>
-        Cancel or reschedule
-      </Button>
+      <Section style={{ margin: "24px 0 0" }}>
+        <Button href={cancellationUrl} style={blockButton}>
+          Need to cancel or reschedule?
+        </Button>
+      </Section>
 
       <Text style={signoff}>
         Questions? Text us at <PhoneLink /> or just reply to this email.
