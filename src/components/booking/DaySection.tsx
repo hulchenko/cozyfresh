@@ -1,11 +1,13 @@
 "use client";
 
 import { CalendarDays } from "lucide-react";
+import { START_HOURS } from "@/lib/constants";
 import { ChoiceGroup } from "@/components/booking/ChoiceGroup";
 import { ErrorMessage } from "@/components/booking/ErrorMessage";
 import { Calendar, getBookableRange } from "@/components/ui/calendar";
 import {
   formatDayShort,
+  formatStartHour,
   isBookableDate,
   toDateString,
 } from "@/lib/booking-utils";
@@ -20,6 +22,8 @@ interface DaySectionProps {
   unavailableDates: string[];
   selectedDate: Date | null;
   onSelectDate: (date: Date | null) => void;
+  startHour: number;
+  onStartHourChange: (hour: number) => void;
   error?: string;
 }
 
@@ -30,6 +34,8 @@ export function DaySection({
   unavailableDates,
   selectedDate,
   onSelectDate,
+  startHour,
+  onStartHourChange,
   error,
 }: DaySectionProps) {
   const { from: minDate, to: maxDate } = getBookableRange();
@@ -114,6 +120,19 @@ export function DaySection({
       )}
 
       <ErrorMessage message={error} />
+
+      <ChoiceGroup
+        name="startHour"
+        legend="Start time"
+        value={startHour}
+        onChange={onStartHourChange}
+        className="mt-3 grid-cols-3"
+        options={START_HOURS.map((hour) => ({
+          value: hour,
+          label: formatStartHour(hour),
+          className: "rounded-full py-2",
+        }))}
+      />
     </div>
   );
 }

@@ -1,6 +1,10 @@
 import { CheckIcon, UnderlineDecoration } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { FREQUENCY_LABELS, formatDateString } from "@/lib/booking-utils";
+import {
+  FREQUENCY_LABELS,
+  formatDateString,
+  formatStartHour,
+} from "@/lib/booking-utils";
 import { getBookingByToken } from "@/lib/booking-service";
 import { COMPANY_SMS_HREF } from "@/lib/constants";
 import { HIGHLIGHT, TYPOGRAPHY } from "@/lib/styles";
@@ -46,6 +50,10 @@ export default async function ThankYouPage({
 
   const summary = [
     { label: "Date", value: formatDateString(booking.booking_date) },
+    {
+      label: "Start time",
+      value: formatStartHour(booking.start_hour),
+    },
     { label: "Address", value: booking.customer_address },
     ...(frequency ? [{ label: "Repeat", value: frequency }] : []),
     {

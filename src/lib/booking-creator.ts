@@ -142,6 +142,7 @@ export async function createBooking(
     windows: formData.windows,
     pet_hair_level: formData.petHairLevel,
     frequency: getRecurringFrequency(formData) ?? CleaningFrequency.ONE_TIME,
+    start_hour: formData.startHour,
 
     has_basement: formData.hasBasement,
     has_laundry_room: formData.hasLaundryRoom,

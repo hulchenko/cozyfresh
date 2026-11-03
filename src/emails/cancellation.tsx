@@ -1,7 +1,7 @@
 import { Button, Text } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
-import { formatLongDate } from "@/lib/booking-utils";
+import { formatLongDate, formatStartHour } from "@/lib/booking-utils";
 import { COMPANY_URL } from "@/lib/constants";
 import {
   DetailRows,
@@ -32,6 +32,7 @@ export default function CancellationEmail({ booking }: CancellationEmailProps) {
       <DetailRows
         rows={[
           ["Date", bookingDate],
+          ["Start time", formatStartHour(booking.start_hour)],
           ["Address", booking.customer_address],
         ]}
       />

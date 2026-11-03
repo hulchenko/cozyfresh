@@ -62,6 +62,7 @@ interface FurnitureCleaning {
 export interface BookingDetails {
   serviceType: ServiceType;
   frequency: CleaningFrequency;
+  startHour: number;
   squareFootage: number;
   bedrooms: number;
   bathrooms: number;

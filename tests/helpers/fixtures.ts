@@ -20,6 +20,7 @@ export type Overrides = Record<string, unknown>;
 const details = {
   serviceType: ServiceType.REGULAR,
   frequency: CleaningFrequency.ONE_TIME,
+  startHour: 9,
   squareFootage: 1199,
   bedrooms: 2,
   bathrooms: 1,
@@ -99,6 +100,7 @@ export function makeBookingRow(overrides: Overrides = {}): Booking {
     windows: 0,
     pet_hair_level: "none",
     frequency: "one-time",
+    start_hour: 9,
     has_basement: false,
     has_laundry_room: false,
     staircases: 0,

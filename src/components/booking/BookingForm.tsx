@@ -178,6 +178,8 @@ function BookingFormFields({
               selectedDate={formData.selectedDate}
               onSelectDate={(date) => updateField("selectedDate", date)}
               error={errors.selectedDate}
+              startHour={formData.startHour}
+              onStartHourChange={(hour) => updateField("startHour", hour)}
             />
 
             <RepeatSection

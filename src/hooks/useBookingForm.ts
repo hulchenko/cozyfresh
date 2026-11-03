@@ -8,6 +8,7 @@ import {
   FormErrors,
 } from "@/types/booking";
 import { bookingFormValidator, zodErrorsToFormErrors } from "@/lib/validation";
+import { DEFAULT_START_HOUR } from "@/lib/constants";
 import { HOME_SIZE_OPTIONS } from "@/lib/pricing-config";
 
 // Everything the customer can leave alone is already filled in, so an
@@ -15,6 +16,7 @@ import { HOME_SIZE_OPTIONS } from "@/lib/pricing-config";
 const INITIAL_FORM_DATA: BookingFormData = {
   serviceType: ServiceType.REGULAR,
   frequency: CleaningFrequency.ONE_TIME,
+  startHour: DEFAULT_START_HOUR,
   squareFootage: HOME_SIZE_OPTIONS[0].squareFootage,
   bedrooms: 2,
   bathrooms: 1,

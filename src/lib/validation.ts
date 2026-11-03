@@ -8,6 +8,7 @@ import {
   PetHairLevel,
   ServiceType,
 } from "@/types/booking";
+import { DEFAULT_START_HOUR, START_HOURS } from "@/lib/constants";
 import { PRICING_CONFIG } from "@/lib/pricing-config";
 import { z, ZodError } from "zod";
 
@@ -115,6 +116,14 @@ const bookingFormSchema = z.object({
   frequency: z
     .nativeEnum(CleaningFrequency)
     .default(CleaningFrequency.ONE_TIME),
+  // Defaults so a page loaded before this field existed can still submit.
+  startHour: z
+    .number()
+    .refine(
+      (hour) => START_HOURS.some((allowed) => allowed === hour),
+      "Please choose a start time"
+    )
+    .default(DEFAULT_START_HOUR),
   squareFootage: z.number().int().min(1, "Please choose your home size"),
   bedrooms: z.number().int().min(0).max(20),
   bathrooms: z.number().int().min(0).max(20),

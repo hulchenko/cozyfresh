@@ -1,7 +1,7 @@
 import { Link, Text } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
-import { formatLongDate } from "@/lib/booking-utils";
+import { formatLongDate, formatStartHour } from "@/lib/booking-utils";
 import { summarizeBooking } from "@/lib/booking-summary";
 import { dialable } from "@/lib/phone";
 import { BookingSummaryView } from "./summary";
@@ -34,7 +34,9 @@ export default function AdminCancellationNotification({
       heading={`${booking.customer_name} cancelled`}
     >
       <Callout accent={red}>
-        <CalloutLine strong>Was booked for {bookingDate}</CalloutLine>
+        <CalloutLine strong>
+          Was booked for {bookingDate} at {formatStartHour(booking.start_hour)}
+        </CalloutLine>
         <CalloutLine>{booking.customer_address}</CalloutLine>
       </Callout>
 

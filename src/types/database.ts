@@ -26,6 +26,7 @@ export interface Database {
           windows: number;
           pet_hair_level: string;
           frequency: string;
+          start_hour: number;
           has_basement: boolean;
           has_laundry_room: boolean;
           staircases: number;
@@ -71,6 +72,7 @@ export interface Database {
           windows?: number;
           pet_hair_level: string;
           frequency?: string;
+          start_hour?: number;
           has_basement?: boolean;
           has_laundry_room?: boolean;
           staircases?: number;

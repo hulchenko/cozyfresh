@@ -48,15 +48,26 @@ const FULL = makeBookingRow({
 });
 
 describe("BS-01 the visit", () => {
-  it("lists the date, the address and the repeat choice", () => {
+  it("lists the date, the start time, the address and the repeat choice", () => {
     expect(summarizeBooking(FULL).visit).toEqual({
       title: "Visit",
       rows: [
         { label: "Date", lines: ["Friday, November 6, 2026"], emphasis: true },
+        { label: "Start time", lines: ["9:00 AM"], emphasis: true },
         { label: "Address", lines: ["1418 Elm Street SW, Unit 12"] },
         { label: "Repeat", lines: ["Every 2 weeks"], emphasis: true },
       ],
     });
+  });
+
+  it.each([
+    [9, "9:00 AM"],
+    [10, "10:00 AM"],
+    [11, "11:00 AM"],
+  ])("start hour %i reads %s", (start_hour, text) => {
+    expect(
+      rows(summarizeBooking(makeBookingRow({ start_hour })).visit)["Start time"]
+    ).toEqual([text]);
   });
 
   it("says 'Just this once' for a single visit, without emphasis", () => {

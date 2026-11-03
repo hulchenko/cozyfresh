@@ -257,6 +257,21 @@ describe("DB-10 frequency", () => {
   });
 });
 
+describe("DB-10b start hour", () => {
+  it.each([9, 10, 11])("accepts %i", async (start_hour) => {
+    expect((await insertBooking({ start_hour })).error).toBeNull();
+  });
+
+  it("rejects hours outside 9 to 11", async () => {
+    for (const start_hour of [8, 12]) {
+      expect(
+        (await insertBooking({ start_hour })).error?.code,
+        `${start_hour}`
+      ).toBe("23514");
+    }
+  });
+});
+
 describe("DB-11 fridge", () => {
   it.each(["none", "emptied", "full"])("accepts %s", async (fridge) => {
     expect((await insertBooking({ fridge })).error).toBeNull();

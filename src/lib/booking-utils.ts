@@ -87,6 +87,8 @@ export function getRecurringFrequency(
     : formData.frequency;
 }
 
+export const formatStartHour = (hour: number): string => `${hour}:00 AM`;
+
 /** "monthly", "weekly", or "every 2 weeks" when the customer wants repeat visits. */
 export function regularVisitValue(frequency: string): string | null {
   if (

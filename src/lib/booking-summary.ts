@@ -1,6 +1,7 @@
 import {
   FREQUENCY_LABELS,
   formatLongDate,
+  formatStartHour,
   fridgeLabel,
   getServiceTypeLabel,
   mainFloorValue,
@@ -54,6 +55,11 @@ export function summarizeBooking(booking: Booking): BookingSummary {
     {
       label: "Date",
       lines: [formatLongDate(booking.booking_date)],
+      emphasis: true,
+    },
+    {
+      label: "Start time",
+      lines: [formatStartHour(booking.start_hour)],
       emphasis: true,
     },
     { label: "Address", lines: [booking.customer_address] },

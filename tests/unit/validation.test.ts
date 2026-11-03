@@ -105,6 +105,22 @@ describe("booking schema: enums", () => {
   );
 });
 
+describe("booking schema: start hour", () => {
+  it.each([9, 10, 11])("VA-14 %i is accepted", (startHour) => {
+    expect(parse({ startHour }).success).toBe(true);
+  });
+
+  it.each([8, 12, 9.5, -9])("VA-14 %s is rejected", (startHour) => {
+    expect(rejectedAt({ startHour }, "startHour")).toBe(true);
+  });
+
+  it("VA-14 a missing start hour becomes 9", () => {
+    const { startHour: _omit, ...rest } = makeSubmission();
+    const result = bookingSubmissionSchema.parse(rest);
+    expect(result.startHour).toBe(9);
+  });
+});
+
 describe("booking schema: numbers", () => {
   const bad = [-1, 2.5, Number.NaN, Number.POSITIVE_INFINITY, "2", null];
 
