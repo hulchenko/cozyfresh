@@ -174,7 +174,7 @@ export function ExtrasDialog({
         )}
       </section>
 
-      <section className="space-y-3">
+      <section className="space-y-1">
         <GroupTitle>Other services</GroupTitle>
         <Stepper
           label="Interior windows"
@@ -202,7 +202,7 @@ export function ExtrasDialog({
         />
       </section>
 
-      <section className="space-y-3">
+      <section className="space-y-1">
         <GroupTitle>Upholstery cleaning</GroupTitle>
         <Stepper
           label={`1-Seater · ${price(PRICING_CONFIG.furniture.oneSeater)}`}

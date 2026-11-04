@@ -42,7 +42,10 @@ export default function CancellationEmail({ booking }: CancellationEmailProps) {
         you&apos;re ready.
       </Text>
 
-      <Button href={`${COMPANY_URL}/book-service`} style={blockPrimaryButton(green)}>
+      <Button
+        href={`${COMPANY_URL}/book-service`}
+        style={blockPrimaryButton(green)}
+      >
         Pick a new day
       </Button>
 

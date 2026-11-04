@@ -30,11 +30,7 @@ const ICON_PILL_CLASS =
 const LINK_CLASS =
   "flex items-center text-muted-foreground hover:text-primary transition-colors";
 
-async function CopyrightYear() {
-  "use cache";
-  cacheLife("max");
-  return new Date().getFullYear();
-}
+const copyRightYear = new Date().getFullYear();
 
 export function Footer() {
   return (
@@ -47,7 +43,7 @@ export function Footer() {
               {COMPANY_NAME}
             </div>
             <p className={TYPOGRAPHY.bodyTiny}>
-              © <CopyrightYear /> All rights reserved.
+              © {copyRightYear} All rights reserved.
             </p>
           </div>
         </div>
