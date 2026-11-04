@@ -176,3 +176,19 @@ test("on a phone the home size buttons share a row, as do 'Pick areas' and 'Skip
   expect(skip!.x).toBeGreaterThan(pick!.x + pick!.width - 1);
   expect(await noSideScroll(page)).toBe(true);
 });
+
+test("the footer comes back after leaving the booking page on a phone", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const footer = page.locator("body > footer");
+  await expect(footer).toBeVisible();
+
+  await page.locator('a[href="/book-service"]:visible').first().click();
+  await expect(page.locator("[data-booking-flow]")).toBeVisible();
+  await expect(footer).toBeHidden();
+
+  await page.locator('a[href="/"]:visible').first().click();
+  await expect(page).toHaveURL("/");
+  await expect(footer).toBeVisible();
+});

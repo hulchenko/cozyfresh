@@ -221,9 +221,10 @@ body {
 }
 
 /* The booking page has a fixed estimate bar at the bottom on small screens;
-   it replaces the footer there. */
+   it replaces the footer there. A page left behind by a soft navigation stays
+   mounted with an inline display: none, so only a visible form hides the footer. */
 @media (max-width: 1279px) {
-  body:has([data-booking-flow]) > footer {
+  body:has([data-booking-flow]:not([style*="display: none"])) > footer {
     display: none;
   }
 }
