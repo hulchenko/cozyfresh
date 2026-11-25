@@ -26,7 +26,7 @@ test("E2E-14 the reminder goes out once, and its link opens the cancel page", as
   expect(first.status()).toBe(200);
   expect(await first.json()).toEqual({ success: true, result: "sent" });
   const [email] = await outbox.to("remind@example.com");
-  expect(email.subject).toMatch(/reminder/i);
+  expect(email.subject).toBe("Your CozyFresh cleaning is tomorrow");
 
   const again = await cron(request, "/api/cron/reminders");
   expect(await again.json()).toEqual({

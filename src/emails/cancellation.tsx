@@ -38,8 +38,7 @@ export default function CancellationEmail({ booking }: CancellationEmailProps) {
 
       <Text style={{ ...body, margin: "20px 0 24px" }}>
         We&apos;re sorry we won&apos;t see you this time. If you cancelled by
-        accident or want to pick a new day, just reply or book again whenever
-        you&apos;re ready.
+        accident or want a new day, reply to this email or book again.
       </Text>
 
       <Button

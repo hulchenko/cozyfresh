@@ -10,7 +10,7 @@ import { getCancelability } from "@/lib/cancellation";
 import { storedEstimate } from "@/lib/pricing-calculator";
 
 export const metadata: Metadata = {
-  title: "Cancel Booking",
+  title: "Cancel booking",
   robots: "noindex",
 };
 
@@ -32,7 +32,7 @@ export default async function CancelBookingPage({
         title="We can't find that booking"
         actions={
           <Button variant="outline" asChild>
-            <Link href="/">Back to Home</Link>
+            <Link href="/">Back to home</Link>
           </Button>
         }
       >
@@ -65,7 +65,7 @@ export default async function CancelBookingPage({
         title="This booking is complete"
         actions={
           <Button variant="outline" asChild>
-            <Link href="/">Back to Home</Link>
+            <Link href="/">Back to home</Link>
           </Button>
         }
       >
@@ -82,7 +82,7 @@ export default async function CancelBookingPage({
         title="Too late to cancel online"
         actions={
           <Button variant="outline" asChild>
-            <Link href="/">Back to Home</Link>
+            <Link href="/">Back to home</Link>
           </Button>
         }
       >

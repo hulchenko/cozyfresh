@@ -19,7 +19,7 @@ export function TeamIntro() {
       </div>
       <p className="text-[15px] leading-snug text-muted-foreground">
         <span className="block text-base font-bold text-foreground">
-          Hi, we&apos;re Olena &amp; Natalia!
+          Hi, we&apos;re Olena and Natalia!
         </span>
         <span className="block">We&apos;ve cleaned 500+ Calgary homes</span>
       </p>

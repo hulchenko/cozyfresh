@@ -27,7 +27,7 @@ export function Hero() {
               className={`hidden sm:inline-flex items-center px-4 py-2 bg-primary/10 border border-primary/30 rounded-full text-primary ${TYPOGRAPHY.badge}`}
             >
               <CheckIcon className="w-4 h-4 mr-2" />
-              Calgary&apos;s Trusted Cleaning Service
+              Calgary&apos;s trusted cleaning service
             </div>
 
             {/* Main Heading */}
@@ -53,12 +53,14 @@ export function Hero() {
             <div className="flex items-center justify-center lg:justify-start space-x-6 py-0 sm:py-3">
               <div className="text-center">
                 <div className={TYPOGRAPHY.stat}>2</div>
-                <div className={TYPOGRAPHY.bodySmall}>Of us, every visit</div>
+                <div className={TYPOGRAPHY.bodySmall}>
+                  Cleaners at every visit
+                </div>
               </div>
               <div className="w-px h-12 bg-border"></div>
               <div className="text-center">
                 <div className={TYPOGRAPHY.stat}>500+</div>
-                <div className={TYPOGRAPHY.bodySmall}>Homes Cleaned</div>
+                <div className={TYPOGRAPHY.bodySmall}>Homes cleaned</div>
               </div>
               <div className="w-px h-12 bg-border"></div>
               <a
@@ -68,7 +70,7 @@ export function Hero() {
                 className="text-center hover:opacity-80 transition-opacity"
               >
                 <div className={TYPOGRAPHY.stat}>{rating}★</div>
-                <div className={TYPOGRAPHY.bodySmall}>Google Reviews</div>
+                <div className={TYPOGRAPHY.bodySmall}>Google reviews</div>
               </a>
             </div>
 
@@ -102,7 +104,7 @@ export function Hero() {
             <div className="flex items-center justify-center lg:justify-start gap-2 sm:gap-0 sm:space-x-4 pt-0 sm:pt-2">
               <div className="flex items-center text-sm sm:text-[15px] text-muted-foreground">
                 <CheckIcon className="hidden sm:block w-4 h-4 mr-2 text-primary" />
-                Insured & Bonded
+                Insured and bonded
               </div>
               <span
                 aria-hidden="true"
@@ -112,7 +114,7 @@ export function Hero() {
               </span>
               <div className="flex items-center text-sm sm:text-[15px] text-muted-foreground">
                 <CheckIcon className="hidden sm:block w-4 h-4 mr-2 text-primary" />
-                Professional Equipment
+                Professional equipment
               </div>
             </div>
           </div>
@@ -133,10 +135,10 @@ export function Hero() {
                 </div>
                 <div>
                   <div className="font-semibold text-foreground">
-                    Quality Guaranteed
+                    Quality guaranteed
                   </div>
                   <div className="text-[15px] text-muted-foreground">
-                    100% Satisfaction
+                    100% satisfaction
                   </div>
                 </div>
               </div>

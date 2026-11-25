@@ -21,23 +21,23 @@ const faqData: Record<string, FAQItem[]> = {
   pricing: [
     {
       q: "How much do your cleaning services cost?",
-      a: `Our standard rate is ${PRICING_DISPLAY.perCleaner} per hour per cleaner, with a 2-cleaner minimum (total ${PRICING_DISPLAY.totalHourly}/hour). We require a ${PRICING_DISPLAY.minimumHours}-hour minimum for all services, making the minimum charge ${PRICING_DISPLAY.minimumCharge}. Final cost depends on the size of your space, number of bedrooms and bathrooms, the main floor areas you choose, type of service (Regular or Deep clean), and location within our service area. Prices start at the ${PRICING_DISPLAY.minimumCharge} minimum, and the booking form shows your price as you choose.`,
+      a: `Our standard rate is ${PRICING_DISPLAY.perCleaner} per hour per cleaner, with a 2-cleaner minimum, for a total of ${PRICING_DISPLAY.totalHourly}/hour. All services have a ${PRICING_DISPLAY.minimumHours}-hour minimum, so the minimum charge is ${PRICING_DISPLAY.minimumCharge}. Final cost depends on the size of your space, the number of bedrooms and bathrooms, the main floor areas you choose, the type of service (Regular or Deep clean), and your location within our service area. The booking form shows your price as you choose.`,
     },
     {
       q: "How is time calculated and billed?",
-      a: `We have a ${PRICING_DISPLAY.minimumHours}-hour minimum for all services. After the minimum, additional time is billed in 15-minute increments.\n\nExample: If your cleaning takes 3 hours and 25 minutes, you'll be billed for 3.5 hours (3 hours + 30 minutes rounded up).`,
+      a: `All services have a ${PRICING_DISPLAY.minimumHours}-hour minimum. After the minimum, we bill additional time in 15-minute increments.\n\nExample: a cleaning that takes 3 hours and 25 minutes is billed as 3.5 hours, rounded up to the next 15 minutes.`,
     },
     {
       q: "Do you charge travel fees?",
-      a: `Travel fees depend on your location:\n\n• Within Calgary city limits: No travel fee\n\n• Airdrie, Chestermere, Cochrane, Okotoks or Strathmore: ${PRICING_DISPLAY.travelFee} flat rate`,
+      a: `Travel fees depend on your location:\n\n• Within Calgary city limits: no travel fee\n\n• Airdrie, Chestermere, Cochrane, Okotoks or Strathmore: ${PRICING_DISPLAY.travelFee} flat rate`,
     },
     {
       q: "What payment methods do you accept?",
-      a: "We accept e-transfer (Interac), credit card, and cash. Payment is collected in-person after the service is completed.",
+      a: "We accept e-transfer (Interac), credit card, and cash. We collect payment in person after the service is complete.",
     },
     {
       q: "Is there a deposit required?",
-      a: "No, we do not require deposits. Payment is collected after service completion.",
+      a: "No, we do not require deposits. We collect payment after the service is complete.",
     },
   ],
   services: [
@@ -47,31 +47,31 @@ const faqData: Record<string, FAQItem[]> = {
     },
     {
       q: "How far in advance should I book?",
-      a: "We recommend booking at least 3-7 days in advance for best availability. However, we do offer same-day service when our schedule allows. Contact us to check availability!",
+      a: "We recommend booking 3 to 7 days in advance for the best availability. We offer same-day service when our schedule allows. Contact us to check availability.",
     },
     {
       q: "What services do you offer?",
-      a: "We offer two types of cleaning. Regular cleaning covers weekly, bi-weekly and monthly visits, maintenance, and Airbnb turnovers. Deep cleaning covers first-time cleans, homes not cleaned in a while, move-in/out, seasonal resets, and big events.\n\nFor offices and post-construction cleanups, ask us for a quote. For detailed descriptions of each service, please see the Services section on our home page.",
-      link: { href: "/#services", label: "View our services →" },
+      a: "We offer two types of cleaning. Regular cleaning covers weekly, bi-weekly and monthly visits, maintenance, and Airbnb turnovers. Deep cleaning covers first-time cleans, homes not cleaned in a while, move-in and move-out cleans, seasonal resets, and big events.\n\nFor offices and post-construction cleanups, ask us for a quote. See the Services section on our home page for a description of each service.",
+      link: { href: "/#services", label: "View our services" },
     },
     {
       q: "Why do you require a 2-cleaner minimum?",
-      a: "Our 2-cleaner team approach offers several benefits:\n\n• Faster service - Two people complete jobs more efficiently\n\n• Better quality - One cleans while the other inspects\n\n• Safety - Team members support each other\n\n• Consistency - Same quality every visit\n\nMost customers find the 2-cleaner team completes jobs faster than a single cleaner would, providing better value overall.",
+      a: "Two cleaners work together for these reasons:\n\n• Faster service. Two people finish a job sooner.\n\n• Better quality. One cleans while the other inspects.\n\n• Safety. Team members support each other.\n\n• Consistency. The quality is the same every visit.",
     },
   ],
   booking: [
     {
       q: "How do I book a cleaning?",
-      a: `You can book in three ways:\n\n1. Online - Fill out our contact form\n\n2. Phone - Text us at ${COMPANY_PHONE_DISPLAY}\n\n3. Email - Send us a message at ${COMPANY_EMAIL}\n\nWe'll provide a free quote within 24 hours and schedule your appointment.`,
-      link: { href: "/#contact", label: "Contact us →" },
+      a: `You can book in three ways:\n\n1. Online. Fill out our contact form.\n\n2. Phone. Text us at ${COMPANY_PHONE_DISPLAY}\n\n3. Email. Send us a message at ${COMPANY_EMAIL}.\n\nWe will give you a free quote within 24 hours and schedule your appointment.`,
+      link: { href: "/#contact", label: "Contact us" },
     },
     {
       q: "What if I need to cancel or reschedule?",
-      a: `Rescheduling to another day is always welcome if done with advance notice. However, we respectfully ask for the same consideration we show you:\n\n• Free rescheduling with 24+ hours notice\n\n• Cancellations with less than 24 hours notice incur the ${PRICING_DISPLAY.minimumHours}-hour minimum charge (${PRICING_DISPLAY.minimumCharge})\n\n• Same-day cancellations or denied property access will be charged the full ${PRICING_DISPLAY.minimumHours}-hour minimum, as our team has already allocated time and traveled to your location\n\nWe value your time and ask for mutual respect of ours.`,
+      a: `You can reschedule to another day with advance notice. Our policy:\n\n• Rescheduling is free with 24 hours notice or more.\n\n• Cancelling with less than 24 hours notice costs the ${PRICING_DISPLAY.minimumHours}-hour minimum charge, ${PRICING_DISPLAY.minimumCharge}.\n\n• Same-day cancellations and denied property access cost the full ${PRICING_DISPLAY.minimumHours}-hour minimum, because our team has already set aside the time and traveled to your location.\n\nWe value your time and ask you to value ours.`,
     },
     {
       q: "Can you refuse to clean my home?",
-      a: "Rarely, yes. Our team may refuse or stop a service on arrival if the home has unsafe or unsanitary conditions. These include, but are not limited to: dead animals or pests, human or animal waste, biohazards, and mold. This protects our staff and our equipment, which we use in other customers' homes.\n\nWe will tell you the reason. If you think we made a mistake, please contact us.",
+      a: "Rarely, yes. Our team may refuse or stop a service on arrival if the home has unsafe or unsanitary conditions. Examples include dead animals or pests, human or animal waste, biohazards, and mold. This protects our staff and our equipment, which we use in other customers' homes.\n\nWe will tell you the reason. If you think we made a mistake, please contact us.",
     },
     {
       q: "Do I need to be home during the cleaning?",
@@ -79,17 +79,17 @@ const faqData: Record<string, FAQItem[]> = {
     },
     {
       q: "Do I need to provide cleaning supplies?",
-      a: "No, we bring all necessary cleaning supplies and equipment. Our team arrives fully prepared with professional-grade products that are effective, reliable, and selected with care. We can accommodate eco-conscious or allergy-sensitive preferences upon request.",
+      a: "No, we bring all necessary cleaning supplies and equipment. We use professional-grade products. Ask us if you prefer eco-conscious or allergy-sensitive products.",
     },
   ],
   quality: [
     {
       q: "Are you insured?",
-      a: "Yes, we are fully insured for your peace of mind and protection.",
+      a: "Yes, we are insured.",
     },
     {
       q: "What if I'm not satisfied with the cleaning?",
-      a: "Your satisfaction is our priority! If you're not completely happy with any aspect of our service:\n\n1. Contact us within 24 hours\n\n2. We'll return to address any concerns at no additional charge\n\n3. We'll work with you until you're satisfied\n\nWe stand behind our work and are committed to exceeding your expectations.",
+      a: "If you are not happy with the cleaning:\n\n1. Contact us within 24 hours\n\n2. We'll return to address any concerns at no additional charge\n\n3. We'll work with you until you're satisfied",
     },
     {
       q: "Who will be cleaning my home?",
@@ -103,7 +103,7 @@ const faqGroups: FAQGroup[] = [
     id: "pricing",
     title: (
       <>
-        Pricing & <span className="text-primary">Billing</span>
+        Pricing and <span className="text-primary">billing</span>
       </>
     ),
     items: faqData.pricing,
@@ -112,7 +112,7 @@ const faqGroups: FAQGroup[] = [
     id: "services",
     title: (
       <>
-        Services & <span className="text-primary">Scheduling</span>
+        Services and <span className="text-primary">scheduling</span>
       </>
     ),
     items: faqData.services,
@@ -121,7 +121,7 @@ const faqGroups: FAQGroup[] = [
     id: "booking",
     title: (
       <>
-        Booking & <span className="text-primary">Policies</span>
+        Booking and <span className="text-primary">policies</span>
       </>
     ),
     items: faqData.booking,
@@ -130,7 +130,7 @@ const faqGroups: FAQGroup[] = [
     id: "quality",
     title: (
       <>
-        Quality & <span className="text-primary">Trust</span>
+        Quality and <span className="text-primary">trust</span>
       </>
     ),
     items: faqData.quality,
@@ -144,14 +144,14 @@ export function FAQSection() {
         {/* Header */}
         <div className={SECTION.header}>
           <h1 id="faq-heading" className={TYPOGRAPHY.h2}>
-            Frequently Asked{" "}
+            Frequently asked{" "}
             <span className={HIGHLIGHT.wrapper}>
-              Questions
+              questions
               <UnderlineDecoration className={HIGHLIGHT.underline} />
             </span>
           </h1>
           <p className={TYPOGRAPHY.subtitle}>
-            Everything you need to know about our cleaning services in Calgary
+            Answers to common questions about our cleaning services in Calgary
           </p>
         </div>
 
@@ -198,14 +198,13 @@ export function FAQSection() {
             Still have questions?
           </h3>
           <p className="text-muted-foreground mb-6">
-            We&apos;re here to help! Contact us and we&apos;ll get back to you
-            within 24 hours.
+            Contact us and we will reply within 24 hours.
           </p>
           <Link
             href="/#contact"
             className="inline-block px-8 py-3 bg-primary text-primary-foreground font-medium rounded-full hover:bg-primary/90 transition-colors"
           >
-            Contact Us
+            Contact us
           </Link>
         </div>
       </div>

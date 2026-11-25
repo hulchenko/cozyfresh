@@ -6,9 +6,9 @@ import {
 } from "@/components/sections/FAQSection";
 
 export const metadata: Metadata = {
-  title: "FAQ - Frequently Asked Questions",
+  title: "Frequently asked questions",
   description:
-    "Get answers to common questions about COZYFRESH cleaning services in Calgary. Learn about pricing, scheduling, services, and policies.",
+    "Answers to common questions about COZYFRESH cleaning in Calgary: pricing, scheduling, services, and policies.",
   alternates: { canonical: "/faq" },
 };
 

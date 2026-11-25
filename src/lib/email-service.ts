@@ -21,7 +21,7 @@ export async function sendBookingConfirmation(booking: Booking): Promise<void> {
       from: FROM_EMAIL,
       headers: uniqueEmailHeaders(),
       to: booking.customer_email,
-      subject: "Booking Confirmed - CozyFresh Cleaning",
+      subject: "Your CozyFresh booking is confirmed",
       react: BookingConfirmationEmail({
         booking,
         cancellationUrl,
@@ -44,7 +44,7 @@ export async function sendCancellationEmail(booking: Booking): Promise<void> {
       from: FROM_EMAIL,
       headers: uniqueEmailHeaders(),
       to: booking.customer_email,
-      subject: "Booking Cancelled - CozyFresh",
+      subject: "Your CozyFresh booking is cancelled",
       react: CancellationEmail({
         booking,
       }),
@@ -65,7 +65,7 @@ export async function sendReminderEmail(booking: Booking): Promise<void> {
       from: FROM_EMAIL,
       headers: uniqueEmailHeaders(),
       to: booking.customer_email,
-      subject: "Reminder: Your CozyFresh Cleaning is Tomorrow! ✨",
+      subject: "Your CozyFresh cleaning is tomorrow",
       react: ReminderEmail({ booking, cancellationUrl }),
     });
 

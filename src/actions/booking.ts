@@ -20,7 +20,7 @@ export async function submitBooking(
     token = result.booking.cancellation_token;
   } catch (error) {
     console.error("[Booking Action] Error creating booking:", error);
-    return { error: "Error submitting booking. Please try again." };
+    return { error: "We could not send your booking. Please try again." };
   }
 
   after(() =>

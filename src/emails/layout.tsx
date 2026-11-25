@@ -194,8 +194,7 @@ export function CustomerSignoff() {
   return (
     <>
       <Text style={signoff}>
-        Questions? Text us at <PhoneLink /> or just reply to this email.
-        We&apos;re happy to help.
+        Questions? Text us at <PhoneLink /> or reply to this email.
         <br />
         Talk soon,
         <br />

@@ -26,7 +26,7 @@ export default function ReminderEmail({
     <EmailShell
       preview="Your CozyFresh cleaning is tomorrow"
       heading={`See you tomorrow, ${firstName(booking.customer_name)}`}
-      subheading="Just a friendly reminder about your cleaning."
+      subheading="A reminder about your cleaning."
     >
       <SummaryGroup
         group={{

@@ -26,7 +26,7 @@ function SubmitButton() {
       disabled={pending}
       aria-busy={pending}
     >
-      {pending ? "Sending…" : "Send Message"}
+      {pending ? "Sending…" : "Send message"}
     </Button>
   );
 }

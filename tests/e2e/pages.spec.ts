@@ -115,8 +115,8 @@ test.describe("PG-09 / PG-10 content and links", () => {
     }
     await page.goto("/faq");
     const faq = (await page.locator("main").textContent()) ?? "";
-    expect(faq).toContain("Cancellations with less than 24 hours notice");
-    expect(faq).toContain("Free rescheduling with 24+ hours notice");
+    expect(faq).toContain("Cancelling with less than 24 hours notice");
+    expect(faq).toContain("Rescheduling is free with 24 hours notice or more");
   });
 
   test("every internal link on the public pages resolves", async ({

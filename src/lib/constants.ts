@@ -50,12 +50,12 @@ export const services: Service[] = [
   {
     title: "Move-in/out cleaning",
     description:
-      "Inside cupboards, behind appliances, every corner, so the next person walks into a home that feels cared for.",
+      "We clean inside cupboards, behind appliances and in every corner, so the next person moves into a clean home.",
   },
   {
     title: "Condo & apartment cleaning",
     description:
-      "Downtown or the suburbs: smaller spaces, same attention to detail.",
+      "Downtown or in the suburbs, smaller spaces get the same attention to detail.",
   },
   {
     title: "Airbnb/short-term rental cleaning",
@@ -69,6 +69,6 @@ export const services: Service[] = [
   {
     title: "Post-construction cleanup",
     description:
-      "Fine dust gets everywhere after a reno. We find it, so you can finally enjoy the new space.",
+      "Fine dust settles everywhere after a renovation. We remove it so you can use the new space.",
   },
 ];

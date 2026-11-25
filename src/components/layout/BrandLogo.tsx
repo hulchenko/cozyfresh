@@ -12,7 +12,7 @@ export function BrandLogo({ className, priority }: BrandLogoProps) {
     <div className={cn("relative", className)}>
       <Image
         src="/icons/dandelion-logo.svg"
-        alt={`${COMPANY_NAME} Logo`}
+        alt={`${COMPANY_NAME} logo`}
         fill
         className="object-contain drop-shadow-sm"
         priority={priority}

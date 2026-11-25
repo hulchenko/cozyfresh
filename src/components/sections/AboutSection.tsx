@@ -6,12 +6,12 @@ const FOUNDERS = [
   {
     name: "Natalia",
     photo: "/images/staff-1.webp",
-    bio: "Natalia checks every room before we leave. Nothing gets past her.",
+    bio: "Natalia checks every room before we leave.",
   },
   {
     name: "Olena",
     photo: "/images/staff-2.webp",
-    bio: "She's who you'll text with. She listens first, then cleans.",
+    bio: "You'll text with her. She listens first, then cleans.",
   },
 ];
 
@@ -48,7 +48,7 @@ export function AboutSection() {
               <div className="relative aspect-square overflow-hidden rounded-2xl">
                 <Image
                   src={photo}
-                  alt={`${name} - Co-founder of COZYFRESH`}
+                  alt={`${name}, co-founder of COZYFRESH`}
                   fill
                   loading="lazy"
                   className="object-cover"

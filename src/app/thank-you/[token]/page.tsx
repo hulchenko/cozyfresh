@@ -122,7 +122,7 @@ export default async function ThankYouPage({
 
         <div className="space-y-4">
           <Button size="lg" className="text-lg px-8" asChild>
-            <Link href="/">Back to Home</Link>
+            <Link href="/">Back to home</Link>
           </Button>
 
           <p className="text-[15px] text-muted-foreground">

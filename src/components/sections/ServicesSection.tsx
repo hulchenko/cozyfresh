@@ -15,12 +15,12 @@ export function ServicesSection() {
           <h2 id="services-heading" className={TYPOGRAPHY.h2}>
             Our{" "}
             <span className={HIGHLIGHT.wrapper}>
-              Services
+              services
               <UnderlineDecoration className={HIGHLIGHT.underline} />
             </span>
           </h2>
           <p className={TYPOGRAPHY.subtitle}>
-            From weekly upkeep to move-out day, done properly
+            Weekly upkeep and move-out cleaning, done properly
           </p>
         </div>
 

@@ -115,7 +115,7 @@ function BookingFormFields({
         router.push(`/thank-you/${result.token}`);
       } catch (error) {
         console.error("[Booking Form] Error:", error);
-        setSubmitError("Error submitting booking. Please try again.");
+        setSubmitError("We could not send your booking. Please try again.");
       }
     });
   };

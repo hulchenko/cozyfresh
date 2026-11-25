@@ -28,11 +28,11 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(COMPANY_URL),
   title: {
-    default: `${COMPANY_NAME} — Professional Home & Office Cleaning Calgary`,
+    default: `${COMPANY_NAME} | Professional Home & Office Cleaning in Calgary`,
     template: `%s | ${COMPANY_NAME}`,
   },
   description:
-    "Founder-run Calgary cleaning. On time, own supplies, every room checked twice.",
+    "Founder-run Calgary cleaning. We arrive on time, bring our own supplies, and check every room twice.",
   alternates: { canonical: "/" },
   icons: {
     icon: "/icons/dandelion-logo.svg",
@@ -40,17 +40,15 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    title: `${COMPANY_NAME} - Professional Cleaning Services`,
+    title: `${COMPANY_NAME} | Professional Cleaning Services`,
     siteName: COMPANY_NAME,
-    description:
-      "Ladies-run cleaning service delivering sparkling results across Calgary.",
+    description: "Women-run cleaning service in Calgary.",
     url: COMPANY_URL,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${COMPANY_NAME} - Professional Cleaning Services`,
-    description:
-      "Ladies-run cleaning service delivering sparkling results across Calgary.",
+    title: `${COMPANY_NAME} | Professional Cleaning Services`,
+    description: "Women-run cleaning service in Calgary.",
   },
 };
 

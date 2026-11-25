@@ -112,7 +112,7 @@ describe("CR-03 / CR-09 sending reminders", () => {
     expect(await res.json()).toEqual({ success: true, result: "sent" });
 
     const [email] = emailsTo("anna@example.com");
-    expect(email.subject).toMatch(/reminder/i);
+    expect(email.subject).toBe("Your CozyFresh cleaning is tomorrow");
     expect(sentEmails).toHaveLength(1);
     expect((await row(booking.id)).reminder_sent_at).not.toBeNull();
   });

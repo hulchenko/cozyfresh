@@ -1,9 +1,9 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Thank You - COZYFRESH",
+  title: "Thank you",
   description:
-    "Your cleaning service booking has been received. We'll contact you within 24 hours to confirm.",
+    "We received your cleaning booking. We will contact you within 24 hours to confirm.",
   robots: "noindex", // Don't index confirmation pages
 };
 
