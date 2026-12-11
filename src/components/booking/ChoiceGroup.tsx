@@ -40,7 +40,7 @@ export function ChoiceGroup<T extends string | number>({
             key={option.value}
             className={cn(
               layout === "cards" ? "items-start text-left" : "text-center",
-              "flex cursor-pointer flex-col justify-center rounded-lg border px-3 py-2.5 text-base leading-tight transition-colors has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary",
+              "flex cursor-pointer flex-col justify-center rounded-lg border px-3 py-2.5 text-base leading-tight transition-colors has-disabled:cursor-not-allowed has-disabled:opacity-50 has-focus-visible:ring-2 has-focus-visible:ring-primary",
               selected
                 ? "border-primary bg-tint font-semibold text-primary"
                 : "border-border bg-card text-foreground hover:border-primary",

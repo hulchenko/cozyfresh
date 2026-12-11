@@ -1,131 +1,238 @@
 @import "tailwindcss";
-@config "../../tailwind.config.ts";
 
-/* Remove number input arrows */
-input[type="number"]::-webkit-inner-spin-button,
-input[type="number"]::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-input[type="number"] {
-  -moz-appearance: textfield;
-}
+@theme {
+  --color-success: #15803d;
+  --color-error: #b91c1c;
+  --color-warning: #b45309;
+  --color-info: #0e7490;
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
 
-/* React DayPicker Base Styling */
-.rdp {
-  --rdp-accent-color: hsl(var(--primary));
-  --rdp-accent-background-color: hsl(var(--primary) / 0.2);
-  color: hsl(var(--foreground));
-}
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
 
-.rdp-day_button[aria-label*="selected"] {
-  background-color: hsl(var(--primary) / 0.2) !important;
-  border: 2px solid hsl(var(--primary)) !important;
-  color: hsl(var(--primary)) !important;
-}
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
 
-.rdp-day_button[aria-label*="selected"]:hover {
-  background-color: hsl(var(--primary) / 0.3) !important;
-  border: 2px solid hsl(var(--primary)) !important;
-  color: hsl(var(--primary)) !important;
-}
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
 
-.rdp-today:not(.rdp-disabled) .rdp-day_button {
-  background-color: hsl(var(--primary) / 0.1);
-  color: hsl(var(--primary));
-  font-weight: bold;
-}
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
 
-@media (hover: hover) {
-  .rdp-today:not(.rdp-disabled) .rdp-day_button:hover {
-    background-color: hsl(var(--primary) / 0.2);
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-tint: hsl(var(--tint));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --font-headline: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.06);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
   }
 }
 
-/* Fluid calendar: cells share the available width (up to the default 44px) so it never overflows narrow screens */
-.rdp-root,
-.rdp-root .rdp-months,
-.rdp-root .rdp-month,
-.rdp-root .rdp-month_grid {
-  width: 100%;
-  max-width: none;
-}
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
 
-.rdp-root .rdp-month_grid {
-  table-layout: fixed;
-}
-
-.rdp-root .rdp-day {
-  width: auto;
-  height: auto;
-}
-
-.rdp-root .rdp-day_button {
-  width: 100%;
-  max-width: var(--rdp-day_button-width);
-  height: auto;
-  aspect-ratio: 1;
-  margin-inline: auto;
-}
-
-.rdp-month_caption {
-  color: hsl(var(--foreground));
-}
-
-.rdp-weekday {
-  color: hsl(var(--muted-foreground));
-}
-
-.rdp-day_button {
-  color: hsl(var(--foreground));
-}
-
-/* Hover only on devices that actually hover (touch devices keep :hover after a tap) */
-@media (hover: hover) {
-  .rdp-day_button:hover:not(:disabled) {
-    background-color: hsl(var(--muted));
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
   }
 }
 
-/* Disabled days: no hover, no tap, no focus ring */
-.rdp-day_button:disabled {
-  text-decoration: line-through;
-  cursor: not-allowed;
-  pointer-events: none;
-  background: none;
-  color: hsl(var(--foreground));
+/* Floating label: sits centered in the (44px) field until it is focused or filled.
+   Inputs need placeholder=" " so :placeholder-shown means "empty"; a select always
+   has a value, so its label stays up. */
+
+@utility floating-field {
+  @apply relative;
+  & label {
+    @apply pointer-events-none absolute inset-x-0 top-0 flex h-11 items-center px-3 text-[15px] font-normal text-muted-foreground;
+  }
+  & :is(input, textarea):is(:focus, :not(:placeholder-shown)) + label {
+    @apply items-start pt-1 text-[11px] font-semibold text-primary;
+  }
+  &:has(select) label {
+    @apply items-start pt-1 text-[11px] font-semibold text-primary;
+  }
 }
 
-/* Admin busy-day calendar: days with a booking / already marked busy
+@layer utilities {
+  /* Remove number input arrows */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+
+  /* React DayPicker Base Styling */
+  .rdp {
+    --rdp-accent-color: hsl(var(--primary));
+    --rdp-accent-background-color: hsl(var(--primary) / 0.2);
+    color: hsl(var(--foreground));
+  }
+
+  .rdp-day_button[aria-label*="selected"] {
+    background-color: hsl(var(--primary) / 0.2) !important;
+    border: 2px solid hsl(var(--primary)) !important;
+    color: hsl(var(--primary)) !important;
+  }
+
+  .rdp-day_button[aria-label*="selected"]:hover {
+    background-color: hsl(var(--primary) / 0.3) !important;
+    border: 2px solid hsl(var(--primary)) !important;
+    color: hsl(var(--primary)) !important;
+  }
+
+  .rdp-today:not(.rdp-disabled) .rdp-day_button {
+    background-color: hsl(var(--primary) / 0.1);
+    color: hsl(var(--primary));
+    font-weight: bold;
+  }
+
+  @media (hover: hover) {
+    .rdp-today:not(.rdp-disabled) .rdp-day_button:hover {
+      background-color: hsl(var(--primary) / 0.2);
+    }
+  }
+
+  /* Fluid calendar: cells share the available width (up to the default 44px) so it never overflows narrow screens */
+  .rdp-root,
+  .rdp-root .rdp-months,
+  .rdp-root .rdp-month,
+  .rdp-root .rdp-month_grid {
+    width: 100%;
+    max-width: none;
+  }
+
+  .rdp-root .rdp-month_grid {
+    table-layout: fixed;
+  }
+
+  .rdp-root .rdp-day {
+    width: auto;
+    height: auto;
+  }
+
+  .rdp-root .rdp-day_button {
+    width: 100%;
+    max-width: var(--rdp-day_button-width);
+    height: auto;
+    aspect-ratio: 1;
+    margin-inline: auto;
+  }
+
+  .rdp-month_caption {
+    color: hsl(var(--foreground));
+  }
+
+  .rdp-weekday {
+    color: hsl(var(--muted-foreground));
+  }
+
+  .rdp-day_button {
+    color: hsl(var(--foreground));
+  }
+
+  /* Hover only on devices that actually hover (touch devices keep :hover after a tap) */
+  @media (hover: hover) {
+    .rdp-day_button:hover:not(:disabled) {
+      background-color: hsl(var(--muted));
+    }
+  }
+
+  /* Disabled days: no hover, no tap, no focus ring */
+  .rdp-day_button:disabled {
+    text-decoration: line-through;
+    cursor: not-allowed;
+    pointer-events: none;
+    background: none;
+    color: hsl(var(--foreground));
+  }
+
+  /* Admin busy-day calendar: days with a booking / already marked busy
    (both are disabled, so these must out-rank the disabled style above) */
-.rdp-booked .rdp-day_button:disabled {
-  background: hsl(var(--primary) / 0.2);
-  text-decoration: none;
-  font-weight: 600;
-}
+  .rdp-booked .rdp-day_button:disabled {
+    background: hsl(var(--primary) / 0.2);
+    text-decoration: none;
+    font-weight: 600;
+  }
 
-.rdp-blocked .rdp-day_button:disabled {
-  background: hsl(43 96% 56% / 0.4);
-  text-decoration: none;
-  font-weight: 600;
-}
+  .rdp-blocked .rdp-day_button:disabled {
+    background: hsl(43 96% 56% / 0.4);
+    text-decoration: none;
+    font-weight: 600;
+  }
 
-.rdp-nav button {
-  color: hsl(var(--primary)) !important;
-}
+  .rdp-nav button {
+    color: hsl(var(--primary)) !important;
+  }
 
-.rdp-nav button svg {
-  color: hsl(var(--primary)) !important;
-  fill: hsl(var(--primary)) !important;
-}
+  .rdp-nav button svg {
+    color: hsl(var(--primary)) !important;
+    fill: hsl(var(--primary)) !important;
+  }
 
-.rdp-nav button:hover {
-  background-color: hsl(var(--primary) / 0.1);
-}
+  .rdp-nav button:hover {
+    background-color: hsl(var(--primary) / 0.1);
+  }
 
-.rdp-nav button:hover svg {
-  color: hsl(var(--primary)) !important;
-  fill: hsl(var(--primary)) !important;
+  .rdp-nav button:hover svg {
+    color: hsl(var(--primary)) !important;
+    fill: hsl(var(--primary)) !important;
+  }
 }
 
 @layer base {
@@ -178,51 +285,27 @@ input[type="number"] {
   * {
     @apply border-border;
   }
-  button:not(:disabled),
-  [role="button"]:not(:disabled) {
-    cursor: pointer;
-  }
   body {
     @apply bg-background text-foreground;
   }
 }
 
-/* Floating label: sits centered in the (44px) field until it is focused or filled.
-   Inputs need placeholder=" " so :placeholder-shown means "empty"; a select always
-   has a value, so its label stays up. */
-@layer components {
-  .floating-field {
-    @apply relative;
-  }
-  .floating-field label {
-    @apply pointer-events-none absolute inset-x-0 top-0 flex h-11 items-center px-3 text-[15px] font-normal text-muted-foreground;
-  }
-  .floating-field
-    :is(input, textarea):is(:focus, :not(:placeholder-shown))
-    + label,
-  .floating-field:has(select) label {
-    @apply items-start pt-1 text-[11px] font-semibold text-primary;
+/* Global Styles */
+html {
+  height: 100%;
+  accent-color: hsl(var(--primary)); /* native checkboxes, radios, ranges */
+  scrollbar-gutter: stable; /* Prevent layout shift from scrollbar appearance */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth; /* in-page nav links (/#services etc.) */
   }
 }
 
-@layer base {
-  /* Global Styles */
-  html {
-    height: 100%;
-    accent-color: hsl(var(--primary)); /* native checkboxes, radios, ranges */
-    scrollbar-gutter: stable; /* Prevent layout shift from scrollbar appearance */
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth; /* in-page nav links (/#services etc.) */
-    }
-  }
-
-  body {
-    height: 100%;
-    @apply font-body antialiased;
-  }
+body {
+  height: 100%;
+  @apply font-body antialiased;
 }
 
 /* The booking page has a fixed estimate bar at the bottom on small screens;
@@ -234,28 +317,37 @@ input[type="number"] {
   }
 }
 
-@layer base {
-  a {
-    @apply underline-offset-4 decoration-transparent hover:decoration-primary transition-colors duration-300;
-  }
-
-  /* Enhanced focus indicators for accessibility */
-  *:focus-visible {
-    @apply outline-2 outline-offset-2 outline-primary;
-  }
+a {
+  @apply underline-offset-4 decoration-transparent hover:decoration-primary transition-colors duration-300;
 }
 
-@layer components {
-  /* Utility Classes */
-  .page-container {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
-  }
+/* Enhanced focus indicators for accessibility */
+*:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary;
+}
 
-  .section-gradient {
-    @apply bg-linear-to-br from-background via-card to-muted;
-  }
+/* Screen reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
 
-  .section-heading {
-    @apply text-3xl sm:text-4xl font-headline font-bold text-foreground mb-4;
-  }
+/* Utility Classes */
+.page-container {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.section-gradient {
+  @apply bg-linear-to-br from-background via-card to-muted;
+}
+
+.section-heading {
+  @apply text-3xl sm:text-4xl font-headline font-bold text-foreground mb-4;
 }

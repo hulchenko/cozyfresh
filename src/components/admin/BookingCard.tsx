@@ -97,7 +97,7 @@ export function BookingCard({ booking }: { booking: Booking }) {
 
         <div className="flex items-start gap-2">
           <MapPin className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
-          <span className="text-foreground break-words">
+          <span className="text-foreground wrap-break-word">
             {booking.customer_address}
             {booking.city && ` · ${CITY_LABELS[booking.city]}`}
           </span>

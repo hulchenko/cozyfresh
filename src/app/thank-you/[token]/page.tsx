@@ -103,7 +103,7 @@ export default async function ThankYouPage({
                 className="flex justify-between gap-4 py-2.5 text-[15px]"
               >
                 <dt className="shrink-0 text-muted-foreground">{label}</dt>
-                <dd className="min-w-0 break-words font-semibold text-foreground text-right">
+                <dd className="min-w-0 wrap-break-word font-semibold text-foreground text-right">
                   {value}
                 </dd>
               </div>

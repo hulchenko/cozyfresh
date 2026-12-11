@@ -47,9 +47,9 @@ export function TestimonialsSection() {
                 className={cn(
                   "rounded-2xl border border-border bg-card p-4 sm:p-6",
                   index >= MOBILE_PREVIEW_COUNT &&
-                    "max-md:hidden max-md:group-has-[:checked]/reviews:block",
+                    "max-md:hidden max-md:group-has-checked/reviews:block",
                   index >= DESKTOP_PREVIEW_COUNT &&
-                    "md:hidden md:group-has-[:checked]/reviews:block"
+                    "md:hidden md:group-has-checked/reviews:block"
                 )}
               >
                 <StarRating rating={review.rating} className="[&_svg]:size-4" />
@@ -82,12 +82,12 @@ export function TestimonialsSection() {
             >
               <label
                 htmlFor="reviews-expanded"
-                className="inline-flex h-11 cursor-pointer items-center rounded-md border border-input bg-background px-6 text-[15px] font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground group-has-[:focus-visible]/reviews:ring-2 group-has-[:focus-visible]/reviews:ring-ring"
+                className="inline-flex h-11 cursor-pointer items-center rounded-md border border-input bg-background px-6 text-[15px] font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground group-has-focus-visible/reviews:ring-2 group-has-focus-visible/reviews:ring-ring"
               >
-                <span className="group-has-[:checked]/reviews:hidden">
+                <span className="group-has-checked/reviews:hidden">
                   Show more reviews
                 </span>
-                <span className="hidden group-has-[:checked]/reviews:inline">
+                <span className="hidden group-has-checked/reviews:inline">
                   Show fewer reviews
                 </span>
               </label>

@@ -202,7 +202,7 @@ export function HeroCarousel() {
     >
       <div
         ref={emblaRef}
-        className="overflow-hidden pt-2 pb-4 sm:pt-4 sm:pb-10 sm:[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+        className="overflow-hidden pt-2 pb-4 sm:pt-4 sm:pb-10 sm:mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
       >
         <div className="flex touch-pan-y">
           {SLIDES.map((slide, index) => (
@@ -218,7 +218,7 @@ export function HeroCarousel() {
             >
               <div
                 data-tween
-                className="relative aspect-[4/3] sm:aspect-square overflow-hidden rounded-3xl shadow-md sm:shadow-xl ring-1 ring-border will-change-transform"
+                className="relative aspect-4/3 sm:aspect-square overflow-hidden rounded-3xl shadow-md sm:shadow-xl ring-1 ring-border will-change-transform"
               >
                 <Image
                   src={slide.src}
