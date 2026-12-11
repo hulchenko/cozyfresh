@@ -110,7 +110,7 @@ function isCalendarDate(value: string): boolean {
 
 const bookingFormSchema = z.object({
   serviceType: z.nativeEnum(ServiceType, {
-    errorMap: () => ({ message: "Please select a service type" }),
+    error: () => "Please select a service type",
   }),
   // Defaults so a page loaded before this field existed can still submit.
   frequency: z
@@ -135,7 +135,7 @@ const bookingFormSchema = z.object({
     ),
   windows: z.number().int().min(0).max(50),
   petHairLevel: z.nativeEnum(PetHairLevel, {
-    errorMap: () => ({ message: "Please select pet hair level" }),
+    error: () => "Please select pet hair level",
   }),
 
   hasBasement: z.boolean(),
@@ -145,7 +145,7 @@ const bookingFormSchema = z.object({
   bedsheetChanges: z.number().int().min(0).max(20),
 
   fridge: z.nativeEnum(FridgeCondition, {
-    errorMap: () => ({ message: "Please choose how full the fridge is" }),
+    error: () => "Please choose how full the fridge is",
   }),
   cleanOven: z.boolean(),
 
@@ -174,7 +174,7 @@ const bookingFormSchema = z.object({
   selectedDate: selectedDateSchema,
 
   city: z.enum(CITIES, {
-    errorMap: () => ({ message: "Please select your city" }),
+    error: () => "Please select your city",
   }),
 
   name: z
@@ -217,7 +217,7 @@ const bookingFormSchema = z.object({
   website: z.string().optional(),
 
   termsAccepted: z.literal(true, {
-    errorMap: () => ({ message: "Please accept the terms and conditions" }),
+    error: () => "Please accept the terms and conditions",
   }),
 });
 
@@ -231,7 +231,7 @@ const requireOneRoom = (
 ) => {
   if (bedrooms + bathrooms + mainFloor.length === 0) {
     ctx.addIssue({
-      code: z.ZodIssueCode.custom,
+      code: "custom",
       path: ["rooms"],
       message: "Please add at least one bedroom, bathroom or main floor area",
     });
@@ -264,7 +264,7 @@ const requireCompleteCustomService = (
   const problem = customServiceProblem(data);
   if (problem) {
     ctx.addIssue({
-      code: z.ZodIssueCode.custom,
+      code: "custom",
       path: [problem.field],
       message: problem.message,
     });
@@ -283,9 +283,7 @@ export const bookingSubmissionSchema = bookingFormSchema
 export const bookingFormValidator = bookingFormSchema
   .extend({
     mainFloorChoice: z.nativeEnum(MainFloorChoice, {
-      errorMap: () => ({
-        message: "Please choose an option for the main floor",
-      }),
+      error: () => "Please choose an option for the main floor",
     }),
   })
   .superRefine(requireOneRoom)
