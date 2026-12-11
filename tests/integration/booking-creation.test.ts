@@ -342,7 +342,8 @@ describe("BK-11 / BK-12 concurrency", () => {
         addBusyDay(DATE, null),
       ]);
       const booked = booking.status === "fulfilled" && booking.value.success;
-      const blocked = block.status === "fulfilled";
+      const blocked =
+        block.status === "fulfilled" && block.value.status === "added";
       expect(booked && blocked, `round ${round}`).toBe(false);
       const stored = await rows();
       const blocks = await getTestDb().from("manual_day_blocks").select("id");
