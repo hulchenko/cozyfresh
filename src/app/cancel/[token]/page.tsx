@@ -5,7 +5,7 @@ import { CircleHelp, CircleSlash } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CancelBookingForm } from "@/components/booking/CancelBookingForm";
 import { ContactFallback, StatusCard } from "@/components/booking/StatusCard";
-import { getBookingByToken } from "@/lib/booking-service";
+import { getBookingByToken } from "@/lib/booking-lifecycle";
 import { getCancelability } from "@/lib/cancellation";
 import { storedEstimate } from "@/lib/pricing-calculator";
 

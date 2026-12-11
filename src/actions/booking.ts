@@ -2,7 +2,7 @@
 
 import { after } from "next/server";
 import { BookingSubmission } from "@/types/booking";
-import { createBooking } from "@/lib/booking-creator";
+import { book } from "@/lib/booking-lifecycle";
 import { sendLeadEvent } from "@/lib/meta-capi";
 
 type SubmitBookingResult = { token: string } | { error: string };
@@ -12,7 +12,7 @@ export async function submitBooking(
 ): Promise<SubmitBookingResult> {
   let token: string;
   try {
-    const result = await createBooking(submission);
+    const result = await book(submission);
     if (!result.success) {
       console.error("[Booking Action] Rejected:", result);
       return { error: result.error };

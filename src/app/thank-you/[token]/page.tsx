@@ -5,7 +5,7 @@ import {
   formatDateString,
   formatStartHour,
 } from "@/lib/booking-utils";
-import { getBookingByToken } from "@/lib/booking-service";
+import { getBookingByToken } from "@/lib/booking-lifecycle";
 import { COMPANY_SMS_HREF } from "@/lib/constants";
 import { HIGHLIGHT, TYPOGRAPHY } from "@/lib/styles";
 import { formatDuration } from "@/lib/estimate-view";
