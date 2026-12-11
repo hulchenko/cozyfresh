@@ -26,12 +26,6 @@ export interface EstimateLine {
 
 export type UpholsteryKey = keyof BookingDetails["furnitureCleaning"];
 
-export interface UpholsteryPriceRow {
-  key: UpholsteryKey;
-  label: string;
-  cents: number;
-}
-
 /** What the customer sees: plain words and dollar lines, never per-item minutes. */
 export interface Estimate {
   /** Taxable: cleaning, upholstery, pet hair and travel fee. */
@@ -43,7 +37,7 @@ export interface Estimate {
   rooms: string[];
   extras: string[];
   lines: EstimateLine[];
-  upholsteryPrices: UpholsteryPriceRow[];
+  upholsteryPrices: { key: UpholsteryKey; label: string }[];
   /** The working behind the cleaning line, shown only when asked for. */
   time: {
     cleaners: number;
@@ -206,7 +200,6 @@ export function estimate(details: BookingDetails): Estimate {
     upholsteryPrices: UPHOLSTERY_KINDS.map(({ key, name }) => ({
       key,
       label: `${name} · $${PRICING_CONFIG.furniture[key]}`,
-      cents: PRICING_CONFIG.furniture[key] * 100,
     })),
     time: {
       cleaners: CLEANERS,

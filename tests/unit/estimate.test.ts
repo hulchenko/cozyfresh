@@ -76,10 +76,10 @@ describe("storedEstimate", () => {
 describe("the Extras dialog price rows", () => {
   it("come from the rates", () => {
     expect(estimate(makeDetails()).upholsteryPrices).toEqual([
-      { key: "oneSeater", label: "1-Seater · $60", cents: 6000 },
-      { key: "twoSeater", label: "2-Seater · $100", cents: 10000 },
-      { key: "threeSeater", label: "3-Seater · $150", cents: 15000 },
-      { key: "chair", label: "Chair · $10", cents: 1000 },
+      { key: "oneSeater", label: "1-Seater · $60" },
+      { key: "twoSeater", label: "2-Seater · $100" },
+      { key: "threeSeater", label: "3-Seater · $150" },
+      { key: "chair", label: "Chair · $10" },
     ]);
   });
 });
