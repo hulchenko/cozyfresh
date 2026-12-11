@@ -8,11 +8,7 @@ import {
 } from "@/lib/email-service";
 
 export type CancelFailure =
-  | "not_found"
-  | "already_cancelled"
-  | "completed"
-  | "too_late"
-  | "failed";
+  "not_found" | "already_cancelled" | "completed" | "too_late" | "failed";
 
 export type CancelBookingState =
   | { status: "idle" }

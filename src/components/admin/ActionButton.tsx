@@ -4,11 +4,10 @@ import { useState, useTransition, type ComponentProps } from "react";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-interface ActionButtonProps
-  extends Pick<
-    ComponentProps<typeof Button>,
-    "variant" | "size" | "className"
-  > {
+interface ActionButtonProps extends Pick<
+  ComponentProps<typeof Button>,
+  "variant" | "size" | "className"
+> {
   /** A Server Action, usually bound to an id. */
   action: () => Promise<{ error?: string }>;
   /** When set, the first click asks this question and needs a second click. */
