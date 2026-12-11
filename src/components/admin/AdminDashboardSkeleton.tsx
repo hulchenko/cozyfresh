@@ -14,7 +14,7 @@ export function AdminDashboardSkeleton() {
       <div className="border-b border-border bg-muted">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between border-b border-border py-4">
-            <Skeleton className="h-7 w-[10.5rem]" />
+            <Skeleton className="h-7 w-42" />
             <Skeleton className="h-10 w-[9.4rem]" />
           </div>
           <div className="flex gap-2 border-b border-border py-3">
@@ -25,7 +25,7 @@ export function AdminDashboardSkeleton() {
             {[0, 1, 2].map((tab) => (
               <Skeleton
                 key={tab}
-                className="h-11 flex-1 sm:w-[7.5rem] sm:flex-none"
+                className="h-11 flex-1 sm:w-30 sm:flex-none"
               />
             ))}
           </div>

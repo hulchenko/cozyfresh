@@ -166,7 +166,7 @@ export function FAQSection() {
                 <details
                   key={faq.q}
                   name={`faq-${group.id}`}
-                  className="group border border-primary/20 rounded-2xl px-6 bg-gradient-to-br from-muted to-card overflow-hidden"
+                  className="group border border-primary/20 rounded-2xl px-6 bg-linear-to-br from-muted to-card overflow-hidden"
                 >
                   <summary className="flex cursor-pointer list-none items-center justify-between py-6 text-left text-base font-medium text-foreground transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
                     {faq.q}
@@ -193,7 +193,7 @@ export function FAQSection() {
         ))}
 
         {/* CTA */}
-        <div className="mt-16 text-center p-8 bg-gradient-to-br from-primary/5 to-primary/10 border border-primary/20 rounded-2xl">
+        <div className="mt-16 text-center p-8 bg-linear-to-br from-primary/5 to-primary/10 border border-primary/20 rounded-2xl">
           <h3 className="text-2xl font-semibold text-foreground mb-4">
             Still have questions?
           </h3>

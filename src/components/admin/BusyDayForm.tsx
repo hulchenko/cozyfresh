@@ -85,7 +85,7 @@ export function BusyDayForm({ bookedDates, blockedDates }: BusyDayFormProps) {
         <div className="rounded-xl border border-border bg-card p-2 sm:p-4">
           <Calendar
             wrapperClassName="w-full"
-            className="![--rdp-day_button-width:72px]"
+            className="[--rdp-day_button-width:72px]!"
             mode="single"
             selected={selected}
             onSelect={setSelected}

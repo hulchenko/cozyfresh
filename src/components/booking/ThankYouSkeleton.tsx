@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export function ThankYouSkeleton() {
   return (
     <section
-      className="relative min-h-screen bg-gradient-to-b from-background via-card to-background pt-28 pb-16"
+      className="relative min-h-screen bg-linear-to-b from-background via-card to-background pt-28 pb-16"
       aria-busy="true"
     >
       <p className="sr-only" role="status">

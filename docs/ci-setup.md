@@ -11,14 +11,14 @@
 
 ## Workflows
 
-| File                       | Runs on                         | What it does                                                                                                                       |
-| -------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `ci.yml`                   | PRs and pushes to `dev`, `prod` | Lint/types/format, unit + integration tests (also applies and lints the migrations), build, e2e. The `CI passed` job sums them up. |
-| `pr-hygiene.yml`           | PRs                             | PR title format, dependency review, workflow lint.                                                                                 |
-| `security.yml`             | PRs, pushes, weekly             | CodeQL and secret scan.                                                                                                            |
-| `release.yml`              | Manual                          | Opens and auto-merges the `dev` → `prod` PR.                                                                                       |
-| `smoke.yml`                | Push to `prod` (a release)      | Waits for the Vercel deploy, then fetches the live homepage.                                                                       |
-| `dependabot-automerge.yml` | Dependabot PRs into `dev`       | Turns on auto-merge for minor and patch updates. Major updates wait for a human.                                                   |
+| File                       | Runs on                    | What it does                                                                                                                       |
+| -------------------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `ci.yml`                   | PRs into `dev`, `prod`     | Lint/types/format, unit + integration tests (also applies and lints the migrations), build, e2e. The `CI passed` job sums them up. |
+| `pr-hygiene.yml`           | PRs                        | PR title format, dependency review, workflow lint.                                                                                 |
+| `security.yml`             | PRs, pushes, weekly        | CodeQL and secret scan.                                                                                                            |
+| `release.yml`              | Manual                     | Opens and auto-merges the `dev` → `prod` PR.                                                                                       |
+| `smoke.yml`                | Push to `prod` (a release) | Waits for the Vercel deploy, then fetches the live homepage.                                                                       |
+| `dependabot-automerge.yml` | Dependabot PRs into `dev`  | Turns on auto-merge for minor and patch updates. Major updates wait for a human.                                                   |
 
 ## One-time setup in GitHub (manual)
 

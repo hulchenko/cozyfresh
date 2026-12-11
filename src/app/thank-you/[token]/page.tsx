@@ -74,7 +74,7 @@ export default async function ThankYouPage({
   ];
 
   return (
-    <section className="relative bg-gradient-to-b from-background via-card to-background min-h-screen pt-28 pb-16">
+    <section className="relative bg-linear-to-b from-background via-card to-background min-h-screen pt-28 pb-16">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="mb-6 flex justify-center">
           <div className="w-16 h-16 rounded-full bg-primary/10 border-2 border-primary flex items-center justify-center">
@@ -103,7 +103,7 @@ export default async function ThankYouPage({
                 className="flex justify-between gap-4 py-2.5 text-[15px]"
               >
                 <dt className="shrink-0 text-muted-foreground">{label}</dt>
-                <dd className="min-w-0 break-words font-semibold text-foreground text-right">
+                <dd className="min-w-0 wrap-break-word font-semibold text-foreground text-right">
                   {value}
                 </dd>
               </div>

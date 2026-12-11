@@ -41,7 +41,7 @@ export function BookingCard({ booking }: { booking: Booking }) {
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 text-primary mb-1">
-            <Calendar className="w-4 h-4 flex-shrink-0" />
+            <Calendar className="w-4 h-4 shrink-0" />
             <span className="font-semibold truncate">
               {formatDateString(booking.booking_date)}
             </span>
@@ -69,14 +69,14 @@ export function BookingCard({ booking }: { booking: Booking }) {
       {/* Customer Info */}
       <div className="space-y-2 text-sm">
         <div className="flex items-start gap-2">
-          <User className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
+          <User className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
           <span className="text-foreground truncate">
             {booking.customer_name}
           </span>
         </div>
 
         <div className="flex items-start gap-2 min-w-0">
-          <Mail className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
+          <Mail className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
           <a
             href={`mailto:${booking.customer_email}`}
             className="text-primary hover:underline truncate block"
@@ -86,7 +86,7 @@ export function BookingCard({ booking }: { booking: Booking }) {
         </div>
 
         <div className="flex items-start gap-2">
-          <Phone className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
+          <Phone className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
           <a
             href={`tel:${booking.customer_phone}`}
             className="text-primary hover:underline"
@@ -96,8 +96,8 @@ export function BookingCard({ booking }: { booking: Booking }) {
         </div>
 
         <div className="flex items-start gap-2">
-          <MapPin className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
-          <span className="text-foreground break-words">
+          <MapPin className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
+          <span className="text-foreground wrap-break-word">
             {booking.customer_address}
             {booking.city && ` · ${CITY_LABELS[booking.city]}`}
           </span>
@@ -105,7 +105,7 @@ export function BookingCard({ booking }: { booking: Booking }) {
 
         {repeat && (
           <div className="flex items-start gap-2">
-            <Repeat className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
+            <Repeat className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
             <span className="font-bold text-primary-dark">
               Repeats {repeat}
             </span>
@@ -113,7 +113,7 @@ export function BookingCard({ booking }: { booking: Booking }) {
         )}
 
         <div className="flex items-start gap-2">
-          <DollarSign className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
+          <DollarSign className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
           <span className="text-foreground font-semibold">
             {formatCents(estimate.subtotalCents)} + GST
           </span>
