@@ -1,0 +1,23 @@
+name: Production smoke test
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Check the live site
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment_status.environment == 'Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Homepage responds
+        env:
+          URL: ${{ github.event.deployment_status.environment_url }}
+        run: |
+          curl --fail --silent --show-error --location --retry 5 --retry-delay 10 --retry-all-errors "$URL" -o home.html
+          grep -qi "<title>" home.html

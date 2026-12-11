@@ -7,18 +7,21 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --max-warnings 0",
-    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,css,md}\"",
-    "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,json,css,md}\"",
-    "validate": "pnpm lint && pnpm build && pnpm format && pnpm test",
-    "push:dev": "pnpm validate && pnpm test:e2e && git push origin dev",
-    "push:prod": "git switch prod && git merge origin dev && git push && git switch dev",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write \"**/*.{js,jsx,mjs,ts,tsx,json,css,md,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,mjs,ts,tsx,json,css,md,yml,yaml}\"",
+    "check": "pnpm lint && pnpm typecheck && pnpm format:check",
     "test": "vitest run",
+    "test:unit": "SKIP_DB=1 vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "verify": "pnpm check && pnpm build && pnpm test && pnpm test:e2e",
     "db:start": "supabase start",
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
-    "test:unit": "SKIP_DB=1 vitest run tests/unit"
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "engines": {
     "node": "24.x",
@@ -65,5 +68,6 @@
     "tailwindcss-animate": "^1.0.7",
     "typescript": "^5",
     "vitest": "^5.0.5"
-  }
+  },
+  "packageManager": "pnpm@10.13.1"
 }

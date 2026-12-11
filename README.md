@@ -81,7 +81,9 @@ pnpm start        # Production server
 pnpm lint         # ESLint
 pnpm format       # Prettier (write)
 pnpm format:check # Prettier (check)
-pnpm validate     # Lint, build, format check and tests (used by push:dev)
+pnpm typecheck    # TypeScript
+pnpm check        # Lint + typecheck + format check (read-only, what the pre-push hook runs)
+pnpm verify       # Everything CI runs: check, build, tests, browser journeys
 pnpm test         # Vitest suite (needs pnpm db:start)
 pnpm test:e2e     # Playwright journeys
 ```
@@ -99,9 +101,8 @@ E2E_SKIP_BUILD=1 pnpm test:e2e   # reuse the last build while writing tests
 pnpm db:reset        # Rebuild the local database from supabase/migrations
 ```
 
-- `pnpm validate` (used by `push:dev`) runs lint, build, the format check and `pnpm test`.
-- `pnpm push:prod` runs the browser journeys first.
-- CI (`.github/workflows/test.yml`) runs both suites on pull requests to `prod`.
+- `pnpm check` runs before every push (git hook in `.githooks/`). `pnpm verify` runs the full pipeline locally.
+- CI (`.github/workflows/ci.yml`) runs on every pull request to `dev` and `prod`. See `docs/ci-setup.md`.
 - The schema lives only in `supabase/migrations/`. The database enforces rules such as capacity and final booking statuses (see `docs/adr/0001-booking-rules-enforced-in-postgres.md`).
 - `docs/test-plan.md` lists what the tests cover and why. `CONTEXT.md` defines the domain vocabulary.
 
@@ -111,7 +112,7 @@ Vercel deploys from the `prod` branch. `dev` is the working branch. Before a rel
 
 1. Apply any new files in `supabase/migrations/` to the production database (`supabase link`, then `supabase db push --linked`). Migrations that remove columns must wait until the new app is live.
 2. Check the production environment variables above, especially `CRON_SECRET` and `ADMIN_EMAIL`.
-3. `pnpm push:prod` runs the browser tests, then merges `dev` into `prod` and pushes.
+3. Run the **Release** workflow in GitHub Actions. It opens a `dev` → `prod` pull request and merges it when CI passes. Nobody pushes to `prod` directly.
 
 ## Project structure
 
