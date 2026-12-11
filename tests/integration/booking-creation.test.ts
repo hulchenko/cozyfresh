@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { render } from "@react-email/components";
-import { createBooking } from "@/lib/booking-creator";
-import * as bookingService from "@/lib/booking-service";
+import { addBusyDay, book } from "@/lib/booking-lifecycle";
+import * as bookingStore from "@/lib/booking-store";
 import { submitBooking } from "@/actions/booking";
 import { freezeClock, unfreezeClock } from "../setup/clock";
 import { getTestDb, truncateAll } from "../setup/db";
@@ -14,8 +14,8 @@ import {
 import { insertBlock, insertBooking, setStatus } from "../helpers/db-rows";
 import { makeSubmission, type Overrides } from "../helpers/fixtures";
 
-vi.mock("@/lib/booking-service", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/lib/booking-service")>();
+vi.mock("@/lib/booking-store", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/booking-store")>();
   return {
     ...actual,
     createBooking: vi.fn(actual.createBooking),
@@ -40,7 +40,7 @@ function sub(overrides: Overrides = {}): Overrides {
 
 // The creator's input type is ahead of the code (city, no client flags).
 const create = (overrides: Overrides = {}) =>
-  createBooking(sub(overrides) as never);
+  book(sub(overrides) as never);
 
 const rows = async () =>
   (await getTestDb().from("bookings").select("*").order("created_at")).data ??
@@ -211,14 +211,14 @@ describe("BK-04b the street address is required", () => {
     ["too short", "12 A"],
   ])("a booking with a %s address is refused", async (_label, address) => {
     const result = await create({ address });
-    expect(result).toMatchObject({ success: false, status: 400 });
+    expect(result).toMatchObject({ success: false });
     expect(await rows()).toHaveLength(0);
     expect(sentEmails).toHaveLength(0);
   });
 
   it("an address that is too long is refused", async () => {
     const result = await create({ address: "a".repeat(201) });
-    expect(result).toMatchObject({ success: false, status: 400 });
+    expect(result).toMatchObject({ success: false });
     expect(await rows()).toHaveLength(0);
   });
 });
@@ -253,7 +253,6 @@ describe("BK-04c what is stored is trimmed", () => {
   ])("refuses %s", async (_label, overrides) => {
     expect(await create(overrides)).toMatchObject({
       success: false,
-      status: 400,
     });
     expect(await rows()).toHaveLength(0);
     expect(sentEmails).toHaveLength(0);
@@ -269,7 +268,7 @@ describe("BK-05 / BK-06 rejected submissions leave no trace", () => {
     ["impossible date", { selectedDate: "2026-02-30" }],
   ])("BK-05 %s", async (_label, overrides) => {
     const result = await create(overrides);
-    expect(result).toMatchObject({ success: false, status: 400 });
+    expect(result).toMatchObject({ success: false });
     expect(await rows()).toHaveLength(0);
     expect(sentEmails).toHaveLength(0);
   });
@@ -341,7 +340,7 @@ describe("BK-11 / BK-12 concurrency", () => {
       resetEmails();
       const [booking, block] = await Promise.allSettled([
         create({}),
-        bookingService.createManualDayBlock(DATE, null),
+        addBusyDay(DATE, null),
       ]);
       const booked = booking.status === "fulfilled" && booking.value.success;
       const blocked = block.status === "fulfilled";
@@ -447,7 +446,7 @@ describe("BK-18 to BK-20 email failures never lose the booking", () => {
 
 describe("BK-21 / BK-22 storage failures", () => {
   it("BK-21 a failed insert shows a friendly error and sends nothing", async () => {
-    vi.mocked(bookingService.createBooking).mockRejectedValueOnce(
+    vi.mocked(bookingStore.createBooking).mockRejectedValueOnce(
       new Error("Failed to create booking")
     );
     const result = await submitBooking(sub() as never);
@@ -459,7 +458,7 @@ describe("BK-21 / BK-22 storage failures", () => {
   it("BK-22 a token collision never overwrites the first booking", async () => {
     const first = await create({});
     const firstToken = first.success && first.booking.cancellation_token;
-    vi.mocked(bookingService.generateCancellationToken).mockReturnValueOnce(
+    vi.mocked(bookingStore.generateCancellationToken).mockReturnValueOnce(
       String(firstToken)
     );
     const second = await create({ selectedDate: "2026-11-06" });

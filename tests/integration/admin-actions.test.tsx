@@ -10,7 +10,7 @@ import {
   removeManualBlockAction,
 } from "@/actions/admin";
 import { BookingCard } from "@/components/admin/BookingCard";
-import { getBookingsByStatus } from "@/lib/booking-service";
+import { getBookingsByStatus } from "@/lib/booking-lifecycle";
 import { freezeClock, unfreezeClock } from "../setup/clock";
 import { getTestDb, truncateAll } from "../setup/db";
 import { emailsTo, resetEmails, sentEmails } from "../setup/fake-resend";

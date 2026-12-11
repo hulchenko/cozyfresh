@@ -4,17 +4,12 @@ import { revalidatePath } from "next/cache";
 import { auth, signIn, signOut } from "@/lib/auth";
 import { AuthError } from "next-auth";
 import {
-  cancelBooking,
-  completeBooking,
-  createManualDayBlock,
-  deleteManualDayBlock,
-  getBookingById,
-} from "@/lib/booking-service";
+  addBusyDay,
+  cancel,
+  complete,
+  removeBusyDay,
+} from "@/lib/booking-lifecycle";
 import { businessDate } from "@/lib/booking-utils";
-import {
-  sendAdminCancellationNotification,
-  sendCancellationEmail,
-} from "@/lib/email-service";
 import { LIMITS } from "@/lib/validation";
 
 type AdminActionResult = { error?: string };
@@ -26,12 +21,6 @@ const INVALID_ID: AdminActionResult = { error: "Invalid booking id" };
 async function isAdmin(): Promise<boolean> {
   const session = await auth();
   return !!session?.user;
-}
-
-function errorCode(error: unknown): string | undefined {
-  return error && typeof error === "object"
-    ? (error as { code?: string }).code
-    : undefined;
 }
 
 function isSunday(date: string): boolean {
@@ -76,17 +65,21 @@ export async function completeBookingAction(
   if (!(await isAdmin())) return UNAUTHORIZED;
   if (!UUID.test(id)) return INVALID_ID;
   try {
-    const existing = await getBookingById(id);
-    if (!existing) return { error: "Booking not found" };
-    if (existing.status !== "active") {
-      return { error: `Booking is already ${existing.status}` };
+    const result = await complete(id);
+    if (result.status === "refused") {
+      switch (result.reason) {
+        case "not_found":
+          return { error: "Booking not found" };
+        case "already_cancelled":
+          return { error: "Booking is already cancelled" };
+        case "already_completed":
+          return { error: "Booking is already completed" };
+        case "too_early":
+          return { error: "A booking can be completed on or after its date." };
+        case "no_longer_active":
+          return { error: "Booking is no longer active" };
+      }
     }
-    if (businessDate() < existing.booking_date) {
-      return { error: "A booking can be completed on or after its date." };
-    }
-
-    const completed = await completeBooking(id);
-    if (!completed) return { error: "Booking is no longer active" };
   } catch (error) {
     console.error("[Admin Action] Error completing booking:", id, error);
     return { error: "Failed to complete booking" };
@@ -101,21 +94,17 @@ export async function cancelBookingAction(
   if (!(await isAdmin())) return UNAUTHORIZED;
   if (!UUID.test(id)) return INVALID_ID;
   try {
-    const existing = await getBookingById(id);
-    if (!existing) return { error: "Booking not found" };
-    if (existing.status !== "active") {
-      return { error: `Booking is already ${existing.status}` };
-    }
-
-    const booking = await cancelBooking(id);
-    if (!booking) return { error: "Booking is no longer active" };
-    const emails = await Promise.allSettled([
-      sendCancellationEmail(booking),
-      sendAdminCancellationNotification(booking),
-    ]);
-    for (const email of emails) {
-      if (email.status === "rejected") {
-        console.error("[Admin Action] Email failed:", email.reason);
+    const result = await cancel(id, { by: "admin" });
+    if (result.status === "refused") {
+      switch (result.reason) {
+        case "not_found":
+          return { error: "Booking not found" };
+        case "already_cancelled":
+          return { error: "Booking is already cancelled" };
+        case "completed":
+          return { error: "Booking is already completed" };
+        default:
+          return { error: "Booking is no longer active" };
       }
     }
   } catch (error) {
@@ -144,15 +133,16 @@ export async function addManualBlockAction(
     return { error: `Keep the note under ${LIMITS.note} characters.` };
   }
   try {
-    await createManualDayBlock(bookingDate, note);
+    const result = await addBusyDay(bookingDate, note);
+    if (result.status === "refused") {
+      return {
+        error:
+          result.reason === "active_bookings"
+            ? "That day already has active website booking(s). Check the Bookings tab for that date before marking it busy here."
+            : "That date is already marked as busy.",
+      };
+    }
   } catch (error) {
-    const code = errorCode(error);
-    if (code === "ACTIVE_BOOKINGS_EXIST" && error instanceof Error) {
-      return { error: error.message };
-    }
-    if (code === "23505") {
-      return { error: "That date is already marked as busy." };
-    }
     console.error("[Admin Action] Error creating day block:", error);
     return { error: "Could not add busy day." };
   }
@@ -167,7 +157,7 @@ export async function removeManualBlockAction(
   if (!(await isAdmin())) return UNAUTHORIZED;
   if (!UUID.test(id)) return { error: "Invalid busy day id" };
   try {
-    await deleteManualDayBlock(id);
+    await removeBusyDay(id);
   } catch (error) {
     console.error("[Admin Action] Error deleting day block:", error);
     return { error: "Failed to delete manual day block" };

@@ -67,7 +67,7 @@ export async function createManualDayBlock(
   }
 
   if (error || !data) {
-    console.error("[Booking Service] Error creating manual day block:", error);
+    console.error("[Booking Store] Error creating manual day block:", error);
     throw storeError("Failed to create manual day block", error);
   }
 
@@ -83,7 +83,7 @@ export async function deleteManualDayBlock(id: string): Promise<void> {
     .eq("id", id);
 
   if (error) {
-    console.error("[Booking Service] Error deleting manual day block:", error);
+    console.error("[Booking Store] Error deleting manual day block:", error);
     throw new Error("Failed to delete manual day block");
   }
 }
@@ -103,7 +103,7 @@ export async function createBooking(booking: BookingInsert): Promise<Booking> {
     .single()) as { data: Booking | null; error: Error | null };
 
   if (error || !data) {
-    console.error("[Booking Service] Error creating booking:", error);
+    console.error("[Booking Store] Error creating booking:", error);
     throw storeError("Failed to create booking", error);
   }
 
@@ -132,7 +132,7 @@ export async function countUpcomingBookings(
     .gte("booking_date", businessDate());
 
   if (error) {
-    console.error("[Booking Service] Error counting bookings:", error);
+    console.error("[Booking Store] Error counting bookings:", error);
     throw new Error("Failed to count bookings");
   }
 
@@ -195,7 +195,7 @@ export async function getBookingById(id: string): Promise<Booking | null> {
     .maybeSingle();
 
   if (error) {
-    console.error("[Booking Service] Error fetching booking:", error);
+    console.error("[Booking Store] Error fetching booking:", error);
     return null;
   }
 
@@ -222,7 +222,7 @@ export async function getBookingByToken(
     .maybeSingle();
 
   if (error) {
-    console.error("[Booking Service] Error fetching booking by token:", error);
+    console.error("[Booking Store] Error fetching booking by token:", error);
     return null;
   }
 
@@ -245,7 +245,7 @@ export async function getBookingsByStatus(
     .order("created_at", { ascending: false });
 
   if (error) {
-    console.error("[Booking Service] Error fetching bookings:", error);
+    console.error("[Booking Store] Error fetching bookings:", error);
     throw new Error("Failed to fetch bookings");
   }
 
@@ -269,7 +269,7 @@ async function updateBooking(
     .single()) as { data: Booking | null; error: Error | null };
 
   if (error || !data) {
-    console.error("[Booking Service] Error updating booking:", error);
+    console.error("[Booking Store] Error updating booking:", error);
     throw new Error("Failed to update booking");
   }
 
@@ -299,7 +299,7 @@ export async function cancelBooking(
     .maybeSingle();
 
   if (error) {
-    console.error("[Booking Service] Error cancelling booking:", error);
+    console.error("[Booking Store] Error cancelling booking:", error);
     throw new Error("Failed to cancel booking");
   }
 
@@ -325,7 +325,7 @@ export async function completeBooking(id: string): Promise<Booking | null> {
     .maybeSingle();
 
   if (error) {
-    console.error("[Booking Service] Error completing booking:", error);
+    console.error("[Booking Store] Error completing booking:", error);
     throw new Error("Failed to complete booking");
   }
 
@@ -350,7 +350,7 @@ export async function getTomorrowBooking(): Promise<Booking | null> {
     .maybeSingle();
 
   if (error) {
-    console.error("[Booking Service] Error fetching tomorrow booking:", error);
+    console.error("[Booking Store] Error fetching tomorrow booking:", error);
     throw new Error("Failed to fetch tomorrow booking");
   }
 
@@ -368,7 +368,7 @@ export async function getManualDayBlocks(): Promise<ManualDayBlock[]> {
     .order("booking_date", { ascending: true });
 
   if (error) {
-    console.error("[Booking Service] Error fetching manual day blocks:", error);
+    console.error("[Booking Store] Error fetching manual day blocks:", error);
     throw new Error("Failed to fetch manual day blocks");
   }
 
@@ -392,7 +392,7 @@ export async function getUnavailableDates(): Promise<string[]> {
   ]);
 
   if (bookings.error) {
-    console.error("[Booking Service] Error fetching bookings:", bookings.error);
+    console.error("[Booking Store] Error fetching bookings:", bookings.error);
     throw new Error("Failed to fetch bookings");
   }
 
