@@ -39,8 +39,7 @@ function sub(overrides: Overrides = {}): Overrides {
 }
 
 // The creator's input type is ahead of the code (city, no client flags).
-const create = (overrides: Overrides = {}) =>
-  book(sub(overrides) as never);
+const create = (overrides: Overrides = {}) => book(sub(overrides) as never);
 
 const rows = async () =>
   (await getTestDb().from("bookings").select("*").order("created_at")).data ??

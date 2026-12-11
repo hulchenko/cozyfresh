@@ -5,7 +5,10 @@ import { AdminHeader } from "@/components/admin/AdminHeader";
 import { BlockedDays } from "@/components/admin/BlockedDays";
 import { BookingCard } from "@/components/admin/BookingCard";
 import { auth } from "@/lib/auth";
-import { getBookingsByStatus, getManualDayBlocks } from "@/lib/booking-lifecycle";
+import {
+  getBookingsByStatus,
+  getManualDayBlocks,
+} from "@/lib/booking-lifecycle";
 import { parseDashboardParams } from "./params";
 import { Calendar } from "lucide-react";
 
