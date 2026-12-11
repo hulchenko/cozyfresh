@@ -235,11 +235,7 @@ export async function book(submission: BookingSubmission): Promise<BookResult> {
 
   return {
     success: true,
-    booking: {
-      id: booking.id,
-      booking_date: booking.booking_date,
-      cancellation_token: booking.cancellation_token,
-    },
+    booking,
     estimatedTotal: pricing.subtotal,
     billableHours: pricing.billableHours,
   };
