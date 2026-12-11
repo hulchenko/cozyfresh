@@ -22,7 +22,7 @@ export type ExtrasView = "summary" | "estimate" | "count";
 
 type Label = string | false | null;
 
-const LABELS: Record<string, (d: ExtrasInput, view: ExtrasView) => Label> = {
+const LABELS = {
   petHair: (d) =>
     d.petHairLevel !== "none" &&
     `${d.petHairLevel[0].toUpperCase()}${d.petHairLevel.slice(1)} pet hair`,
@@ -38,9 +38,11 @@ const LABELS: Record<string, (d: ExtrasInput, view: ExtrasView) => Label> = {
   fridge: (d) => fridgeLabel(d.fridge),
   oven: (d) => d.cleanOven && "Oven",
   customService: (d) => d.customServiceMinutes > 0 && "Custom service",
-};
+} satisfies Record<string, (d: ExtrasInput, view: ExtrasView) => Label>;
 
-const ORDER: Record<ExtrasView, string[]> = {
+type ExtraKey = keyof typeof LABELS;
+
+const ORDER: Record<ExtrasView, ExtraKey[]> = {
   summary: [
     "petHair",
     "basement",
@@ -63,7 +65,7 @@ const ORDER: Record<ExtrasView, string[]> = {
     "bedsheets",
     "windows",
   ],
-  count: Object.keys(LABELS),
+  count: Object.keys(LABELS) as ExtraKey[],
 };
 
 export function pickedExtras(details: ExtrasInput, view: ExtrasView): string[] {
