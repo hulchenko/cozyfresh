@@ -1,7 +1,8 @@
 import { Link, Text } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
-import { formatLongDate, formatStartHour } from "@/lib/booking-utils";
+import { formatDate } from "@/lib/business-calendar";
+import { formatStartHour } from "@/lib/booking-wording";
 import { summarizeBooking } from "@/lib/booking-summary";
 import { dialable } from "@/lib/phone";
 import { BookingSummaryView } from "./summary";
@@ -25,7 +26,7 @@ interface AdminCancellationNotificationProps {
 export default function AdminCancellationNotification({
   booking,
 }: AdminCancellationNotificationProps) {
-  const bookingDate = formatLongDate(booking.booking_date);
+  const bookingDate = formatDate(booking.booking_date, "long");
 
   return (
     <EmailShell

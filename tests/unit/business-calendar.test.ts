@@ -1,5 +1,15 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { addDays, businessDate, isBookableDate } from "@/lib/booking-utils";
+import {
+  addDays,
+  businessDate,
+  formatDate,
+  fromDateString,
+  isBookableDate,
+  isCalendarDate,
+  isSunday,
+  nextAvailableDate,
+  toDateString,
+} from "@/lib/business-calendar";
 import { bookingSubmissionSchema } from "@/lib/validation";
 import { freezeClock, unfreezeClock } from "../setup/clock";
 import { makeSubmission } from "../helpers/fixtures";
@@ -136,5 +146,83 @@ describe("addDays", () => {
     ["2026-11-01", 30, "2026-12-01"],
   ])("DT-12 %s %+i days is %s", (date, days, expected) => {
     expect(addDays(date, days)).toBe(expected);
+  });
+});
+
+describe("nextAvailableDate", () => {
+  it("is tomorrow when the schedule is open", () => {
+    freezeClock();
+    expect(nextAvailableDate([])).toBe("2026-11-04");
+  });
+
+  it("moves a day on after the 5pm cutoff", () => {
+    freezeClock("2026-11-03T23:00:00Z"); // 17:00 Edmonton
+    expect(nextAvailableDate([])).toBe("2026-11-05");
+  });
+
+  it("skips an unavailable day", () => {
+    freezeClock();
+    expect(nextAvailableDate(["2026-11-04"])).toBe("2026-11-05");
+  });
+
+  it("skips Sunday", () => {
+    freezeClock("2026-11-07T16:00:00Z"); // Sat 10:00, Sunday is the 8th
+    expect(nextAvailableDate(["2026-11-09"])).toBe("2026-11-10");
+    expect(nextAvailableDate([])).toBe("2026-11-09");
+  });
+
+  it("is null when every bookable day is unavailable", () => {
+    freezeClock();
+    const everyDay: string[] = [];
+    const start = new Date("2026-11-01T00:00:00Z");
+    for (let i = 0; i < 130; i++) {
+      const day = new Date(start.getTime() + i * 86_400_000);
+      everyDay.push(day.toISOString().slice(0, 10));
+    }
+    expect(nextAvailableDate(everyDay)).toBeNull();
+  });
+
+  it("only returns days the server would accept", () => {
+    freezeClock();
+    const unavailable = ["2026-11-04", "2026-11-05"];
+    const next = nextAvailableDate(unavailable)!;
+    expect(isBookableDate(next)).toBe(true);
+    expect(unavailable).not.toContain(next);
+  });
+});
+
+describe("day formatting", () => {
+  it("shows a short weekday and date, whatever the machine's timezone", () => {
+    expect(formatDate("2026-11-05", "dayShort")).toBe("Thu, Nov 5");
+    expect(formatDate("2027-01-01", "dayShort")).toBe("Fri, Jan 1");
+  });
+
+  it("round-trips a date through the calendar's local Date", () => {
+    for (const day of ["2026-11-05", "2026-12-31", "2027-03-14"]) {
+      expect(toDateString(fromDateString(day))).toBe(day);
+    }
+  });
+});
+
+describe("formatDate styles", () => {
+  it("writes each style from the same date", () => {
+    expect(formatDate("2026-11-14", "withYear")).toBe("Sat, Nov 14, 2026");
+    expect(formatDate("2026-11-05", "short")).toBe("Nov 5");
+    expect(formatDate("2026-11-14", "long")).toBe(
+      "Saturday, November 14, 2026"
+    );
+  });
+});
+
+describe("isCalendarDate and isSunday", () => {
+  it("accepts real dates only", () => {
+    expect(isCalendarDate("2028-02-29")).toBe(true);
+    expect(isCalendarDate("2027-02-29")).toBe(false);
+    expect(isCalendarDate("2026-1-1")).toBe(false);
+  });
+
+  it("finds Sundays", () => {
+    expect(isSunday("2026-11-08")).toBe(true);
+    expect(isSunday("2026-11-09")).toBe(false);
   });
 });

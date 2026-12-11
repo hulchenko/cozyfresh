@@ -1,4 +1,5 @@
-import { FridgeCondition, type BookingFormData } from "@/types/booking";
+import { pickedExtras } from "@/lib/picked-extras";
+import type { BookingFormData } from "@/types/booking";
 
 type Extras = Pick<
   BookingFormData,
@@ -7,6 +8,7 @@ type Extras = Pick<
   | "hasLaundryRoom"
   | "fridge"
   | "cleanOven"
+  | "customServiceDescription"
   | "customServiceMinutes"
   | "windows"
   | "blindsWindows"
@@ -17,19 +19,20 @@ type Extras = Pick<
 
 /** How many optional extras the customer has picked (shown on the "Anything extra?" button). */
 export function countExtras(data: Extras): number {
-  return [
-    data.petHairLevel !== "none",
-    data.hasBasement,
-    data.hasLaundryRoom,
-    data.fridge !== FridgeCondition.NONE,
-    data.cleanOven,
-    data.customServiceMinutes > 0,
-    data.windows > 0,
-    data.blindsWindows > 0,
-    data.bedsheetChanges > 0,
-    data.staircases > 0,
-    ...Object.values(data.furnitureCleaning).map((n) => n > 0),
-  ].filter(Boolean).length;
+  return pickedExtras({
+    petHairLevel: data.petHairLevel,
+    hasBasement: data.hasBasement,
+    hasLaundryRoom: data.hasLaundryRoom,
+    windows: data.windows,
+    staircases: data.staircases,
+    blindsWindows: data.blindsWindows,
+    bedsheetChanges: data.bedsheetChanges,
+    fridge: data.fridge,
+    cleanOven: data.cleanOven,
+    customServiceDescription: data.customServiceDescription,
+    customServiceMinutes: data.customServiceMinutes,
+    furniture: data.furnitureCleaning,
+  }).length;
 }
 
 /** How many of the optional notes fields are filled in. */

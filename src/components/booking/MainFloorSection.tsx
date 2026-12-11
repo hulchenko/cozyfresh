@@ -3,7 +3,7 @@
 import { ChoiceGroup } from "@/components/booking/ChoiceGroup";
 import { ErrorMessage } from "@/components/booking/ErrorMessage";
 import { ToggleTile } from "@/components/booking/ToggleTile";
-import { MAIN_FLOOR_LABELS } from "@/lib/booking-utils";
+import { MAIN_FLOOR_LABELS } from "@/lib/booking-wording";
 import {
   chooseMainFloor,
   toggleMainFloorArea,

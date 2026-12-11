@@ -1,4 +1,4 @@
-import { sortMainFloor } from "@/lib/booking-utils";
+import { sortMainFloor } from "@/lib/booking-wording";
 import { MainFloorArea, MainFloorChoice } from "@/types/booking";
 
 export interface MainFloorState {

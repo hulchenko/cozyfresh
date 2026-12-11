@@ -10,7 +10,11 @@ import {
   deleteManualDayBlock,
   getBookingById,
 } from "@/lib/booking-service";
-import { businessDate } from "@/lib/booking-utils";
+import {
+  businessDate,
+  isCalendarDate,
+  isSunday,
+} from "@/lib/business-calendar";
 import {
   sendAdminCancellationNotification,
   sendCancellationEmail,
@@ -32,18 +36,6 @@ function errorCode(error: unknown): string | undefined {
   return error && typeof error === "object"
     ? (error as { code?: string }).code
     : undefined;
-}
-
-function isSunday(date: string): boolean {
-  return new Date(`${date}T00:00:00Z`).getUTCDay() === 0;
-}
-
-function isCalendarDate(value: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const date = new Date(`${value}T00:00:00Z`);
-  return (
-    !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
-  );
 }
 
 export async function loginAdmin(

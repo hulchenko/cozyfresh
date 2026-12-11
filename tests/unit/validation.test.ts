@@ -8,7 +8,7 @@ import {
   buildBookingNotes,
   getRecurringFrequency,
   notesWithoutVisitLine,
-} from "@/lib/booking-utils";
+} from "@/lib/booking-wording";
 import { CleaningFrequency, ServiceType } from "@/types/booking";
 import { CITIES, makeSubmission, type Overrides } from "../helpers/fixtures";
 

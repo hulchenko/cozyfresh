@@ -2,7 +2,7 @@ import {
   fridgeLabel,
   mainFloorValue,
   upholsteryParts,
-} from "@/lib/booking-utils";
+} from "@/lib/booking-wording";
 import type { BookingDetails } from "@/types/booking";
 import { calculateBookingPrice } from "@/lib/pricing-calculator";
 import { CITY_LABELS, PRICING_CONFIG } from "@/lib/pricing-config";

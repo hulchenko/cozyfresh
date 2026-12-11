@@ -2,10 +2,10 @@ import { expect, test, type Page } from "@playwright/test";
 import {
   addDays,
   businessDate,
-  formatDayShort,
+  formatDate,
   isBookableDate,
   nextAvailableDate,
-} from "@/lib/booking-utils";
+} from "@/lib/business-calendar";
 import {
   choose,
   customer,
@@ -294,7 +294,9 @@ test.describe("E2E-04b next available day", () => {
   }) => {
     const expected = nextAvailableDate([])!;
     await fillBookingExceptDay(page);
-    await expect(nextCard(page)).toContainText(formatDayShort(expected));
+    await expect(nextCard(page)).toContainText(
+      formatDate(expected, "dayShort")
+    );
     await expect(nextCard(page).getByRole("radio")).toBeChecked();
     await submitBooking(page);
     await expect(page).toHaveURL(/thank-you/);
@@ -309,8 +311,12 @@ test.describe("E2E-04b next available day", () => {
     const expected = nextAvailableDate([first, second])!;
 
     await openBookingForm(page);
-    await expect(nextCard(page)).toContainText(formatDayShort(expected));
-    await expect(nextCard(page)).not.toContainText(formatDayShort(first));
+    await expect(nextCard(page)).toContainText(
+      formatDate(expected, "dayShort")
+    );
+    await expect(nextCard(page)).not.toContainText(
+      formatDate(first, "dayShort")
+    );
   });
 
   test("choosing a date books that day instead", async ({ page }) => {
@@ -322,7 +328,7 @@ test.describe("E2E-04b next available day", () => {
         .getByRole("group", { name: "Day", exact: true })
         .locator("label")
         .filter({ hasText: "Choose a date" })
-    ).toContainText(formatDayShort(day));
+    ).toContainText(formatDate(day, "dayShort"));
     await submitBooking(page);
     await expect(page).toHaveURL(/thank-you/);
     expect((await storedBookings())[0].booking_date).toBe(day);

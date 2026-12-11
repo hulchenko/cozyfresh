@@ -1,14 +1,13 @@
+import { formatDate } from "@/lib/business-calendar";
 import {
   FREQUENCY_LABELS,
-  formatLongDate,
+  counted,
   formatStartHour,
-  fridgeLabel,
   getServiceTypeLabel,
   mainFloorValue,
   notesWithoutVisitLine,
-  upholsteryParts,
-} from "@/lib/booking-utils";
-import { counted } from "@/lib/booking-utils";
+} from "@/lib/booking-wording";
+import { pickedExtras, type PickedExtra } from "@/lib/picked-extras";
 import { formatDuration } from "@/lib/estimate-view";
 import { formatCents, storedEstimate } from "@/lib/pricing-calculator";
 import { formatHomeSize } from "@/lib/pricing-config";
@@ -41,9 +40,6 @@ export interface BookingSummary {
   estimate: { time: string; cells: EstimateCell[] };
 }
 
-const capitalised = (text: string) =>
-  text.charAt(0).toUpperCase() + text.slice(1);
-
 /**
  * What a booking says, in four groups with one wording. The emails, the admin
  * card and the thank-you page all draw from this, so none of them can word a
@@ -54,7 +50,7 @@ export function summarizeBooking(booking: Booking): BookingSummary {
   const visit: SummaryRow[] = [
     {
       label: "Date",
-      lines: [formatLongDate(booking.booking_date)],
+      lines: [formatDate(booking.booking_date, "long")],
       emphasis: true,
     },
     {
@@ -78,24 +74,22 @@ export function summarizeBooking(booking: Booking): BookingSummary {
     booking.bathrooms > 0 && counted(booking.bathrooms, "bathroom"),
   ].filter(Boolean) as string[];
 
-  const extras = [
-    booking.pet_hair_level !== "none" &&
-      `${capitalised(booking.pet_hair_level)} pet hair`,
-    booking.has_basement && "Basement",
-    booking.has_laundry_room && "Laundry room",
-    booking.windows > 0 && counted(booking.windows, "window"),
-    booking.staircases > 0 && counted(booking.staircases, "staircase"),
-    booking.blinds_windows > 0 &&
-      `Blinds on ${counted(booking.blinds_windows, "window")}`,
-    booking.bedsheet_changes > 0 &&
-      counted(booking.bedsheet_changes, "bedsheet change"),
-    fridgeLabel(booking.fridge),
-    booking.clean_oven && "Oven",
-  ].filter(Boolean) as string[];
-
-  const upholstery = booking.furniture_cleaning
-    ? upholsteryParts(booking.furniture_cleaning)
-    : [];
+  const extras = pickedExtras({
+    petHairLevel: booking.pet_hair_level,
+    hasBasement: booking.has_basement,
+    hasLaundryRoom: booking.has_laundry_room,
+    windows: booking.windows,
+    staircases: booking.staircases,
+    blindsWindows: booking.blinds_windows,
+    bedsheetChanges: booking.bedsheet_changes,
+    fridge: booking.fridge,
+    cleanOven: booking.clean_oven,
+    customServiceDescription: booking.custom_service_description,
+    customServiceMinutes: booking.custom_service_minutes,
+    furniture: booking.furniture_cleaning,
+  });
+  const textOf = (kind: PickedExtra["kind"]) =>
+    extras.filter((extra) => extra.kind === kind).map((extra) => extra.text);
 
   const cleaning: SummaryRow[] = [
     {
@@ -108,14 +102,9 @@ export function summarizeBooking(booking: Booking): BookingSummary {
       ? [{ label: "Rooms", lines: [rooms.join(", ")] }]
       : []),
     ...optional("Main floor", mainFloorValue(booking.main_floor)),
-    ...optional("Extras", extras.join(", ")),
-    ...optional("Upholstery", upholstery.join(", ")),
-    ...optional(
-      "Custom",
-      booking.custom_service_minutes > 0
-        ? `${booking.custom_service_description} (${formatDuration(booking.custom_service_minutes)})`
-        : null
-    ),
+    ...optional("Extras", textOf("extra").join(", ")),
+    ...optional("Upholstery", textOf("upholstery").join(", ")),
+    ...optional("Custom", textOf("custom")[0] ?? null),
   ];
 
   const arrival = [
