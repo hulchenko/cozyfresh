@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { addDays, businessDate, isBookableDate } from "@/lib/booking-utils";
+import { addDays, businessDate, isBookableDate } from "@/lib/business-calendar";
 import { bookingSubmissionSchema } from "@/lib/validation";
 import { freezeClock, unfreezeClock } from "../setup/clock";
 import { makeSubmission } from "../helpers/fixtures";

@@ -1,7 +1,7 @@
 "use client";
 
 import { ChoiceGroup } from "@/components/booking/ChoiceGroup";
-import { FREQUENCY_LABELS } from "@/lib/booking-utils";
+import { FREQUENCY_LABELS } from "@/lib/booking-wording";
 import { CleaningFrequency } from "@/types/booking";
 
 const FREQUENCY_OPTIONS = Object.values(CleaningFrequency).map((value) => ({

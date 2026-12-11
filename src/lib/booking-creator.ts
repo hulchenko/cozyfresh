@@ -15,12 +15,12 @@ import {
   sendBookingConfirmation,
 } from "@/lib/email-service";
 import { bookingSubmissionSchema } from "@/lib/validation";
+import { isBookableDate } from "@/lib/business-calendar";
 import {
   buildBookingNotes,
   getRecurringFrequency,
-  isBookableDate,
   sortMainFloor,
-} from "@/lib/booking-utils";
+} from "@/lib/booking-wording";
 
 const MAX_UPCOMING_BOOKINGS_PER_CUSTOMER = 3;
 const TOKEN_ATTEMPTS = 3;

@@ -2,7 +2,7 @@ import { Ban } from "lucide-react";
 import { removeManualBlockAction } from "@/actions/admin";
 import { ActionButton } from "@/components/admin/ActionButton";
 import { BusyDayForm } from "@/components/admin/BusyDayForm";
-import { formatDateString } from "@/lib/booking-utils";
+import { formatDate } from "@/lib/business-calendar";
 import type { ManualDayBlock } from "@/types/database";
 
 interface BlockedDaysProps {
@@ -35,7 +35,7 @@ export function BlockedDays({ bookedDates, blocks }: BlockedDaysProps) {
             >
               <div className="min-w-0">
                 <p className="font-medium text-foreground">
-                  {formatDateString(block.booking_date)}
+                  {formatDate(block.booking_date, "full")}
                 </p>
                 {block.note && (
                   <p className="text-sm text-muted-foreground truncate">

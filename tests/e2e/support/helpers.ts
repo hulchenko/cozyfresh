@@ -1,6 +1,6 @@
 import "./env";
 import { expect, type Locator, type Page } from "@playwright/test";
-import { addDays, businessDate, isBookableDate } from "@/lib/booking-utils";
+import { addDays, businessDate, isBookableDate } from "@/lib/business-calendar";
 import { calculateBookingPrice, formatCents } from "@/lib/pricing-calculator";
 import { CITY_LABELS } from "@/lib/pricing-config";
 import type { BookingDetails, City } from "@/types/booking";

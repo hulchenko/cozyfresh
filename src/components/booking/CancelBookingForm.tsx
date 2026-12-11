@@ -5,7 +5,7 @@ import Link from "next/link";
 import { CheckCircle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ContactFallback, StatusCard } from "@/components/booking/StatusCard";
-import { formatDateString } from "@/lib/booking-utils";
+import { formatDate } from "@/lib/business-calendar";
 import { formatCents } from "@/lib/pricing-calculator";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";
 import {
@@ -35,7 +35,7 @@ export function CancelBookingForm({
     INITIAL_STATE
   );
 
-  const bookingDate = formatDateString(booking.date);
+  const bookingDate = formatDate(booking.date, "full");
 
   if (state.status === "cancelled") {
     return (

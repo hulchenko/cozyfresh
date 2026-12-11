@@ -3,7 +3,7 @@ import {
   isDeepCleaning,
   travelFeeDollars,
 } from "./pricing-config";
-import { counted, fridgeLabel } from "./booking-utils";
+import { counted, fridgeLabel } from "@/lib/booking-wording";
 import {
   FridgeCondition,
   type BookingDetails,

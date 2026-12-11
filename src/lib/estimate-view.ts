@@ -2,7 +2,8 @@ import {
   fridgeLabel,
   mainFloorValue,
   upholsteryParts,
-} from "@/lib/booking-utils";
+} from "@/lib/booking-wording";
+import { pickedExtras } from "@/lib/picked-extras";
 import type { BookingDetails } from "@/types/booking";
 import { calculateBookingPrice } from "@/lib/pricing-calculator";
 import { CITY_LABELS, PRICING_CONFIG } from "@/lib/pricing-config";
@@ -62,19 +63,7 @@ export function buildEstimateView(details: BookingDetails): EstimateView {
     mainFloor && `Main floor: ${mainFloor}`,
   ].filter((room): room is string => !!room);
 
-  const extras = [
-    details.hasLaundryRoom && "Laundry room",
-    details.hasBasement && "Basement",
-    details.staircases > 0 && count(details.staircases, "staircase"),
-    fridgeLabel(details.fridge),
-    details.cleanOven && "Oven",
-    details.customServiceMinutes > 0 && "Custom service",
-    details.blindsWindows > 0 &&
-      `Blinds · ${count(details.blindsWindows, "window")}`,
-    details.bedsheetChanges > 0 &&
-      count(details.bedsheetChanges, "bedsheet change"),
-    details.windows > 0 && count(details.windows, "window"),
-  ].filter((extra): extra is string => !!extra);
+  const extras = pickedExtras(details, "estimate");
 
   const billableMinutes = Math.round(price.billableHours * 60);
   const lines: EstimateLine[] = [

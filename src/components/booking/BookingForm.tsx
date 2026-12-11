@@ -23,7 +23,7 @@ import {
   EstimateBar,
   EstimateCard,
 } from "@/components/booking/RunningEstimate";
-import { fromDateString, toDateString } from "@/lib/booking-utils";
+import { fromDateString, toDateString } from "@/lib/business-calendar";
 import { countExtras, countNotes } from "@/lib/booking-form-summary";
 import { buildEstimateView } from "@/lib/estimate-view";
 import { trackLead } from "@/lib/meta-pixel";

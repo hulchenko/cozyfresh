@@ -1,7 +1,7 @@
 import { Button, Section, Text } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
-import { formatLongDate } from "@/lib/booking-utils";
+import { formatDate } from "@/lib/business-calendar";
 import { summarizeBooking } from "@/lib/booking-summary";
 import { BookingSummaryView } from "./summary";
 import {
@@ -21,7 +21,7 @@ export default function BookingConfirmationEmail({
   booking,
   cancellationUrl,
 }: BookingConfirmationEmailProps) {
-  const bookingDate = formatLongDate(booking.booking_date);
+  const bookingDate = formatDate(booking.booking_date, "long");
 
   return (
     <EmailShell

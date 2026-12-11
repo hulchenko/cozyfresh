@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { summarizeBooking } from "@/lib/booking-summary";
-import { makeBookingRow } from "../helpers/fixtures";
+import { buildEstimateView } from "@/lib/estimate-view";
+import { countExtras } from "@/lib/booking-form-summary";
+import { makeBookingRow, makeDetails } from "../helpers/fixtures";
 
 const WHOLE = [
   "kitchen",
@@ -261,5 +263,48 @@ describe("BS-05 the estimate", () => {
     expect(
       summarizeBooking(makeBookingRow({ billable_hours })).estimate.time
     ).toBe(time);
+  });
+});
+
+describe("BS-06 one list of picked Extras", () => {
+  const picked = {
+    petHairLevel: "heavy",
+    hasBasement: true,
+    hasLaundryRoom: true,
+    windows: 6,
+    staircases: 2,
+    blindsWindows: 4,
+    bedsheetChanges: 3,
+    fridge: "full",
+    cleanOven: true,
+    customServiceMinutes: 90,
+    furnitureCleaning: { oneSeater: 1, twoSeater: 0, threeSeater: 0, chair: 4 },
+  };
+
+  it("the summary and the estimate name the same Extras, apart from their own rows", () => {
+    const booking = makeBookingRow({
+      pet_hair_level: "heavy",
+      has_basement: true,
+      has_laundry_room: true,
+      windows: 6,
+      staircases: 2,
+      blinds_windows: 4,
+      bedsheet_changes: 3,
+      fridge: "full",
+      clean_oven: true,
+    });
+    const fromSummary = rows(summarizeBooking(booking).cleaning)
+      .Extras[0].split(", ")
+      .filter((extra) => !extra.endsWith("pet hair"))
+      .map((extra) => extra.replace("Blinds on", "Blinds ·"))
+      .sort();
+    const fromEstimate = buildEstimateView(
+      makeDetails({ ...picked, customServiceMinutes: 0 })
+    ).extras.sort();
+    expect(fromEstimate).toEqual(fromSummary);
+  });
+
+  it("the form's counter counts each Extra the summary would show, plus the custom service and each upholstery kind", () => {
+    expect(countExtras(picked as never)).toBe(9 + 1 + 2);
   });
 });

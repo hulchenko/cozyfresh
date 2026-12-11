@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { formatDayShort, nextAvailableDate } from "@/lib/booking-utils";
+import { formatDate, nextAvailableDate } from "@/lib/business-calendar";
 import {
   choose,
   fillBooking,
@@ -58,7 +58,9 @@ async function expectFreshForm(page: Page, bookedDay: string) {
 
   // The day that was just booked is no longer offered.
   await expect(nextCard(page).getByRole("radio")).toBeChecked();
-  await expect(nextCard(page)).not.toContainText(formatDayShort(bookedDay));
+  await expect(nextCard(page)).not.toContainText(
+    formatDate(bookedDay, "dayShort")
+  );
 }
 
 const bookSomethingUnusual = async (page: Page) => {

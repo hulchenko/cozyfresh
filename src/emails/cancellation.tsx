@@ -1,7 +1,8 @@
 import { Button, Text } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
-import { formatLongDate, formatStartHour } from "@/lib/booking-utils";
+import { formatDate } from "@/lib/business-calendar";
+import { formatStartHour } from "@/lib/booking-wording";
 import { COMPANY_URL } from "@/lib/constants";
 import {
   CustomerSignoff,
@@ -19,7 +20,7 @@ interface CancellationEmailProps {
 }
 
 export default function CancellationEmail({ booking }: CancellationEmailProps) {
-  const bookingDate = formatLongDate(booking.booking_date);
+  const bookingDate = formatDate(booking.booking_date, "long");
 
   return (
     <EmailShell
