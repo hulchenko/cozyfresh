@@ -4,7 +4,7 @@ import { Label } from "@/components/ui/label";
 
 // Class for the <Input> / <Textarea> inside a FloatingField.
 export const FLOATING_INPUT_CLASS =
-  "h-11 bg-card px-3 pb-1 pt-[18px] aria-[invalid=true]:border-destructive";
+  "h-11 bg-card px-3 pb-1 pt-[18px] aria-invalid:border-destructive";
 
 // Input with a label that sits inside it and floats up once there is a value.
 // The control needs `placeholder=" "` for the CSS in globals.css to work.

@@ -148,7 +148,7 @@ export function ContactSection({
       </FloatingField>
 
       {/* Honeypot: invisible to people and screen readers, bots fill it in. */}
-      <div aria-hidden="true" className="absolute -left-[9999px]">
+      <div aria-hidden="true" className="absolute left-[-9999px]">
         <label htmlFor="website">Website</label>
         <input
           id="website"

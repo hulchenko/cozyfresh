@@ -5,7 +5,7 @@ import { LANDING } from "@/lib/styles";
 
 export function StickyCta() {
   return (
-    <div className="sticky bottom-0 z-40 border-t border-border bg-background/95 py-3 backdrop-blur">
+    <div className="sticky bottom-0 z-40 border-t border-border bg-background/95 py-3 backdrop-blur-sm">
       <div className={LANDING.column}>
         <Button
           size="lg"

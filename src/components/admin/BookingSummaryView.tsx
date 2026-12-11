@@ -32,7 +32,7 @@ export function BookingSummaryView({
                     <dt className="text-xs text-muted-foreground">{label}</dt>
                     <dd
                       className={cn(
-                        "min-w-0 break-words text-foreground",
+                        "min-w-0 wrap-break-word text-foreground",
                         emphasis && "font-bold text-primary-dark"
                       )}
                     >
