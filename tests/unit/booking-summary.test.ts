@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { summarizeBooking } from "@/lib/booking-summary";
-import { buildEstimateView } from "@/lib/estimate-view";
+import { estimate } from "@/lib/estimate";
 import { makeBookingRow, makeDetails } from "../helpers/fixtures";
 
 const WHOLE = [
@@ -283,7 +283,7 @@ describe("BS-06 one list of picked Extras", () => {
       .filter((extra) => !extra.endsWith("pet hair"))
       .map((extra) => extra.replace("Blinds on", "Blinds ·"))
       .sort();
-    const fromEstimate = buildEstimateView(
+    const fromEstimate = estimate(
       makeDetails({
         petHairLevel: "heavy",
         hasBasement: true,

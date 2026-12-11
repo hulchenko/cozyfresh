@@ -1,6 +1,6 @@
 import { connection } from "next/server";
 import { BookingForm } from "@/components/booking/BookingForm";
-import { getUnavailableDates } from "@/lib/booking-service";
+import { getUnavailableDates } from "@/lib/booking-lifecycle";
 import { nextAvailableDate } from "@/lib/business-calendar";
 
 export default async function BookServicePage() {

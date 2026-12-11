@@ -2,7 +2,7 @@ import { CheckIcon, UnderlineDecoration } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/business-calendar";
 import { summarizeBooking } from "@/lib/booking-summary";
-import { getBookingByToken } from "@/lib/booking-service";
+import { getBookingByToken } from "@/lib/booking-lifecycle";
 import { COMPANY_SMS_HREF } from "@/lib/constants";
 import { HIGHLIGHT, TYPOGRAPHY } from "@/lib/styles";
 import { CleaningFrequency } from "@/types/booking";

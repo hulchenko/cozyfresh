@@ -6,11 +6,7 @@ import { useRef, type ReactNode } from "react";
 import { CheckIcon } from "@/components/icons";
 import { closeOnBackdropClick } from "@/components/booking/ModalDialog";
 import { GroupTitle } from "@/components/booking/GroupTitle";
-import { formatDuration, type EstimateView } from "@/lib/estimate-view";
-import {
-  formatCents,
-  formatEstimatedTimeShort,
-} from "@/lib/pricing-calculator";
+import { formatCents, formatDuration, type Estimate } from "@/lib/estimate";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";
 
 const TRUST_POINTS = [
@@ -22,7 +18,7 @@ const TRUST_POINTS = [
 const TEAM_PHOTOS = ["/images/staff-1.webp", "/images/staff-2.webp"];
 
 interface EstimateProps {
-  estimate: EstimateView;
+  estimate: Estimate;
 }
 
 function Heading({
@@ -268,7 +264,7 @@ export function EstimateBar({
               {formatCents(estimate.subtotalCents)}
             </span>
             <span className="text-sm min-[380px]:text-base font-semibold text-foreground">
-              for {formatEstimatedTimeShort(estimate.time.billableMinutes / 60)}
+              for {formatDuration(estimate.time.billableMinutes, "compact")}
             </span>
           </span>
         </button>

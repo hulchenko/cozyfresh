@@ -10,8 +10,7 @@ import {
   upholsteryParts,
 } from "@/lib/booking-wording";
 import { extrasOfBooking, pickedExtras } from "@/lib/picked-extras";
-import { formatDuration } from "@/lib/estimate-view";
-import { formatCents, storedEstimate } from "@/lib/pricing-calculator";
+import { formatCents, formatDuration, storedEstimate } from "@/lib/estimate";
 import { formatHomeSize } from "@/lib/pricing-config";
 import { CleaningFrequency } from "@/types/booking";
 import type { Booking } from "@/types/database";
