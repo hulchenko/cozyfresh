@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { BookingSubmission, CleaningFrequency } from "@/types/booking";
 import { Booking, BookingInsert } from "@/types/database";
-import { calculateBookingPrice } from "@/lib/pricing-calculator";
+import { estimate } from "@/lib/estimate";
 import {
   StoreError,
   cancelBooking,
@@ -163,7 +163,7 @@ export async function book(submission: BookingSubmission): Promise<BookResult> {
     );
   }
 
-  const pricing = calculateBookingPrice(formData);
+  const pricing = estimate(formData);
 
   const bookingInsert: Omit<BookingInsert, "cancellation_token"> = {
     booking_date: bookingDate,
@@ -236,7 +236,7 @@ export async function book(submission: BookingSubmission): Promise<BookResult> {
   return {
     success: true,
     booking,
-    estimatedTotal: pricing.subtotal,
+    estimatedTotal: pricing.subtotalCents / 100,
     billableHours: pricing.billableHours,
   };
 }

@@ -19,7 +19,7 @@ import {
   regularVisitValue,
 } from "@/lib/booking-utils";
 import { summarizeBooking } from "@/lib/booking-summary";
-import { formatCents, storedEstimate } from "@/lib/pricing-calculator";
+import { formatCents, storedEstimate } from "@/lib/estimate";
 import { CITY_LABELS } from "@/lib/pricing-config";
 import type { Booking } from "@/types/database";
 

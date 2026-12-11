@@ -25,7 +25,7 @@ import {
 } from "@/components/booking/RunningEstimate";
 import { fromDateString, toDateString } from "@/lib/booking-utils";
 import { countExtras, countNotes } from "@/lib/booking-form-summary";
-import { buildEstimateView } from "@/lib/estimate-view";
+import { estimate } from "@/lib/estimate";
 import { trackLead } from "@/lib/meta-pixel";
 
 type Dialog = "extras" | "notes" | null;
@@ -120,7 +120,7 @@ function BookingFormFields({
     });
   };
 
-  const estimate = buildEstimateView(formData);
+  const currentEstimate = estimate(formData);
   const busy = submitting || redirecting;
 
   const sendButton = (
@@ -234,12 +234,12 @@ function BookingFormFields({
           </div>
 
           <div className="hidden xl:block">
-            <EstimateCard estimate={estimate} />
+            <EstimateCard estimate={currentEstimate} />
           </div>
         </div>
       </div>
 
-      <EstimateBar estimate={estimate}>{sendButton}</EstimateBar>
+      <EstimateBar estimate={currentEstimate}>{sendButton}</EstimateBar>
 
       <ExtrasDialog
         open={dialog === "extras"}
@@ -247,7 +247,7 @@ function BookingFormFields({
         formData={formData}
         updateField={updateField}
         errors={errors}
-        subtotalCents={estimate.subtotalCents}
+        estimate={currentEstimate}
       />
       <NotesDialog
         open={dialog === "notes"}

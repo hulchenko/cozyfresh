@@ -13,7 +13,6 @@ import {
   FLOATING_INPUT_CLASS,
 } from "@/components/FloatingField";
 import { Input } from "@/components/ui/input";
-import { formatDuration } from "@/lib/estimate-view";
 import { customServiceProblem, LIMITS } from "@/lib/validation";
 import type { UpdateField } from "@/hooks/useBookingForm";
 import { GroupTitle } from "@/components/booking/GroupTitle";
@@ -21,7 +20,7 @@ import { ModalDialog } from "@/components/booking/ModalDialog";
 import { OptionalButton } from "@/components/booking/OptionalButton";
 import { ToggleTile } from "@/components/booking/ToggleTile";
 import { Stepper } from "@/components/booking/Stepper";
-import { formatCents } from "@/lib/pricing-calculator";
+import { formatCents, formatDuration, type Estimate } from "@/lib/estimate";
 import { PRICING_CONFIG } from "@/lib/pricing-config";
 import { cn } from "@/lib/utils";
 
@@ -31,7 +30,7 @@ interface ExtrasDialogProps {
   formData: BookingFormData;
   updateField: UpdateField;
   errors: FormErrors;
-  subtotalCents: number;
+  estimate: Estimate;
 }
 
 const PET_OPTIONS = [
@@ -40,6 +39,13 @@ const PET_OPTIONS = [
   { value: PetHairLevel.MODERATE, label: "Moderate" },
   { value: PetHairLevel.HEAVY, label: "Heavy" },
 ];
+
+const UPHOLSTERY_MAX = {
+  oneSeater: 10,
+  twoSeater: 10,
+  threeSeater: 10,
+  chair: 20,
+};
 
 const FRIDGE_OPTIONS = [
   {
@@ -54,15 +60,13 @@ const FRIDGE_OPTIONS = [
   },
 ];
 
-const price = (dollars: number) => `$${dollars}`;
-
 export function ExtrasDialog({
   open,
   onClose,
   formData,
   updateField,
   errors,
-  subtotalCents,
+  estimate,
 }: ExtrasDialogProps) {
   const { furnitureCleaning: furniture } = formData;
   const hasFridge = formData.fridge !== FridgeCondition.NONE;
@@ -112,7 +116,9 @@ export function ExtrasDialog({
       footer={
         <>
           Estimate{" "}
-          <strong className="text-primary">{formatCents(subtotalCents)}</strong>{" "}
+          <strong className="text-primary">
+            {formatCents(estimate.subtotalCents)}
+          </strong>{" "}
           + GST
         </>
       }
@@ -204,30 +210,15 @@ export function ExtrasDialog({
 
       <section className="space-y-1">
         <GroupTitle>Upholstery cleaning</GroupTitle>
-        <Stepper
-          label={`1-Seater · ${price(PRICING_CONFIG.furniture.oneSeater)}`}
-          value={furniture.oneSeater}
-          onChange={(value) => setFurniture("oneSeater", value)}
-          max={10}
-        />
-        <Stepper
-          label={`2-Seater · ${price(PRICING_CONFIG.furniture.twoSeater)}`}
-          value={furniture.twoSeater}
-          onChange={(value) => setFurniture("twoSeater", value)}
-          max={10}
-        />
-        <Stepper
-          label={`3-Seater · ${price(PRICING_CONFIG.furniture.threeSeater)}`}
-          value={furniture.threeSeater}
-          onChange={(value) => setFurniture("threeSeater", value)}
-          max={10}
-        />
-        <Stepper
-          label={`Chair · ${price(PRICING_CONFIG.furniture.chair)}`}
-          value={furniture.chair}
-          onChange={(value) => setFurniture("chair", value)}
-          max={20}
-        />
+        {estimate.upholsteryPrices.map(({ key, label }) => (
+          <Stepper
+            key={key}
+            label={label}
+            value={furniture[key]}
+            onChange={(value) => setFurniture(key, value)}
+            max={UPHOLSTERY_MAX[key]}
+          />
+        ))}
       </section>
       <section>
         {showCard ? (

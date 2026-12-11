@@ -1,7 +1,7 @@
 import "./env";
 import { expect, type Locator, type Page } from "@playwright/test";
 import { addDays, businessDate, isBookableDate } from "@/lib/booking-utils";
-import { calculateBookingPrice, formatCents } from "@/lib/pricing-calculator";
+import { estimate, formatCents } from "@/lib/estimate";
 import { CITY_LABELS } from "@/lib/pricing-config";
 import type { BookingDetails, City } from "@/types/booking";
 import { getTestDb, truncateAll } from "../../setup/db";
@@ -114,7 +114,7 @@ export type Journey = {
 
 /** What the pricing rules say this journey costs. A consistency check: the unit tests pin the rules themselves. */
 export function expectedPrice(journey: Journey) {
-  return calculateBookingPrice({
+  return estimate({
     serviceType: journey.service ?? "regular",
     squareFootage: journey.size === "large" ? 1200 : 1199,
     bedrooms: journey.bedrooms ?? 2,
