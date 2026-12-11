@@ -1,15 +1,9 @@
 import { CheckIcon, UnderlineDecoration } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import {
-  FREQUENCY_LABELS,
-  formatDateString,
-  formatStartHour,
-} from "@/lib/booking-utils";
+import { summarizeBooking } from "@/lib/booking-summary";
 import { getBookingByToken } from "@/lib/booking-service";
 import { COMPANY_SMS_HREF } from "@/lib/constants";
 import { HIGHLIGHT, TYPOGRAPHY } from "@/lib/styles";
-import { formatDuration } from "@/lib/estimate-view";
-import { formatCents, storedEstimate } from "@/lib/pricing-calculator";
 import { CleaningFrequency } from "@/types/booking";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -42,31 +36,17 @@ export default async function ThankYouPage({
   }
 
   const firstName = booking.customer_name.trim().split(/\s+/)[0];
-  const frequency =
-    booking.frequency !== CleaningFrequency.ONE_TIME
-      ? FREQUENCY_LABELS[booking.frequency as CleaningFrequency]
-      : "";
   const canCancel = booking.status === "active";
 
+  const { visit, estimate } = summarizeBooking(booking);
+  const oneTime = booking.frequency === CleaningFrequency.ONE_TIME;
   const summary = [
-    { label: "Date", value: formatDateString(booking.booking_date) },
-    {
-      label: "Start time",
-      value: formatStartHour(booking.start_hour),
-    },
-    { label: "Address", value: booking.customer_address },
-    ...(frequency ? [{ label: "Repeat", value: frequency }] : []),
-    {
-      label: "Estimate",
-      value: `${formatCents(storedEstimate(booking).subtotalCents)} + GST`,
-    },
+    ...visit.rows
+      .filter(({ label }) => !(oneTime && label === "Repeat"))
+      .map(({ label, lines }) => ({ label, value: lines.join(", ") })),
+    { label: "Estimate", value: `${estimate.cells[0].value} + GST` },
     ...(booking.billable_hours > 0
-      ? [
-          {
-            label: "Time",
-            value: `About ${formatDuration(Math.round(booking.billable_hours * 60))}`,
-          },
-        ]
+      ? [{ label: "Time", value: estimate.time }]
       : []),
     ...(booking.confirmation_sent_at
       ? [{ label: "Confirmation sent to", value: booking.customer_email }]
