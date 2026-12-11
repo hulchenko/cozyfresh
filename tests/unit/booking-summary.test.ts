@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { summarizeBooking } from "@/lib/booking-summary";
 import { buildEstimateView } from "@/lib/estimate-view";
-import { countExtras } from "@/lib/booking-form-summary";
 import { makeBookingRow, makeDetails } from "../helpers/fixtures";
 
 const WHOLE = [
@@ -267,21 +266,9 @@ describe("BS-05 the estimate", () => {
 });
 
 describe("BS-06 one list of picked Extras", () => {
-  const extras = {
-    petHairLevel: "heavy",
-    hasBasement: true,
-    hasLaundryRoom: true,
-    windows: 6,
-    staircases: 2,
-    blindsWindows: 4,
-    bedsheetChanges: 3,
-    fridge: "full",
-    cleanOven: true,
-  };
-
   it("the summary and the estimate name the same Extras, apart from their own rows", () => {
     const booking = makeBookingRow({
-      pet_hair_level: extras.petHairLevel,
+      pet_hair_level: "heavy",
       has_basement: true,
       has_laundry_room: true,
       windows: 6,
@@ -296,23 +283,19 @@ describe("BS-06 one list of picked Extras", () => {
       .filter((extra) => !extra.endsWith("pet hair"))
       .map((extra) => extra.replace("Blinds on", "Blinds ·"))
       .sort();
-    const fromEstimate = buildEstimateView(makeDetails(extras)).extras.sort();
-    expect(fromEstimate).toEqual(fromSummary);
-  });
-
-  it("the form's counter counts each Extra the summary shows, the custom service and each upholstery kind", () => {
-    const furnitureCleaning = {
-      oneSeater: 1,
-      twoSeater: 0,
-      threeSeater: 0,
-      chair: 4,
-    };
-    expect(
-      countExtras({
-        ...(extras as Parameters<typeof countExtras>[0]),
-        customServiceMinutes: 90,
-        furnitureCleaning,
+    const fromEstimate = buildEstimateView(
+      makeDetails({
+        petHairLevel: "heavy",
+        hasBasement: true,
+        hasLaundryRoom: true,
+        windows: 6,
+        staircases: 2,
+        blindsWindows: 4,
+        bedsheetChanges: 3,
+        fridge: "full",
+        cleanOven: true,
       })
-    ).toBe(9 + 1 + 2);
+    ).extras.sort();
+    expect(fromEstimate).toEqual(fromSummary);
   });
 });

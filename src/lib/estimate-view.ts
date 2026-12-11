@@ -1,4 +1,5 @@
 import {
+  counted,
   fridgeLabel,
   mainFloorValue,
   upholsteryParts,
@@ -47,9 +48,6 @@ export function formatDuration(minutes: number): string {
   return parts.length > 0 ? parts.join(" ") : "0 min";
 }
 
-const count = (n: number, singular: string, plural = `${singular}s`) =>
-  `${n} ${n === 1 ? singular : plural}`;
-
 const CLEANERS = 2;
 
 export function buildEstimateView(details: BookingDetails): EstimateView {
@@ -58,8 +56,8 @@ export function buildEstimateView(details: BookingDetails): EstimateView {
 
   const mainFloor = mainFloorValue(details.mainFloor);
   const rooms = [
-    details.bedrooms > 0 && count(details.bedrooms, "bedroom"),
-    details.bathrooms > 0 && count(details.bathrooms, "bathroom"),
+    details.bedrooms > 0 && counted(details.bedrooms, "bedroom"),
+    details.bathrooms > 0 && counted(details.bathrooms, "bathroom"),
     mainFloor && `Main floor: ${mainFloor}`,
   ].filter((room): room is string => !!room);
 
