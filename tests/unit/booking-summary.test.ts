@@ -267,7 +267,7 @@ describe("BS-05 the estimate", () => {
 });
 
 describe("BS-06 one list of picked Extras", () => {
-  const picked = {
+  const extras = {
     petHairLevel: "heavy",
     hasBasement: true,
     hasLaundryRoom: true,
@@ -277,13 +277,11 @@ describe("BS-06 one list of picked Extras", () => {
     bedsheetChanges: 3,
     fridge: "full",
     cleanOven: true,
-    customServiceMinutes: 90,
-    furnitureCleaning: { oneSeater: 1, twoSeater: 0, threeSeater: 0, chair: 4 },
   };
 
   it("the summary and the estimate name the same Extras, apart from their own rows", () => {
     const booking = makeBookingRow({
-      pet_hair_level: "heavy",
+      pet_hair_level: extras.petHairLevel,
       has_basement: true,
       has_laundry_room: true,
       windows: 6,
@@ -298,13 +296,23 @@ describe("BS-06 one list of picked Extras", () => {
       .filter((extra) => !extra.endsWith("pet hair"))
       .map((extra) => extra.replace("Blinds on", "Blinds ·"))
       .sort();
-    const fromEstimate = buildEstimateView(
-      makeDetails({ ...picked, customServiceMinutes: 0 })
-    ).extras.sort();
+    const fromEstimate = buildEstimateView(makeDetails(extras)).extras.sort();
     expect(fromEstimate).toEqual(fromSummary);
   });
 
-  it("the form's counter counts each Extra the summary would show, plus the custom service and each upholstery kind", () => {
-    expect(countExtras(picked as never)).toBe(9 + 1 + 2);
+  it("the form's counter counts each Extra the summary shows, the custom service and each upholstery kind", () => {
+    const furnitureCleaning = {
+      oneSeater: 1,
+      twoSeater: 0,
+      threeSeater: 0,
+      chair: 4,
+    };
+    expect(
+      countExtras({
+        ...(extras as Parameters<typeof countExtras>[0]),
+        customServiceMinutes: 90,
+        furnitureCleaning,
+      })
+    ).toBe(9 + 1 + 2);
   });
 });

@@ -16,14 +16,10 @@ export function businessDate(now = new Date()): string {
   }).format(now);
 }
 
-function shiftDate(date: string, shift: (utc: Date) => void): string {
-  const utc = new Date(`${date}T00:00:00Z`);
-  shift(utc);
-  return utc.toISOString().slice(0, 10);
-}
-
 export function addDays(date: string, days: number): string {
-  return shiftDate(date, (utc) => utc.setUTCDate(utc.getUTCDate() + days));
+  const utc = new Date(`${date}T00:00:00Z`);
+  utc.setUTCDate(utc.getUTCDate() + days);
+  return utc.toISOString().slice(0, 10);
 }
 
 /** Tomorrow stays bookable until this hour (24h clock) in the business timezone. */

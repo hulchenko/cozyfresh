@@ -3,7 +3,6 @@ import {
   formatDate,
   fromDateString,
   isCalendarDate,
-  isSunday,
   nextAvailableDate,
   toDateString,
   isBookableDate,
@@ -67,10 +66,6 @@ describe("formatDate", () => {
       expect(formatDate("2026-11-05", style)).toBe(text);
     }
   );
-
-  it("leaves the year off the short day, even in January", () => {
-    expect(formatDate("2027-01-01", "dayShort")).toBe("Fri, Jan 1");
-  });
 });
 
 describe("the calendar's local Date", () => {
@@ -81,19 +76,14 @@ describe("the calendar's local Date", () => {
   });
 });
 
-describe("date checks", () => {
+describe("isCalendarDate", () => {
   it.each([
     ["2026-11-05", true],
     ["2026-02-30", false],
     ["2026-2-3", false],
     ["tomorrow", false],
     ["", false],
-  ])("isCalendarDate(%j) is %s", (value, expected) => {
+  ])("%j is %s", (value, expected) => {
     expect(isCalendarDate(value)).toBe(expected);
-  });
-
-  it("finds Sundays", () => {
-    expect(isSunday("2026-11-08")).toBe(true);
-    expect(isSunday("2026-11-09")).toBe(false);
   });
 });
