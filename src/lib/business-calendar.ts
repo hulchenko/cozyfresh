@@ -85,13 +85,9 @@ export function fromDateString(date: string): Date {
 }
 
 const DATE_STYLES = {
-  /** "Fri, Nov 14" */
   dayShort: { weekday: "short", month: "short", day: "numeric" },
-  /** "Fri, Nov 14, 2026" */
   full: { weekday: "short", month: "short", day: "numeric", year: "numeric" },
-  /** "Nov 5" */
   short: { month: "short", day: "numeric" },
-  /** "Friday, November 14, 2026" */
   long: { weekday: "long", year: "numeric", month: "long", day: "numeric" },
 } satisfies Record<string, Intl.DateTimeFormatOptions>;
 
