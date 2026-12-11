@@ -44,6 +44,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
+      - name: Load the public test environment values
+        run: cat .env.test >> "$GITHUB_ENV"
       - run: pnpm build
         env:
           NEXT_TELEMETRY_DISABLED: "1"
