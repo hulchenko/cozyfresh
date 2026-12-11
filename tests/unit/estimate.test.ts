@@ -1,15 +1,288 @@
 import { describe, expect, it } from "vitest";
-import { calculateBookingPrice } from "@/lib/pricing-calculator";
-import { CITIES, makeDetails, type Overrides } from "../helpers/fixtures";
+import {
+  estimate,
+  formatCents,
+  formatDuration,
+  storedEstimate,
+} from "@/lib/estimate";
+import { BIG, CITIES, makeDetails, type Overrides } from "../helpers/fixtures";
+
+const view = (overrides: Overrides = {}) => estimate(makeDetails(overrides));
+
+describe("formatDuration", () => {
+  it.each([
+    [45, "45 min"],
+    [60, "1 h"],
+    [120, "2 h"],
+    [405, "6 h 45 min"],
+    [395, "6 h 35 min"],
+    [790, "13 h 10 min"],
+    [0, "0 min"],
+  ])("short: %i minutes is %s", (minutes, expected) => {
+    expect(formatDuration(minutes)).toBe(expected);
+    expect(formatDuration(minutes, "short")).toBe(expected);
+  });
+
+  it.each([
+    [195, "3h 15m"],
+    [120, "2h"],
+    [45, "45m"],
+    [0, "0m"],
+  ])("compact: %i minutes is %s", (minutes, expected) => {
+    expect(formatDuration(minutes, "compact")).toBe(expected);
+  });
+
+  it.each([
+    [195, "3 hours 15 minutes"],
+    [60, "1 hour"],
+    [61, "1 hour 1 minute"],
+    [120, "2 hours"],
+    [45, "45 minutes"],
+    [0, "0 minutes"],
+  ])("long: %i minutes is %s", (minutes, expected) => {
+    expect(formatDuration(minutes, "long")).toBe(expected);
+  });
+});
+
+describe("formatCents", () => {
+  it("groups thousands and always shows cents", () => {
+    expect(formatCents(142750)).toBe("$1,427.50");
+    expect(formatCents(46250)).toBe("$462.50");
+    expect(formatCents(123456780)).toBe("$1,234,567.80");
+    expect(formatCents(18000)).toBe("$180.00");
+    expect(formatCents(5)).toBe("$0.05");
+    expect(formatCents(0)).toBe("$0.00");
+  });
+});
+
+describe("storedEstimate", () => {
+  it("reads the saved amounts and never reprices", () => {
+    expect(
+      storedEstimate({
+        estimated_subtotal_cents: 1,
+        travel_fee_cents: 2,
+        gst_cents: 3,
+        estimated_total_cents: 4,
+      })
+    ).toEqual({
+      subtotalCents: 1,
+      travelFeeCents: 2,
+      gstCents: 3,
+      totalCents: 4,
+    });
+  });
+});
+
+describe("the Extras dialog price rows", () => {
+  it("come from the rates", () => {
+    expect(estimate(makeDetails()).upholsteryPrices).toEqual([
+      { key: "oneSeater", label: "1-Seater · $60", cents: 6000 },
+      { key: "twoSeater", label: "2-Seater · $100", cents: 10000 },
+      { key: "threeSeater", label: "3-Seater · $150", cents: 15000 },
+      { key: "chair", label: "Chair · $10", cents: 1000 },
+    ]);
+  });
+});
+
+describe("the big example", () => {
+  const v = view(BIG);
+
+  it("keeps the totals in cents", () => {
+    expect(v.subtotalCents).toBe(163000);
+    expect(v.gstCents).toBe(8150);
+    expect(v.totalCents).toBe(171150);
+  });
+
+  it("explains the time without per-item minutes", () => {
+    expect(v.time).toEqual({
+      cleaners: 2,
+      workMinutes: 1080,
+      perCleanerMinutes: 540,
+      billableMinutes: 540,
+      atMinimum: false,
+      minimumMinutes: 120,
+      hourlyRateCents: 9000,
+    });
+  });
+
+  it("lists what gets cleaned, in plain words", () => {
+    expect(v.rooms).toEqual([
+      "1 bedroom",
+      "3 bathrooms",
+      "Main floor: All areas",
+    ]);
+    expect(v.extras).toEqual([
+      "Laundry room",
+      "Basement",
+      "7 staircases",
+      "Fridge (full)",
+      "Oven",
+      "Blinds · 6 windows",
+      "6 bedsheet changes",
+      "4 windows",
+    ]);
+  });
+
+  it("lists what you pay, grouped", () => {
+    expect(v.lines).toEqual([
+      {
+        key: "cleaning",
+        label: "Cleaning",
+        detail: "2 cleaners · about 9 h",
+        cents: 81000,
+      },
+      {
+        key: "upholstery",
+        label: "Upholstery",
+        detail: "1 × 1-seater · 2 × 2-seater · 3 × 3-seater · 4 × chairs",
+        cents: 75000,
+      },
+      { key: "pet", label: "Pet hair", detail: "Light", cents: 2000 },
+      { key: "travel", label: "Travel fee", detail: "Airdrie", cents: 5000 },
+    ]);
+  });
+
+  it("the lines add up to the estimate", () => {
+    expect(v.lines.reduce((sum, line) => sum + line.cents, 0)).toBe(
+      v.subtotalCents
+    );
+  });
+});
+
+describe("what is left out", () => {
+  it("a plain clean has one line and no extras", () => {
+    const v = view();
+    expect(v.rooms).toEqual(["2 bedrooms", "1 bathroom"]);
+    expect(v.extras).toEqual([]);
+    expect(v.lines.map((l) => l.key)).toEqual(["cleaning"]);
+    expect(v.lines[0].cents).toBe(18000);
+    expect(v.lines[0].detail).toBe("2 cleaners · about 2 h");
+  });
+
+  it("names the main floor areas that were picked, in the table's order", () => {
+    expect(view({ mainFloor: ["pantry", "kitchen"] }).rooms).toContain(
+      "Main floor: Kitchen, Pantry"
+    );
+    expect(view({ mainFloor: ["entrance-hallways"] }).rooms).toContain(
+      "Main floor: Entrance and hallways"
+    );
+  });
+
+  it("lists a custom service by name only once it has a time", () => {
+    expect(view().extras).not.toContain("Custom service");
+    expect(
+      view({
+        customServiceDescription: "Bag up the garbage",
+        customServiceMinutes: 60,
+      }).extras
+    ).toContain("Custom service");
+  });
+
+  it("no travel line in Calgary, no pet line without pets", () => {
+    const keys = view({ city: "calgary", petHairLevel: "none" }).lines.map(
+      (l) => l.key
+    );
+    expect(keys).not.toContain("travel");
+    expect(keys).not.toContain("pet");
+  });
+
+  it("only the upholstery that was chosen is named", () => {
+    const [, upholstery] = view({
+      furnitureCleaning: {
+        oneSeater: 0,
+        twoSeater: 1,
+        threeSeater: 0,
+        chair: 1,
+      },
+    }).lines;
+    expect(upholstery).toMatchObject({
+      key: "upholstery",
+      detail: "1 × 2-seater · 1 × chair",
+      cents: 11000,
+    });
+  });
+});
+
+describe("singular and plural", () => {
+  it("says one of a thing in the singular", () => {
+    const v = view({
+      staircases: 1,
+      bedsheetChanges: 1,
+      windows: 1,
+      blindsWindows: 1,
+    });
+    expect(v.extras).toEqual([
+      "1 staircase",
+      "Blinds · 1 window",
+      "1 bedsheet change",
+      "1 window",
+    ]);
+  });
+});
+
+describe("the two-hour minimum", () => {
+  it("is flagged when the work is shorter", () => {
+    const v = view();
+    expect(v.time.atMinimum).toBe(true);
+    expect(v.time.workMinutes).toBe(180);
+    expect(v.time.billableMinutes).toBe(120);
+  });
+
+  it("is not flagged when the work fills the time", () => {
+    expect(view({ windows: 6 }).time.atMinimum).toBe(false);
+  });
+});
+
+describe("across many journeys", () => {
+  const journeys: Overrides[] = [
+    {},
+    BIG,
+    {
+      serviceType: "deep-clean",
+      squareFootage: 1200,
+      bedrooms: 4,
+      bathrooms: 3,
+    },
+    { serviceType: "deep-clean", staircases: 3, cleanOven: true },
+    { petHairLevel: "heavy" },
+    ...CITIES.map((city) => ({ city })),
+    {
+      furnitureCleaning: {
+        oneSeater: 10,
+        twoSeater: 10,
+        threeSeater: 10,
+        chair: 20,
+      },
+    },
+  ];
+
+  it.each(journeys.map((j, i) => [i, j] as const))(
+    "journey %i: lines add up and nothing mentions minutes",
+    (_i, journey) => {
+      const v = view(journey);
+      expect(v.lines.reduce((sum, line) => sum + line.cents, 0)).toBe(
+        v.subtotalCents
+      );
+      const words = [...v.rooms, ...v.extras, ...v.lines.map((l) => l.label)];
+      for (const word of words) expect(word).not.toMatch(/\bmin\b/i);
+      for (const line of v.lines.filter((l) => l.key !== "cleaning")) {
+        expect(line.detail ?? "").not.toMatch(/\bmin\b/i);
+      }
+    }
+  );
+});
 
 // Expected values are hand-computed from the pricing rules, not from the code:
 // $90/h for two cleaners, 2 h minimum, time rounded up to 15 min, GST 5%
 // rounded half-up once on the subtotal, all money in integer cents.
 // Work minutes add up both cleaners' time; billed time is half of that.
+
 type Price = Record<string, number>;
 
-const price = (overrides: Overrides = {}): Price =>
-  calculateBookingPrice(makeDetails(overrides)) as unknown as Price;
+const price = (overrides: Overrides = {}): Price => {
+  const e = view(overrides);
+  return { ...e, totalMinutes: e.time.workMinutes } as unknown as Price;
+};
 
 const DEEP = { serviceType: "deep-clean", squareFootage: 1200 };
 

@@ -7,7 +7,7 @@ import { CancelBookingForm } from "@/components/booking/CancelBookingForm";
 import { ContactFallback, StatusCard } from "@/components/booking/StatusCard";
 import { getBookingByToken } from "@/lib/booking-service";
 import { getCancelability } from "@/lib/cancellation";
-import { storedEstimate } from "@/lib/pricing-calculator";
+import { storedEstimate } from "@/lib/estimate";
 
 export const metadata: Metadata = {
   title: "Cancel booking",
