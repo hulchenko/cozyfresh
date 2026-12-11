@@ -81,7 +81,9 @@ export function pickedExtras(details: ExtrasInput, view: ExtrasView): string[] {
   const shown =
     view === "count" ? EXTRAS : EXTRAS.filter((extra) => extra[view]);
   const ordered =
-    view === "count" ? shown : [...shown].sort((a, b) => a[view]! - b[view]!);
+    view === "count"
+      ? shown
+      : [...shown].sort((a, b) => (a[view] ?? 0) - (b[view] ?? 0));
   const labels = ordered
     .map((extra) => extra.label(details, view))
     .filter((label): label is string => !!label);
