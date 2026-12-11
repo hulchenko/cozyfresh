@@ -18,6 +18,17 @@ const UNAUTHORIZED: AdminActionResult = { error: "Unauthorized" };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const INVALID_ID: AdminActionResult = { error: "Invalid booking id" };
 
+const REFUSALS: Record<string, string> = {
+  not_found: "Booking not found",
+  already_cancelled: "Booking is already cancelled",
+  completed: "Booking is already completed",
+  too_early: "A booking can be completed on or after its date.",
+  no_longer_active: "Booking is no longer active",
+};
+
+const refusalMessage = (reason: string) =>
+  REFUSALS[reason] ?? REFUSALS.no_longer_active;
+
 async function isAdmin(): Promise<boolean> {
   const session = await auth();
   return !!session?.user;
@@ -67,18 +78,7 @@ export async function completeBookingAction(
   try {
     const result = await complete(id);
     if (result.status === "refused") {
-      switch (result.reason) {
-        case "not_found":
-          return { error: "Booking not found" };
-        case "already_cancelled":
-          return { error: "Booking is already cancelled" };
-        case "already_completed":
-          return { error: "Booking is already completed" };
-        case "too_early":
-          return { error: "A booking can be completed on or after its date." };
-        case "no_longer_active":
-          return { error: "Booking is no longer active" };
-      }
+      return { error: refusalMessage(result.reason) };
     }
   } catch (error) {
     console.error("[Admin Action] Error completing booking:", id, error);
@@ -96,16 +96,7 @@ export async function cancelBookingAction(
   try {
     const result = await cancel(id, { by: "admin" });
     if (result.status === "refused") {
-      switch (result.reason) {
-        case "not_found":
-          return { error: "Booking not found" };
-        case "already_cancelled":
-          return { error: "Booking is already cancelled" };
-        case "completed":
-          return { error: "Booking is already completed" };
-        default:
-          return { error: "Booking is no longer active" };
-      }
+      return { error: refusalMessage(result.reason) };
     }
   } catch (error) {
     console.error("[Admin Action] Error cancelling booking:", id, error);

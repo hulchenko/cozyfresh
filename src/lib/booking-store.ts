@@ -58,14 +58,6 @@ export async function createManualDayBlock(
     .select()
     .single();
 
-  if (error?.code === "CF003") {
-    const err = new Error(
-      "That day already has active website booking(s). Check the Bookings tab for that date before marking it busy here."
-    ) as Error & { code: string };
-    err.code = "ACTIVE_BOOKINGS_EXIST";
-    throw err;
-  }
-
   if (error || !data) {
     console.error("[Booking Store] Error creating manual day block:", error);
     throw storeError("Failed to create manual day block", error);

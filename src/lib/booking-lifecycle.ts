@@ -10,7 +10,6 @@ import {
   countUpcomingBookings,
   createBooking as insertBooking,
   createManualDayBlock,
-  deleteManualDayBlock,
   generateCancellationToken,
   getBookingById,
   getBookingByToken,
@@ -37,6 +36,7 @@ import {
 } from "@/lib/booking-utils";
 
 export {
+  deleteManualDayBlock as removeBusyDay,
   getBookingByToken,
   getBookingsByStatus,
   getManualDayBlocks,
@@ -45,12 +45,6 @@ export {
 
 const MAX_UPCOMING_BOOKINGS_PER_CUSTOMER = 3;
 const TOKEN_ATTEMPTS = 3;
-
-export type BookingRefusalReason =
-  | "invalid_details"
-  | "date_unavailable"
-  | "too_many_upcoming"
-  | "fully_booked";
 
 type BookingSuccess = {
   success: true;
@@ -61,7 +55,11 @@ type BookingSuccess = {
 
 type BookingFailure = {
   success: false;
-  reason: BookingRefusalReason;
+  reason:
+    | "invalid_details"
+    | "date_unavailable"
+    | "too_many_upcoming"
+    | "fully_booked";
   error: string;
   details?: string;
 };
@@ -69,7 +67,7 @@ type BookingFailure = {
 export type BookResult = BookingSuccess | BookingFailure;
 
 const reject = (
-  reason: BookingRefusalReason,
+  reason: BookingFailure["reason"],
   error: string,
   details?: string
 ): BookingFailure => ({ success: false, reason, error, details });
@@ -111,15 +109,20 @@ async function insertWithFreshToken(
   }
 }
 
-function describeRejection(error: unknown): BookingFailure | null {
-  if (!(error instanceof StoreError)) return null;
-  if (error.code === "CF001" || error.code === "CF002") {
-    return reject(
-      "fully_booked",
-      "This date is fully booked. Please select another date."
+async function notify(
+  what: string,
+  bookingId: string,
+  send: () => Promise<unknown>
+): Promise<void> {
+  try {
+    await send();
+  } catch (error) {
+    console.error(
+      `[Booking Lifecycle] ${what} not sent for booking:`,
+      bookingId,
+      error
     );
   }
-  return null;
 }
 
 export async function book(submission: BookingSubmission): Promise<BookResult> {
@@ -209,32 +212,26 @@ export async function book(submission: BookingSubmission): Promise<BookResult> {
   try {
     booking = await insertWithFreshToken(bookingInsert);
   } catch (error) {
-    const rejection = describeRejection(error);
-    if (rejection) return rejection;
+    if (
+      error instanceof StoreError &&
+      (error.code === "CF001" || error.code === "CF002")
+    ) {
+      return reject(
+        "fully_booked",
+        "This date is fully booked. Please select another date."
+      );
+    }
     throw error;
   }
 
-  try {
+  await notify("Confirmation email", booking.id, async () => {
     await sendBookingConfirmation(booking);
     await markConfirmationSent(booking.id);
-  } catch (error) {
-    console.error(
-      "[Booking Lifecycle] Confirmation email not sent for booking:",
-      booking.id,
-      error
-    );
-  }
-
-  try {
+  });
+  await notify("Admin notification", booking.id, async () => {
     await sendAdminBookingNotification(booking);
     await markAdminNotified(booking.id);
-  } catch (error) {
-    console.error(
-      "[Booking Lifecycle] Admin notification not sent for booking:",
-      booking.id,
-      error
-    );
-  }
+  });
 
   return {
     success: true,
@@ -248,36 +245,17 @@ export async function book(submission: BookingSubmission): Promise<BookResult> {
   };
 }
 
-export type CancelRefusalReason =
-  | "not_found"
-  | "already_cancelled"
-  | "completed"
-  | "too_late"
-  | "no_longer_active";
+type InactiveReason = "not_found" | "already_cancelled" | "completed";
+type Refused<Reason extends string> = { status: "refused"; reason: Reason };
+
+const refuse = <Reason extends string>(reason: Reason): Refused<Reason> => ({
+  status: "refused",
+  reason,
+});
 
 export type CancelResult =
   | { status: "cancelled"; late: boolean }
-  | { status: "refused"; reason: CancelRefusalReason };
-
-type CancelCheck =
-  | { late: boolean }
-  | { refusal: Exclude<CancelRefusalReason, "no_longer_active"> };
-
-function checkCancel(
-  booking: Booking | null,
-  by: "customer" | "admin"
-): CancelCheck {
-  if (by === "customer") {
-    const cancelability = getCancelability(booking);
-    return cancelability.kind === "ok"
-      ? { late: cancelability.late }
-      : { refusal: cancelability.kind };
-  }
-  if (!booking) return { refusal: "not_found" };
-  if (booking.status === "cancelled") return { refusal: "already_cancelled" };
-  if (booking.status === "completed") return { refusal: "completed" };
-  return { late: false };
-}
+  | Refused<InactiveReason | "too_late" | "no_longer_active">;
 
 /**
  * A customer passes their Cancellation link token and the cancelability rules
@@ -291,58 +269,41 @@ export async function cancel(
     by === "customer"
       ? await getBookingByToken(target)
       : await getBookingById(target);
+  if (!booking) return refuse("not_found");
 
-  const check = checkCancel(booking, by);
-  if ("refusal" in check || !booking) {
-    return {
-      status: "refused",
-      reason: "refusal" in check ? check.refusal : "not_found",
-    };
+  const rule = getCancelability(booking);
+  if (rule.kind !== "ok" && !(by === "admin" && rule.kind === "too_late")) {
+    return refuse(rule.kind);
   }
+  const late = by === "customer" && rule.kind === "ok" && rule.late;
 
-  const cancelled = await cancelBooking(booking.id, { late: check.late });
-  if (!cancelled) return { status: "refused", reason: "no_longer_active" };
+  const cancelled = await cancelBooking(booking.id, { late });
+  if (!cancelled) return refuse("no_longer_active");
   console.log("[Booking Lifecycle] Booking cancelled:", booking.id);
 
-  const emails = await Promise.allSettled([
-    sendCancellationEmail(cancelled),
-    sendAdminCancellationNotification(cancelled),
+  await Promise.all([
+    notify("Cancellation email", booking.id, () =>
+      sendCancellationEmail(cancelled)
+    ),
+    notify("Admin cancellation notice", booking.id, () =>
+      sendAdminCancellationNotification(cancelled)
+    ),
   ]);
-  for (const email of emails) {
-    if (email.status === "rejected") {
-      console.error("[Booking Lifecycle] Email failed:", email.reason);
-    }
-  }
-  return { status: "cancelled", late: check.late };
+  return { status: "cancelled", late };
 }
 
 export type CompleteResult =
   | { status: "completed" }
-  | {
-      status: "refused";
-      reason:
-        | "not_found"
-        | "already_cancelled"
-        | "already_completed"
-        | "too_early"
-        | "no_longer_active";
-    };
+  | Refused<InactiveReason | "too_early" | "no_longer_active">;
 
 export async function complete(id: string): Promise<CompleteResult> {
   const booking = await getBookingById(id);
-  if (!booking) return { status: "refused", reason: "not_found" };
-  if (booking.status === "cancelled") {
-    return { status: "refused", reason: "already_cancelled" };
-  }
-  if (booking.status === "completed") {
-    return { status: "refused", reason: "already_completed" };
-  }
-  if (businessDate() < booking.booking_date) {
-    return { status: "refused", reason: "too_early" };
-  }
+  if (!booking) return refuse("not_found");
+  if (booking.status === "cancelled") return refuse("already_cancelled");
+  if (booking.status === "completed") return refuse("completed");
+  if (businessDate() < booking.booking_date) return refuse("too_early");
 
-  const completed = await completeBooking(id);
-  if (!completed) return { status: "refused", reason: "no_longer_active" };
+  if (!(await completeBooking(id))) return refuse("no_longer_active");
   return { status: "completed" };
 }
 
@@ -374,8 +335,7 @@ export async function remindTomorrow(): Promise<ReminderResult> {
 }
 
 export type AddBusyDayResult =
-  | { status: "added" }
-  | { status: "refused"; reason: "active_bookings" | "already_busy" };
+  { status: "added" } | Refused<"active_bookings" | "already_busy">;
 
 export async function addBusyDay(
   date: string,
@@ -385,17 +345,9 @@ export async function addBusyDay(
     await createManualDayBlock(date, note);
     return { status: "added" };
   } catch (error) {
-    const code = (error as { code?: string } | null)?.code;
-    if (code === "ACTIVE_BOOKINGS_EXIST") {
-      return { status: "refused", reason: "active_bookings" };
-    }
-    if (code === "23505") {
-      return { status: "refused", reason: "already_busy" };
-    }
+    const code = error instanceof StoreError ? error.code : undefined;
+    if (code === "CF003") return refuse("active_bookings");
+    if (code === "23505") return refuse("already_busy");
     throw error;
   }
-}
-
-export async function removeBusyDay(id: string): Promise<void> {
-  await deleteManualDayBlock(id);
 }
