@@ -8,7 +8,7 @@ import {
   ManualDayBlockInsert,
 } from "@/types/database";
 import { nanoid } from "nanoid";
-import { addDays, businessDate } from "./booking-utils";
+import { addDays, businessDate } from "@/lib/business-calendar";
 
 /**
  * Service layer for booking operations

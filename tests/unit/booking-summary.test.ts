@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { summarizeBooking } from "@/lib/booking-summary";
-import { makeBookingRow } from "../helpers/fixtures";
+import { estimate } from "@/lib/estimate";
+import { makeBookingRow, makeDetails } from "../helpers/fixtures";
 
 const WHOLE = [
   "kitchen",
@@ -261,5 +262,40 @@ describe("BS-05 the estimate", () => {
     expect(
       summarizeBooking(makeBookingRow({ billable_hours })).estimate.time
     ).toBe(time);
+  });
+});
+
+describe("BS-06 one list of picked Extras", () => {
+  it("the summary and the estimate name the same Extras, apart from their own rows", () => {
+    const booking = makeBookingRow({
+      pet_hair_level: "heavy",
+      has_basement: true,
+      has_laundry_room: true,
+      windows: 6,
+      staircases: 2,
+      blinds_windows: 4,
+      bedsheet_changes: 3,
+      fridge: "full",
+      clean_oven: true,
+    });
+    const fromSummary = rows(summarizeBooking(booking).cleaning)
+      .Extras[0].split(", ")
+      .filter((extra) => !extra.endsWith("pet hair"))
+      .map((extra) => extra.replace("Blinds on", "Blinds ·"))
+      .sort();
+    const fromEstimate = estimate(
+      makeDetails({
+        petHairLevel: "heavy",
+        hasBasement: true,
+        hasLaundryRoom: true,
+        windows: 6,
+        staircases: 2,
+        blindsWindows: 4,
+        bedsheetChanges: 3,
+        fridge: "full",
+        cleanOven: true,
+      })
+    ).extras.sort();
+    expect(fromEstimate).toEqual(fromSummary);
   });
 });

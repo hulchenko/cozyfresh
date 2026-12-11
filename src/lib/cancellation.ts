@@ -1,5 +1,5 @@
 import type { Booking } from "@/types/database";
-import { businessDayStart } from "@/lib/booking-utils";
+import { businessDayStart } from "@/lib/business-calendar";
 
 export type Cancelability =
   | { kind: "ok"; late: boolean }

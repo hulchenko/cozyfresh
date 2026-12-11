@@ -2,7 +2,7 @@ import { Resend } from "resend";
 import { Booking } from "@/types/database";
 import BookingConfirmationEmail from "@/emails/booking-confirmation";
 import CancellationEmail from "@/emails/cancellation";
-import { formatShortDate } from "@/lib/booking-utils";
+import { formatDate } from "@/lib/business-calendar";
 import {
   ADMIN_EMAIL,
   FROM_EMAIL,
@@ -91,7 +91,7 @@ export async function sendAdminBookingNotification(
       from: FROM_EMAIL,
       headers: uniqueEmailHeaders(),
       to: ADMIN_EMAIL,
-      subject: `🔔 New Booking: ${booking.customer_name} - ${formatShortDate(booking.booking_date)}`,
+      subject: `🔔 New Booking: ${booking.customer_name} - ${formatDate(booking.booking_date, "short")}`,
       react: AdminBookingNotification({ booking }),
     });
 
@@ -117,7 +117,7 @@ export async function sendAdminCancellationNotification(
       from: FROM_EMAIL,
       headers: uniqueEmailHeaders(),
       to: ADMIN_EMAIL,
-      subject: `⚠️ ${booking.late_cancellation ? "Late Cancellation" : "Booking Cancelled"}: ${booking.customer_name} - ${formatShortDate(booking.booking_date)}`,
+      subject: `⚠️ ${booking.late_cancellation ? "Late Cancellation" : "Booking Cancelled"}: ${booking.customer_name} - ${formatDate(booking.booking_date, "short")}`,
       react: AdminCancellationNotification({ booking }),
     });
 

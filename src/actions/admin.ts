@@ -9,7 +9,11 @@ import {
   complete,
   removeBusyDay,
 } from "@/lib/booking-lifecycle";
-import { businessDate } from "@/lib/booking-utils";
+import {
+  businessDate,
+  isCalendarDate,
+  isSunday,
+} from "@/lib/business-calendar";
 import { LIMITS } from "@/lib/validation";
 
 type AdminActionResult = { error?: string };
@@ -32,18 +36,6 @@ const refusalMessage = (reason: string) =>
 async function isAdmin(): Promise<boolean> {
   const session = await auth();
   return !!session?.user;
-}
-
-function isSunday(date: string): boolean {
-  return new Date(`${date}T00:00:00Z`).getUTCDay() === 0;
-}
-
-function isCalendarDate(value: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const date = new Date(`${value}T00:00:00Z`);
-  return (
-    !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
-  );
 }
 
 export async function loginAdmin(

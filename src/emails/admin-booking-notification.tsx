@@ -1,7 +1,7 @@
 import { Link, Text } from "@react-email/components";
 import * as React from "react";
 import { Booking } from "@/types/database";
-import { formatLongDate } from "@/lib/booking-utils";
+import { formatDate } from "@/lib/business-calendar";
 import { summarizeBooking } from "@/lib/booking-summary";
 import { dialable } from "@/lib/phone";
 import { BookingSummaryView, GroupTitle, Rows } from "./summary";
@@ -22,7 +22,7 @@ export default function AdminBookingNotification({
 }: AdminBookingNotificationProps) {
   return (
     <EmailShell
-      preview={`New booking from ${booking.customer_name} for ${formatLongDate(booking.booking_date)}`}
+      preview={`New booking from ${booking.customer_name} for ${formatDate(booking.booking_date, "long")}`}
       heading={`New booking from ${booking.customer_name}`}
     >
       <GroupTitle>Customer</GroupTitle>

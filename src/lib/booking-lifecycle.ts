@@ -27,13 +27,12 @@ import {
   sendReminderEmail,
 } from "@/lib/email-service";
 import { bookingSubmissionSchema } from "@/lib/validation";
+import { businessDate, isBookableDate } from "@/lib/business-calendar";
 import {
   buildBookingNotes,
-  businessDate,
   getRecurringFrequency,
-  isBookableDate,
   sortMainFloor,
-} from "@/lib/booking-utils";
+} from "@/lib/booking-wording";
 
 export {
   deleteManualDayBlock as removeBusyDay,

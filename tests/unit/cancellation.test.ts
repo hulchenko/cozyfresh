@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getCancelability } from "@/lib/cancellation";
-import { businessDayStart } from "@/lib/booking-utils";
+import { businessDayStart } from "@/lib/business-calendar";
 import { makeBookingRow } from "../helpers/fixtures";
 
 // Edmonton is UTC-6 all year, so the booked day (2026-11-05) starts at 06:00Z.

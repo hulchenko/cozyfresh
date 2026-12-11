@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { addDays, businessDate } from "@/lib/booking-utils";
+import { addDays, businessDate } from "@/lib/business-calendar";
 import {
   adminLogin,
   db,

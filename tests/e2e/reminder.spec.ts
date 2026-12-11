@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { addDays, businessDate } from "@/lib/booking-utils";
+import { addDays, businessDate } from "@/lib/business-calendar";
 import { db, outbox, resetWorld, seedBooking } from "./support/helpers";
 
 test.beforeEach(resetWorld);

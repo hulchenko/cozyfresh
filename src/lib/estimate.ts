@@ -5,10 +5,11 @@ import {
   travelFeeDollars,
 } from "@/lib/pricing-config";
 import {
-  fridgeLabel,
+  counted,
   mainFloorValue,
   upholsteryParts,
-} from "@/lib/booking-utils";
+} from "@/lib/booking-wording";
+import { pickedExtras } from "@/lib/picked-extras";
 import {
   FridgeCondition,
   ServiceType,
@@ -95,30 +96,15 @@ function workMinutes(details: BookingDetails): number {
   );
 }
 
-const count = (n: number, singular: string) =>
-  `${n} ${singular}${n === 1 ? "" : "s"}`;
-
 function roomsAndExtras(details: BookingDetails) {
   const mainFloor = mainFloorValue(details.mainFloor);
   const rooms = [
-    details.bedrooms > 0 && count(details.bedrooms, "bedroom"),
-    details.bathrooms > 0 && count(details.bathrooms, "bathroom"),
+    details.bedrooms > 0 && counted(details.bedrooms, "bedroom"),
+    details.bathrooms > 0 && counted(details.bathrooms, "bathroom"),
     mainFloor && `Main floor: ${mainFloor}`,
   ].filter((room): room is string => !!room);
 
-  const extras = [
-    details.hasLaundryRoom && "Laundry room",
-    details.hasBasement && "Basement",
-    details.staircases > 0 && count(details.staircases, "staircase"),
-    fridgeLabel(details.fridge),
-    details.cleanOven && "Oven",
-    details.customServiceMinutes > 0 && "Custom service",
-    details.blindsWindows > 0 &&
-      `Blinds · ${count(details.blindsWindows, "window")}`,
-    details.bedsheetChanges > 0 &&
-      count(details.bedsheetChanges, "bedsheet change"),
-    details.windows > 0 && count(details.windows, "window"),
-  ].filter((extra): extra is string => !!extra);
+  const extras = pickedExtras(details, "estimate");
 
   return { rooms, extras };
 }

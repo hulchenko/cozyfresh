@@ -13,11 +13,8 @@ import {
 import { cancelBookingAction, completeBookingAction } from "@/actions/admin";
 import { ActionButton } from "@/components/admin/ActionButton";
 import { BookingSummaryView } from "@/components/admin/BookingSummaryView";
-import {
-  businessDate,
-  formatDateString,
-  regularVisitValue,
-} from "@/lib/booking-utils";
+import { businessDate, formatDate } from "@/lib/business-calendar";
+import { regularVisitValue } from "@/lib/booking-wording";
 import { summarizeBooking } from "@/lib/booking-summary";
 import { formatCents, storedEstimate } from "@/lib/estimate";
 import { CITY_LABELS } from "@/lib/pricing-config";
@@ -43,13 +40,13 @@ export function BookingCard({ booking }: { booking: Booking }) {
           <div className="flex items-center gap-2 text-primary mb-1">
             <Calendar className="w-4 h-4 shrink-0" />
             <span className="font-semibold truncate">
-              {formatDateString(booking.booking_date)}
+              {formatDate(booking.booking_date, "full")}
             </span>
           </div>
           <div className="space-y-0.5 text-[13px] text-muted-foreground">
             <p>
               Booked on{" "}
-              {formatDateString(businessDate(new Date(booking.created_at)))}
+              {formatDate(businessDate(new Date(booking.created_at)), "full")}
             </p>
           </div>
         </div>
