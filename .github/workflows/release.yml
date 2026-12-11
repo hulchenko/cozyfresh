@@ -1,0 +1,52 @@
+name: Release
+
+# Opens a dev -> prod pull request when dev has commits prod does not, then
+# merges it once every required check passes. prod accepts no direct pushes.
+# RELEASE_TOKEN must be a token (not GITHUB_TOKEN): pull requests opened with
+# GITHUB_TOKEN do not start the CI workflows, so the required checks never run.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Open release pull request
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Require the release token
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Secret RELEASE_TOKEN is missing. See docs/ci-setup.md."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+      - name: Compare dev with prod
+        id: diff
+        run: |
+          ahead=$(git rev-list --count origin/prod..origin/dev)
+          echo "ahead=$ahead" >> "$GITHUB_OUTPUT"
+          echo "dev is $ahead commit(s) ahead of prod." >> "$GITHUB_STEP_SUMMARY"
+      - name: Open the release pull request and enable auto-merge
+        if: steps.diff.outputs.ahead != '0'
+        run: |
+          existing=$(gh pr list --base prod --head dev --state open --json number --jq '.[0].number')
+          if [ -z "$existing" ]; then
+            git log --no-merges --format='- %s (%h)' origin/prod..origin/dev > body.md
+            existing=$(gh pr create --base prod --head dev \
+              --title "release: $(date -u +%Y-%m-%d)" \
+              --body-file body.md | grep -o '[0-9]*$')
+          fi
+          gh pr merge "$existing" --merge --auto
+          echo "Release pull request: #$existing" >> "$GITHUB_STEP_SUMMARY"

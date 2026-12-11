@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public demo keys that every local Supabase install ships with (iss: supabase-demo)."
+paths = ['''^\.env\.test$''']
+
+[[allowlists]]
+description = "Documentation code samples that name encryption algorithms; no real secrets."
+paths = ['''^\.agents/''']
