@@ -14,7 +14,7 @@ import { GOOGLE_BUSINESS_URL } from "@/lib/constants";
 export function Hero() {
   const rating = reviews.averageRating;
   return (
-    <section className="relative lg:min-h-screen bg-gradient-to-br from-background via-card to-muted overflow-hidden">
+    <section className="relative lg:min-h-screen bg-linear-to-br from-background via-card to-muted overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary)/0.12),transparent_70%)]"></div>
 

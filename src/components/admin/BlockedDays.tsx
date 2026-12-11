@@ -15,7 +15,7 @@ export function BlockedDays({ bookedDates, blocks }: BlockedDaysProps) {
   return (
     <div className="bg-muted border border-border rounded-lg p-4 sm:p-6 space-y-6">
       <div className="flex items-center gap-2 text-foreground">
-        <Ban className="w-5 h-5 text-amber-500 flex-shrink-0" />
+        <Ban className="w-5 h-5 text-amber-500 shrink-0" />
         <h2 className="text-lg font-semibold">Blocked days</h2>
       </div>
 

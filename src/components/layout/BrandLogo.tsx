@@ -14,7 +14,7 @@ export function BrandLogo({ className, priority }: BrandLogoProps) {
         src="/icons/dandelion-logo.svg"
         alt={`${COMPANY_NAME} logo`}
         fill
-        className="object-contain drop-shadow-sm"
+        className="object-contain drop-shadow-xs"
         priority={priority}
       />
     </div>

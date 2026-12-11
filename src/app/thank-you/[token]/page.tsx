@@ -74,7 +74,7 @@ export default async function ThankYouPage({
   ];
 
   return (
-    <section className="relative bg-gradient-to-b from-background via-card to-background min-h-screen pt-28 pb-16">
+    <section className="relative bg-linear-to-b from-background via-card to-background min-h-screen pt-28 pb-16">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="mb-6 flex justify-center">
           <div className="w-16 h-16 rounded-full bg-primary/10 border-2 border-primary flex items-center justify-center">

@@ -488,7 +488,7 @@ export default function TermsPage() {
           </div>
 
           {/* Contact Information */}
-          <div className="mt-12 p-6 bg-gradient-to-br from-primary/5 to-primary/10 border border-primary/20 rounded-2xl">
+          <div className="mt-12 p-6 bg-linear-to-br from-primary/5 to-primary/10 border border-primary/20 rounded-2xl">
             <h2 className="text-xl font-semibold text-foreground mb-4">
               Questions about our terms?
             </h2>

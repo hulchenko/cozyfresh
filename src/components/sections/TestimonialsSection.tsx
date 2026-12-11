@@ -82,7 +82,7 @@ export function TestimonialsSection() {
             >
               <label
                 htmlFor="reviews-expanded"
-                className="inline-flex h-11 cursor-pointer items-center rounded-md border border-input bg-background px-6 text-[15px] font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground group-has-[:focus-visible]/reviews:ring-2 group-has-[:focus-visible]/reviews:ring-ring"
+                className="inline-flex h-11 cursor-pointer items-center rounded-md border border-input bg-background px-6 text-[15px] font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground group-has-[:focus-visible]/reviews:ring-2 group-has-[:focus-visible]/reviews:ring-ring"
               >
                 <span className="group-has-[:checked]/reviews:hidden">
                   Show more reviews

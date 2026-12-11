@@ -28,7 +28,7 @@ function Select({
         data-slot="select"
         defaultValue={value}
         className={cn(
-          "w-full appearance-none rounded-lg border border-border bg-card py-3 pl-4 pr-12 text-foreground focus:border-primary focus:outline-none",
+          "w-full appearance-none rounded-lg border border-border bg-card py-3 pl-4 pr-12 text-foreground focus:border-primary focus:outline-hidden",
           className
         )}
         onPointerDown={() => taps.current++}

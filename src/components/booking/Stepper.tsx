@@ -96,7 +96,7 @@ function StepButton({
       disabled={disabled}
       aria-label={label}
       className={cn(
-        "flex size-11 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:opacity-50 [&_svg]:size-5",
+        "flex size-11 items-center justify-center rounded-lg transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:opacity-50 [&_svg]:size-5",
         BUTTON[tone]
       )}
     >
