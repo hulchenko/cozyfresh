@@ -8,8 +8,7 @@ import {
 import { getBookingByToken } from "@/lib/booking-service";
 import { COMPANY_SMS_HREF } from "@/lib/constants";
 import { HIGHLIGHT, TYPOGRAPHY } from "@/lib/styles";
-import { formatDuration } from "@/lib/estimate";
-import { formatCents, storedEstimate } from "@/lib/estimate";
+import { formatCents, formatDuration, storedEstimate } from "@/lib/estimate";
 import { CleaningFrequency } from "@/types/booking";
 import Link from "next/link";
 import { connection } from "next/server";

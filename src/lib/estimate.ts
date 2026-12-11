@@ -28,7 +28,6 @@ export type UpholsteryKey = keyof BookingDetails["furnitureCleaning"];
 
 export interface UpholsteryPriceRow {
   key: UpholsteryKey;
-  /** "1-Seater · $60" */
   label: string;
   cents: number;
 }
@@ -134,7 +133,6 @@ export function estimate(details: BookingDetails): Estimate {
   const { furnitureCleaning: furniture } = details;
   const workMins = workMinutes(details);
 
-  // Two cleaners share the work; billed time rounds up to 15 minutes.
   const billableHours = Math.max(
     PRICING_CONFIG.minimums.hours,
     Math.ceil((workMins / 60 / CLEANERS) * 4) / 4
@@ -240,7 +238,6 @@ const DURATION_UNITS: Record<
   compact: (unit, n) => `${n}${unit === "hour" ? "h" : "m"}`,
 };
 
-/** long "3 hours 15 minutes", short "3 h 15 min", compact "3h 15m". */
 export function formatDuration(
   minutes: number,
   style: DurationStyle = "short"

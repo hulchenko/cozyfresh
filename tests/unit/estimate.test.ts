@@ -266,9 +266,7 @@ describe("across many journeys", () => {
   );
 });
 
-// Expected values are hand-computed from the pricing rules, not from the code:
-// $90/h for two cleaners, 2 h minimum, time rounded up to 15 min, GST 5%
-// rounded half-up once on the subtotal, all money in integer cents.
+// Expected values are hand-computed from the pricing rules, not from the code.
 // Work minutes add up both cleaners' time; billed time is half of that.
 
 const workMinutes = (overrides: Overrides = {}) =>
@@ -408,7 +406,6 @@ describe("pricing: the price table", () => {
 });
 
 describe("pricing: time rounding", () => {
-  // Base home is 180 min; each window adds 15 min.
   it.each([
     [0, 2, 18000], // 1.5 h, under the minimum
     [4, 2, 18000], // exactly 2.0 h
@@ -420,6 +417,12 @@ describe("pricing: time rounding", () => {
     expect(p.billableHours).toBe(hours);
     expect(p.subtotalCents).toBe(subtotalCents);
   });
+});
+
+it("PR-07 anything under 2 h still bills 2 h", () => {
+  const p = view({ bedrooms: 1, bathrooms: 1 });
+  expect(p.billableHours).toBe(2);
+  expect(p.subtotalCents).toBe(18000);
 });
 
 describe("pricing: extras add the expected minutes", () => {
@@ -548,5 +551,11 @@ describe("pricing: GST rounding and invariants", () => {
     }
     expect(p.totalCents).toBe(p.subtotalCents + p.gstCents);
     expect(p.billableHours * 100 * 90).toBeLessThan(p.subtotalCents);
+  });
+
+  it("PR-15 the same input gives the same output", () => {
+    expect(view({ city: "okotoks", windows: 3 })).toEqual(
+      view({ city: "okotoks", windows: 3 })
+    );
   });
 });
