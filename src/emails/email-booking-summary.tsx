@@ -1,10 +1,9 @@
 import { Column, Row, Section, Text } from "@react-email/components";
 import * as React from "react";
 import type {
-  BookingSummary,
-  SummaryGroupName,
+  PriceBreakdown,
   SummaryGroup as Group,
-} from "@/lib/booking-summary";
+} from "@/lib/booking-presentation";
 
 export function Rows({ rows }: { rows: [string, React.ReactNode][] }) {
   return (
@@ -42,15 +41,15 @@ export function SummaryGroup({ group }: { group: Group }) {
 }
 
 /** Before GST, travel fee and GST as rows, then the total. */
-function EstimateRows({ estimate }: { estimate: BookingSummary["estimate"] }) {
+function PriceRows({ price }: { price: PriceBreakdown }) {
   return (
     <>
       <Text style={groupTitle}>
         Estimate
-        <span style={estimateTime}> · {estimate.time}</span>
+        <span style={estimateTime}> · {price.time}</span>
       </Text>
       <Section style={{ margin: "6px 0 0" }}>
-        {estimate.cells.map((cellData) => (
+        {price.lines.map((cellData) => (
           <Row
             key={cellData.label}
             style={cellData.total ? totalRow : undefined}
@@ -69,21 +68,18 @@ function EstimateRows({ estimate }: { estimate: BookingSummary["estimate"] }) {
 }
 
 export function EmailBookingSummary({
-  summary,
   groups,
+  price,
 }: {
-  summary: BookingSummary;
-  groups: SummaryGroupName[];
+  groups: Group[];
+  price: PriceBreakdown;
 }) {
   return (
     <>
-      {groups.map((name) =>
-        name === "estimate" ? (
-          <EstimateRows key={name} estimate={summary.estimate} />
-        ) : (
-          <SummaryGroup key={name} group={summary[name]} />
-        )
-      )}
+      {groups.map((group) => (
+        <SummaryGroup key={group.title} group={group} />
+      ))}
+      <PriceRows price={price} />
     </>
   );
 }

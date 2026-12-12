@@ -1,4 +1,4 @@
-import type { BookingSummary, SummaryGroupName } from "@/lib/booking-summary";
+import type { PriceBreakdown, SummaryGroup } from "@/lib/booking-presentation";
 import { cn } from "@/lib/utils";
 
 const TITLE =
@@ -6,23 +6,21 @@ const TITLE =
 
 /** The booking's groups with one wording, the same as in the emails. */
 export function AdminBookingSummary({
-  summary,
   groups,
+  price,
 }: {
-  summary: BookingSummary;
-  groups: SummaryGroupName[];
+  groups: SummaryGroup[];
+  price: PriceBreakdown;
 }) {
   return (
     <div>
-      {groups.map((name) =>
-        name === "estimate" ? (
-          <Estimate key={name} estimate={summary.estimate} />
-        ) : (
-          summary[name].rows.length > 0 && (
-            <section key={name}>
-              <h4 className={TITLE}>{summary[name].title}</h4>
+      {groups.map(
+        ({ title, rows }) =>
+          rows.length > 0 && (
+            <section key={title}>
+              <h4 className={TITLE}>{title}</h4>
               <dl>
-                {summary[name].rows.map(({ label, lines, emphasis }) => (
+                {rows.map(({ label, lines, emphasis }) => (
                   <div
                     key={label}
                     className="grid grid-cols-[88px_1fr] gap-2 border-b border-border py-1.5 last:border-b-0"
@@ -45,26 +43,26 @@ export function AdminBookingSummary({
               </dl>
             </section>
           )
-        )
       )}
+      <Price price={price} />
     </div>
   );
 }
 
-function Estimate({ estimate }: { estimate: BookingSummary["estimate"] }) {
+function Price({ price }: { price: PriceBreakdown }) {
   return (
     <section>
       <h4 className={TITLE}>
         Estimate{" "}
         <span className="text-xs font-semibold normal-case tracking-normal text-muted-foreground">
-          · {estimate.time}
+          · {price.time}
         </span>
       </h4>
       <dl
         className="mt-1.5 grid gap-1.5"
-        style={{ gridTemplateColumns: `repeat(${estimate.cells.length}, 1fr)` }}
+        style={{ gridTemplateColumns: `repeat(${price.lines.length}, 1fr)` }}
       >
-        {estimate.cells.map(({ label, value, total }) => (
+        {price.lines.map(({ label, value, total }) => (
           <div
             key={label}
             className={cn(

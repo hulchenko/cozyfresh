@@ -1,6 +1,6 @@
 import { Button, Section } from "@react-email/components";
 import { Booking } from "@/types/database";
-import { summarizeBooking } from "@/lib/booking-summary";
+import { describeBooking } from "@/lib/booking-presentation";
 import { SummaryGroup } from "./email-booking-summary";
 import { CustomerSignoff, EmailShell, Tip, firstName } from "./email-shell";
 import { blockButton } from "./email-styles";
@@ -14,7 +14,7 @@ export default function ReminderEmail({
   booking,
   cancellationUrl,
 }: ReminderEmailProps) {
-  const { visit } = summarizeBooking(booking);
+  const { groups } = describeBooking(booking);
 
   return (
     <EmailShell
@@ -22,12 +22,7 @@ export default function ReminderEmail({
       heading={`See you tomorrow, ${firstName(booking.customer_name)}`}
       subheading="A reminder about your cleaning."
     >
-      <SummaryGroup
-        group={{
-          ...visit,
-          rows: visit.rows.filter((row) => row.label !== "Repeat"),
-        }}
-      />
+      <SummaryGroup group={groups.visitWithoutRepeat} />
 
       <Tip>
         <strong>A few things that help</strong>

@@ -2,7 +2,7 @@ import { Link, Text } from "@react-email/components";
 import { Booking } from "@/types/database";
 import { formatDate } from "@/lib/business-calendar";
 import { formatStartHour } from "@/lib/booking-wording";
-import { summarizeBooking } from "@/lib/booking-summary";
+import { describeBooking } from "@/lib/booking-presentation";
 import { dialable } from "@/lib/phone";
 import { EmailBookingSummary } from "./email-booking-summary";
 import {
@@ -24,6 +24,7 @@ export default function AdminCancellationNotification({
   booking,
 }: AdminCancellationNotificationProps) {
   const bookingDate = formatDate(booking.booking_date, "long");
+  const { groups, price } = describeBooking(booking);
 
   return (
     <EmailShell
@@ -72,8 +73,8 @@ export default function AdminCancellationNotification({
       />
 
       <EmailBookingSummary
-        summary={summarizeBooking(booking)}
-        groups={["cleaning", "instructions", "estimate"]}
+        groups={[groups.cleaning, groups.instructions]}
+        price={price}
       />
 
       <AdminActions
