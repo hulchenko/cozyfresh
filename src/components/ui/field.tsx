@@ -38,7 +38,7 @@ export function Field({
           aria-describedby={describedBy}
           className={cn(
             "block w-full rounded-md border border-border bg-card px-3 pb-1 pt-[18px] text-base shadow-xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 aria-invalid:border-destructive md:text-sm",
-            multiline ? "min-h-20 pt-6" : "h-11",
+            multiline ? "min-h-20 pt-6" : "min-h-11",
             className
           )}
         />

@@ -14,7 +14,7 @@ describe("Field", () => {
 
   it("is at least 44px tall", () => {
     render(<Field id="name" label="Name" />);
-    expect(screen.getByLabelText("Name")).toHaveClass("h-11");
+    expect(screen.getByLabelText("Name")).toHaveClass("min-h-11");
   });
 
   it("announces the error and links it to the input", () => {

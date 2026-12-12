@@ -96,4 +96,4 @@ Use `multiline` for a text area.
 
 `Choice` is a checkbox by default. Use `type="radio"` for one pick. `ChoiceGroup` wraps radio Choices.
 
-**Exceptions**: the carousel dots and the "Your estimate" opener are raw buttons. The Messenger button keeps its brand color.
+**Exceptions**: the carousel dots, the "Your estimate" opener, the CSS-only "Show more reviews" toggle and the hidden honeypot inputs stay raw. The Messenger button keeps its brand color.
