@@ -72,7 +72,7 @@ Variants: `primary` (default), `secondary`, `quiet`, `destructive`, `link`.
 <Button asChild><a href="/book">Book now</a></Button>
 ```
 
-`loading` disables the button and shows a spinner. A plain button has `type="button"`. Pass `type="submit"` to submit a form.
+`loading` disables the button and shows a spinner. Pass `type="submit"` to submit a form.
 
 **Field** (`src/components/ui/field.tsx`)
 
@@ -85,7 +85,7 @@ Variants: `primary` (default), `secondary`, `quiet`, `destructive`, `link`.
 />
 ```
 
-The label floats. Use `multiline` for a text area. The error is announced to screen readers.
+Use `multiline` for a text area.
 
 **Choice** (`src/components/ui/choice.tsx`)
 

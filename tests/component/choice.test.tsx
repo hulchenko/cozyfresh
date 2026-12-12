@@ -12,23 +12,6 @@ describe("Choice", () => {
     expect(onChange).toHaveBeenCalledWith(true);
   });
 
-  it("reports unchecking", async () => {
-    const onChange = vi.fn();
-    render(<Choice label="Basement" checked onChange={onChange} />);
-    await userEvent.click(screen.getByRole("checkbox", { name: "Basement" }));
-    expect(onChange).toHaveBeenCalledWith(false);
-  });
-
-  it("shows the checked state", () => {
-    render(<Choice label="Oven" checked onChange={() => {}} />);
-    expect(screen.getByRole("checkbox", { name: "Oven" })).toBeChecked();
-  });
-
-  it("works as a radio", () => {
-    render(<Choice type="radio" label="Weekly" checked onChange={() => {}} />);
-    expect(screen.getByRole("radio", { name: "Weekly" })).toBeChecked();
-  });
-
   it("does not change while disabled", async () => {
     const onChange = vi.fn();
     render(

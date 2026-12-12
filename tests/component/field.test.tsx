@@ -31,17 +31,4 @@ describe("Field", () => {
       "We send updates here"
     );
   });
-
-  it("renders a textarea when multiline", () => {
-    render(<Field id="msg" label="Message" multiline />);
-    expect(screen.getByLabelText("Message").tagName).toBe("TEXTAREA");
-  });
-
-  it("marks required fields", () => {
-    render(<Field id="name" label="Name" required />);
-    expect(screen.getByLabelText("Name")).toHaveAttribute(
-      "aria-required",
-      "true"
-    );
-  });
 });

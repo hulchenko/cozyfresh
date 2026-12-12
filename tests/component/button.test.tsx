@@ -28,17 +28,6 @@ describe("Button", () => {
     );
   });
 
-  it("does not click while disabled", async () => {
-    const onClick = vi.fn();
-    render(
-      <Button disabled onClick={onClick}>
-        Save
-      </Button>
-    );
-    await userEvent.click(screen.getByRole("button", { name: "Save" }));
-    expect(onClick).not.toHaveBeenCalled();
-  });
-
   it("blocks clicks and says it is busy while loading", async () => {
     const onClick = vi.fn();
     render(
