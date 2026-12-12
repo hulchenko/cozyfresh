@@ -1,5 +1,4 @@
 import { Button, Text } from "@react-email/components";
-import * as React from "react";
 import { Booking } from "@/types/database";
 import { formatDate } from "@/lib/business-calendar";
 import { formatStartHour } from "@/lib/booking-wording";
@@ -8,12 +7,9 @@ import {
   CustomerSignoff,
   DetailRows,
   EmailShell,
-  body,
   firstName,
-  green,
-  blockPrimaryButton,
-  red,
-} from "./layout";
+} from "./email-shell";
+import { body, green, blockPrimaryButton, red } from "./email-styles";
 
 interface CancellationEmailProps {
   booking: Booking;

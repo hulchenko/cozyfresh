@@ -1,6 +1,6 @@
 "use client";
 
-import { ChoiceGroup } from "@/components/booking/ChoiceGroup";
+import { ChoiceGroup } from "@/components/booking-form/ChoiceGroup";
 import { FREQUENCY_LABELS } from "@/lib/booking-wording";
 import { CleaningFrequency } from "@/types/booking";
 

@@ -13,7 +13,7 @@ function SkeletonRow({ columns = 1 }: { columns?: number }) {
   );
 }
 
-export function BookingWizardSkeleton() {
+export function BookingFormSkeleton() {
   return (
     <div
       className="min-h-dvh bg-muted px-4 pb-28 pt-24 xl:pb-12"

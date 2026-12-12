@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import {
   EstimateBar,
   EstimateCard,
-} from "@/components/booking/RunningEstimate";
+} from "@/components/booking-form/EstimateCard";
 import { estimate } from "@/lib/estimate";
 import { BIG, makeDetails } from "../helpers/fixtures";
 

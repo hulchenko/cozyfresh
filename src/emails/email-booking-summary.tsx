@@ -2,10 +2,9 @@ import { Column, Row, Section, Text } from "@react-email/components";
 import * as React from "react";
 import type {
   BookingSummary,
+  SummaryGroupName,
   SummaryGroup as Group,
 } from "@/lib/booking-summary";
-
-type GroupName = "visit" | "cleaning" | "instructions" | "estimate";
 
 export function Rows({ rows }: { rows: [string, React.ReactNode][] }) {
   return (
@@ -20,7 +19,7 @@ export function Rows({ rows }: { rows: [string, React.ReactNode][] }) {
   );
 }
 
-export function GroupTitle({ children }: { children: React.ReactNode }) {
+export function EmailGroupTitle({ children }: { children: React.ReactNode }) {
   return <Text style={groupTitle}>{children}</Text>;
 }
 
@@ -28,7 +27,7 @@ export function SummaryGroup({ group }: { group: Group }) {
   if (group.rows.length === 0) return null;
   return (
     <>
-      <GroupTitle>{group.title}</GroupTitle>
+      <EmailGroupTitle>{group.title}</EmailGroupTitle>
       <Rows
         rows={group.rows.map(({ label: name, lines, emphasis }) => {
           const text = lines.flatMap((line, i) => [
@@ -69,12 +68,12 @@ function EstimateRows({ estimate }: { estimate: BookingSummary["estimate"] }) {
   );
 }
 
-export function BookingSummaryView({
+export function EmailBookingSummary({
   summary,
   groups,
 }: {
   summary: BookingSummary;
-  groups: GroupName[];
+  groups: SummaryGroupName[];
 }) {
   return (
     <>

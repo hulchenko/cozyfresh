@@ -1,3 +1,3 @@
-import { BookingWizardSkeleton } from "@/components/booking/BookingWizardSkeleton";
+import { BookingFormSkeleton } from "@/components/booking-form/BookingFormSkeleton";
 
-export default BookingWizardSkeleton;
+export default BookingFormSkeleton;

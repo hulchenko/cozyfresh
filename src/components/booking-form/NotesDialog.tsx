@@ -1,7 +1,7 @@
 "use client";
 
 import { BookingFormData } from "@/types/booking";
-import { ModalDialog } from "@/components/booking/ModalDialog";
+import { ModalDialog } from "@/components/booking-form/ModalDialog";
 import {
   FloatingField,
   FLOATING_INPUT_CLASS,
@@ -9,7 +9,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { LIMITS } from "@/lib/validation";
 import { cn } from "@/lib/utils";
-import type { UpdateField } from "@/hooks/useBookingForm";
+import type { UpdateField } from "@/types/booking";
 
 const NOTES = [
   { field: "parking", label: "Parking, e.g. visitor P1 or street (optional)" },
