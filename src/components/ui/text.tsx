@@ -1,4 +1,4 @@
-import { createElement, type ElementType, type ReactNode } from "react";
+import { createElement, type ElementType, type HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 export const textRoles = {
@@ -31,9 +31,7 @@ export function Text({
 }: {
   role: TextRole;
   as?: ElementType;
-  className?: string;
-  children?: ReactNode;
-} & Record<string, unknown>) {
+} & HTMLAttributes<HTMLElement>) {
   const [tag, classes] = textRoles[role];
   return createElement(as ?? tag, {
     ...props,

@@ -12,7 +12,6 @@ export const SECTION = {
   // Section header wrapper
   header: "text-center mb-8 sm:mb-16",
 
-  // Centered intro line under a section heading
   subtitle: "mx-auto mt-2 max-w-2xl sm:mt-4",
 
   // Container
