@@ -12,7 +12,6 @@ export const COMPANY_PHONE = "+1-825-561-2558";
 export const COMPANY_PHONE_DISPLAY = "825-561-2558";
 export const COMPANY_SMS_HREF = `sms:${COMPANY_PHONE.replace(/[^\d+]/g, "")}`;
 export const COMPANY_URL = "https://www.cozyfresh.ca";
-export const COMPANY_NOREPLY_EMAIL = "noreply@cozyfresh.ca";
 /** Meta tracking is off until an environment names its dataset: production or the dev one. */
 export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 

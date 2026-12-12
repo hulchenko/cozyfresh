@@ -16,16 +16,20 @@ interface AdminHeaderProps {
 
 const STATUS_TABS: { status: BookingStatus; label: string; active: string }[] =
   [
-    { status: "active", label: "Active", active: "bg-primary text-white" },
+    {
+      status: "active",
+      label: "Active",
+      active: "bg-primary text-primary-foreground",
+    },
     {
       status: "completed",
       label: "Completed",
-      active: "bg-warning text-white",
+      active: "bg-warning text-primary-foreground",
     },
     {
       status: "cancelled",
       label: "Cancelled",
-      active: "bg-destructive text-white",
+      active: "bg-destructive text-destructive-foreground",
     },
   ];
 
@@ -104,7 +108,7 @@ export function AdminHeader({
                 >
                   {tab.label}
                   {counts[tab.status] > 0 && (
-                    <span className="ml-2 px-2 py-0.5 rounded-full text-xs font-semibold bg-white/20">
+                    <span className="ml-2 px-2 py-0.5 rounded-full text-xs font-semibold bg-primary-foreground/20">
                       {counts[tab.status]}
                     </span>
                   )}

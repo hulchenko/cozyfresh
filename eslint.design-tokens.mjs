@@ -1,0 +1,39 @@
+const classBoundary = String.raw`(^|[\s:!"'\x60])`;
+const colors =
+  "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|white|black";
+const utilities =
+  "bg|text|border(-[trblxyse])?|ring(-offset)?|fill|stroke|from|via|to|divide|outline|decoration|shadow|accent|caret|placeholder";
+
+const banned = [
+  [
+    String.raw`(^|[^&\w#])#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})(?![\w-])`,
+    "Hex color. Use a color role from src/app/globals.css (for example text-primary, bg-card).",
+  ],
+  [
+    `${classBoundary}(${utilities})-(${colors})(-[0-9]{2,3})?(?![\\w-])`,
+    "Raw Tailwind color. Use a color role (for example text-destructive, bg-muted, border-border).",
+  ],
+  [
+    `${classBoundary}text-\\[[0-9.]+px\\]`,
+    "Pixel text size. Use the Text component and pick a role (body, small, label).",
+  ],
+];
+
+export const designTokenConfig = {
+  files: ["src/app/**/*.{ts,tsx}", "src/components/**/*.{ts,tsx}"],
+  rules: {
+    "no-restricted-syntax": [
+      "error",
+      ...banned.flatMap(([re, message]) => [
+        {
+          selector: `Literal[value=/${re}/]`,
+          message: `${message} See docs/design-tokens.md.`,
+        },
+        {
+          selector: `TemplateElement[value.raw=/${re}/]`,
+          message: `${message} See docs/design-tokens.md.`,
+        },
+      ]),
+    ],
+  },
+};
