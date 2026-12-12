@@ -33,7 +33,7 @@ Put development values in `.env.development.local` (git ignores it). Production 
 ## Scripts
 
 ```bash
-pnpm check        # Lint + typecheck + format check (pre-push hook)
+pnpm check        # Lint (incl. design tokens) + typecheck + format check (pre-push hook)
 pnpm verify       # Everything CI runs
 pnpm test         # Vitest (needs pnpm db:start)
 pnpm test:unit    # Unit tests only, no database

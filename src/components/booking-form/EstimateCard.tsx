@@ -280,7 +280,7 @@ export function EstimateBar({
           ref={detailsRef}
           aria-label="Your estimate"
           onClick={closeOnBackdropClick}
-          className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border border-border bg-card p-0 text-foreground backdrop:bg-black/50"
+          className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border border-border bg-card p-0 text-foreground backdrop:bg-foreground/50"
         >
           <div className="space-y-5 p-5">
             <Heading

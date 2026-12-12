@@ -65,7 +65,7 @@ export function ModalDialog({
       aria-labelledby={titleId}
       onClose={onClose}
       onClick={closeOnBackdropClick}
-      className="m-auto max-h-[95dvh] w-[calc(100%-1rem)] max-w-md flex-col overflow-hidden overscroll-contain rounded-2xl border border-border bg-background p-0 text-foreground backdrop:bg-black/50 open:flex"
+      className="m-auto max-h-[95dvh] w-[calc(100%-1rem)] max-w-md flex-col overflow-hidden overscroll-contain rounded-2xl border border-border bg-background p-0 text-foreground backdrop:bg-foreground/50 open:flex"
     >
       <div className="flex items-start justify-between gap-3 border-b border-border px-5 py-4">
         <div>
