@@ -1,6 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { render } from "@react-email/components";
-import { addBusyDay, book } from "@/lib/booking-lifecycle";
+import {
+  addBusyDay,
+  book,
+  getManualDayBlocks,
+  getUnavailableDates,
+} from "@/lib/booking-lifecycle";
 import * as bookingStore from "@/lib/booking-store";
 import { submitBooking } from "@/actions/booking";
 import { freezeClock, unfreezeClock } from "../setup/clock";
@@ -50,7 +55,10 @@ beforeEach(async () => {
   resetEmails();
   freezeClock();
 });
-afterEach(() => unfreezeClock());
+afterEach(() => {
+  unfreezeClock();
+  vi.restoreAllMocks();
+});
 
 describe("BK-01 happy path", () => {
   const submission = {
@@ -517,5 +525,55 @@ describe("BK-23 / BK-24 hostile input", () => {
     expect(result.success).toBe(true);
     expect(await rows()).toHaveLength(0);
     expect(sentEmails).toHaveLength(0);
+  });
+});
+
+describe("BK-30 closed dates", () => {
+  it("lists upcoming busy days in date order", async () => {
+    await insertBlock("2026-11-09", "Holiday");
+    await insertBlock("2026-11-07");
+    await insertBlock("2026-11-01");
+
+    const blocks = await getManualDayBlocks();
+
+    expect(blocks.map((b) => b.booking_date)).toEqual([
+      "2026-11-07",
+      "2026-11-09",
+    ]);
+    expect(blocks[1].note).toBe("Holiday");
+  });
+
+  it("closes today and later days that hold an active booking or a busy day", async () => {
+    await insertBooking({ booking_date: "2026-11-03" });
+    await insertBooking({ booking_date: "2026-11-05" });
+    await insertBlock("2026-11-09");
+
+    expect((await getUnavailableDates()).sort()).toEqual([
+      "2026-11-03",
+      "2026-11-05",
+      "2026-11-09",
+    ]);
+  });
+
+  it("leaves open past days and days whose booking is no longer active", async () => {
+    await insertBooking({ booking_date: "2026-11-02" });
+    await insertBlock("2026-11-01");
+    const cancelled = (await insertBooking({ booking_date: "2026-11-06" }))
+      .data!;
+    await setStatus(cancelled.id, "cancelled");
+    const completed = (await insertBooking({ booking_date: "2026-11-03" }))
+      .data!;
+    await setStatus(completed.id, "completed");
+
+    expect(await getUnavailableDates()).toEqual([]);
+  });
+});
+
+describe("BK-31 adding a busy day", () => {
+  it("passes on a database error it does not recognise", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    await expect(addBusyDay("not-a-date", null)).rejects.toThrow(
+      "Failed to create manual day block"
+    );
   });
 });

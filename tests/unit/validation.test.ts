@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
 import {
   bookingFormValidator,
   bookingSubmissionSchema,
   contactSchema,
+  formatPhoneNumber,
+  zodErrorsToFormErrors,
 } from "@/lib/validation";
 import {
   buildBookingNotes,
@@ -682,5 +685,64 @@ describe("booking schema: the custom service", () => {
     delete old.customServiceDescription;
     delete old.customServiceMinutes;
     expect(bookingSubmissionSchema.safeParse(old).success).toBe(true);
+  });
+});
+
+describe("formatPhoneNumber", () => {
+  it.each([
+    ["10 digits", "8255612558", "(825) 561-2558"],
+    ["10 digits with punctuation", "825.561.2558", "(825) 561-2558"],
+    ["11 digits starting with 1", "18255612558", "+1 (825) 561-2558"],
+  ])("formats %s", (_label, input, expected) => {
+    expect(formatPhoneNumber(input)).toBe(expected);
+  });
+
+  it.each([
+    ["an empty string", ""],
+    ["a partly typed number", "825 56"],
+    ["11 digits not starting with 1", "28255612558"],
+    ["12 digits", "182556125580"],
+    ["an overseas number", "+44 20 7946 0958"],
+  ])("returns %s unchanged", (_label, input) => {
+    expect(formatPhoneNumber(input)).toBe(input);
+  });
+
+  it("gives the same text when run on its own output", () => {
+    const once = formatPhoneNumber("8255612558");
+    expect(formatPhoneNumber(once)).toBe(once);
+  });
+});
+
+describe("zodErrorsToFormErrors", () => {
+  const errorsFor = (schema: z.ZodType, data: unknown) => {
+    const result = schema.safeParse(data);
+    if (result.success) throw new Error("expected the data to be invalid");
+    return zodErrorsToFormErrors(result.error);
+  };
+
+  it("keys each message by its dotted field path", () => {
+    const schema = z.object({
+      furniture: z.object({ oneSeater: z.number().min(0, "No negatives") }),
+    });
+    expect(errorsFor(schema, { furniture: { oneSeater: -1 } })).toEqual({
+      "furniture.oneSeater": "No negatives",
+    });
+  });
+
+  it("keeps only the first message for a field", () => {
+    const schema = z.object({
+      email: z.string().min(5, "Too short").email("Not an email"),
+    });
+    expect(errorsFor(schema, { email: "ab" })).toEqual({ email: "Too short" });
+  });
+
+  it("keeps one message for each field", () => {
+    expect(
+      errorsFor(contactSchema, { name: "", email: "", message: "" })
+    ).toEqual({
+      name: expect.any(String),
+      email: expect.any(String),
+      message: expect.any(String),
+    });
   });
 });

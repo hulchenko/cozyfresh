@@ -45,7 +45,7 @@ describe("nextAvailableDate", () => {
     expect(nextAvailableDate(everyDay)).toBeNull();
   });
 
-  it("only returns days the server would accept", async () => {
+  it("only returns days the server would accept", () => {
     freezeClock();
     const unavailable = ["2026-11-04", "2026-11-05"];
     const next = nextAvailableDate(unavailable)!;

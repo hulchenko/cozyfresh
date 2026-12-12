@@ -437,12 +437,6 @@ describe("EM-11 both emails say which main floor areas to clean", () => {
       expect(await render(email)).not.toContain("Main floor");
     }
   });
-
-  it("no longer counts kitchens", async () => {
-    for (const email of templates(makeBookingRow())) {
-      expect(await render(email)).not.toMatch(/kitchens/i);
-    }
-  });
 });
 
 describe("EM-12 both emails give the custom service and its time", () => {

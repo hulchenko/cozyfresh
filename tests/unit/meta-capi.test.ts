@@ -5,6 +5,15 @@ vi.hoisted(() => {
   process.env.NEXT_PUBLIC_META_PIXEL_ID = "1640922827697134";
 });
 
+const BROWSER_HEADERS = {
+  referer: "https://www.cozyfresh.ca/book-service?utm_source=fb",
+  "x-forwarded-for": "203.0.113.7, 10.0.0.1",
+  "user-agent": "TestAgent/1.0",
+};
+const request = vi.hoisted(() => ({
+  headers: {} as Record<string, string>,
+}));
+
 vi.mock("next/headers", () => ({
   cookies: async () => ({
     get: (name: string) =>
@@ -12,12 +21,7 @@ vi.mock("next/headers", () => ({
         name
       ],
   }),
-  headers: async () =>
-    new Headers({
-      referer: "https://www.cozyfresh.ca/book-service?utm_source=fb",
-      "x-forwarded-for": "203.0.113.7, 10.0.0.1",
-      "user-agent": "TestAgent/1.0",
-    }),
+  headers: async () => new Headers(request.headers),
 }));
 
 import { sendLeadEvent } from "@/lib/meta-capi";
@@ -34,6 +38,7 @@ const lead = {
 const fetchMock = vi.fn();
 
 beforeEach(() => {
+  request.headers = BROWSER_HEADERS;
   vi.stubGlobal("fetch", fetchMock);
   fetchMock.mockResolvedValue({ ok: true, status: 200 });
   vi.stubEnv("META_CAPI_ACCESS_TOKEN", "secret-token");
@@ -107,5 +112,28 @@ describe("sendLeadEvent", () => {
 
     expect(errorLog).toHaveBeenCalledTimes(2);
     expect(JSON.stringify(errorLog.mock.calls)).not.toContain("secret-token");
+  });
+
+  it("falls back to the booking page and leaves out browser details it never got", async () => {
+    request.headers = {};
+    await sendLeadEvent(lead);
+
+    const [event] = sentBody().data;
+    expect(event.event_source_url).toBe(
+      "https://www.cozyfresh.ca/book-service"
+    );
+    expect(event.user_data).not.toHaveProperty("client_ip_address");
+    expect(event.user_data).not.toHaveProperty("client_user_agent");
+  });
+
+  it("logs a plain reason when something other than an Error is thrown", async () => {
+    const errorLog = vi.spyOn(console, "error").mockImplementation(() => {});
+    fetchMock.mockRejectedValueOnce("socket hang up");
+
+    await expect(sendLeadEvent(lead)).resolves.toBeUndefined();
+    expect(errorLog).toHaveBeenCalledWith(
+      "[Meta CAPI] Could not send Lead:",
+      "unknown error"
+    );
   });
 });

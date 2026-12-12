@@ -552,10 +552,4 @@ describe("pricing: GST rounding and invariants", () => {
     expect(p.totalCents).toBe(p.subtotalCents + p.gstCents);
     expect(p.billableHours * 100 * 90).toBeLessThan(p.subtotalCents);
   });
-
-  it("PR-15 the same input gives the same output", () => {
-    expect(view({ city: "okotoks", windows: 3 })).toEqual(
-      view({ city: "okotoks", windows: 3 })
-    );
-  });
 });

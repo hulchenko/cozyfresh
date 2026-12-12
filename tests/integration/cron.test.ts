@@ -5,6 +5,7 @@ import * as remindersRoute from "@/app/api/cron/reminders/route";
 import { GET as reminders } from "@/app/api/cron/reminders/route";
 import { GET as keepalive } from "@/app/api/cron/keepalive/route";
 import * as bookingStore from "@/lib/booking-store";
+import { getServerSupabaseClient } from "@/lib/supabase-client";
 import { freezeClock, unfreezeClock } from "../setup/clock";
 import { getTestDb, truncateAll } from "../setup/db";
 import {
@@ -17,7 +18,18 @@ import { insertBooking, type Row } from "../helpers/db-rows";
 
 vi.mock("@/lib/booking-store", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/booking-store")>();
-  return { ...actual, getTomorrowBooking: vi.fn(actual.getTomorrowBooking) };
+  return {
+    ...actual,
+    getTomorrowBooking: vi.fn(actual.getTomorrowBooking),
+    releaseReminder: vi.fn(actual.releaseReminder),
+  };
+});
+vi.mock("@/lib/supabase-client", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/supabase-client")>();
+  return {
+    ...actual,
+    getServerSupabaseClient: vi.fn(actual.getServerSupabaseClient),
+  };
 });
 
 const SECRET = process.env.CRON_SECRET!;
@@ -51,6 +63,7 @@ beforeEach(async () => {
 afterEach(() => {
   unfreezeClock();
   vi.unstubAllEnvs();
+  vi.restoreAllMocks();
 });
 
 describe("CR-01 / CR-02 who may call the cron routes", () => {
@@ -211,6 +224,20 @@ describe("CR-10 storage trouble", () => {
     expect(await res.json()).toEqual({ error: "Failed to send reminders" });
     expect(sentEmails).toHaveLength(0);
   });
+
+  it("a failed send whose claim cannot be given back still answers 'failed'", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const booking = await seed({ customer_email: "anna@example.com" });
+    failFor("anna@example.com");
+    vi.mocked(bookingStore.releaseReminder).mockRejectedValueOnce(
+      new Error("db down")
+    );
+
+    const res = await runReminders();
+
+    expect(await res.json()).toEqual({ success: true, result: "failed" });
+    expect((await row(booking.id)).reminder_sent_at).not.toBeNull();
+  });
 });
 
 describe("CR-12 keepalive", () => {
@@ -235,5 +262,34 @@ describe("CR-12 keepalive", () => {
     expect(
       (await getTestDb().from("keepalive").select("id")).data
     ).toHaveLength(0);
+  });
+
+  const runKeepalive = () =>
+    call(keepalive, "/api/cron/keepalive", `Bearer ${SECRET}`);
+
+  it("a rejected insert is a 500 with the database message", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.mocked(getServerSupabaseClient).mockReturnValueOnce({
+      from: () => ({
+        insert: async () => ({ error: { message: "relation is read-only" } }),
+      }),
+    } as never);
+
+    const res = await runKeepalive();
+
+    expect(res.status).toBe(500);
+    expect(await res.json()).toEqual({ error: "relation is read-only" });
+  });
+
+  it("an unreachable database is a 500 with a generic message", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.mocked(getServerSupabaseClient).mockImplementationOnce(() => {
+      throw new Error("connect ECONNREFUSED 127.0.0.1:5432");
+    });
+
+    const res = await runKeepalive();
+
+    expect(res.status).toBe(500);
+    expect(await res.json()).toEqual({ error: "Failed to run keepalive" });
   });
 });

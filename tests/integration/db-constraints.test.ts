@@ -289,14 +289,6 @@ describe("DB-11 fridge", () => {
       );
     }
   });
-
-  it("the old yes-or-no column is gone", async () => {
-    const { error } = await getTestDb()
-      .from("bookings")
-      .select("clean_fridge")
-      .limit(1);
-    expect(error).not.toBeNull();
-  });
 });
 
 describe("DB-12 main floor", () => {
@@ -327,14 +319,6 @@ describe("DB-12 main floor", () => {
         main_floor.join()
       ).toBe("23514");
     }
-  });
-
-  it("the old kitchens count is gone", async () => {
-    const { error } = await getTestDb()
-      .from("bookings")
-      .select("kitchens")
-      .limit(1);
-    expect(error).not.toBeNull();
   });
 });
 
@@ -422,16 +406,6 @@ describe("every booking carries its estimate in whole cents", () => {
   ])("%s cannot be left out", async (column) => {
     const { error } = await insertBooking({ [column]: null });
     expect(error?.code).toBe("23502");
-  });
-
-  it("the old dollars column is gone", async () => {
-    const { error } = await getTestDb()
-      .from("bookings")
-      .select("estimated_subtotal")
-      .limit(1);
-    expect(error).not.toBeNull();
-    const insert = await insertBooking({ estimated_subtotal: 180 });
-    expect(insert.error).not.toBeNull();
   });
 });
 

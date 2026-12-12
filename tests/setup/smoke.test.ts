@@ -94,7 +94,6 @@ describe("test infrastructure", () => {
     freezeClock("2026-11-04T01:00:00Z");
     expect(new Date().toISOString()).toBe("2026-11-04T01:00:00.000Z");
     unfreezeClock();
-    expect(new Date().getFullYear()).toBe(new Date().getFullYear());
     expect(new Date().toISOString()).not.toBe("2026-11-04T01:00:00.000Z");
   });
 
