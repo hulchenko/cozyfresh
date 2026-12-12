@@ -6,6 +6,7 @@ import {
   FormErrors,
   FridgeCondition,
   PetHairLevel,
+  UpdateField,
 } from "@/types/booking";
 import { ChoiceGroup } from "@/components/booking-form/ChoiceGroup";
 import {
@@ -14,7 +15,6 @@ import {
 } from "@/components/FloatingField";
 import { Input } from "@/components/ui/input";
 import { customServiceProblem, LIMITS } from "@/lib/validation";
-import type { UpdateField } from "@/types/booking";
 import { FieldGroupTitle } from "@/components/booking-form/FieldGroupTitle";
 import { ModalDialog } from "@/components/booking-form/ModalDialog";
 import { OptionalButton } from "@/components/booking-form/OptionalButton";
