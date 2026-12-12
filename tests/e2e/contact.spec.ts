@@ -21,7 +21,7 @@ const send = (page: Page) =>
     .getByRole("button", { name: /send message/i })
     .click();
 
-test("E2E-10 a message reaches the business and the sender gets a confirmation", async ({
+test("a message reaches the business and the sender gets a confirmation", async ({
   page,
 }) => {
   await fillContact(page);

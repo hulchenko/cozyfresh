@@ -275,7 +275,7 @@ const workMinutes = (overrides: Overrides = {}) =>
 const DEEP = { serviceType: "deep-clean", squareFootage: 1200 };
 
 describe("pricing: golden examples", () => {
-  it("PR-01 regular small home, 2 bed 1 bath, hits the 2 h minimum", () => {
+  it("regular small home, 2 bed 1 bath, hits the 2 h minimum", () => {
     const p = view();
     expect(p.time.workMinutes).toBe(180);
     expect(p.billableHours).toBe(2);
@@ -285,7 +285,7 @@ describe("pricing: golden examples", () => {
     expect(p.totalCents).toBe(18900);
   });
 
-  it("PR-02 deep clean with sofa, light pet hair, in Airdrie; travel fee is taxed", () => {
+  it("deep clean with sofa, light pet hair, in Airdrie; travel fee is taxed", () => {
     const p = view({
       ...DEEP,
       bedrooms: 3,
@@ -352,20 +352,28 @@ const TABLE: [string, Overrides, [number, number, number, number]][] = [
 describe("pricing: the price table", () => {
   const empty = { bedrooms: 0, bathrooms: 0, mainFloor: [] };
 
-  describe.each(COLUMNS)("PR-03 %s", (_name, serviceType, squareFootage) => {
-    const column = COLUMNS.findIndex(
-      ([, service, size]) => service === serviceType && size === squareFootage
-    );
-    it.each(TABLE)(
-      "%s takes the table's minutes",
-      (_item, overrides, times) => {
-        const p = view({ ...empty, serviceType, squareFootage, ...overrides });
-        expect(p.time.workMinutes).toBe(times[column]);
-      }
-    );
-  });
+  describe.each(COLUMNS)(
+    "the %s column",
+    (_name, serviceType, squareFootage) => {
+      const column = COLUMNS.findIndex(
+        ([, service, size]) => service === serviceType && size === squareFootage
+      );
+      it.each(TABLE)(
+        "%s takes the table's minutes",
+        (_item, overrides, times) => {
+          const p = view({
+            ...empty,
+            serviceType,
+            squareFootage,
+            ...overrides,
+          });
+          expect(p.time.workMinutes).toBe(times[column]);
+        }
+      );
+    }
+  );
 
-  it("PR-03 the home size splits at 1,200 sq ft: 1,199 is small, 1,200 is large", () => {
+  it("the home size splits at 1,200 sq ft: 1,199 is small, 1,200 is large", () => {
     const rooms = { bedrooms: 6, bathrooms: 4, mainFloor: [] };
     const small = view({ ...rooms, squareFootage: 1199 });
     const large = view({ ...rooms, squareFootage: 1200 });
@@ -375,7 +383,7 @@ describe("pricing: the price table", () => {
     expect(large.subtotalCents).toBe(54000); // 6 h
   });
 
-  it("PR-04 a deep clean takes longer than a regular one in the same home", () => {
+  it("a deep clean takes longer than a regular one in the same home", () => {
     const home = { bedrooms: 3, bathrooms: 2, mainFloor: WHOLE_FLOOR };
     for (const [squareFootage, regular, deep] of [
       [1199, 510, 765], // 180 + 120 + 210, then 270 + 180 + 315
@@ -388,7 +396,7 @@ describe("pricing: the price table", () => {
     }
   });
 
-  it("PR-04 the main floor areas ticked one by one cost what the whole floor costs", () => {
+  it("the main floor areas ticked one by one cost what the whole floor costs", () => {
     for (const [, serviceType, squareFootage] of COLUMNS) {
       const sum = WHOLE_FLOOR.map((area) =>
         workMinutes({ ...empty, serviceType, squareFootage, mainFloor: [area] })
@@ -412,14 +420,14 @@ describe("pricing: time rounding", () => {
     [5, 2.25, 20250], // 2.125 h rounds up
     [6, 2.25, 20250], // exactly 2.25 h
     [7, 2.5, 22500], // 2.375 h rounds up
-  ])("PR-06 %i windows bill %f h", (windows, hours, subtotalCents) => {
+  ])("%i windows bill %f h", (windows, hours, subtotalCents) => {
     const p = view({ windows });
     expect(p.billableHours).toBe(hours);
     expect(p.subtotalCents).toBe(subtotalCents);
   });
 });
 
-it("PR-07 anything under 2 h still bills 2 h", () => {
+it("anything under 2 h still bills 2 h", () => {
   const p = view({ bedrooms: 1, bathrooms: 1 });
   expect(p.billableHours).toBe(2);
   expect(p.subtotalCents).toBe(18000);
@@ -439,11 +447,11 @@ describe("pricing: extras add the expected minutes", () => {
     ["blinds on 4 windows", { blindsWindows: 4 }, 20],
     ["3 bedsheet changes", { bedsheetChanges: 3 }, 60],
     ["a custom service of 2 h", { customServiceMinutes: 120 }, 120],
-  ])("PR-08 %s", (_label, overrides, minutes) => {
+  ])("%s adds its minutes", (_label, overrides, minutes) => {
     expect(workMinutes(overrides) - base).toBe(minutes);
   });
 
-  it("PR-08 windows and blinds take longer in a deep clean", () => {
+  it("windows and blinds take longer in a deep clean", () => {
     const deep = workMinutes({ serviceType: "deep-clean" });
     const withBoth = workMinutes({
       serviceType: "deep-clean",
@@ -455,7 +463,7 @@ describe("pricing: extras add the expected minutes", () => {
 });
 
 describe("pricing: fixed fees", () => {
-  it("PR-09 furniture at maximum counts is a flat fee with no extra time", () => {
+  it("furniture at maximum counts is a flat fee with no extra time", () => {
     const p = view({
       furnitureCleaning: {
         oneSeater: 10,
@@ -475,13 +483,13 @@ describe("pricing: fixed fees", () => {
     ["light", 2000],
     ["moderate", 4000],
     ["heavy", 6000],
-  ])("PR-10 pet hair %s", (petHairLevel, cents) => {
+  ])("pet hair %s", (petHairLevel, cents) => {
     expect(view({ petHairLevel }).subtotalCents).toBe(18000 + cents);
   });
 });
 
 describe("pricing: city and travel fee", () => {
-  it.each(CITIES)("PR-11 %s", (city) => {
+  it.each(CITIES)("travel fee for %s", (city) => {
     const fee = city === "calgary" ? 0 : 5000;
     const p = view({ city });
     expect(p.travelFeeCents).toBe(fee);
@@ -490,7 +498,7 @@ describe("pricing: city and travel fee", () => {
     expect(p.totalCents).toBe(p.subtotalCents + p.gstCents);
   });
 
-  it("PR-11 client-sent travel flags never change the fee", () => {
+  it("client-sent travel flags never change the fee", () => {
     const tampered = view({
       city: "airdrie",
       requiresTravelFee: false,
@@ -507,18 +515,18 @@ describe("pricing: city and travel fee", () => {
 });
 
 describe("pricing: GST rounding and invariants", () => {
-  it("PR-12 a half cent rounds up", () => {
+  it("a half cent rounds up", () => {
     const p = view({ windows: 5 }); // subtotal 20250 -> GST 1012.5
     expect(p.gstCents).toBe(1013);
     expect(p.totalCents).toBe(21263);
   });
 
-  it("PR-12 an exact cent is not rounded", () => {
+  it("an exact cent is not rounded", () => {
     const p = view({ windows: 7 }); // subtotal 22500 -> GST 1125
     expect(p.gstCents).toBe(1125);
   });
 
-  it("PR-13 maximum everything stays finite and integer", () => {
+  it("maximum everything stays finite and integer", () => {
     const p = view({
       ...DEEP,
       bedrooms: 20,

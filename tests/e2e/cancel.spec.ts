@@ -13,9 +13,7 @@ test.setTimeout(60_000);
 const cancelButton = (page: import("@playwright/test").Page) =>
   page.getByRole("button", { name: "Cancel booking" });
 
-test("E2E-07 cancelling in good time, from the thank-you page", async ({
-  page,
-}) => {
+test("cancelling in good time, from the thank-you page", async ({ page }) => {
   const who = await fillBooking(page);
   await submitBooking(page);
   await expect(page).toHaveURL(/thank-you/);

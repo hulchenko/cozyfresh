@@ -47,7 +47,7 @@ const notFound = async (token: string) => {
 
 beforeEach(truncateAll);
 
-describe("PG-04 only a real booking gets a thank-you page", () => {
+describe("only a real booking gets a thank-you page", () => {
   it.each([
     ["unknown", "B".repeat(32)],
     ["empty", ""],
@@ -61,7 +61,7 @@ describe("PG-04 only a real booking gets a thank-you page", () => {
   });
 });
 
-describe("PG-03 the summary", () => {
+describe("the summary", () => {
   it("shows the booking, the stored estimate and a cancel link", async () => {
     await seed({ booking_date: "2026-11-05" });
     const html = await page();
@@ -143,7 +143,7 @@ describe("PG-03 the summary", () => {
   });
 });
 
-describe("PG-04 by status", () => {
+describe("by status", () => {
   it("a cancelled booking says so and shows no summary or cancel link", async () => {
     await seed({ status: "cancelled" });
     const html = await page();

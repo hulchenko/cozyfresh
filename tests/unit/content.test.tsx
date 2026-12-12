@@ -15,7 +15,7 @@ const pages = [
   ["/terms", renderToStaticMarkup(<TermsPage />)],
 ] as const;
 
-describe("PG-09 / PG-10 content", () => {
+describe("content", () => {
   it.each(pages)("%s names every travel-fee town", (_url, html) => {
     for (const town of TOWNS) expect(html).toContain(town);
   });

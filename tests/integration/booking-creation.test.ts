@@ -60,7 +60,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("BK-01 happy path", () => {
+describe("happy path", () => {
   const submission = {
     serviceType: "deep-clean",
     squareFootage: 1200,
@@ -153,7 +153,7 @@ describe("BK-01 happy path", () => {
   });
 });
 
-describe("BK-02 emails after a booking", () => {
+describe("emails after a booking", () => {
   it("sends the customer a confirmation and the admin a notification", async () => {
     const result = await create({ email: "anna@example.com" });
     expect(result.success).toBe(true);
@@ -188,7 +188,7 @@ describe("BK-02 emails after a booking", () => {
   );
 });
 
-describe("BK-03 / BK-04 optional details", () => {
+describe("optional details", () => {
   it("records the frequency as a column and the first line of the notes", async () => {
     await create({ frequency: "weekly", additionalNotes: "Gate code 1234" });
     expect(await rows()).toMatchObject([
@@ -211,7 +211,7 @@ describe("BK-03 / BK-04 optional details", () => {
   });
 });
 
-describe("BK-04b the street address is required", () => {
+describe("the street address is required", () => {
   it.each([
     ["empty", ""],
     ["blank", "   "],
@@ -230,7 +230,7 @@ describe("BK-04b the street address is required", () => {
   });
 });
 
-describe("BK-04c what is stored is trimmed", () => {
+describe("what is stored is trimmed", () => {
   it("names, addresses and notes lose stray spaces; empty notes become null", async () => {
     const result = await create({
       name: "  Anna \t  Smith ",
@@ -266,14 +266,14 @@ describe("BK-04c what is stored is trimmed", () => {
   });
 });
 
-describe("BK-05 / BK-06 rejected submissions leave no trace", () => {
+describe("rejected submissions leave no trace", () => {
   it.each([
     ["missing city", { city: undefined }],
     ["bad email", { email: "nope" }],
     ["terms not accepted", { termsAccepted: false }],
     ["no date", { selectedDate: "" }],
     ["impossible date", { selectedDate: "2026-02-30" }],
-  ])("BK-05 %s", async (_label, overrides) => {
+  ])("%s is rejected", async (_label, overrides) => {
     const result = await create(overrides);
     expect(result).toMatchObject({ success: false });
     expect(await rows()).toHaveLength(0);
@@ -285,7 +285,7 @@ describe("BK-05 / BK-06 rejected submissions leave no trace", () => {
     ["the past", "2026-10-30"],
     ["a Sunday", "2026-11-08"],
     ["beyond three months", "2027-02-04"],
-  ])("BK-06 %s is not bookable", async (_label, selectedDate) => {
+  ])("%s is not bookable", async (_label, selectedDate) => {
     const result = await create({ selectedDate });
     expect(result).toMatchObject({ success: false });
     expect(!result.success && result.error).toMatch(/isn't available/i);
@@ -293,7 +293,7 @@ describe("BK-05 / BK-06 rejected submissions leave no trace", () => {
     expect(sentEmails).toHaveLength(0);
   });
 
-  it("BK-06 tomorrow is closed after 5pm Edmonton, open before", async () => {
+  it("tomorrow is closed after 5pm Edmonton, open before", async () => {
     freezeClock("2026-11-03T23:00:00Z");
     expect(await create({ selectedDate: "2026-11-04" })).toMatchObject({
       success: false,
@@ -305,8 +305,8 @@ describe("BK-05 / BK-06 rejected submissions leave no trace", () => {
   });
 });
 
-describe("BK-07 to BK-10 availability", () => {
-  it("BK-07 a date with an active booking is fully booked", async () => {
+describe("availability", () => {
+  it("a date with an active booking is fully booked", async () => {
     await insertBooking();
     const result = await create({});
     expect(!result.success && result.error).toMatch(/fully booked/i);
@@ -314,22 +314,22 @@ describe("BK-07 to BK-10 availability", () => {
     expect(sentEmails).toHaveLength(0);
   });
 
-  it("BK-08 a busy day looks the same to the customer", async () => {
+  it("a busy day looks the same to the customer", async () => {
     await insertBlock(DATE);
     const result = await create({});
     expect(!result.success && result.error).toMatch(/fully booked/i);
     expect(await rows()).toHaveLength(0);
   });
 
-  it("BK-09 a cancelled booking frees its date", async () => {
+  it("a cancelled booking frees its date", async () => {
     const first = await insertBooking();
     await setStatus(first.data!.id, "cancelled");
     expect(await create({})).toMatchObject({ success: true });
   });
 });
 
-describe("BK-11 / BK-12 concurrency", () => {
-  it("BK-11 ten parallel submits for one date create exactly one booking", async () => {
+describe("concurrency", () => {
+  it("ten parallel submits for one date create exactly one booking", async () => {
     const results = await Promise.all(
       Array.from({ length: 10 }, () => create({}))
     );
@@ -341,7 +341,7 @@ describe("BK-11 / BK-12 concurrency", () => {
     expect(sentEmails).toHaveLength(2); // one confirmation and one admin notice
   });
 
-  it("BK-12 a booking racing a busy day never leaves both", async () => {
+  it("a booking racing a busy day never leaves both", async () => {
     for (let round = 0; round < 10; round++) {
       await truncateAll();
       resetEmails();
@@ -363,7 +363,7 @@ describe("BK-11 / BK-12 concurrency", () => {
   });
 });
 
-describe("BK-14 customer email", () => {
+describe("customer email", () => {
   it("the email is stored trimmed and lower-cased", async () => {
     await create({ email: "  Anna@Example.COM " });
     expect(await rows()).toMatchObject([
@@ -373,7 +373,7 @@ describe("BK-14 customer email", () => {
   });
 });
 
-describe("BK-16 / BK-17 upcoming bookings per customer", () => {
+describe("upcoming bookings per customer", () => {
   const dates = ["2026-11-05", "2026-11-06", "2026-11-07", "2026-11-09"];
 
   it("the fourth active booking from one email is refused", async () => {
@@ -416,7 +416,7 @@ describe("BK-16 / BK-17 upcoming bookings per customer", () => {
   });
 });
 
-describe("BK-18 to BK-20 email failures never lose the booking", () => {
+describe("email failures never lose the booking", () => {
   it("the customer confirmation fails", async () => {
     failFor("anna@example.com");
     const result = await create({ email: "anna@example.com" });
@@ -452,8 +452,8 @@ describe("BK-18 to BK-20 email failures never lose the booking", () => {
   });
 });
 
-describe("BK-21 / BK-22 storage failures", () => {
-  it("BK-21 a failed insert shows a friendly error and sends nothing", async () => {
+describe("storage failures", () => {
+  it("a failed insert shows a friendly error and sends nothing", async () => {
     vi.mocked(bookingStore.createBooking).mockRejectedValueOnce(
       new Error("Failed to create booking")
     );
@@ -463,7 +463,7 @@ describe("BK-21 / BK-22 storage failures", () => {
     expect(await rows()).toHaveLength(0);
   });
 
-  it("BK-22 a token collision never overwrites the first booking", async () => {
+  it("a token collision never overwrites the first booking", async () => {
     const first = await create({});
     const firstToken = first.success && first.booking.cancellation_token;
     vi.mocked(bookingStore.generateCancellationToken).mockReturnValueOnce(
@@ -483,8 +483,8 @@ describe("BK-21 / BK-22 storage failures", () => {
   });
 });
 
-describe("BK-23 / BK-24 hostile input", () => {
-  it("BK-23 markup in text fields is stored as typed", async () => {
+describe("hostile input", () => {
+  it("markup in text fields is stored as typed", async () => {
     const markup = `<script>alert("x")</script>`;
     await create({
       name: markup,
@@ -496,7 +496,7 @@ describe("BK-23 / BK-24 hostile input", () => {
     expect(row.customer_address).toBe(`1 ${markup}`);
   });
 
-  it("BK-24 the server decides status, token, prices and travel fee", async () => {
+  it("the server decides status, token, prices and travel fee", async () => {
     await create({
       status: "completed",
       cancellation_token: "chosen-by-attacker",
@@ -520,7 +520,7 @@ describe("BK-23 / BK-24 hostile input", () => {
     });
   });
 
-  it("BK-24 a filled honeypot looks like success but stores and sends nothing", async () => {
+  it("a filled honeypot looks like success but stores and sends nothing", async () => {
     const result = await create({ website: "http://spam.example" });
     expect(result.success).toBe(true);
     expect(await rows()).toHaveLength(0);
@@ -528,7 +528,7 @@ describe("BK-23 / BK-24 hostile input", () => {
   });
 });
 
-describe("BK-30 closed dates", () => {
+describe("closed dates", () => {
   it("lists upcoming busy days in date order", async () => {
     await insertBlock("2026-11-09", "Holiday");
     await insertBlock("2026-11-07");
@@ -569,7 +569,7 @@ describe("BK-30 closed dates", () => {
   });
 });
 
-describe("BK-31 adding a busy day", () => {
+describe("adding a busy day", () => {
   it("passes on a database error it does not recognise", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     await expect(addBusyDay("not-a-date", null)).rejects.toThrow(

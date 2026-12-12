@@ -43,7 +43,7 @@ beforeEach(async () => {
 });
 afterEach(() => unfreezeClock());
 
-describe("CN-01 cancelling in good time", () => {
+describe("cancelling in good time", () => {
   it("cancels, stamps the time, emails both sides and frees the slot", async () => {
     const booking = await seed();
     await insertBooking({ customer_email: "second@example.com" });
@@ -68,14 +68,14 @@ describe("CN-01 cancelling in good time", () => {
     ).toBeNull();
   });
 
-  it("CN-12 leaves the customer's confirmation on screen: no page refresh is triggered", async () => {
+  it("leaves the customer's confirmation on screen: no page refresh is triggered", async () => {
     await seed();
     await cancelBookingByToken(TOKEN);
     expect(revalidatePath).not.toHaveBeenCalled();
   });
 });
 
-describe("CN-02 late cancellation", () => {
+describe("late cancellation", () => {
   it("is allowed, flagged on the booking and in the admin email", async () => {
     freezeClock(LATE);
     const booking = await seed();
@@ -92,7 +92,7 @@ describe("CN-02 late cancellation", () => {
   });
 });
 
-describe("CN-03 / CN-04 after the cutoff nothing changes", () => {
+describe("after the cutoff nothing changes", () => {
   it.each([
     ["the day starts", DAY_STARTS],
     ["the morning of", "2026-11-05T14:00:00Z"],
@@ -114,7 +114,7 @@ describe("CN-03 / CN-04 after the cutoff nothing changes", () => {
   });
 });
 
-describe("CN-05 / CN-06 final bookings", () => {
+describe("final bookings", () => {
   it("an already cancelled booking stays as it was, with no emails", async () => {
     const cancelledAt = "2026-11-02T10:00:00Z";
     const booking = await seed({
@@ -146,7 +146,7 @@ describe("CN-05 / CN-06 final bookings", () => {
   });
 });
 
-describe("CN-07 tokens that match nothing", () => {
+describe("tokens that match nothing", () => {
   it.each([
     ["empty", ""],
     ["one character", "a"],
@@ -169,7 +169,7 @@ describe("CN-07 tokens that match nothing", () => {
   });
 });
 
-describe("CN-08 simultaneous cancels", () => {
+describe("simultaneous cancels", () => {
   it("five parallel cancels cancel once and email once", async () => {
     await seed();
 
@@ -185,7 +185,7 @@ describe("CN-08 simultaneous cancels", () => {
   });
 });
 
-describe("CN-09 email trouble never undoes a cancellation", () => {
+describe("email trouble never undoes a cancellation", () => {
   it("fails for the customer and the admin", async () => {
     const booking = await seed();
     failFor("anna@example.com");
@@ -200,7 +200,7 @@ describe("CN-09 email trouble never undoes a cancellation", () => {
   });
 });
 
-describe("CN-11 a token only reaches its own booking", () => {
+describe("a token only reaches its own booking", () => {
   it("cancelling one leaves the other active", async () => {
     const a = await seed();
     const b = await seed({

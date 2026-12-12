@@ -10,7 +10,7 @@ import {
 
 test.beforeEach(resetWorld);
 
-test("E2E-01 a customer books a regular clean from start to finish", async ({
+test("a customer books a regular clean from start to finish", async ({
   page,
 }) => {
   const date = openDate();

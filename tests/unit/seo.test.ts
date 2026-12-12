@@ -5,7 +5,7 @@ import { metadata as cancelMetadata } from "@/app/cancel/[token]/page";
 import { metadata as thankYouMetadata } from "@/app/thank-you/layout";
 import { metadata as loginMetadata } from "@/app/admin/login/page";
 
-describe("PG-05 crawlers", () => {
+describe("crawlers", () => {
   it("robots.txt keeps crawlers out of private and token-bearing routes", () => {
     const { rules } = robots();
     expect(rules).toMatchObject({

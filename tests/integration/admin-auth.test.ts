@@ -34,7 +34,7 @@ async function ageAllHits(seconds: number) {
 beforeEach(truncateAll);
 afterEach(() => vi.unstubAllEnvs());
 
-describe("AU-01 / AU-02 credentials", () => {
+describe("credentials", () => {
   it("accepts the right username and password", async () => {
     expect(await login(USER, PASSWORD)).toMatchObject({ name: "Admin" });
   });
@@ -63,7 +63,7 @@ describe("AU-01 / AU-02 credentials", () => {
     ["both empty", "", ""],
     ["only the username set", USER, undefined],
   ])(
-    "AU-02 with env %s, empty credentials never log in",
+    "with env %s, empty credentials never log in",
     async (_label, user, password) => {
       for (const [key, value] of [
         ["ADMIN_USERNAME", user],
@@ -79,7 +79,7 @@ describe("AU-01 / AU-02 credentials", () => {
   );
 });
 
-describe("AU-03 / AU-04 / AU-05 lockout after five failures in fifteen minutes", () => {
+describe("lockout after five failures in fifteen minutes", () => {
   it("four failures do not lock, and a success clears the count", async () => {
     await fail(4);
     expect(await login(USER, PASSWORD)).toMatchObject({ name: "Admin" });
@@ -119,7 +119,7 @@ describe("AU-03 / AU-04 / AU-05 lockout after five failures in fifteen minutes",
   });
 });
 
-describe("AU-12 hostile input", () => {
+describe("hostile input", () => {
   it.each([
     ["SQL", "' OR '1'='1' --", "' OR '1'='1' --"],
     ["script", "<script>alert(1)</script>", "<script>alert(1)</script>"],

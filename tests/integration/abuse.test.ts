@@ -55,7 +55,7 @@ afterEach(() => {
   vi.mocked(getServerSupabaseClient).mockReset();
 });
 
-describe("AB-02 oversized input is turned away before storage or email", () => {
+describe("oversized input is turned away before storage or email", () => {
   it.each([
     "name",
     "address",
@@ -104,7 +104,7 @@ describe("AB-02 oversized input is turned away before storage or email", () => {
   });
 });
 
-describe("AB-04 database metacharacters are just text", () => {
+describe("database metacharacters are just text", () => {
   it("are stored literally and the tables survive", async () => {
     const nasty = `Robert'); DROP TABLE bookings;--`;
     const result = await book(
@@ -123,7 +123,7 @@ describe("AB-04 database metacharacters are just text", () => {
   });
 });
 
-describe("AB-08 when the database is unreachable", () => {
+describe("when the database is unreachable", () => {
   it("booking shows a friendly error and sends nothing", async () => {
     goDown();
     const result = await submitBooking(sub() as never);

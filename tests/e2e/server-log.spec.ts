@@ -11,9 +11,7 @@ const logSize = () => statSync(SERVER_LOG).size;
 const logSince = (offset: number) =>
   readFileSync(SERVER_LOG).subarray(offset).toString("utf8");
 
-test("E2E-16 request-time pages do not log prerender errors", async ({
-  page,
-}) => {
+test("request-time pages do not log prerender errors", async ({ page }) => {
   const booking = await seedBooking();
   const start = logSize();
 

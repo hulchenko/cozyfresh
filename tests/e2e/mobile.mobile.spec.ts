@@ -12,7 +12,7 @@ import {
   openBookingForm,
 } from "./support/helpers";
 
-// E2E-11: the same journeys on a phone (Pixel 7, 412 px wide).
+// The same journeys on a phone (Pixel 7, 412 px wide).
 test.beforeEach(resetWorld);
 test.setTimeout(60_000);
 

@@ -21,7 +21,7 @@ beforeEach(() => {
   vi.mocked(signIn).mockReset();
 });
 
-describe("AU-02 login action", () => {
+describe("login action", () => {
   it("shows one generic message for any failure, including lockout", async () => {
     vi.mocked(signIn).mockImplementation(async () => {
       throw new AuthError("CredentialsSignin");

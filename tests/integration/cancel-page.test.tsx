@@ -34,7 +34,7 @@ beforeEach(async () => {
 });
 afterEach(unfreezeClock);
 
-describe("E2E-07 the cancel page", () => {
+describe("the cancel page", () => {
   it("in good time it offers to cancel or keep the booking, with no warning", async () => {
     await seed();
     const html = await page();

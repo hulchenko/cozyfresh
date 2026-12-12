@@ -24,7 +24,7 @@ const PUBLIC = [
   "/terms",
 ];
 
-test.describe("PG-01 / PG-02 public pages", () => {
+test.describe("public pages", () => {
   for (const url of PUBLIC) {
     test(`${url} loads with a title and one main heading`, async ({ page }) => {
       const response = await page.goto(url);
@@ -50,7 +50,7 @@ test.describe("PG-01 / PG-02 public pages", () => {
   });
 });
 
-test.describe("PG-09 / PG-10 content and links", () => {
+test.describe("links", () => {
   test("every internal link on the public pages resolves", async ({
     page,
     request,
@@ -74,7 +74,7 @@ test.describe("PG-09 / PG-10 content and links", () => {
   });
 });
 
-test.describe("PG-11 / AU-11 / AB-10 nothing secret leaves the server", () => {
+test.describe("nothing secret leaves the server", () => {
   const secrets = () =>
     [
       process.env.SUPABASE_SERVICE_ROLE_KEY,
@@ -121,10 +121,10 @@ test.describe("PG-11 / AU-11 / AB-10 nothing secret leaves the server", () => {
   });
 });
 
-test.describe("E2E-12 accessibility", () => {
+test.describe("accessibility", () => {
   // Serious and critical problems fail the build. Colour contrast is excluded
   // for now: the brand green on white/cream falls short of WCAG AA in several
-  // places, which is a design decision (see docs/test-plan.md, known findings).
+  // places, which is a design decision.
   // label-content-name-mismatch comes from react-day-picker's own day buttons
   // ("1" shown, "Thursday, October 1st, 2026" announced).
   const KNOWN = new Set(["color-contrast", "label-content-name-mismatch"]);
@@ -187,7 +187,7 @@ test.describe("E2E-12 accessibility", () => {
   });
 });
 
-test.describe("E2E-13 page interactions", () => {
+test.describe("page interactions", () => {
   test("the skip link jumps to the main content", async ({ page }) => {
     await page.goto("/");
     await page.keyboard.press("Tab");

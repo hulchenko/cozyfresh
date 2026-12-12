@@ -66,7 +66,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("CR-01 / CR-02 who may call the cron routes", () => {
+describe("who may call the cron routes", () => {
   it.each([
     ["no header", null],
     ["wrong secret", "Bearer nope"],
@@ -89,7 +89,7 @@ describe("CR-01 / CR-02 who may call the cron routes", () => {
     ["empty", "", "Bearer "],
     ["empty with no header", "", null],
   ])(
-    "CR-02 with CRON_SECRET %s, the header %j is refused",
+    "with CRON_SECRET %s, the header %j is refused",
     async (_label, secret, header) => {
       if (secret === undefined) vi.stubEnv("CRON_SECRET", undefined as never);
       else vi.stubEnv("CRON_SECRET", secret);
@@ -108,7 +108,7 @@ describe("CR-01 / CR-02 who may call the cron routes", () => {
     }
   );
 
-  it("CR-13 only GET is exposed", () => {
+  it("only GET is exposed", () => {
     expect(
       Object.keys(remindersRoute).filter((k) =>
         /^(POST|PUT|PATCH|DELETE)$/.test(k)
@@ -117,7 +117,7 @@ describe("CR-01 / CR-02 who may call the cron routes", () => {
   });
 });
 
-describe("CR-03 / CR-09 sending reminders", () => {
+describe("sending reminders", () => {
   it("emails tomorrow's active booking once and records it", async () => {
     const booking = await seed({ customer_email: "anna@example.com" });
     const res = await runReminders();
@@ -130,20 +130,20 @@ describe("CR-03 / CR-09 sending reminders", () => {
     expect((await row(booking.id)).reminder_sent_at).not.toBeNull();
   });
 
-  it("CR-11 the reminder links to that booking's cancel page", async () => {
+  it("the reminder links to that booking's cancel page", async () => {
     const booking = await seed({ customer_email: "anna@example.com" });
     await runReminders();
     const html = await render(emailsTo("anna@example.com")[0].react as never);
     expect(html).toContain(`/cancel/${booking.cancellation_token}`);
   });
 
-  it("CR-09 with nothing to send it still succeeds", async () => {
+  it("with nothing to send it still succeeds", async () => {
     const res = await runReminders();
     expect(await res.json()).toEqual({ success: true, result: "none" });
   });
 });
 
-describe("CR-04 never twice", () => {
+describe("never twice", () => {
   it("running it again sends nothing more", async () => {
     await seed({ customer_email: "anna@example.com" });
     await runReminders();
@@ -159,7 +159,7 @@ describe("CR-04 never twice", () => {
   });
 });
 
-describe("CR-05 / CR-06 a failed send is retried next run", () => {
+describe("a failed send is retried next run", () => {
   it("is not marked as sent and goes out on the next run", async () => {
     const booking = await seed({ customer_email: "anna@example.com" });
     failFor("anna@example.com");
@@ -174,7 +174,7 @@ describe("CR-05 / CR-06 a failed send is retried next run", () => {
   });
 });
 
-describe("CR-07 who gets a reminder", () => {
+describe("who gets a reminder", () => {
   it.each([
     ["cancelled", TOMORROW, { status: "cancelled" }],
     ["completed", TOMORROW, { status: "completed" }],
@@ -191,7 +191,7 @@ describe("CR-07 who gets a reminder", () => {
   });
 });
 
-describe("CR-08 'tomorrow' follows the Edmonton calendar", () => {
+describe("'tomorrow' follows the Edmonton calendar", () => {
   it.each([
     [
       "03:00 on the 3rd (the cron)",
@@ -214,7 +214,7 @@ describe("CR-08 'tomorrow' follows the Edmonton calendar", () => {
   });
 });
 
-describe("CR-10 storage trouble", () => {
+describe("storage trouble", () => {
   it("a database error is a 500 and sends nothing", async () => {
     vi.mocked(bookingStore.getTomorrowBooking).mockRejectedValueOnce(
       new Error("db down")
@@ -240,7 +240,7 @@ describe("CR-10 storage trouble", () => {
   });
 });
 
-describe("CR-12 keepalive", () => {
+describe("keepalive", () => {
   it("an authorised call adds one row", async () => {
     const res = await call(
       keepalive,

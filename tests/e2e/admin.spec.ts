@@ -4,8 +4,8 @@ import { adminLogin, resetWorld } from "./support/helpers";
 test.beforeEach(resetWorld);
 test.setTimeout(60_000);
 
-test.describe("AU / E2E-08 signing in", () => {
-  test("AU-07 the dashboard needs a login and returns you there afterwards", async ({
+test.describe("signing in", () => {
+  test("the dashboard needs a login and returns you there afterwards", async ({
     page,
   }) => {
     await page.goto("/admin/dashboard");
@@ -16,7 +16,7 @@ test.describe("AU / E2E-08 signing in", () => {
     await expect(page).toHaveURL(/\/admin\/dashboard/);
   });
 
-  test("AU-09 signing out ends the session", async ({ page }) => {
+  test("signing out ends the session", async ({ page }) => {
     await adminLogin(page);
     await expect(page).toHaveURL(/\/admin\/dashboard/);
     await page.getByRole("button", { name: "Sign Out" }).click();
@@ -25,7 +25,7 @@ test.describe("AU / E2E-08 signing in", () => {
     await expect(page).toHaveURL(/\/admin\/login/);
   });
 
-  test("AU-10 the auth endpoints grant nothing without credentials", async ({
+  test("the auth endpoints grant nothing without credentials", async ({
     page,
     request,
   }) => {
