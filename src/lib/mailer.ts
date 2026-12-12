@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 import type { ReactElement } from "react";
-import { Booking } from "@/types/database";
+import type { Booking } from "@/types/database";
 import BookingConfirmationEmail from "@/emails/booking-confirmation";
 import CancellationEmail from "@/emails/cancellation";
 import ReminderEmail from "@/emails/reminder";
@@ -41,19 +41,19 @@ async function send(label: string, email: Email): Promise<void> {
   }
 }
 
-const cancellationUrl = (booking: Booking) =>
+const cancelLinkFor = (booking: Booking) =>
   `${BASE_URL}/cancel/${booking.cancellation_token}`;
 
 const shortDate = (booking: Booking) =>
   formatDate(booking.booking_date, "short");
 
 export const sendBookingConfirmation = (booking: Booking) =>
-  send("confirmation", {
+  send("booking confirmation", {
     to: booking.customer_email,
     subject: "Your CozyFresh booking is confirmed",
     react: BookingConfirmationEmail({
       booking,
-      cancellationUrl: cancellationUrl(booking),
+      cancellationUrl: cancelLinkFor(booking),
     }),
   });
 
@@ -70,12 +70,12 @@ export const sendReminderEmail = (booking: Booking) =>
     subject: "Your CozyFresh cleaning is tomorrow",
     react: ReminderEmail({
       booking,
-      cancellationUrl: cancellationUrl(booking),
+      cancellationUrl: cancelLinkFor(booking),
     }),
   });
 
 export const sendAdminBookingNotification = (booking: Booking) =>
-  send("admin notification", {
+  send("admin booking notification", {
     to: ADMIN_EMAIL,
     subject: `🔔 New Booking: ${booking.customer_name} - ${shortDate(booking)}`,
     react: AdminBookingNotification({ booking }),
