@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { UnderlineDecoration } from "@/components/icons";
-import { TYPOGRAPHY, SECTION, HIGHLIGHT } from "@/lib/styles";
+import { Text } from "@/components/ui/text";
+import { SECTION, HIGHLIGHT } from "@/lib/styles";
 
 const FOUNDERS = [
   {
@@ -25,7 +26,7 @@ export function AboutSection() {
       <div className={SECTION.container}>
         {/* Header */}
         <div className="text-center mb-4 sm:mb-8">
-          <h2 id="about-heading" className={TYPOGRAPHY.h2}>
+          <Text role="heading" id="about-heading">
             The two of{" "}
             <span className={HIGHLIGHT.wrapper}>
               us
@@ -34,11 +35,11 @@ export function AboutSection() {
                 strokeWidth="10"
               />
             </span>
-          </h2>
-          <p className={TYPOGRAPHY.subtitle}>
+          </Text>
+          <Text role="body" className={SECTION.subtitle}>
             We started CozyFresh to clean homes the way we&apos;d want ours
             cleaned
-          </p>
+          </Text>
         </div>
 
         {/* Founders */}
@@ -56,15 +57,15 @@ export function AboutSection() {
                 />
               </div>
               <figcaption className="pt-3 sm:pt-5">
-                <h3 className="flex items-baseline gap-3 text-lg sm:text-2xl font-semibold tracking-tight text-foreground">
+                <Text role="subheading" className="flex items-baseline gap-3">
                   {name}
                   <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                     Co-founder
                   </span>
-                </h3>
-                <p className={`${TYPOGRAPHY.body} mt-2 text-sm sm:text-base`}>
+                </Text>
+                <Text role="body" className="mt-2">
                   {bio}
-                </p>
+                </Text>
               </figcaption>
             </figure>
           ))}

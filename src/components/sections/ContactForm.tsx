@@ -138,12 +138,12 @@ export function ContactForm() {
       {/* Status messages with aria-live for screen readers */}
       <div aria-live="polite" aria-atomic="true">
         {!pending && state.status === "success" && (
-          <p className="text-[15px] text-primary font-medium" role="status">
+          <p className="text-sm text-primary font-medium" role="status">
             Thanks! Your message was sent.
           </p>
         )}
         {!pending && state.status === "error" && !state.errors && (
-          <p className="text-[15px] text-destructive font-medium" role="alert">
+          <p className="text-sm text-destructive font-medium" role="alert">
             {state.formError ??
               "Something went wrong. Please try again or call us."}
           </p>

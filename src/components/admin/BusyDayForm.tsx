@@ -104,7 +104,7 @@ export function BusyDayForm({ bookedDates, blockedDates }: BusyDayFormProps) {
             endMonth={lastDay}
           />
         </div>
-        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted-foreground">
+        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
           <Legend className="bg-primary/25" label="Has a booking" />
           <Legend className="bg-highlight" label="Marked busy" />
           <Legend className="border-2 border-primary" label="Selected" />

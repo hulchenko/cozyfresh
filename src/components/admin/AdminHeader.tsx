@@ -3,6 +3,7 @@ import { LogOut } from "lucide-react";
 import { logoutAdmin } from "@/actions/admin";
 import { Button } from "@/components/ui/button";
 import type { BookingStatus } from "@/types/database";
+import { Text } from "@/components/ui/text";
 
 export type AdminSection = "bookings" | "calendar";
 
@@ -32,7 +33,7 @@ const INACTIVE =
   "bg-card text-muted-foreground hover:bg-background hover:text-foreground";
 
 function sectionTab(isActive: boolean) {
-  return `flex-1 sm:flex-none sm:min-w-[140px] py-2.5 px-4 rounded-md font-semibold text-[15px] text-center transition-colors ${
+  return `flex-1 sm:flex-none sm:min-w-[140px] py-2.5 px-4 rounded-md font-semibold text-sm text-center transition-colors ${
     isActive
       ? "border border-foreground bg-card text-foreground"
       : `border border-transparent ${INACTIVE}`
@@ -49,7 +50,9 @@ export function AdminHeader({
     <div className="sticky top-0 z-40 bg-muted border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between py-4 border-b border-border">
-          <h1 className="text-xl font-bold text-foreground">Admin Dashboard</h1>
+          <Text role="subheading" as="h1">
+            Admin Dashboard
+          </Text>
           <form action={logoutAdmin}>
             <Button
               type="submit"
@@ -100,7 +103,7 @@ export function AdminHeader({
                   key={tab.status}
                   href={`/admin/dashboard?section=bookings&status=${tab.status}`}
                   aria-current={isActive ? "page" : undefined}
-                  className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium text-[15px] text-center transition-colors ${
+                  className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium text-sm text-center transition-colors ${
                     isActive ? tab.active : INACTIVE
                   }`}
                 >

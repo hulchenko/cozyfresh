@@ -39,7 +39,7 @@ export function BookingCard({ booking }: { booking: Booking }) {
               {formatDate(booking.booking_date, "full")}
             </span>
           </div>
-          <div className="space-y-0.5 text-[13px] text-muted-foreground">
+          <div className="space-y-0.5 text-sm text-muted-foreground">
             <p>
               Booked on{" "}
               {formatDate(businessDate(new Date(booking.created_at)), "full")}
@@ -50,7 +50,7 @@ export function BookingCard({ booking }: { booking: Booking }) {
 
       {warnings.length > 0 && (
         <ul
-          className="space-y-1 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-[13px] text-destructive"
+          className="space-y-1 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive"
           role="status"
         >
           {warnings.map((warning) => (
@@ -116,13 +116,13 @@ export function BookingCard({ booking }: { booking: Booking }) {
       {/* Service Details - Expandable */}
       <details className="group pt-3 border-t border-border">
         <summary className="flex cursor-pointer list-none items-center justify-between hover:text-primary transition-colors [&::-webkit-details-marker]:hidden">
-          <p className="text-[13px] text-muted-foreground font-medium">
+          <p className="text-sm text-muted-foreground font-medium">
             Full Service Details
           </p>
           <ChevronDown className="w-4 h-4 text-muted-foreground transition-transform group-open:rotate-180" />
         </summary>
 
-        <div className="mt-3 text-[13px]">
+        <div className="mt-3 text-sm">
           <AdminBookingSummary
             groups={[groups.cleaning, groups.instructions]}
             price={price}

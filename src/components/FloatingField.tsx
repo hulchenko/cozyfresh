@@ -28,7 +28,7 @@ export function FloatingField({
       {error && (
         <p
           id={`${id}-error`}
-          className="mt-1 text-[13px] text-destructive"
+          className="mt-1 text-sm text-destructive"
           role="alert"
         >
           {error}

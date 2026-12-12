@@ -103,7 +103,7 @@ export function ContactSection({
           aria-invalid={errors.city ? true : undefined}
           value={formData.city}
           onChange={(e) => updateField("city", e.target.value as City)}
-          className="h-12 py-0 pl-3 text-base md:text-[15px]"
+          className="h-12 py-0 pl-3 text-base md:text-sm"
         >
           {CITIES.map((city) => (
             <option key={city} value={city}>
@@ -121,7 +121,7 @@ export function ContactSection({
           <p
             id="city-error"
             role="alert"
-            className="mt-1 text-[13px] text-destructive"
+            className="mt-1 text-sm text-destructive"
           >
             {errors.city}
           </p>

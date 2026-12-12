@@ -14,7 +14,7 @@ import {
   COMPANY_SMS_HREF,
   SOCIAL_LINKS,
 } from "@/lib/constants";
-import { TYPOGRAPHY } from "@/lib/styles";
+import { Text } from "@/components/ui/text";
 
 const SOCIALS = [
   { label: "Instagram", href: SOCIAL_LINKS.instagram, Icon: InstagramIcon },
@@ -41,14 +41,14 @@ export function Footer() {
             <div className="text-base font-bold text-foreground">
               {COMPANY_NAME}
             </div>
-            <p className={TYPOGRAPHY.bodyTiny}>
-              © {copyRightYear} All rights reserved.
-            </p>
+            <Text role="small">© {copyRightYear} All rights reserved.</Text>
           </div>
         </div>
 
-        <div
-          className={`flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-x-5 ${TYPOGRAPHY.bodyTiny}`}
+        <Text
+          role="small"
+          as="div"
+          className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-x-5"
         >
           <div className="flex items-center gap-1.5 sm:gap-5">
             <div className="flex items-center gap-1.5 md:gap-3">
@@ -93,7 +93,7 @@ export function Footer() {
               Admin
             </Link>
           </div>
-        </div>
+        </Text>
       </div>
     </footer>
   );

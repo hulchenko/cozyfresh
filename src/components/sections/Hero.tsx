@@ -8,7 +8,8 @@ import {
 } from "@/components/icons";
 import { HeroCarousel } from "@/components/sections/HeroCarousel";
 import { reviews } from "@/lib/reviews";
-import { TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
+import { HIGHLIGHT } from "@/lib/styles";
+import { Text } from "@/components/ui/text";
 import { GOOGLE_BUSINESS_URL } from "@/lib/constants";
 
 export function Hero() {
@@ -23,16 +24,18 @@ export function Hero() {
           {/* Content Side */}
           <div className="space-y-4 sm:space-y-6 lg:max-w-none max-w-4xl mx-auto lg:mx-0 text-center lg:text-left">
             {/* Badge */}
-            <div
-              className={`hidden sm:inline-flex items-center px-4 py-2 bg-primary/10 border border-primary/30 rounded-full text-primary ${TYPOGRAPHY.badge}`}
+            <Text
+              role="badge"
+              as="div"
+              className="hidden sm:inline-flex items-center px-4 py-2 bg-primary/10 border border-primary/30 rounded-full text-primary"
             >
               <CheckIcon className="w-4 h-4 mr-2" />
               Calgary&apos;s trusted cleaning service
-            </div>
+            </Text>
 
             {/* Main Heading */}
             <div className="space-y-3">
-              <h1 className={`${TYPOGRAPHY.h1} text-foreground`}>
+              <Text role="title">
                 Your home, in
                 <br />
                 <span className={`${HIGHLIGHT.wrapper} text-primary`}>
@@ -40,27 +43,26 @@ export function Hero() {
                   <UnderlineDecoration className={HIGHLIGHT.underline} />
                 </span>{" "}
                 hands.
-              </h1>
-              <p
-                className={`${TYPOGRAPHY.bodyLarge} max-w-lg lg:max-w-lg mx-auto lg:mx-0`}
+              </Text>
+              <Text
+                role="body"
+                className="max-w-lg lg:max-w-lg mx-auto lg:mx-0"
               >
                 We show up on time, bring our own supplies, and listen to how
                 you like things done.
-              </p>
+              </Text>
             </div>
 
             {/* Stats */}
             <div className="flex items-center justify-center lg:justify-start space-x-6 py-0 sm:py-3">
               <div className="text-center">
-                <div className={TYPOGRAPHY.stat}>2</div>
-                <div className={TYPOGRAPHY.bodySmall}>
-                  Cleaners at every visit
-                </div>
+                <Text role="stat">2</Text>
+                <Text role="small">Cleaners at every visit</Text>
               </div>
               <div className="w-px h-12 bg-border"></div>
               <div className="text-center">
-                <div className={TYPOGRAPHY.stat}>500+</div>
-                <div className={TYPOGRAPHY.bodySmall}>Homes cleaned</div>
+                <Text role="stat">500+</Text>
+                <Text role="small">Homes cleaned</Text>
               </div>
               <div className="w-px h-12 bg-border"></div>
               <a
@@ -69,8 +71,8 @@ export function Hero() {
                 rel="noopener noreferrer"
                 className="text-center hover:opacity-80 transition-opacity"
               >
-                <div className={TYPOGRAPHY.stat}>{rating}★</div>
-                <div className={TYPOGRAPHY.bodySmall}>Google reviews</div>
+                <Text role="stat">{rating}★</Text>
+                <Text role="small">Google reviews</Text>
               </a>
             </div>
 
@@ -102,20 +104,20 @@ export function Hero() {
 
             {/* Trust Indicators */}
             <div className="flex items-center justify-center lg:justify-start gap-2 sm:gap-0 sm:space-x-4 pt-0 sm:pt-2">
-              <div className="flex items-center text-sm sm:text-[15px] text-muted-foreground">
+              <Text role="small" className="flex items-center">
                 <CheckIcon className="hidden sm:block w-4 h-4 mr-2 text-primary" />
                 Insured and bonded
-              </div>
+              </Text>
               <span
                 aria-hidden="true"
                 className="sm:hidden text-muted-foreground/60"
               >
                 ·
               </span>
-              <div className="flex items-center text-sm sm:text-[15px] text-muted-foreground">
+              <Text role="small" className="flex items-center">
                 <CheckIcon className="hidden sm:block w-4 h-4 mr-2 text-primary" />
                 Professional equipment
-              </div>
+              </Text>
             </div>
           </div>
 
@@ -137,9 +139,7 @@ export function Hero() {
                   <div className="font-semibold text-foreground">
                     Quality guaranteed
                   </div>
-                  <div className="text-[15px] text-muted-foreground">
-                    100% satisfaction
-                  </div>
+                  <Text role="small">100% satisfaction</Text>
                 </div>
               </div>
             </div>

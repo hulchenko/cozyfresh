@@ -229,7 +229,7 @@ export function ExtrasDialog({
               <button
                 type="button"
                 onClick={removeCustomService}
-                className="text-[13px] font-semibold text-destructive underline underline-offset-2"
+                className="text-sm font-semibold text-destructive underline underline-offset-2"
               >
                 Remove
               </button>
@@ -265,7 +265,7 @@ export function ExtrasDialog({
             />
             {problem?.field === "customServiceMinutes" && (
               <p
-                className="text-[13px] text-destructive"
+                className="text-sm text-destructive"
                 role="alert"
                 data-invalid="true"
               >

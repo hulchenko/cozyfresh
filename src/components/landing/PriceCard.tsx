@@ -8,7 +8,7 @@ export function PriceCard() {
         <p className="text-3xl font-extrabold leading-none tracking-tight text-primary">
           From {PRICING_DISPLAY.minimumCharge}
         </p>
-        <p className="text-right text-[13px] leading-snug text-muted-foreground">
+        <p className="text-right text-sm leading-snug text-muted-foreground">
           2 cleaners · {PRICING_DISPLAY.minimumHours}-hr min
           <br />
           then {PRICING_DISPLAY.totalHourly}/hr
