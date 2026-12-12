@@ -11,7 +11,7 @@ export default defineConfig({
     include: ["tests/**/*.test.{ts,tsx}"],
     passWithNoTests: true,
     globalSetup: ["tests/setup/global.ts"],
-    setupFiles: ["tests/setup/index.ts"],
+    setupFiles: ["tests/setup/index.ts", "tests/setup/dom.ts"],
     fileParallelism: false,
     server: { deps: { inline: [/next-auth/, /@auth\/core/] } },
     env: loadTestEnv(),
@@ -24,10 +24,10 @@ export default defineConfig({
         autoUpdate: process.env.CI
           ? false
           : (newThreshold) => Math.floor(newThreshold),
-        statements: 61,
-        branches: 60,
-        functions: 52,
-        lines: 61,
+        statements: 79,
+        branches: 82,
+        functions: 74,
+        lines: 79,
       },
     },
   },
