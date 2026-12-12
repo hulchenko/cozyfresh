@@ -105,24 +105,6 @@ describe("the big example", () => {
     });
   });
 
-  it("lists what gets cleaned, in plain words", () => {
-    expect(v.rooms).toEqual([
-      "1 bedroom",
-      "3 bathrooms",
-      "Main floor: All areas",
-    ]);
-    expect(v.extras).toEqual([
-      "Laundry room",
-      "Basement",
-      "7 staircases",
-      "Fridge (full)",
-      "Oven",
-      "Blinds · 6 windows",
-      "6 bedsheet changes",
-      "4 windows",
-    ]);
-  });
-
   it("lists what you pay, grouped", () => {
     expect(v.lines).toEqual([
       {
@@ -144,32 +126,11 @@ describe("the big example", () => {
 });
 
 describe("what is left out", () => {
-  it("a plain clean has one line and no extras", () => {
+  it("a plain clean has one line", () => {
     const v = view();
-    expect(v.rooms).toEqual(["2 bedrooms", "1 bathroom"]);
-    expect(v.extras).toEqual([]);
     expect(v.lines.map((l) => l.key)).toEqual(["cleaning"]);
     expect(v.lines[0].cents).toBe(18000);
     expect(v.lines[0].detail).toBe("2 cleaners · about 2 h");
-  });
-
-  it("names the main floor areas that were picked, in the table's order", () => {
-    expect(view({ mainFloor: ["pantry", "kitchen"] }).rooms).toContain(
-      "Main floor: Kitchen, Pantry"
-    );
-    expect(view({ mainFloor: ["entrance-hallways"] }).rooms).toContain(
-      "Main floor: Entrance and hallways"
-    );
-  });
-
-  it("lists a custom service by name only once it has a time", () => {
-    expect(view().extras).not.toContain("Custom service");
-    expect(
-      view({
-        customServiceDescription: "Bag up the garbage",
-        customServiceMinutes: 60,
-      }).extras
-    ).toContain("Custom service");
   });
 
   it("no travel line in Calgary, no pet line without pets", () => {
@@ -194,23 +155,6 @@ describe("what is left out", () => {
       detail: "1 × 2-seater · 1 × chair",
       cents: 11000,
     });
-  });
-});
-
-describe("singular and plural", () => {
-  it("says one of a thing in the singular", () => {
-    const v = view({
-      staircases: 1,
-      bedsheetChanges: 1,
-      windows: 1,
-      blindsWindows: 1,
-    });
-    expect(v.extras).toEqual([
-      "1 staircase",
-      "Blinds · 1 window",
-      "1 bedsheet change",
-      "1 window",
-    ]);
   });
 });
 
@@ -257,7 +201,7 @@ describe("across many journeys", () => {
       expect(v.lines.reduce((sum, line) => sum + line.cents, 0)).toBe(
         v.subtotalCents
       );
-      const words = [...v.rooms, ...v.extras, ...v.lines.map((l) => l.label)];
+      const words = v.lines.map((l) => l.label);
       for (const word of words) expect(word).not.toMatch(/\bmin\b/i);
       for (const line of v.lines.filter((l) => l.key !== "cleaning")) {
         expect(line.detail ?? "").not.toMatch(/\bmin\b/i);

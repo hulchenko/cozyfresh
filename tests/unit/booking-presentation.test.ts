@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PRICING_CONFIG } from "@/lib/pricing-config";
 import { describeBooking, estimateChips } from "@/lib/booking-presentation";
-import { makeBookingRow, makeDetails } from "../helpers/fixtures";
+import { BIG, makeBookingRow, makeDetails } from "../helpers/fixtures";
 
 const WHOLE = [
   "kitchen",
@@ -219,7 +219,6 @@ describe("the price", () => {
     const { price } = describeBooking(FULL);
     expect(price).toMatchObject({
       time: "About 15 h 15 min",
-      beforeGst: "$1,832.50",
     });
     expect(price.lines).toEqual([
       { label: "Before GST", value: "$1,832.50" },
@@ -253,21 +252,76 @@ describe("the price", () => {
 });
 
 describe("the estimate card's chips", () => {
-  const details = makeDetails({
-    bedrooms: 3,
-    bathrooms: 2,
-    mainFloor: ["kitchen", "pantry"],
-    petHairLevel: "heavy",
-    blindsWindows: 4,
-    windows: 6,
-    cleanOven: true,
-    customServiceMinutes: 30,
-  });
+  const chips = (overrides = {}) => estimateChips(makeDetails(overrides));
 
   it("names rooms and extras in the estimate's order, without pet hair", () => {
-    expect(estimateChips(details)).toEqual({
+    expect(
+      chips({
+        bedrooms: 3,
+        bathrooms: 2,
+        mainFloor: ["pantry", "kitchen"],
+        petHairLevel: "heavy",
+        blindsWindows: 4,
+        windows: 6,
+        cleanOven: true,
+        customServiceMinutes: 30,
+      })
+    ).toEqual({
       rooms: ["3 bedrooms", "2 bathrooms", "Main floor: Kitchen, Pantry"],
       extras: ["Oven", "Custom service", "Blinds · 4 windows", "6 windows"],
     });
+  });
+
+  it("lists everything on a big home, in plain words", () => {
+    const { rooms, extras } = chips(BIG);
+    expect(rooms).toEqual([
+      "1 bedroom",
+      "3 bathrooms",
+      "Main floor: All areas",
+    ]);
+    expect(extras).toEqual([
+      "Laundry room",
+      "Basement",
+      "7 staircases",
+      "Fridge (full)",
+      "Oven",
+      "Blinds · 6 windows",
+      "6 bedsheet changes",
+      "4 windows",
+    ]);
+  });
+
+  it("leaves out what was not asked for, and says one in the singular", () => {
+    expect(chips()).toEqual({
+      rooms: ["2 bedrooms", "1 bathroom"],
+      extras: [],
+    });
+    expect(
+      chips({ staircases: 1, bedsheetChanges: 1, windows: 1, blindsWindows: 1 })
+        .extras
+    ).toEqual([
+      "1 staircase",
+      "Blinds · 1 window",
+      "1 bedsheet change",
+      "1 window",
+    ]);
+  });
+
+  it("agrees with the booking's own cleaning list", () => {
+    const { cleaning } = describe_({
+      main_floor: ["kitchen", "pantry"],
+      has_basement: true,
+      clean_oven: true,
+    });
+    const { rooms, extras } = chips({
+      mainFloor: ["kitchen", "pantry"],
+      hasBasement: true,
+      cleanOven: true,
+    });
+    expect(rooms).toEqual([
+      ...cleaning.rooms,
+      `Main floor: ${cleaning.mainFloor}`,
+    ]);
+    expect(extras.sort()).toEqual(cleaning.extras.sort());
   });
 });

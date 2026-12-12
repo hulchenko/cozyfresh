@@ -44,7 +44,7 @@ export default async function ThankYouPage({
     { label: "Start time", value: visit.startTime },
     { label: "Address", value: visit.address },
     ...(visit.repeat ? [{ label: "Repeat", value: visit.repeat }] : []),
-    { label: "Estimate", value: `${price.beforeGst} + GST` },
+    { label: "Estimate", value: `${price.lines[0].value} + GST` },
     ...(booking.billable_hours > 0
       ? [{ label: "Time", value: price.time }]
       : []),

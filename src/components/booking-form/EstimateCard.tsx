@@ -6,8 +6,10 @@ import { useRef, type ReactNode } from "react";
 import { CheckIcon } from "@/components/icons";
 import { closeOnBackdropClick } from "@/components/booking-form/ModalDialog";
 import { FieldGroupTitle } from "@/components/booking-form/FieldGroupTitle";
+import { estimateChips } from "@/lib/booking-presentation";
 import { formatCents, formatDuration, type Estimate } from "@/lib/estimate";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";
+import type { BookingDetails } from "@/types/booking";
 
 const TRUST_POINTS = [
   "No deposit, pay after the clean",
@@ -19,12 +21,13 @@ const TEAM_PHOTOS = ["/images/staff-1.webp", "/images/staff-2.webp"];
 
 interface EstimateProps {
   estimate: Estimate;
+  details: BookingDetails;
 }
 
 function Heading({
   estimate,
   onClose,
-}: EstimateProps & { onClose?: () => void }) {
+}: Pick<EstimateProps, "estimate"> & { onClose?: () => void }) {
   return (
     <div className="flex items-start justify-between gap-3">
       <div>
@@ -80,7 +83,7 @@ function Chips({ items, tone }: { items: string[]; tone: "room" | "extra" }) {
   );
 }
 
-function TimeWorking({ estimate }: EstimateProps) {
+function TimeWorking({ estimate }: Pick<EstimateProps, "estimate">) {
   const { time } = estimate;
   return (
     <details className="rounded-lg border border-dashed border-border bg-background px-3 py-2.5 text-[13.5px]">
@@ -144,7 +147,8 @@ function FinePrint() {
 }
 
 /** What gets cleaned, what you pay, and the working behind the time. */
-function Details({ estimate }: EstimateProps) {
+function Details({ estimate, details }: EstimateProps) {
+  const { rooms, extras } = estimateChips(details);
   return (
     <>
       <section aria-labelledby="clean-heading">
@@ -155,8 +159,8 @@ function Details({ estimate }: EstimateProps) {
           What we&apos;ll clean
         </h3>
         <ul className="flex flex-wrap gap-1.5">
-          <Chips items={estimate.rooms} tone="room" />
-          <Chips items={estimate.extras} tone="extra" />
+          <Chips items={rooms} tone="room" />
+          <Chips items={extras} tone="extra" />
         </ul>
       </section>
 
@@ -195,14 +199,14 @@ function Details({ estimate }: EstimateProps) {
   );
 }
 
-export function EstimateCard({ estimate }: EstimateProps) {
+export function EstimateCard({ estimate, details }: EstimateProps) {
   return (
     <aside
       aria-label="Your estimate"
       className="sticky top-24 space-y-5 rounded-2xl border border-border bg-card p-5 shadow-soft"
     >
       <Heading estimate={estimate} />
-      <Details estimate={estimate} />
+      <Details estimate={estimate} details={details} />
       <FinePrint />
 
       <ul className="space-y-1.5 text-sm text-muted-foreground">
@@ -240,6 +244,7 @@ export function EstimateCard({ estimate }: EstimateProps) {
 
 export function EstimateBar({
   estimate,
+  details,
   children,
 }: EstimateProps & { children: ReactNode }) {
   const detailsRef = useRef<HTMLDialogElement>(null);
@@ -281,7 +286,7 @@ export function EstimateBar({
               estimate={estimate}
               onClose={() => detailsRef.current?.close()}
             />
-            <Details estimate={estimate} />
+            <Details estimate={estimate} details={details} />
             <p className="flex items-center gap-2 rounded-lg bg-accent px-3 py-2.5 text-sm font-bold text-accent-foreground">
               <CheckIcon className="size-4 shrink-0" /> No deposit. You pay
               after the clean.

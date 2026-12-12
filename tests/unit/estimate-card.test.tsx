@@ -7,15 +7,17 @@ import {
 import { estimate } from "@/lib/estimate";
 import { BIG, makeDetails } from "../helpers/fixtures";
 
-const big = estimate(makeDetails(BIG));
-const plain = estimate(makeDetails());
+const bigDetails = makeDetails(BIG);
+const plainDetails = makeDetails();
+const big = { estimate: estimate(bigDetails), details: bigDetails };
+const plain = { estimate: estimate(plainDetails), details: plainDetails };
 
 const surfaces = {
-  "the desktop card": (e: typeof big) =>
-    renderToStaticMarkup(<EstimateCard estimate={e} />),
-  "the phone sheet": (e: typeof big) =>
+  "the desktop card": (p: typeof big) =>
+    renderToStaticMarkup(<EstimateCard {...p} />),
+  "the phone sheet": (p: typeof big) =>
     renderToStaticMarkup(
-      <EstimateBar estimate={e}>
+      <EstimateBar {...p}>
         <button type="button">Continue</button>
       </EstimateBar>
     ),

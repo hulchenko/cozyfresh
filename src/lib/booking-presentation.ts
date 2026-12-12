@@ -38,7 +38,6 @@ export interface VisitDetails {
   date: string;
   startTime: string;
   address: string;
-  /** Null for a single visit. */
   repeat: string | null;
 }
 
@@ -58,7 +57,6 @@ export interface Instructions {
 
 export interface PriceBreakdown {
   time: string;
-  beforeGst: string;
   lines: PriceLine[];
 }
 
@@ -67,7 +65,6 @@ export interface BookingPresentation {
   cleaning: CleaningList;
   instructions: Instructions;
   price: PriceBreakdown;
-  /** The same values laid out as rows, for the emails and the admin pages. */
   groups: {
     visit: SummaryGroup;
     visitWithoutRepeat: SummaryGroup;
@@ -135,12 +132,10 @@ export function describeBooking(booking: Booking): BookingPresentation {
   };
 
   const money = storedEstimate(booking);
-  const beforeGst = formatCents(money.subtotalCents);
   const price: PriceBreakdown = {
     time: `About ${formatDuration(Math.round(booking.billable_hours * 60))}`,
-    beforeGst,
     lines: [
-      { label: "Before GST", value: beforeGst },
+      { label: "Before GST", value: formatCents(money.subtotalCents) },
       ...(money.travelFeeCents > 0
         ? [{ label: "Travel fee", value: formatCents(money.travelFeeCents) }]
         : []),

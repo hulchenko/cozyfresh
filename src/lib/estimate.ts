@@ -5,7 +5,6 @@ import {
   travelFeeDollars,
 } from "@/lib/pricing-config";
 import { upholsteryParts } from "@/lib/booking-wording";
-import { estimateChips } from "@/lib/booking-presentation";
 import {
   FridgeCondition,
   ServiceType,
@@ -31,8 +30,6 @@ export interface Estimate {
   travelFeeCents: number;
   totalCents: number;
   billableHours: number;
-  rooms: string[];
-  extras: string[];
   lines: EstimateLine[];
   upholsteryPrices: { key: UpholsteryKey; label: string }[];
   /** The working behind the cleaning line, shown only when asked for. */
@@ -164,7 +161,6 @@ export function estimate(details: BookingDetails): Estimate {
     travelFeeCents,
     totalCents: subtotalCents + gstCents,
     billableHours,
-    ...estimateChips(details),
     lines,
     upholsteryPrices: UPHOLSTERY_KINDS.map(({ key, name }) => ({
       key,
