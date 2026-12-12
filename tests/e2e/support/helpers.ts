@@ -1,6 +1,6 @@
 import "./env";
 import { expect, type Locator, type Page } from "@playwright/test";
-import { addDays, businessDate, isBookableDate } from "@/lib/business-calendar";
+import { addDays, businessDate } from "@/lib/business-calendar";
 import { estimate, formatCents } from "@/lib/estimate";
 import { CITY_LABELS } from "@/lib/pricing-config";
 import type { BookingDetails, City } from "@/types/booking";
@@ -451,19 +451,4 @@ export async function adminLogin(
   if (waitForDashboard && password === process.env.ADMIN_PASSWORD) {
     await page.waitForURL(/\/admin\/dashboard/);
   }
-}
-
-/** The last day the calendar lets a customer book. */
-export function lastBookableDate(): string {
-  let date = addDays(businessDate(), 100);
-  while (!isBookableDate(date)) date = addDays(date, -1);
-  return date;
-}
-
-/** The first Saturday that is bookable. */
-export function nextSaturday(): string {
-  let date = addDays(businessDate(), 2);
-  while (new Date(`${date}T00:00:00Z`).getUTCDay() !== 6)
-    date = addDays(date, 1);
-  return date;
 }

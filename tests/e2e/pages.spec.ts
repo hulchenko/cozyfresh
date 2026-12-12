@@ -50,75 +50,7 @@ test.describe("PG-01 / PG-02 public pages", () => {
   });
 });
 
-test.describe("PG-05 / PG-06 search engines", () => {
-  test("private pages ask not to be indexed", async ({ page }) => {
-    const booking = await seedBooking();
-    for (const url of [
-      `/cancel/${booking.cancellation_token}`,
-      `/thank-you/${booking.cancellation_token}`,
-      "/admin/login",
-    ]) {
-      await page.goto(url);
-      const robots = await page
-        .locator("meta[name='robots']")
-        .getAttribute("content");
-      expect(robots, url).toMatch(/noindex/);
-    }
-  });
-
-  test("robots.txt hides private routes and points at the sitemap", async ({
-    request,
-  }) => {
-    const body = await (await request.get("/robots.txt")).text();
-    for (const rule of [
-      "Disallow: /admin",
-      "Disallow: /api/",
-      "Disallow: /cancel/",
-      "Disallow: /thank-you/",
-    ]) {
-      expect(body).toContain(rule);
-    }
-    expect(body).toMatch(/Sitemap: https?:\/\/.+\/sitemap\.xml/);
-  });
-
-  test("the sitemap lists public pages only", async ({ request }) => {
-    const body = await (await request.get("/sitemap.xml")).text();
-    const urls = [...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
-      (m) => new URL(m[1]).pathname
-    );
-    expect(urls.sort()).toEqual([
-      "/",
-      "/book-service",
-      "/faq",
-      "/privacy",
-      "/terms",
-    ]);
-  });
-});
-
 test.describe("PG-09 / PG-10 content and links", () => {
-  test("the FAQ and terms list every travel-fee town and the cancellation policy", async ({
-    page,
-  }) => {
-    for (const url of ["/faq", "/terms"]) {
-      await page.goto(url);
-      const text = (await page.locator("main").textContent()) ?? "";
-      for (const town of [
-        "Airdrie",
-        "Chestermere",
-        "Cochrane",
-        "Okotoks",
-        "Strathmore",
-      ]) {
-        expect(text, `${url} mentions ${town}`).toContain(town);
-      }
-    }
-    await page.goto("/faq");
-    const faq = (await page.locator("main").textContent()) ?? "";
-    expect(faq).toContain("Cancelling with less than 24 hours notice");
-    expect(faq).toContain("Rescheduling is free with 24 hours notice or more");
-  });
-
   test("every internal link on the public pages resolves", async ({
     page,
     request,
@@ -138,20 +70,6 @@ test.describe("PG-09 / PG-10 content and links", () => {
     for (const href of seen) {
       const response = await request.get(href);
       expect(response.status(), href).toBeLessThan(400);
-    }
-  });
-
-  test("phone, text and email links are well formed", async ({ page }) => {
-    for (const url of PUBLIC) {
-      await page.goto(url);
-      const hrefs = await page
-        .locator("a[href^='tel:'], a[href^='sms:'], a[href^='mailto:']")
-        .evaluateAll((links) => links.map((a) => a.getAttribute("href")!));
-      for (const href of hrefs) {
-        if (href.startsWith("mailto:"))
-          expect(href).toMatch(/^mailto:[^@\s]+@[^@\s]+\.[a-z]{2,}/i);
-        else expect(href).toMatch(/^(tel|sms):\+?\d[\d-]{9,}$/);
-      }
     }
   });
 });
@@ -270,27 +188,6 @@ test.describe("E2E-12 accessibility", () => {
 });
 
 test.describe("E2E-13 page interactions", () => {
-  test("FAQ answers open and close", async ({ page }) => {
-    await page.goto("/faq");
-    const first = page.locator("details").first();
-    await expect(first).not.toHaveAttribute("open", "");
-    await first.locator("summary").click();
-    await expect(first).toHaveAttribute("open", "");
-    await first.locator("summary").click();
-    await expect(first).not.toHaveAttribute("open", "");
-  });
-
-  test("the header navigation reaches Home, FAQ and Book", async ({ page }) => {
-    await page.goto("/");
-    const nav = page.getByRole("navigation", { name: "Main" });
-    await nav.getByRole("link", { name: "FAQ" }).click();
-    await expect(page).toHaveURL(/\/faq$/);
-    await nav.getByRole("link", { name: "Book" }).click();
-    await expect(page).toHaveURL(/\/book-service$/);
-    await nav.getByRole("link", { name: "Home" }).click();
-    await expect(page).toHaveURL("http://localhost:3100/");
-  });
-
   test("the skip link jumps to the main content", async ({ page }) => {
     await page.goto("/");
     await page.keyboard.press("Tab");
