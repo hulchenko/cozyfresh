@@ -78,11 +78,7 @@ export function Hero() {
 
             {/* CTA Buttons */}
             <div className="mx-auto flex w-full max-w-lg flex-col gap-3 lg:mx-0">
-              <Button
-                size="lg"
-                className="h-auto w-full rounded-xl px-4 py-4 text-lg font-bold shadow-lift sm:py-5 sm:text-xl"
-                asChild
-              >
+              <Button size="lg" className="w-full shadow-lift" asChild>
                 <Link href="/book-service">
                   Pick a day that works
                   <ArrowRightIcon className="ml-2" />

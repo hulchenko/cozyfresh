@@ -1,8 +1,7 @@
 "use client";
 
-import { ChoiceGroup } from "@/components/booking-form/ChoiceGroup";
+import { Choice, ChoiceGroup } from "@/components/ui/choice";
 import { ErrorMessage } from "@/components/booking-form/ErrorMessage";
-import { ToggleTile } from "@/components/booking-form/ToggleTile";
 import { MAIN_FLOOR_LABELS } from "@/lib/booking-wording";
 import {
   chooseMainFloor,
@@ -68,14 +67,14 @@ export function MainFloorSection({
           value={choice}
           onChange={(next) => onChange(chooseMainFloor(next))}
           options={CHOICES}
-          layout="cards"
+          align="start"
           className="grid-cols-2 sm:grid-cols-3"
         />
         {choice === MainFloorChoice.PICK && (
           <fieldset className="grid grid-cols-2 gap-2">
             <legend className="sr-only">Main floor areas</legend>
             {AREAS.map(({ value, label }) => (
-              <ToggleTile
+              <Choice
                 key={value}
                 label={label}
                 checked={areas.includes(value)}

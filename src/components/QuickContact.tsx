@@ -2,7 +2,7 @@ import { MessengerCta } from "@/components/MessengerCta";
 import { SmsCta } from "@/components/SmsCta";
 import { cn } from "@/lib/utils";
 
-const CHAT_CTA_CLASS = "h-12 flex-1 px-4 text-base";
+const CHAT_CTA_CLASS = "flex-1 px-4";
 
 export function QuickContact({ className }: { className?: string }) {
   return (

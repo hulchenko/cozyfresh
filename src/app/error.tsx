@@ -22,7 +22,7 @@ export default function Error({
       actions={
         <>
           <Button onClick={reset}>Try again</Button>
-          <Button variant="outline" asChild>
+          <Button variant="secondary" asChild>
             <Link href="/">Back to home</Link>
           </Button>
         </>

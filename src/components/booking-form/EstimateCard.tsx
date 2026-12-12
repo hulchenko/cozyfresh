@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { Info, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useRef, type ReactNode } from "react";
 import { CheckIcon } from "@/components/icons";
 import { closeOnBackdropClick } from "@/components/booking-form/ModalDialog";
@@ -51,14 +52,14 @@ function Heading({
         </p>
       </div>
       {onClose && (
-        <button
-          type="button"
+        <Button
+          variant="secondary"
           aria-label="Close"
           onClick={onClose}
-          className="flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-primary text-primary hover:bg-muted"
+          className="w-11 shrink-0 rounded-full px-0"
         >
-          <X className="size-4" aria-hidden />
-        </button>
+          <X aria-hidden />
+        </Button>
       )}
     </div>
   );

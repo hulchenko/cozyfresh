@@ -1,12 +1,11 @@
 "use client";
 
 import { useState, useTransition, type ComponentProps } from "react";
-import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface ActionButtonProps extends Pick<
   ComponentProps<typeof Button>,
-  "variant" | "size" | "className"
+  "variant" | "className"
 > {
   /** A Server Action, usually bound to an id. */
   action: () => Promise<{ error?: string }>;
@@ -20,7 +19,6 @@ export function ActionButton({
   confirmMessage,
   children,
   variant,
-  size = "lg",
   className,
 }: ActionButtonProps) {
   const [pending, startTransition] = useTransition();
@@ -46,27 +44,21 @@ export function ActionButton({
       {confirming ? (
         <div className="flex items-center gap-2" role="alert">
           <span className="text-sm text-foreground">{confirmMessage}</span>
-          <Button size="sm" variant={variant} onClick={run}>
+          <Button variant={variant} onClick={run}>
             Yes
           </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => setConfirming(false)}
-          >
+          <Button variant="secondary" onClick={() => setConfirming(false)}>
             No
           </Button>
         </div>
       ) : (
         <Button
-          type="button"
-          size={size}
           variant={variant}
-          disabled={pending}
+          loading={pending}
           onClick={confirmMessage ? () => setConfirming(true) : run}
           className="w-full"
         >
-          {pending ? <Loader2 className="w-4 h-4 animate-spin" /> : children}
+          {children}
         </Button>
       )}
       {error && (

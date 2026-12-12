@@ -18,7 +18,7 @@ export function MessengerCta({ className }: { className?: string }) {
     <Button
       size="lg"
       className={cn(
-        "h-14 w-full text-lg px-8 border-0 text-white shadow-lift bg-messenger hover:text-white hover:brightness-110 [&_svg]:size-7",
+        "w-full border-0 bg-messenger text-white shadow-lift hover:bg-messenger hover:text-white hover:brightness-110 [&_svg]:size-7",
         className
       )}
       asChild

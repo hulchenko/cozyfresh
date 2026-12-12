@@ -56,3 +56,44 @@ Use the `Text` component from `src/components/ui/text.tsx`. Pick a role. Never p
 Each role starts at the phone size and grows on larger screens. Sizes use rem, so they follow the system text size.
 
 Use `as` to change the tag. The look does not change. Use `className` for layout only (margin, width, alignment), or to change the color.
+
+## Controls
+
+Use the shared controls. Do not write a raw `<button>`, `<input>` or `<textarea>`. Every control is at least 44px tall on phones (`min-h-11`). There are two sizes only: default and `lg`.
+
+Hover styles use Tailwind `hover:`. It only applies on devices that can hover, so touch screens never get stuck on a hover look.
+
+**Button** (`src/components/ui/button.tsx`)
+
+Variants: `primary` (default), `secondary`, `quiet`, `destructive`, `link`.
+
+```tsx
+<Button variant="secondary" size="lg" loading={pending}>Save</Button>
+<Button asChild><a href="/book">Book now</a></Button>
+```
+
+`loading` disables the button and shows a spinner. A plain button has `type="button"`. Pass `type="submit"` to submit a form.
+
+**Field** (`src/components/ui/field.tsx`)
+
+```tsx
+<Field
+  id="email"
+  label="Email"
+  hint="We send updates here"
+  error={errors.email}
+/>
+```
+
+The label floats. Use `multiline` for a text area. The error is announced to screen readers.
+
+**Choice** (`src/components/ui/choice.tsx`)
+
+```tsx
+<Choice label="Oven" checked={oven} onChange={setOven} />
+<ChoiceGroup name="size" legend="Size" value={size} onChange={setSize} options={options} />
+```
+
+`Choice` is a checkbox by default. Use `type="radio"` for one pick. `ChoiceGroup` wraps radio Choices.
+
+**Exceptions**: the carousel dots and the "Your estimate" opener are raw buttons. The Messenger button keeps its brand color.

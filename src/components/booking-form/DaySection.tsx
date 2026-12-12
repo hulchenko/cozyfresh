@@ -2,7 +2,7 @@
 
 import { CalendarDays } from "lucide-react";
 import { START_HOURS } from "@/lib/constants";
-import { ChoiceGroup } from "@/components/booking-form/ChoiceGroup";
+import { ChoiceGroup } from "@/components/ui/choice";
 import { ErrorMessage } from "@/components/booking-form/ErrorMessage";
 import { Calendar, getBookableRange } from "@/components/ui/calendar";
 import {

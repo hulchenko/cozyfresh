@@ -7,3 +7,11 @@
 **Surface**: A background that holds content, such as `background`, `card` or `muted`. Text on a surface uses a `foreground` role.
 
 **Text role**: The job a piece of text does, such as `heading` or `small`. Code picks a role from `src/components/ui/text.tsx` and never a size.
+
+**Control**: Anything a person taps or types into: a Button, a Field or a Choice. Every control is at least 44px tall.
+
+**Button**: The one shared button in `src/components/ui/button.tsx`. It has a variant and a size. It can show a loading state and render as a link.
+
+**Field**: A text box or text area with its label, help text and error text built in, from `src/components/ui/field.tsx`.
+
+**Choice**: A tappable tile that picks an option (checkbox or radio), from `src/components/ui/choice.tsx`. A `ChoiceGroup` is a set of Choices where one is picked.

@@ -8,17 +8,13 @@ import {
   PetHairLevel,
   UpdateField,
 } from "@/types/booking";
-import { ChoiceGroup } from "@/components/booking-form/ChoiceGroup";
-import {
-  FloatingField,
-  FLOATING_INPUT_CLASS,
-} from "@/components/FloatingField";
-import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Choice, ChoiceGroup } from "@/components/ui/choice";
+import { Field } from "@/components/ui/field";
 import { customServiceProblem, LIMITS } from "@/lib/validation";
 import { FieldGroupTitle } from "@/components/booking-form/FieldGroupTitle";
 import { ModalDialog } from "@/components/booking-form/ModalDialog";
 import { OptionalButton } from "@/components/booking-form/OptionalButton";
-import { ToggleTile } from "@/components/booking-form/ToggleTile";
 import { Counter } from "@/components/booking-form/Counter";
 import { formatCents, formatDuration, type Estimate } from "@/lib/estimate";
 import { PRICING_CONFIG } from "@/lib/pricing-config";
@@ -137,17 +133,17 @@ export function ExtrasDialog({
       <section>
         <FieldGroupTitle>Extra areas</FieldGroupTitle>
         <div className="grid grid-cols-2 gap-2">
-          <ToggleTile
+          <Choice
             label="Basement"
             checked={formData.hasBasement}
             onChange={(checked) => updateField("hasBasement", checked)}
           />
-          <ToggleTile
+          <Choice
             label="Laundry room"
             checked={formData.hasLaundryRoom}
             onChange={(checked) => updateField("hasLaundryRoom", checked)}
           />
-          <ToggleTile
+          <Choice
             label="Fridge"
             checked={hasFridge}
             onChange={(checked) =>
@@ -157,7 +153,7 @@ export function ExtrasDialog({
               )
             }
           />
-          <ToggleTile
+          <Choice
             label="Oven (deep clean)"
             checked={formData.cleanOven}
             onChange={(checked) => updateField("cleanOven", checked)}
@@ -172,7 +168,7 @@ export function ExtrasDialog({
               value={formData.fridge}
               onChange={(value) => updateField("fridge", value)}
               options={FRIDGE_OPTIONS}
-              layout="cards"
+              align="start"
               className="grid-cols-1 min-[480px]:grid-cols-2"
             />
           </div>
@@ -226,15 +222,15 @@ export function ExtrasDialog({
               <h3 className="text-sm font-semibold text-foreground">
                 Custom service
               </h3>
-              <button
-                type="button"
+              <Button
+                variant="link"
                 onClick={removeCustomService}
-                className="text-sm font-semibold text-destructive underline underline-offset-2"
+                className="text-destructive"
               >
                 Remove
-              </button>
+              </Button>
             </div>
-            <FloatingField
+            <Field
               id="customServiceDescription"
               label="Describe the task, e.g. garbage removal"
               error={
@@ -242,19 +238,12 @@ export function ExtrasDialog({
                   ? problem.message
                   : undefined
               }
-            >
-              <Input
-                className={FLOATING_INPUT_CLASS}
-                id="customServiceDescription"
-                maxLength={LIMITS.customService}
-                placeholder=" "
-                aria-invalid={problem?.field === "customServiceDescription"}
-                value={formData.customServiceDescription}
-                onChange={(e) =>
-                  updateField("customServiceDescription", e.target.value)
-                }
-              />
-            </FloatingField>
+              maxLength={LIMITS.customService}
+              value={formData.customServiceDescription}
+              onChange={(e) =>
+                updateField("customServiceDescription", e.target.value)
+              }
+            />
             <Counter
               label="Time needed"
               value={formData.customServiceMinutes}

@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
-import { CheckCircle, Loader2 } from "lucide-react";
+import { CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ContactFallback, StatusCard } from "@/components/ui/status-card";
 import { formatDate } from "@/lib/business-calendar";
@@ -48,7 +48,7 @@ export function CancelBookingForm({
             <Button asChild>
               <Link href="/book-service">Book again</Link>
             </Button>
-            <Button variant="outline" asChild>
+            <Button variant="secondary" asChild>
               <Link href="/">Back to Home</Link>
             </Button>
           </>
@@ -107,18 +107,11 @@ export function CancelBookingForm({
           <form action={cancelAction}>
             <Button
               type="submit"
-              disabled={pending}
-              variant="outline"
-              className="w-full text-destructive border-destructive hover:bg-destructive hover:text-destructive-foreground"
+              loading={pending}
+              variant="destructive"
+              className="w-full"
             >
-              {pending ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  Cancelling...
-                </>
-              ) : (
-                "Cancel booking"
-              )}
+              {pending ? "Cancelling..." : "Cancel booking"}
             </Button>
           </form>
         </div>
