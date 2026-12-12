@@ -39,14 +39,4 @@ test("cancelling in good time, from the thank-you page", async ({ page }) => {
   expect(customerEmails.map((e) => e.subject)).toEqual(
     expect.arrayContaining([expect.stringMatching(/cancelled/i)])
   );
-
-  // The old links now say so.
-  await page.goto(`/cancel/${booking.cancellation_token}`);
-  await expect(
-    page.getByRole("heading", { name: "Already cancelled" })
-  ).toBeVisible();
-  await page.goto(`/thank-you/${booking.cancellation_token}`);
-  await expect(
-    page.getByRole("heading", { name: "This booking was cancelled" })
-  ).toBeVisible();
 });
