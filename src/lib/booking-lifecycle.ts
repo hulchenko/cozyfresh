@@ -25,7 +25,7 @@ import {
   sendBookingConfirmation,
   sendCancellationEmail,
   sendReminderEmail,
-} from "@/lib/email-service";
+} from "@/lib/mailer";
 import { bookingSubmissionSchema } from "@/lib/validation";
 import { businessDate, isBookableDate } from "@/lib/business-calendar";
 import {

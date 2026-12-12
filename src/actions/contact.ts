@@ -1,17 +1,11 @@
 "use server";
 
-import { Resend } from "resend";
 import { contactSchema } from "@/lib/validation";
-import {
-  ADMIN_EMAIL,
-  FROM_EMAIL,
-  uniqueEmailHeaders,
-} from "@/lib/email-config";
 import { CONTACT_LIMIT, countHits, recordHit } from "@/lib/rate-limit";
-import ContactConfirmationEmail from "@/emails/contact-confirmation";
-import AdminContactNotification from "@/emails/admin-contact-notification";
-
-const resend = new Resend(process.env.RESEND_API_KEY);
+import {
+  sendAdminContactNotification,
+  sendContactConfirmation,
+} from "@/lib/mailer";
 
 type Field = "name" | "email" | "phone" | "message";
 
@@ -25,12 +19,6 @@ export type ContactFormState = {
 function readField(formData: FormData, key: string): string {
   const value = formData.get(key);
   return typeof value === "string" ? value : "";
-}
-
-/** Resend reports most failures in `error` instead of throwing. */
-async function deliver(payload: Parameters<typeof resend.emails.send>[0]) {
-  const { error } = await resend.emails.send(payload);
-  if (error) throw new Error(`Resend error: ${error.message}`);
 }
 
 export async function sendContactMessage(
@@ -78,27 +66,14 @@ export async function sendContactMessage(
 
     // The business email is the one that matters: if it fails, nothing is sent
     // and the visitor is asked to retry.
-    await deliver({
-      from: FROM_EMAIL,
-      headers: uniqueEmailHeaders(),
-      to: ADMIN_EMAIL,
-      replyTo: email,
-      subject: `New message from ${name.replace(/\s+/g, " ").trim()}`,
-      react: AdminContactNotification({ name, email, phone, message }),
-    });
+    await sendAdminContactNotification({ name, email, phone, message });
   } catch (error) {
     console.error("[Contact] Could not send the message:", error);
     return { status: "error", values };
   }
 
   try {
-    await deliver({
-      from: FROM_EMAIL,
-      headers: uniqueEmailHeaders(),
-      to: email,
-      subject: "We've received your message - CozyFresh",
-      react: ContactConfirmationEmail({ name }),
-    });
+    await sendContactConfirmation({ name, email });
   } catch (error) {
     console.error("[Contact] Confirmation to the sender failed:", error);
   }
