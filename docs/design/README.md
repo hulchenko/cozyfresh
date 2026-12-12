@@ -6,11 +6,7 @@ Emails cannot read CSS. They read the same colors as hex from `src/lib/tokens.ts
 
 To change a value, edit `@theme` (and the same role in `tokens.ts` if emails use it).
 
-- [Color roles](color.md)
-- [Font](font.md)
-- [Radius](radius.md)
-- [Shadow](shadow.md)
-- [Spacing](spacing.md)
+- [Tokens](tokens.md): color roles, font, radius, shadow, spacing
 - [Text](text.md)
 - [Controls](controls.md)
 
