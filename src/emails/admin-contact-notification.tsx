@@ -1,4 +1,5 @@
 import { Link, Text } from "@react-email/components";
+import { emailColors } from "@/lib/tokens";
 import { COMPANY_TIMEZONE, COMPANY_URL } from "@/lib/constants";
 import { dialable } from "@/lib/phone";
 import {
@@ -61,7 +62,7 @@ export default function AdminContactNotification({
                 {phone}
               </Link>
             ) : (
-              <span key="phone" style={{ color: "#9ca3af" }}>
+              <span key="phone" style={{ color: emailColors.mutedForeground }}>
                 Not provided
               </span>
             ),

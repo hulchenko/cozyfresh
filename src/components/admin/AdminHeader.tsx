@@ -15,16 +15,16 @@ interface AdminHeaderProps {
 
 const STATUS_TABS: { status: BookingStatus; label: string; active: string }[] =
   [
-    { status: "active", label: "Active", active: "bg-green-600 text-white" },
+    { status: "active", label: "Active", active: "bg-primary text-white" },
     {
       status: "completed",
       label: "Completed",
-      active: "bg-yellow-600 text-white",
+      active: "bg-warning text-white",
     },
     {
       status: "cancelled",
       label: "Cancelled",
-      active: "bg-red-600 text-white",
+      active: "bg-destructive text-white",
     },
   ];
 

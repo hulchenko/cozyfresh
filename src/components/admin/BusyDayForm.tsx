@@ -106,7 +106,7 @@ export function BusyDayForm({ bookedDates, blockedDates }: BusyDayFormProps) {
         </div>
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted-foreground">
           <Legend className="bg-primary/25" label="Has a booking" />
-          <Legend className="bg-amber-400" label="Marked busy" />
+          <Legend className="bg-highlight" label="Marked busy" />
           <Legend className="border-2 border-primary" label="Selected" />
         </div>
       </div>
@@ -121,7 +121,7 @@ export function BusyDayForm({ bookedDates, blockedDates }: BusyDayFormProps) {
       />
 
       {error && (
-        <p className="text-sm text-red-600" role="alert">
+        <p className="text-sm text-destructive" role="alert">
           {error}
         </p>
       )}

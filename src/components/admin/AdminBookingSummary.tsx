@@ -2,7 +2,7 @@ import type { PriceBreakdown, SummaryGroup } from "@/lib/booking-presentation";
 import { cn } from "@/lib/utils";
 
 const TITLE =
-  "mb-0.5 mt-4 border-b-2 border-accent/50 pb-1 text-[11.5px] font-bold uppercase tracking-[0.12em] text-primary-dark first:mt-0";
+  "mb-0.5 mt-4 border-b-2 border-accent/50 pb-1 text-[11.5px] font-bold uppercase tracking-[0.12em] text-accent-foreground first:mt-0";
 
 /** The booking's groups with one wording, the same as in the emails. */
 export function AdminBookingSummary({
@@ -29,7 +29,7 @@ export function AdminBookingSummary({
                     <dd
                       className={cn(
                         "min-w-0 wrap-break-word text-foreground",
-                        emphasis && "font-bold text-primary-dark"
+                        emphasis && "font-bold text-accent-foreground"
                       )}
                     >
                       {lines.map((line, i) => (
@@ -74,7 +74,7 @@ function Price({ price }: { price: PriceBreakdown }) {
             <dd
               className={cn(
                 "text-sm font-bold text-foreground",
-                total && "text-primary-dark"
+                total && "text-accent-foreground"
               )}
             >
               {value}

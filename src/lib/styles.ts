@@ -30,48 +30,47 @@ export const TYPOGRAPHY = {
 
   // H1: Hero/Landing page - Maximum impact
   // Size: 48px → 56px → 72px | Weight: 600 | Line: 1.2 | Tracking: -0.02em
-  h1: "font-heading text-4xl sm:text-6xl lg:text-7xl font-semibold leading-tight tracking-tight",
+  h1: "text-4xl sm:text-6xl lg:text-7xl font-semibold leading-tight tracking-tight",
 
   // H2: Page section titles - Clear hierarchy
   // Size: 36px → 48px | Weight: 600 | Line: 1.2 | Tracking: -0.02em
-  h2: "font-heading text-3xl sm:text-5xl font-semibold leading-tight tracking-tight mb-2 sm:mb-4",
+  h2: "text-3xl sm:text-5xl font-semibold leading-tight tracking-tight mb-2 sm:mb-4",
 
   // H3: Subsection headings - Organized content
   // Size: 24px → 30px | Weight: 600 | Line: 1.2 | Tracking: -0.02em
-  h3: "font-heading text-2xl sm:text-3xl font-semibold leading-tight tracking-tight",
+  h3: "text-2xl sm:text-3xl font-semibold leading-tight tracking-tight",
 
   // ===== BODY TEXT (Manrope) =====
 
   // Body Large: Subtitles, lead paragraphs - Emphasis
   // Size: 18px | Weight: 400 | Line: 1.6 | Tracking: 0
-  bodyLarge:
-    "font-body text-base sm:text-lg text-muted-foreground leading-relaxed",
+  bodyLarge: "text-base sm:text-lg text-muted-foreground leading-relaxed",
 
   // Body Regular: Main content - Optimal readability
   // Size: 16px | Weight: 400 | Line: 1.6 | Tracking: 0
-  body: "font-body text-base text-muted-foreground leading-relaxed",
+  body: "text-base text-muted-foreground leading-relaxed",
 
   // Body Small: Secondary content, captions - Accessible minimum
   // Size: 15px | Weight: 400 | Line: 1.5 | Tracking: 0
-  bodySmall: "font-body text-[15px] text-muted-foreground leading-normal",
+  bodySmall: "text-[15px] text-muted-foreground leading-normal",
 
   // Body Tiny: Footer, legal text - Truly small text
   // Size: 13px | Weight: 400 | Line: 1.5 | Tracking: 0
-  bodyTiny: "font-body text-[13px] text-muted-foreground leading-normal",
+  bodyTiny: "text-[13px] text-muted-foreground leading-normal",
 
   // ===== SPECIALIZED =====
 
   // Subtitle: Centered descriptive text under titles
   subtitle:
-    "font-body text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto",
+    "text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto",
 
   // Stat: Numbers, metrics - Attention-grabbing
   // Size: 24px | Weight: 600 | Manrope for consistency
-  stat: "font-heading text-xl sm:text-2xl font-semibold text-foreground",
+  stat: "text-xl sm:text-2xl font-semibold text-foreground",
 
   // Badge: Labels, tags - Compact emphasis
   // Size: 14px | Weight: 500 | Manrope for clarity
-  badge: "font-body text-sm font-medium",
+  badge: "text-sm font-medium",
 } as const;
 
 // Section layout styles

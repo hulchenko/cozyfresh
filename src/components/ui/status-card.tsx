@@ -21,7 +21,7 @@ export function StatusCard({
     <section className="min-h-screen bg-background flex items-center justify-center px-4 pt-24 pb-12">
       <div className="max-w-md w-full bg-card border border-border rounded-2xl p-8 text-center">
         {icon && <div className="mb-4 flex justify-center">{icon}</div>}
-        <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground mb-2">
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground mb-2">
           {title}
         </h1>
         {children && (

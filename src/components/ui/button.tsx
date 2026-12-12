@@ -10,12 +10,12 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 transition-colors",
+          "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 transition-colors",
         destructive:
           "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90",
         outline:
-          "border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground",
-        datePicker: "border border-input hover:text-primary",
+          "border border-border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground",
+        datePicker: "border border-border hover:text-primary",
         secondary:
           "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
