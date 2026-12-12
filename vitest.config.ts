@@ -15,5 +15,20 @@ export default defineConfig({
     fileParallelism: false,
     server: { deps: { inline: [/next-auth/, /@auth\/core/] } },
     env: loadTestEnv(),
+    coverage: {
+      provider: "v8",
+      include: ["src/**/*.{ts,tsx}"],
+      thresholds: {
+        // Raised by local `pnpm test:coverage` runs whenever coverage goes up; never lowered by hand.
+        // CI only checks, so a passing run never edits the checked-out config.
+        autoUpdate: process.env.CI
+          ? false
+          : (newThreshold) => Math.floor(newThreshold),
+        statements: 57,
+        branches: 58,
+        functions: 48,
+        lines: 57,
+      },
+    },
   },
 });

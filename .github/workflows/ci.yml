@@ -33,7 +33,8 @@ jobs:
         run: pnpm db:start
       - name: Lint the schema
         run: pnpm exec supabase db lint --local --fail-on error
-      - run: pnpm test
+      - name: Run tests and enforce the coverage minimum
+        run: pnpm test:coverage
 
   build:
     name: Production build
