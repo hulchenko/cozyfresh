@@ -17,7 +17,7 @@ export function Header() {
         <div className="flex items-center justify-between h-[72px] lg:h-20">
           <Link href="/" className="flex items-center gap-3 group">
             <BrandLogo className="w-11 h-11 lg:w-[52px] lg:h-[52px]" priority />
-            <div className="hidden sm:block font-headline text-2xl lg:text-[26px] font-bold text-foreground group-hover:text-primary transition-colors duration-300">
+            <div className="hidden sm:block text-2xl lg:text-[26px] font-bold text-foreground group-hover:text-primary transition-colors duration-300">
               {COMPANY_NAME}
             </div>
           </Link>

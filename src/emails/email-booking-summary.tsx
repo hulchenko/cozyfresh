@@ -1,4 +1,5 @@
 import { Column, Row, Section, Text } from "@react-email/components";
+import { emailColors } from "@/lib/tokens";
 import * as React from "react";
 import type {
   PriceBreakdown,
@@ -85,8 +86,8 @@ export function EmailBookingSummary({
 }
 
 const groupTitle = {
-  borderBottom: "2px solid #e8f3ea",
-  color: "#14532d",
+  borderBottom: `2px solid ${emailColors.tint}`,
+  color: emailColors.accentForeground,
   fontSize: "12px",
   fontWeight: "700",
   letterSpacing: "0.12em",
@@ -96,17 +97,17 @@ const groupTitle = {
 };
 
 const estimateTime = {
-  color: "#6b7280",
+  color: emailColors.mutedForeground,
   fontSize: "12px",
   fontWeight: "600",
   letterSpacing: "0",
   textTransform: "none" as const,
 };
 
-const rowLine = { borderBottom: "1px solid #f0eee8" };
+const rowLine = { borderBottom: `1px solid ${emailColors.border}` };
 
 const label = {
-  color: "#6b7280",
+  color: emailColors.mutedForeground,
   fontSize: "13px",
   padding: "8px 8px 8px 0",
   verticalAlign: "top" as const,
@@ -116,7 +117,7 @@ const label = {
 const cell = { fontSize: "14px", lineHeight: "1.4", padding: "8px 0" };
 
 const estimateLabel = {
-  color: "#6b7280",
+  color: emailColors.mutedForeground,
   fontSize: "14px",
   padding: "6px 0",
 };
@@ -128,18 +129,18 @@ const estimateValue = {
   textAlign: "right" as const,
 };
 
-const totalRow = { borderTop: "1px solid #d1d5db" };
+const totalRow = { borderTop: `1px solid ${emailColors.border}` };
 
 const totalLabel = {
   ...estimateLabel,
-  color: "#14532d",
+  color: emailColors.accentForeground,
   fontWeight: "700",
   padding: "10px 0 6px",
 };
 
 const totalValue = {
   ...estimateValue,
-  color: "#14532d",
+  color: emailColors.accentForeground,
   fontSize: "18px",
   fontWeight: "700",
   padding: "10px 0 6px",

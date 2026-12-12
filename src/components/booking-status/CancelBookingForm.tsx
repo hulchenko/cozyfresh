@@ -61,7 +61,7 @@ export function CancelBookingForm({
   return (
     <section className="min-h-screen bg-background flex items-center justify-center px-4 pt-24 pb-12">
       <div className="max-w-md w-full bg-card border border-border rounded-2xl p-8">
-        <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground mb-1 text-center">
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground mb-1 text-center">
           Cancel this booking?
         </h1>
         <p className="text-sm text-muted-foreground text-center mb-6">
@@ -86,7 +86,7 @@ export function CancelBookingForm({
         )}
 
         {!pending && state.status === "error" && (
-          <p className="text-sm text-error mb-4" role="alert">
+          <p className="text-sm text-destructive mb-4" role="alert">
             {state.reason === "too_late" ? (
               <>
                 It&apos;s too late to cancel online. <ContactFallback />.

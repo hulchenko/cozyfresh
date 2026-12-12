@@ -203,7 +203,7 @@ function BookingFormFields({
             />
 
             {submitError && (
-              <p className="text-sm text-error" role="alert">
+              <p className="text-sm text-destructive" role="alert">
                 {submitError} <ContactFallback /> to book directly.
               </p>
             )}

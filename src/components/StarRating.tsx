@@ -9,7 +9,7 @@ interface StarRatingProps {
 export function StarRating({ rating, className }: StarRatingProps) {
   return (
     <div
-      className={cn("flex gap-1 text-amber-500", className)}
+      className={cn("flex gap-1 text-highlight", className)}
       role="img"
       aria-label={`${rating} out of 5 stars`}
     >

@@ -16,7 +16,7 @@ export function Hero() {
   return (
     <section className="relative lg:min-h-screen bg-linear-to-br from-background via-card to-muted overflow-hidden">
       {/* Background Pattern */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary)/0.12),transparent_70%)]"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,color-mix(in_srgb,var(--color-primary)_12%,transparent),transparent_70%)]"></div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid lg:grid-cols-2 gap-5 lg:gap-8 items-center lg:min-h-screen pt-20 pb-8 sm:py-24 lg:py-12">
@@ -78,7 +78,7 @@ export function Hero() {
             <div className="mx-auto flex w-full max-w-lg flex-col gap-3 lg:mx-0">
               <Button
                 size="lg"
-                className="h-auto w-full rounded-xl px-4 py-4 text-lg font-bold shadow-lg sm:py-5 sm:text-xl"
+                className="h-auto w-full rounded-xl px-4 py-4 text-lg font-bold shadow-lift sm:py-5 sm:text-xl"
                 asChild
               >
                 <Link href="/book-service">
@@ -128,7 +128,7 @@ export function Hero() {
             <div className="absolute bottom-24 -left-2 w-12 h-12 bg-primary/20 rounded-full blur-lg animate-pulse delay-1000"></div>
 
             {/* Quality Badge */}
-            <div className="hidden lg:block absolute bottom-8 -right-4 bg-muted rounded-2xl p-4 shadow-2xl border border-border">
+            <div className="hidden lg:block absolute bottom-8 -right-4 bg-muted rounded-2xl p-4 shadow-lift border border-border">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-accent rounded-full flex items-center justify-center">
                   <CheckIcon className="w-6 h-6 text-accent-foreground" />

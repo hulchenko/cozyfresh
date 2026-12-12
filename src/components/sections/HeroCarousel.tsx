@@ -218,7 +218,7 @@ export function HeroCarousel() {
             >
               <div
                 data-tween
-                className="relative aspect-4/3 sm:aspect-square overflow-hidden rounded-3xl shadow-md sm:shadow-xl ring-1 ring-border will-change-transform"
+                className="relative aspect-4/3 sm:aspect-square overflow-hidden rounded-2xl shadow-lift ring-1 ring-border will-change-transform"
               >
                 <Image
                   src={slide.src}

@@ -138,7 +138,7 @@ export function ContactForm() {
       {/* Status messages with aria-live for screen readers */}
       <div aria-live="polite" aria-atomic="true">
         {!pending && state.status === "success" && (
-          <p className="text-[15px] text-success font-medium" role="status">
+          <p className="text-[15px] text-primary font-medium" role="status">
             Thanks! Your message was sent.
           </p>
         )}

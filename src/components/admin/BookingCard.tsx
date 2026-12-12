@@ -99,7 +99,7 @@ export function BookingCard({ booking }: { booking: Booking }) {
         {visit.repeat && (
           <div className="flex items-start gap-2">
             <Repeat className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
-            <span className="font-bold text-primary-dark">
+            <span className="font-bold text-accent-foreground">
               Repeats {visit.repeat.toLowerCase()}
             </span>
           </div>
