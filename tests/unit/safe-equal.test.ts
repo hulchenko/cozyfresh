@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { safeEqual } from "@/lib/safe-equal";
 
-describe("AU-06 safeEqual", () => {
+describe("safeEqual", () => {
   it.each([
     ["same", "secret", "secret", true],
     ["different", "secret", "Secret", false],

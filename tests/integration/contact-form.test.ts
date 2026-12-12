@@ -37,7 +37,7 @@ beforeEach(async () => {
   resetEmails();
 });
 
-describe("CT-01 a valid message", () => {
+describe("a valid message", () => {
   it("emails the business with a reply-to, and confirms to the sender", async () => {
     expect(await send()).toEqual({ status: "success" });
 
@@ -58,7 +58,7 @@ describe("CT-01 a valid message", () => {
   });
 });
 
-describe("CT-02 invalid input", () => {
+describe("invalid input", () => {
   it.each([
     ["name", { name: "A" }],
     ["email", { email: "nope" }],
@@ -76,7 +76,7 @@ describe("CT-02 invalid input", () => {
     }
   );
 
-  it("CT-10 missing and non-text fields count as empty", async () => {
+  it("missing and non-text fields count as empty", async () => {
     const state = await send({
       name: new File(["x"], "x.txt"),
       email: undefined,
@@ -91,7 +91,7 @@ describe("CT-02 invalid input", () => {
     expect(sentEmails).toHaveLength(0);
   });
 
-  it("CT-11 the message limit is 2000 characters", async () => {
+  it("the message limit is 2000 characters", async () => {
     expect((await send({ message: "m".repeat(2000) })).status).toBe("success");
     resetEmails();
     const over = await send({
@@ -104,7 +104,7 @@ describe("CT-02 invalid input", () => {
   });
 });
 
-describe("CT-03 / CT-04 / CT-05 when an email fails", () => {
+describe("when an email fails", () => {
   it("the business is told, the sender's confirmation fails: still a success", async () => {
     failFor("anna@example.com");
     expect(await send()).toEqual({ status: "success" });
@@ -140,7 +140,7 @@ describe("CT-03 / CT-04 / CT-05 when an email fails", () => {
   });
 });
 
-describe("CT-06 honeypot", () => {
+describe("honeypot", () => {
   it("looks like success but sends and records nothing", async () => {
     expect(await send({ website: "http://spam.example" })).toEqual({
       status: "success",
@@ -158,7 +158,7 @@ describe("CT-06 honeypot", () => {
   });
 });
 
-describe("CT-07 three messages per email per hour", () => {
+describe("three messages per email per hour", () => {
   it("the fourth is refused with no emails", async () => {
     for (let i = 0; i < 3; i++) expect((await send()).status).toBe("success");
     resetEmails();
@@ -208,7 +208,7 @@ describe("CT-07 three messages per email per hour", () => {
   });
 });
 
-describe("CT-08 / CT-09 hostile input", () => {
+describe("hostile input", () => {
   it("line breaks in the name cannot add headers or recipients", async () => {
     await send({ name: "Anna\r\nBcc: evil@example.com" });
     const [notice] = emailsTo(ADMIN);

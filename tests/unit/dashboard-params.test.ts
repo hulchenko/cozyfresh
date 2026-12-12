@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseDashboardParams } from "@/app/admin/dashboard/params";
 
-describe("AD-16 dashboard query params", () => {
+describe("dashboard query params", () => {
   it("defaults to active bookings", () => {
     expect(parseDashboardParams({})).toEqual({
       section: "bookings",

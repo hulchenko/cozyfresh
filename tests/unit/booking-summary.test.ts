@@ -48,7 +48,7 @@ const FULL = makeBookingRow({
   city: "airdrie",
 });
 
-describe("BS-01 the visit", () => {
+describe("the visit", () => {
   it("lists the date, the start time, the address and the repeat choice", () => {
     expect(summarizeBooking(FULL).visit).toEqual({
       title: "Visit",
@@ -87,7 +87,7 @@ describe("BS-01 the visit", () => {
   });
 });
 
-describe("BS-02 the cleaning, with every value filled in", () => {
+describe("the cleaning, with every value filled in", () => {
   const cleaning = summarizeBooking(FULL).cleaning;
 
   it("is titled Cleaning and keeps the rows in a fixed order", () => {
@@ -137,7 +137,7 @@ describe("BS-02 the cleaning, with every value filled in", () => {
   });
 });
 
-describe("BS-03 only what was chosen is listed", () => {
+describe("only what was chosen is listed", () => {
   const cleaning = (overrides = {}) =>
     summarizeBooking(makeBookingRow(overrides)).cleaning;
 
@@ -193,7 +193,7 @@ describe("BS-03 only what was chosen is listed", () => {
   });
 });
 
-describe("BS-04 the instructions", () => {
+describe("the instructions", () => {
   it("puts parking and access on two lines of one Arrival row, then the notes without the visit line", () => {
     expect(summarizeBooking(FULL).instructions).toEqual({
       title: "Instructions",
@@ -229,7 +229,7 @@ describe("BS-04 the instructions", () => {
   });
 });
 
-describe("BS-05 the estimate", () => {
+describe("the estimate", () => {
   it("gives the time and the four amounts, the total last", () => {
     expect(summarizeBooking(FULL).estimate).toEqual({
       time: "About 15 h 15 min",
@@ -265,7 +265,7 @@ describe("BS-05 the estimate", () => {
   });
 });
 
-describe("BS-06 one list of picked Extras", () => {
+describe("one list of picked Extras", () => {
   it("the summary and the estimate name the same Extras, apart from their own rows", () => {
     const booking = makeBookingRow({
       pet_hair_level: "heavy",

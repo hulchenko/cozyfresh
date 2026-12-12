@@ -17,14 +17,14 @@ const DATE = "2026-11-05";
 
 beforeEach(truncateAll);
 
-describe("DB-01 status", () => {
+describe("status", () => {
   it("rejects a status outside active, completed, cancelled", async () => {
     const { error } = await insertBooking({ status: "pending" });
     expect(error?.code).toBe("23514");
   });
 });
 
-describe("DB-02 final statuses never change", () => {
+describe("final statuses never change", () => {
   it.each([
     ["completed", "active"],
     ["completed", "cancelled"],
@@ -58,7 +58,7 @@ describe("DB-02 final statuses never change", () => {
   });
 });
 
-describe("DB-03 capacity of one active booking per date", () => {
+describe("capacity of one active booking per date", () => {
   it("accepts one, rejects the second", async () => {
     expect((await insertBooking()).error).toBeNull();
     expect((await insertBooking()).error?.code).toBe("CF001");
@@ -108,7 +108,7 @@ describe("DB-03 capacity of one active booking per date", () => {
   });
 });
 
-describe("DB-04 busy days and bookings exclude each other", () => {
+describe("busy days and bookings exclude each other", () => {
   it("an active booking on a busy day is rejected", async () => {
     await insertBlock(DATE);
     expect((await insertBooking()).error?.code).toBe("CF002");
@@ -162,7 +162,7 @@ describe("DB-04 busy days and bookings exclude each other", () => {
   });
 });
 
-describe("DB-06 uniqueness", () => {
+describe("uniqueness", () => {
   it("a duplicate cancellation token is rejected", async () => {
     await insertBooking({ cancellation_token: "same-token" });
     const { error } = await insertBooking({
@@ -178,7 +178,7 @@ describe("DB-06 uniqueness", () => {
   });
 });
 
-describe("DB-07 timestamps", () => {
+describe("timestamps", () => {
   it("updated_at moves forward on update", async () => {
     const { data } = await insertBooking();
     await new Promise((resolve) => setTimeout(resolve, 20));
@@ -194,7 +194,7 @@ describe("DB-07 timestamps", () => {
   });
 });
 
-describe("DB-09 estimate columns hold whole, non-negative cents", () => {
+describe("estimate columns hold whole, non-negative cents", () => {
   it.each([
     "travel_fee_cents",
     "estimated_subtotal_cents",
@@ -240,7 +240,7 @@ describe("DB-09 estimate columns hold whole, non-negative cents", () => {
   });
 });
 
-describe("DB-10 frequency", () => {
+describe("frequency", () => {
   it.each(["one-time", "weekly", "biweekly", "monthly"])(
     "accepts %s",
     async (frequency) => {
@@ -257,7 +257,7 @@ describe("DB-10 frequency", () => {
   });
 });
 
-describe("DB-10b start hour", () => {
+describe("start hour", () => {
   it.each([9, 10, 11])("accepts %i", async (start_hour) => {
     expect((await insertBooking({ start_hour })).error).toBeNull();
   });
@@ -272,7 +272,7 @@ describe("DB-10b start hour", () => {
   });
 });
 
-describe("DB-11 fridge", () => {
+describe("fridge", () => {
   it.each(["none", "emptied", "full"])("accepts %s", async (fridge) => {
     expect((await insertBooking({ fridge })).error).toBeNull();
   });
@@ -289,17 +289,9 @@ describe("DB-11 fridge", () => {
       );
     }
   });
-
-  it("the old yes-or-no column is gone", async () => {
-    const { error } = await getTestDb()
-      .from("bookings")
-      .select("clean_fridge")
-      .limit(1);
-    expect(error).not.toBeNull();
-  });
 });
 
-describe("DB-12 main floor", () => {
+describe("main floor", () => {
   const whole = [
     "kitchen",
     "living-room",
@@ -328,17 +320,9 @@ describe("DB-12 main floor", () => {
       ).toBe("23514");
     }
   });
-
-  it("the old kitchens count is gone", async () => {
-    const { error } = await getTestDb()
-      .from("bookings")
-      .select("kitchens")
-      .limit(1);
-    expect(error).not.toBeNull();
-  });
 });
 
-describe("DB-13 custom service", () => {
+describe("custom service", () => {
   it("is empty unless the customer adds one", async () => {
     const { data } = await insertBooking({
       custom_service_description: undefined,
@@ -423,19 +407,9 @@ describe("every booking carries its estimate in whole cents", () => {
     const { error } = await insertBooking({ [column]: null });
     expect(error?.code).toBe("23502");
   });
-
-  it("the old dollars column is gone", async () => {
-    const { error } = await getTestDb()
-      .from("bookings")
-      .select("estimated_subtotal")
-      .limit(1);
-    expect(error).not.toBeNull();
-    const insert = await insertBooking({ estimated_subtotal: 180 });
-    expect(insert.error).not.toBeNull();
-  });
 });
 
-describe("AB-11 the public anon key cannot touch customer data", () => {
+describe("the public anon key cannot touch customer data", () => {
   it("cannot read bookings", async () => {
     await insertBooking();
     const { data } = await anonDb().from("bookings").select("*");

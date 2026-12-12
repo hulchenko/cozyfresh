@@ -19,7 +19,7 @@ describe("businessDayStart", () => {
   });
 });
 
-describe("CN-01 / CN-02 an active booking before the cutoff can be cancelled", () => {
+describe("an active booking before the cutoff can be cancelled", () => {
   it("two days ahead: not late", () => {
     expect(getCancelability(booking(), at("2026-11-03T16:00:00Z"))).toEqual({
       kind: "ok",
@@ -56,7 +56,7 @@ describe("CN-01 / CN-02 an active booking before the cutoff can be cancelled", (
   });
 });
 
-describe("CN-03 / CN-04 from the start of the booked day, online cancelling is closed", () => {
+describe("from the start of the booked day, online cancelling is closed", () => {
   it.each([
     ["the moment the day starts", "2026-11-05T06:00:00Z"],
     ["the morning of", "2026-11-05T13:00:00Z"],
@@ -67,7 +67,7 @@ describe("CN-03 / CN-04 from the start of the booked day, online cancelling is c
   });
 });
 
-describe("CN-05 / CN-06 / CN-10 other states", () => {
+describe("other states", () => {
   const now = at("2026-11-03T16:00:00Z");
 
   it("no booking", () => {
