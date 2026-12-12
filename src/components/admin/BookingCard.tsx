@@ -14,16 +14,12 @@ import { cancelBookingAction, completeBookingAction } from "@/actions/admin";
 import { ActionButton } from "@/components/admin/ActionButton";
 import { AdminBookingSummary } from "@/components/admin/AdminBookingSummary";
 import { businessDate, formatDate } from "@/lib/business-calendar";
-import { regularVisitValue } from "@/lib/booking-wording";
-import { summarizeBooking } from "@/lib/booking-summary";
-import { formatCents, storedEstimate } from "@/lib/estimate";
+import { describeBooking } from "@/lib/booking-presentation";
 import { CITY_LABELS } from "@/lib/pricing-config";
 import type { Booking } from "@/types/database";
 
 export function BookingCard({ booking }: { booking: Booking }) {
-  const estimate = storedEstimate(booking);
-  const summary = summarizeBooking(booking);
-  const repeat = regularVisitValue(booking.frequency);
+  const { visit, price, groups } = describeBooking(booking);
   const warnings = [
     booking.status === "cancelled" &&
       booking.late_cancellation &&
@@ -100,11 +96,11 @@ export function BookingCard({ booking }: { booking: Booking }) {
           </span>
         </div>
 
-        {repeat && (
+        {visit.repeat && (
           <div className="flex items-start gap-2">
             <Repeat className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
             <span className="font-bold text-primary-dark">
-              Repeats {repeat}
+              Repeats {visit.repeat.toLowerCase()}
             </span>
           </div>
         )}
@@ -112,7 +108,7 @@ export function BookingCard({ booking }: { booking: Booking }) {
         <div className="flex items-start gap-2">
           <DollarSign className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
           <span className="text-foreground font-semibold">
-            {formatCents(estimate.subtotalCents)} + GST
+            {price.lines[0].value} + GST
           </span>
         </div>
       </div>
@@ -128,8 +124,8 @@ export function BookingCard({ booking }: { booking: Booking }) {
 
         <div className="mt-3 text-[13px]">
           <AdminBookingSummary
-            summary={summary}
-            groups={["cleaning", "instructions", "estimate"]}
+            groups={[groups.cleaning, groups.instructions]}
+            price={price}
           />
         </div>
       </details>

@@ -1,10 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  extrasOfBooking,
-  pickedExtras,
-  type ExtrasInput,
-} from "@/lib/picked-extras";
-import type { Booking } from "@/types/database";
+import { pickedExtras, type ExtrasInput } from "@/lib/picked-extras";
 
 const NONE: ExtrasInput = {
   petHairLevel: "none",
@@ -110,35 +105,5 @@ describe("pickedExtras", () => {
     expect(
       pickedExtras({ ...NONE, windows: 0, blindsWindows: 0 }, "estimate")
     ).toEqual([]);
-  });
-});
-
-describe("extrasOfBooking", () => {
-  it("maps database columns to the Extras the labels read", () => {
-    const booking = {
-      pet_hair_level: "medium",
-      has_basement: true,
-      has_laundry_room: false,
-      windows: 5,
-      staircases: 1,
-      blinds_windows: 2,
-      bedsheet_changes: 3,
-      fridge: "emptied",
-      clean_oven: true,
-      custom_service_minutes: 30,
-    } as Booking;
-
-    expect(extrasOfBooking(booking)).toEqual({
-      petHairLevel: "medium",
-      hasBasement: true,
-      hasLaundryRoom: false,
-      windows: 5,
-      staircases: 1,
-      blindsWindows: 2,
-      bedsheetChanges: 3,
-      fridge: "emptied",
-      cleanOven: true,
-      customServiceMinutes: 30,
-    });
   });
 });

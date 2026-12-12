@@ -234,12 +234,14 @@ function BookingFormFields({
           </div>
 
           <div className="hidden xl:block">
-            <EstimateCard estimate={currentEstimate} />
+            <EstimateCard estimate={currentEstimate} details={formData} />
           </div>
         </div>
       </div>
 
-      <EstimateBar estimate={currentEstimate}>{sendButton}</EstimateBar>
+      <EstimateBar estimate={currentEstimate} details={formData}>
+        {sendButton}
+      </EstimateBar>
 
       <ExtrasDialog
         open={dialog === "extras"}

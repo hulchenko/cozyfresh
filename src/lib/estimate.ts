@@ -4,12 +4,7 @@ import {
   isDeepCleaning,
   travelFeeDollars,
 } from "@/lib/pricing-config";
-import {
-  counted,
-  mainFloorValue,
-  upholsteryParts,
-} from "@/lib/booking-wording";
-import { pickedExtras } from "@/lib/picked-extras";
+import { upholsteryParts } from "@/lib/booking-wording";
 import {
   FridgeCondition,
   ServiceType,
@@ -35,8 +30,6 @@ export interface Estimate {
   travelFeeCents: number;
   totalCents: number;
   billableHours: number;
-  rooms: string[];
-  extras: string[];
   lines: EstimateLine[];
   upholsteryPrices: { key: UpholsteryKey; label: string }[];
   /** The working behind the cleaning line, shown only when asked for. */
@@ -94,19 +87,6 @@ function workMinutes(details: BookingDetails): number {
     details.windows * items.window +
     details.customServiceMinutes
   );
-}
-
-function roomsAndExtras(details: BookingDetails) {
-  const mainFloor = mainFloorValue(details.mainFloor);
-  const rooms = [
-    details.bedrooms > 0 && counted(details.bedrooms, "bedroom"),
-    details.bathrooms > 0 && counted(details.bathrooms, "bathroom"),
-    mainFloor && `Main floor: ${mainFloor}`,
-  ].filter((room): room is string => !!room);
-
-  const extras = pickedExtras(details, "estimate");
-
-  return { rooms, extras };
 }
 
 export function estimate(details: BookingDetails): Estimate {
@@ -181,7 +161,6 @@ export function estimate(details: BookingDetails): Estimate {
     travelFeeCents,
     totalCents: subtotalCents + gstCents,
     billableHours,
-    ...roomsAndExtras(details),
     lines,
     upholsteryPrices: UPHOLSTERY_KINDS.map(({ key, name }) => ({
       key,

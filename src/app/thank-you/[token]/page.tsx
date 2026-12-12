@@ -1,11 +1,10 @@
 import { CheckIcon, UnderlineDecoration } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/business-calendar";
-import { summarizeBooking } from "@/lib/booking-summary";
+import { describeBooking } from "@/lib/booking-presentation";
 import { getBookingByToken } from "@/lib/booking-lifecycle";
 import { COMPANY_SMS_HREF } from "@/lib/constants";
 import { HIGHLIGHT, TYPOGRAPHY } from "@/lib/styles";
-import { CleaningFrequency } from "@/types/booking";
 import Link from "next/link";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
@@ -39,19 +38,15 @@ export default async function ThankYouPage({
   const firstName = booking.customer_name.trim().split(/\s+/)[0];
   const canCancel = booking.status === "active";
 
-  const { visit, estimate } = summarizeBooking(booking);
-  const visitValue = (label: string) =>
-    visit.rows.find((row) => row.label === label)?.lines.join(", ") ?? "";
+  const { visit, price } = describeBooking(booking);
   const summary = [
-    { label: "Date", value: formatDate(booking.booking_date, "full") },
-    { label: "Start time", value: visitValue("Start time") },
-    { label: "Address", value: visitValue("Address") },
-    ...(booking.frequency !== CleaningFrequency.ONE_TIME
-      ? [{ label: "Repeat", value: visitValue("Repeat") }]
-      : []),
-    { label: "Estimate", value: `${estimate.cells[0].value} + GST` },
+    { label: "Date", value: formatDate(visit.date, "full") },
+    { label: "Start time", value: visit.startTime },
+    { label: "Address", value: visit.address },
+    ...(visit.repeat ? [{ label: "Repeat", value: visit.repeat }] : []),
+    { label: "Estimate", value: `${price.lines[0].value} + GST` },
     ...(booking.billable_hours > 0
-      ? [{ label: "Time", value: estimate.time }]
+      ? [{ label: "Time", value: price.time }]
       : []),
     ...(booking.confirmation_sent_at
       ? [{ label: "Confirmation sent to", value: booking.customer_email }]
