@@ -27,11 +27,11 @@ export const designTokenConfig = {
       ...banned.flatMap(([re, message]) => [
         {
           selector: `Literal[value=/${re}/]`,
-          message: `${message} See docs/design-tokens.md.`,
+          message: `${message} See docs/design/README.md.`,
         },
         {
           selector: `TemplateElement[value.raw=/${re}/]`,
-          message: `${message} See docs/design-tokens.md.`,
+          message: `${message} See docs/design/README.md.`,
         },
       ]),
     ],
