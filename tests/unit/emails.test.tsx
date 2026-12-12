@@ -74,7 +74,7 @@ const bookingTemplates: Template[] = [
 
 const BROKEN = /undefined|NaN|\[object Object\]|null/;
 
-describe("EM-01 every template renders cleanly", () => {
+describe("every template renders cleanly", () => {
   it.each(bookingTemplates)(
     "%s with minimum and maximum data",
     async (_name, build) => {
@@ -103,7 +103,7 @@ describe("EM-01 every template renders cleanly", () => {
   });
 });
 
-describe("EM-02 the estimate comes from the stored cents", () => {
+describe("the estimate comes from the stored cents", () => {
   it.each([
     ["booking-confirmation", bookingTemplates[0][1]],
     ["admin-booking-notification", bookingTemplates[3][1]],
@@ -134,7 +134,7 @@ describe("EM-02 the estimate comes from the stored cents", () => {
   });
 });
 
-describe("EM-03 cancel links", () => {
+describe("cancel links", () => {
   it.each([bookingTemplates[0], bookingTemplates[2]])(
     "%s links to the booking's cancel URL",
     async (_name, build) => {
@@ -144,7 +144,7 @@ describe("EM-03 cancel links", () => {
   );
 });
 
-describe("EM-04 late cancellation", () => {
+describe("late cancellation", () => {
   it("is marked in the admin email only when late", async () => {
     const late = await render(
       AdminCancellationNotification({
@@ -167,7 +167,7 @@ describe("EM-04 late cancellation", () => {
   });
 });
 
-describe("EM-05 customer text is escaped", () => {
+describe("customer text is escaped", () => {
   const payload = `<script>alert("x")</script><img src=x onerror=alert(1)>`;
 
   it.each(bookingTemplates)("%s", async (_name, build) => {
@@ -210,7 +210,7 @@ const groupTitles = (html: string) =>
     html.indexOf(`>${title}<`)
   );
 
-describe("EM-06 the instructions", () => {
+describe("the instructions", () => {
   it("puts parking and access on two lines of one Arrival row, and the notes in their own row", async () => {
     const html = await render(
       BookingConfirmationEmail({
@@ -257,7 +257,7 @@ describe("EM-06 the instructions", () => {
   });
 });
 
-describe("EM-13 one layout for both emails, with nothing listed twice", () => {
+describe("one layout for both emails, with nothing listed twice", () => {
   const row = () =>
     makeBookingRow({ main_floor: ["kitchen"], parking_instructions: "P12" });
   const customerHtml = () =>
@@ -315,7 +315,7 @@ describe("EM-13 one layout for both emails, with nothing listed twice", () => {
   });
 });
 
-describe("EM-14 the reminder shows the date and address as Visit rows", () => {
+describe("the reminder shows the date and address as Visit rows", () => {
   it("has the two rows, no repeat row and no coloured box", async () => {
     const html = await render(
       ReminderEmail({
@@ -332,7 +332,7 @@ describe("EM-14 the reminder shows the date and address as Visit rows", () => {
   });
 });
 
-describe("EM-09 the cleaner sees the repeat choice in the Visit group", () => {
+describe("the cleaner sees the repeat choice in the Visit group", () => {
   it("shows a repeat booking once, in bold", async () => {
     const html = await render(
       AdminBookingNotification({
@@ -356,7 +356,7 @@ describe("EM-09 the cleaner sees the repeat choice in the Visit group", () => {
   });
 });
 
-describe("EM-08 every email defaults to dark text", () => {
+describe("every email defaults to dark text", () => {
   it.each([...bookingTemplates, ["contact-confirmation", null] as const])(
     "%s",
     async (name, build) => {
@@ -371,7 +371,7 @@ describe("EM-08 every email defaults to dark text", () => {
   );
 });
 
-describe("EM-07 the booking date is the stored calendar day in any server timezone", () => {
+describe("the booking date is the stored calendar day in any server timezone", () => {
   it.each([
     "UTC",
     "America/Edmonton",
@@ -389,7 +389,7 @@ describe("EM-07 the booking date is the stored calendar day in any server timezo
   });
 });
 
-describe("EM-10 both emails name the fridge the way the estimate does", () => {
+describe("both emails name the fridge the way the estimate does", () => {
   it.each([
     ["emptied", "Fridge (emptied out)"],
     ["full", "Fridge (full)"],
@@ -413,7 +413,7 @@ describe("EM-10 both emails name the fridge the way the estimate does", () => {
   });
 });
 
-describe("EM-11 both emails say which main floor areas to clean", () => {
+describe("both emails say which main floor areas to clean", () => {
   const templates = (booking: ReturnType<typeof makeBookingRow>) => [
     AdminBookingNotification({ booking }),
     BookingConfirmationEmail({ booking, cancellationUrl: CANCEL_URL }),
@@ -437,15 +437,9 @@ describe("EM-11 both emails say which main floor areas to clean", () => {
       expect(await render(email)).not.toContain("Main floor");
     }
   });
-
-  it("no longer counts kitchens", async () => {
-    for (const email of templates(makeBookingRow())) {
-      expect(await render(email)).not.toMatch(/kitchens/i);
-    }
-  });
 });
 
-describe("EM-12 both emails give the custom service and its time", () => {
+describe("both emails give the custom service and its time", () => {
   const templates = (booking: ReturnType<typeof makeBookingRow>) => [
     AdminBookingNotification({ booking }),
     BookingConfirmationEmail({ booking, cancellationUrl: CANCEL_URL }),

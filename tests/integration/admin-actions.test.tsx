@@ -58,7 +58,7 @@ beforeEach(async () => {
 });
 afterEach(() => unfreezeClock());
 
-describe("AD-01 without a session nothing happens", () => {
+describe("without a session nothing happens", () => {
   it.each([
     ["complete", (id: string) => completeBookingAction(id)],
     ["cancel", (id: string) => cancelBookingAction(id)],
@@ -96,7 +96,7 @@ describe("AD-01 without a session nothing happens", () => {
   });
 });
 
-describe("AD-02 / AD-03 / AD-04 completing", () => {
+describe("completing", () => {
   it("works on the booked day and stamps the time", async () => {
     const booking = await seed();
     expect(await completeBookingAction(booking.id)).toEqual({});
@@ -131,7 +131,7 @@ describe("AD-02 / AD-03 / AD-04 completing", () => {
   );
 });
 
-describe("AD-05 / AD-06 cancelling", () => {
+describe("cancelling", () => {
   it("cancels an active booking and emails both sides, even the day before", async () => {
     freezeClock("2026-11-04T20:00:00Z");
     const booking = await seed({ customer_email: "anna@example.com" });
@@ -162,7 +162,7 @@ describe("AD-05 / AD-06 cancelling", () => {
   });
 });
 
-describe("AD-07 malformed ids fail cleanly", () => {
+describe("malformed ids fail cleanly", () => {
   it.each([
     "not-a-uuid",
     "",
@@ -184,8 +184,8 @@ describe("AD-07 malformed ids fail cleanly", () => {
   });
 });
 
-describe("AD-08 to AD-12 busy days", () => {
-  it("AD-08 adds one for a future date and refreshes the dashboard and booking page", async () => {
+describe("busy days", () => {
+  it("adds one for a future date and refreshes the dashboard and booking page", async () => {
     expect(await addManualBlockAction("2026-11-09", "Phone job")).toEqual({});
     expect(await blocks()).toMatchObject([
       { booking_date: "2026-11-09", note: "Phone job" },
@@ -194,23 +194,23 @@ describe("AD-08 to AD-12 busy days", () => {
     expect(revalidatePath).toHaveBeenCalledWith("/book-service");
   });
 
-  it("AD-08 today is allowed", async () => {
+  it("today is allowed", async () => {
     expect(await addManualBlockAction("2026-11-05", null)).toEqual({});
   });
 
-  it("AD-09 refuses a date with an active booking", async () => {
+  it("refuses a date with an active booking", async () => {
     await seed();
     const result = await addManualBlockAction("2026-11-05", null);
     expect(result.error).toMatch(/active website booking/i);
     expect(await blocks()).toHaveLength(0);
   });
 
-  it("AD-09 a cancelled booking does not stop it", async () => {
+  it("a cancelled booking does not stop it", async () => {
     await seed({ status: "cancelled" });
     expect(await addManualBlockAction("2026-11-05", null)).toEqual({});
   });
 
-  it("AD-10 refuses a duplicate", async () => {
+  it("refuses a duplicate", async () => {
     await addManualBlockAction("2026-11-09", null);
     expect((await addManualBlockAction("2026-11-09", null)).error).toMatch(
       /already marked as busy/i
@@ -226,7 +226,7 @@ describe("AD-08 to AD-12 busy days", () => {
     ["empty", ""],
     ["an impossible date", "2026-02-30"],
     ["a timestamp", "2026-11-09T00:00:00Z"],
-  ])("AD-11 refuses %s", async (_label, date) => {
+  ])("refuses %s", async (_label, date) => {
     const result = await addManualBlockAction(date, null);
     expect(result.error).toBeTruthy();
     expect(await blocks()).toHaveLength(0);
@@ -238,19 +238,19 @@ describe("AD-08 to AD-12 busy days", () => {
     ["spaces", "   ", null],
     ["trimmed", "  Phone job ", "Phone job"],
     ["500 characters", "n".repeat(500), "n".repeat(500)],
-  ])("AD-12 note %s is stored as %j", async (_label, note, expected) => {
+  ])("note %s is stored as %j", async (_label, note, expected) => {
     expect(await addManualBlockAction("2026-11-09", note)).toEqual({});
     expect((await blocks())[0].note).toBe(expected);
   });
 
-  it("AD-12 a 501 character note is refused", async () => {
+  it("a 501 character note is refused", async () => {
     expect(
       (await addManualBlockAction("2026-11-09", "n".repeat(501))).error
     ).toBeTruthy();
     expect(await blocks()).toHaveLength(0);
   });
 
-  it("AD-13 removing reopens the date, and removing something already gone is harmless", async () => {
+  it("removing reopens the date, and removing something already gone is harmless", async () => {
     const block = (await insertBlock("2026-11-09")).data!;
     expect(await removeManualBlockAction(block.id)).toEqual({});
     expect(await blocks()).toHaveLength(0);
@@ -262,7 +262,7 @@ describe("AD-08 to AD-12 busy days", () => {
   });
 });
 
-describe("AD-15 complete and cancel racing", () => {
+describe("complete and cancel racing", () => {
   it("exactly one wins and the emails match the winner", async () => {
     for (let round = 0; round < 8; round++) {
       await truncateAll();
@@ -285,7 +285,7 @@ describe("AD-15 complete and cancel racing", () => {
   });
 });
 
-describe("AD-16 dashboard lists", () => {
+describe("dashboard lists", () => {
   it("active comes soonest first; completed and cancelled newest first", async () => {
     await seed({ booking_date: "2026-11-09" });
     await seed({ booking_date: "2026-11-06" });
@@ -311,7 +311,7 @@ describe("AD-16 dashboard lists", () => {
   });
 });
 
-describe("AD-17 booking card", () => {
+describe("booking card", () => {
   const html = (overrides: Row = {}) =>
     renderToStaticMarkup(<BookingCard booking={makeBookingRow(overrides)} />);
 

@@ -15,7 +15,7 @@ async function seedHits(bucket: string, agesInSeconds: number[]) {
 
 beforeEach(truncateAll);
 
-describe("AB-07 hit counting", () => {
+describe("hit counting", () => {
   it("counts only hits inside the window", async () => {
     await seedHits("b", [10, 899, 901, 5000]);
     expect(await countHits("b", 900)).toBe(2);

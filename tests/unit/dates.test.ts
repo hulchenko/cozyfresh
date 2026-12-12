@@ -15,7 +15,7 @@ describe("businessDate", () => {
     ["2026-11-04T05:59:59Z", "2026-11-03"],
     ["2026-11-04T06:00:00Z", "2026-11-04"], // 00:00 Edmonton
     ["2026-11-04T07:30:00Z", "2026-11-04"],
-  ])("DT-08 %s is %s in Edmonton, not UTC", (iso, expected) => {
+  ])("%s is %s in Edmonton, not UTC", (iso, expected) => {
     expect(businessDate(new Date(iso))).toBe(expected);
   });
 
@@ -24,29 +24,29 @@ describe("businessDate", () => {
     ["2026-11-01T06:00:00Z", "2026-11-01"],
     ["2027-03-14T05:59:00Z", "2027-03-13"],
     ["2027-03-14T06:00:00Z", "2027-03-14"],
-  ])("DT-09 %s is %s: no clock change shifts the date", (iso, expected) => {
+  ])("%s is %s: no clock change shifts the date", (iso, expected) => {
     expect(businessDate(new Date(iso))).toBe(expected);
   });
 });
 
 describe("isBookableDate: notice cutoff at 5pm Edmonton", () => {
-  it("DT-01 at 16:59 tomorrow is bookable", () => {
+  it("at 16:59 tomorrow is bookable", () => {
     freezeClock("2026-11-03T22:59:00Z");
     expect(isBookableDate("2026-11-04")).toBe(true);
   });
 
-  it("DT-02 at 17:00 tomorrow is closed and the day after is the earliest", () => {
+  it("at 17:00 tomorrow is closed and the day after is the earliest", () => {
     freezeClock("2026-11-03T23:00:00Z");
     expect(isBookableDate("2026-11-04")).toBe(false);
     expect(isBookableDate("2026-11-05")).toBe(true);
   });
 
-  it("DT-02 the cutoff resets after midnight", () => {
+  it("the cutoff resets after midnight", () => {
     freezeClock("2026-11-04T06:00:00Z"); // 00:00 Wed
     expect(isBookableDate("2026-11-05")).toBe(true);
   });
 
-  it("DT-02 before the cutoff on a Saturday, Sunday is still closed", () => {
+  it("before the cutoff on a Saturday, Sunday is still closed", () => {
     freezeClock("2026-11-07T16:00:00Z"); // Sat 10:00
     expect(isBookableDate("2026-11-08")).toBe(false); // Sunday
     expect(isBookableDate("2026-11-09")).toBe(true);
@@ -54,27 +54,27 @@ describe("isBookableDate: notice cutoff at 5pm Edmonton", () => {
 });
 
 describe("isBookableDate: range and weekdays", () => {
-  it("DT-03 today and the past are never bookable", () => {
+  it("today and the past are never bookable", () => {
     freezeClock();
     for (const date of ["2026-11-03", "2026-11-02", "2025-01-01"]) {
       expect(isBookableDate(date), date).toBe(false);
     }
   });
 
-  it("DT-04 Sundays are closed, Monday to Saturday are open", () => {
+  it("Sundays are closed, Monday to Saturday are open", () => {
     freezeClock();
     expect(isBookableDate("2026-11-07")).toBe(true); // Sat
     expect(isBookableDate("2026-11-08")).toBe(false); // Sun
     expect(isBookableDate("2026-11-09")).toBe(true); // Mon
   });
 
-  it("DT-06 the last bookable day is exactly three months out", () => {
+  it("the last bookable day is exactly three months out", () => {
     freezeClock();
     expect(isBookableDate("2027-02-03")).toBe(true);
     expect(isBookableDate("2027-02-04")).toBe(false);
   });
 
-  it("DT-07 a month-end start clamps to the end of the target month", () => {
+  it("a month-end start clamps to the end of the target month", () => {
     freezeClock("2026-08-31T16:00:00Z"); // Aug 31 + 3 months has no Nov 31
     expect(isBookableDate("2026-11-30")).toBe(true);
     expect(isBookableDate("2026-12-01")).toBe(false);
@@ -87,7 +87,7 @@ describe("isBookableDate: range and weekdays", () => {
     "2026-1-1",
     "2026-11-05T10:00:00Z",
     "not a date",
-  ])("DT-10 %j is rejected without throwing", (date) => {
+  ])("%j is rejected without throwing", (date) => {
     freezeClock();
     expect(isBookableDate(date)).toBe(false);
   });
@@ -111,16 +111,16 @@ describe("submission date validation", () => {
     "",
     "2026-1-1",
     "2026-11-05T10:00:00Z",
-  ])("DT-10 rejects %j", (date) => {
+  ])("rejects %j", (date) => {
     expect(rejectsDate(date)).toBe(true);
   });
 
-  it("DT-10 rejects null and missing dates", () => {
+  it("rejects null and missing dates", () => {
     expect(rejectsDate(null)).toBe(true);
     expect(rejectsDate(undefined)).toBe(true);
   });
 
-  it("DT-11 accepts a real leap day and rejects a fake one", () => {
+  it("accepts a real leap day and rejects a fake one", () => {
     expect(rejectsDate("2028-02-29")).toBe(false);
     expect(rejectsDate("2027-02-29")).toBe(true);
   });
@@ -134,7 +134,7 @@ describe("addDays", () => {
     ["2026-03-01", -1, "2026-02-28"],
     ["2026-11-01", 0, "2026-11-01"],
     ["2026-11-01", 30, "2026-12-01"],
-  ])("DT-12 %s %+i days is %s", (date, days, expected) => {
+  ])("%s %+i days is %s", (date, days, expected) => {
     expect(addDays(date, days)).toBe(expected);
   });
 });
