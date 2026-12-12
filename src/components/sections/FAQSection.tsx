@@ -3,7 +3,8 @@ import { ChevronDown } from "lucide-react";
 import { COMPANY_EMAIL, COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";
 import { UnderlineDecoration } from "@/components/icons";
-import { TYPOGRAPHY, SECTION, HIGHLIGHT } from "@/lib/styles";
+import { Text } from "@/components/ui/text";
+import { SECTION, HIGHLIGHT } from "@/lib/styles";
 
 type FAQItem = {
   q: string;
@@ -143,23 +144,23 @@ export function FAQSection() {
       <div className={`${SECTION.container} max-w-4xl`}>
         {/* Header */}
         <div className={SECTION.header}>
-          <h1 id="faq-heading" className={TYPOGRAPHY.h2}>
+          <Text role="heading" as="h1" id="faq-heading">
             Frequently asked{" "}
             <span className={HIGHLIGHT.wrapper}>
               questions
               <UnderlineDecoration className={HIGHLIGHT.underline} />
             </span>
-          </h1>
-          <p className={TYPOGRAPHY.subtitle}>
+          </Text>
+          <Text role="body" className={SECTION.subtitle}>
             Answers to common questions about our cleaning services in Calgary
-          </p>
+          </Text>
         </div>
 
         {faqGroups.map((group) => (
           <div key={group.id} className="mb-12">
-            <h2 className="text-xl font-semibold text-foreground mb-6">
+            <Text role="subheading" as="h2" className="mb-6">
               {group.title}
-            </h2>
+            </Text>
             {/* Native disclosure widgets; a shared name keeps one open per group. */}
             <div className="space-y-4">
               {group.items.map((faq) => (
@@ -172,7 +173,11 @@ export function FAQSection() {
                     {faq.q}
                     <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" />
                   </summary>
-                  <div className="text-[15px] text-muted-foreground leading-relaxed pb-6 pt-2 whitespace-pre-line">
+                  <Text
+                    role="small"
+                    as="div"
+                    className="pb-6 pt-2 whitespace-pre-line"
+                  >
                     {faq.a}
                     {faq.link && (
                       <>
@@ -185,7 +190,7 @@ export function FAQSection() {
                         </Link>
                       </>
                     )}
-                  </div>
+                  </Text>
                 </details>
               ))}
             </div>
@@ -194,9 +199,9 @@ export function FAQSection() {
 
         {/* CTA */}
         <div className="mt-16 text-center p-8 bg-linear-to-br from-primary/5 to-primary/10 border border-primary/20 rounded-2xl">
-          <h3 className="text-2xl font-semibold text-foreground mb-4">
+          <Text role="subheading" className="mb-4">
             Still have questions?
-          </h3>
+          </Text>
           <p className="text-muted-foreground mb-6">
             Contact us and we will reply within 24 hours.
           </p>

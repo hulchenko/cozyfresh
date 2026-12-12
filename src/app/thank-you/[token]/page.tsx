@@ -4,7 +4,8 @@ import { formatDate } from "@/lib/business-calendar";
 import { describeBooking } from "@/lib/booking-presentation";
 import { getBookingByToken } from "@/lib/booking-lifecycle";
 import { COMPANY_SMS_HREF } from "@/lib/constants";
-import { HIGHLIGHT, TYPOGRAPHY } from "@/lib/styles";
+import { HIGHLIGHT } from "@/lib/styles";
+import { Text } from "@/components/ui/text";
 import Link from "next/link";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
@@ -62,13 +63,13 @@ export default async function ThankYouPage({
           </div>
         </div>
 
-        <h1 className={TYPOGRAPHY.h2}>
+        <Text role="heading" as="h1">
           Request{" "}
           <span className={HIGHLIGHT.wrapper}>
             received
             <UnderlineDecoration className={HIGHLIGHT.underline} />
           </span>
-        </h1>
+        </Text>
 
         <p className="text-base text-muted-foreground mb-8">
           {firstName ? `Thanks, ${firstName}. ` : "Thanks! "}
@@ -80,7 +81,7 @@ export default async function ThankYouPage({
             {summary.map(({ label, value }) => (
               <div
                 key={label}
-                className="flex justify-between gap-4 py-2.5 text-[15px]"
+                className="flex justify-between gap-4 py-2.5 text-sm"
               >
                 <dt className="shrink-0 text-muted-foreground">{label}</dt>
                 <dd className="min-w-0 wrap-break-word font-semibold text-foreground text-right">
@@ -105,7 +106,7 @@ export default async function ThankYouPage({
             <Link href="/">Back to home</Link>
           </Button>
 
-          <p className="text-[15px] text-muted-foreground">
+          <Text role="small">
             Questions?{" "}
             <Link href="/faq" className="text-primary font-semibold">
               View FAQ
@@ -126,14 +127,14 @@ export default async function ThankYouPage({
                 </Link>
               </>
             )}
-          </p>
+          </Text>
         </div>
 
-        <p className="mt-8 text-[15px] text-muted-foreground">
+        <Text role="small" className="mt-8">
           See you soon,
           <br />
           Natalia &amp; Olena
-        </p>
+        </Text>
       </div>
     </section>
   );

@@ -6,7 +6,9 @@ import {
   COMPANY_PHONE_DISPLAY,
   COMPANY_SMS_HREF,
 } from "@/lib/constants";
-import { TYPOGRAPHY, SECTION } from "@/lib/styles";
+import { LegalSection } from "@/components/LegalSection";
+import { Text } from "@/components/ui/text";
+import { SECTION } from "@/lib/styles";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
@@ -19,7 +21,9 @@ export default function PrivacyPage() {
       <div className={`${SECTION.container} max-w-4xl`}>
         {/* Header */}
         <div className="mb-12">
-          <h1 className={TYPOGRAPHY.h2}>Privacy Policy</h1>
+          <Text role="heading" as="h1">
+            Privacy Policy
+          </Text>
           <p className="text-muted-foreground mt-4">
             Last updated: October 21, 2026
           </p>
@@ -43,10 +47,7 @@ export default function PrivacyPage() {
           </div>
 
           {/* 1. Information we collect */}
-          <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
-              1. Information we collect
-            </h2>
+          <LegalSection title="1. Information we collect">
             <div className="space-y-4">
               <p>
                 <strong className="text-foreground">
@@ -88,13 +89,10 @@ export default function PrivacyPage() {
                 and Instagram ads. See section 10 for details.
               </p>
             </div>
-          </div>
+          </LegalSection>
 
           {/* 2. How we use your information */}
-          <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
-              2. How we use your information
-            </h2>
+          <LegalSection title="2. How we use your information">
             <div className="space-y-4">
               <p>We use the information we collect to:</p>
               <ul className="list-disc list-inside space-y-2 ml-4">
@@ -133,13 +131,10 @@ export default function PrivacyPage() {
                 </li>
               </ul>
             </div>
-          </div>
+          </LegalSection>
 
           {/* 3. How we share your information */}
-          <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
-              3. How we share your information
-            </h2>
+          <LegalSection title="3. How we share your information">
             <div className="space-y-4">
               <p>
                 We do not sell, trade, or rent your personal information to
@@ -197,13 +192,10 @@ export default function PrivacyPage() {
                 information.
               </p>
             </div>
-          </div>
+          </LegalSection>
 
           {/* 4. How we protect your information */}
-          <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
-              4. How we protect your information
-            </h2>
+          <LegalSection title="4. How we protect your information">
             <div className="space-y-4">
               <p>
                 We implement appropriate technical and organizational security
@@ -242,13 +234,10 @@ export default function PrivacyPage() {
                 industry-standard practices to protect your data.
               </p>
             </div>
-          </div>
+          </LegalSection>
 
           {/* 5. Data Retention */}
-          <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
-              5. Data Retention
-            </h2>
+          <LegalSection title="5. Data Retention">
             <div className="space-y-4">
               <p>
                 We retain your personal information for as long as necessary to:
@@ -267,13 +256,10 @@ export default function PrivacyPage() {
                 delete or anonymize it.
               </p>
             </div>
-          </div>
+          </LegalSection>
 
           {/* 6. Your Privacy Rights */}
-          <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
-              6. Your privacy rights under PIPEDA
-            </h2>
+          <LegalSection title="6. Your privacy rights under PIPEDA">
             <div className="space-y-4">
               <p>Under Canadian privacy law, you have the right to:</p>
               <ul className="list-disc list-inside space-y-2 ml-4">
@@ -330,13 +316,10 @@ export default function PrivacyPage() {
                 PIPEDA.
               </p>
             </div>
-          </div>
+          </LegalSection>
 
           {/* 7. Children's Privacy */}
-          <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
-              7. Children&apos;s privacy
-            </h2>
+          <LegalSection title="7. Children's privacy">
             <div className="space-y-4">
               <p>
                 Our services are not directed to individuals under the age of
@@ -346,13 +329,10 @@ export default function PrivacyPage() {
                 immediately, and we will delete such information.
               </p>
             </div>
-          </div>
+          </LegalSection>
 
           {/* 8. Third-party links */}
-          <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
-              8. Third-party links
-            </h2>
+          <LegalSection title="8. Third-party links">
             <div className="space-y-4">
               <p>
                 Our website may contain links to third-party websites (e.g.,
@@ -362,13 +342,10 @@ export default function PrivacyPage() {
                 information.
               </p>
             </div>
-          </div>
+          </LegalSection>
 
           {/* 9. Marketing communications */}
-          <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
-              9. Marketing communications
-            </h2>
+          <LegalSection title="9. Marketing communications">
             <div className="space-y-4">
               <p>
                 With your consent, we may send you promotional emails about
@@ -393,13 +370,10 @@ export default function PrivacyPage() {
                 (confirmations, reminders, receipts).
               </p>
             </div>
-          </div>
+          </LegalSection>
 
           {/* 10. Analytics and Cookies */}
-          <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
-              10. Analytics and tracking
-            </h2>
+          <LegalSection title="10. Analytics and tracking">
             <div className="space-y-4">
               <p>
                 <strong className="text-foreground">
@@ -451,13 +425,10 @@ export default function PrivacyPage() {
                 function properly.
               </p>
             </div>
-          </div>
+          </LegalSection>
 
           {/* 11. Changes to this privacy policy */}
-          <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
-              11. Changes to this privacy policy
-            </h2>
+          <LegalSection title="11. Changes to this privacy policy">
             <div className="space-y-4">
               <p>
                 We may update this Privacy Policy from time to time to reflect
@@ -471,13 +442,10 @@ export default function PrivacyPage() {
                 constitutes acceptance of the updated Privacy Policy.
               </p>
             </div>
-          </div>
+          </LegalSection>
 
           {/* 12. Contact Us */}
-          <div>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">
-              12. Contact us about privacy
-            </h2>
+          <LegalSection title="12. Contact us about privacy">
             <div className="space-y-4">
               <p>
                 If you have questions, concerns, or requests regarding this
@@ -531,7 +499,7 @@ export default function PrivacyPage() {
                 | 1-800-282-1376
               </p>
             </div>
-          </div>
+          </LegalSection>
 
           {/* Back to Home */}
           <div className="text-center pt-8">

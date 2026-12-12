@@ -1,6 +1,7 @@
 import { UnderlineDecoration } from "@/components/icons";
 import { services } from "@/lib/constants";
-import { TYPOGRAPHY, SECTION, HIGHLIGHT } from "@/lib/styles";
+import { Text } from "@/components/ui/text";
+import { SECTION, HIGHLIGHT } from "@/lib/styles";
 
 export function ServicesSection() {
   return (
@@ -12,16 +13,16 @@ export function ServicesSection() {
       <div className={SECTION.container}>
         {/* Header */}
         <div className={SECTION.header}>
-          <h2 id="services-heading" className={TYPOGRAPHY.h2}>
+          <Text role="heading" id="services-heading">
             Our{" "}
             <span className={HIGHLIGHT.wrapper}>
               services
               <UnderlineDecoration className={HIGHLIGHT.underline} />
             </span>
-          </h2>
-          <p className={TYPOGRAPHY.subtitle}>
+          </Text>
+          <Text role="body" className={SECTION.subtitle}>
             Weekly upkeep and move-out cleaning, done properly
-          </p>
+          </Text>
         </div>
 
         {/* Services */}
@@ -31,14 +32,17 @@ export function ServicesSection() {
               key={service.title}
               className="grid gap-1 py-4 sm:grid-cols-[1fr_2fr] sm:items-baseline sm:gap-8 sm:py-6"
             >
-              <h3 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-lg font-semibold text-foreground sm:text-xl">
+              <Text
+                role="subheading"
+                className="flex flex-wrap items-center gap-x-3 gap-y-1"
+              >
                 {service.title}
                 {service.popular && (
                   <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
                     Most popular
                   </span>
                 )}
-              </h3>
+              </Text>
               <p className="leading-relaxed text-muted-foreground">
                 {service.description}
               </p>

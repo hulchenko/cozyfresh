@@ -27,6 +27,7 @@ import { fromDateString, toDateString } from "@/lib/business-calendar";
 import { countExtras, countNotes } from "@/lib/booking-form-summary";
 import { estimate } from "@/lib/estimate";
 import { trackLead } from "@/lib/meta-pixel";
+import { Text } from "@/components/ui/text";
 
 type Dialog = "extras" | "notes" | null;
 
@@ -158,9 +159,9 @@ function BookingFormFields({
 
         <div className="grid grid-cols-1 items-start gap-8 xl:grid-cols-[minmax(0,1fr)_340px]">
           <div className="space-y-3">
-            <h2 className="text-2xl font-bold leading-tight text-foreground">
+            <Text role="subheading" as="h2">
               Tell us about your home
-            </h2>
+            </Text>
 
             <HomeSection
               formData={formData}

@@ -74,7 +74,7 @@ function ReviewCard({ review }: { review: Review }) {
           <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
             {getInitials(review.author)}
           </span>
-          <p className="text-[13px] leading-tight text-muted-foreground">
+          <p className="text-sm leading-tight text-muted-foreground">
             <span className="block text-sm font-semibold text-foreground">
               {review.author}
             </span>

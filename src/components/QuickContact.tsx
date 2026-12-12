@@ -11,7 +11,7 @@ export function QuickContact({ className }: { className?: string }) {
         <MessengerCta className={CHAT_CTA_CLASS} />
         <SmsCta className={CHAT_CTA_CLASS} />
       </div>
-      <p className="mt-3 text-center text-[13px] text-muted-foreground">
+      <p className="mt-3 text-center text-sm text-muted-foreground">
         or send us a message
       </p>
     </div>

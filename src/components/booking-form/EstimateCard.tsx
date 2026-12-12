@@ -72,8 +72,8 @@ function Chips({ items, tone }: { items: string[]; tone: "room" | "extra" }) {
           key={item}
           className={
             tone === "extra"
-              ? "rounded-full bg-accent px-3 py-1 text-[13px] font-semibold text-accent-foreground"
-              : "rounded-full bg-muted px-3 py-1 text-[13px] font-semibold text-foreground"
+              ? "rounded-full bg-accent px-3 py-1 text-sm font-semibold text-accent-foreground"
+              : "rounded-full bg-muted px-3 py-1 text-sm font-semibold text-foreground"
           }
         >
           {item}
@@ -86,7 +86,7 @@ function Chips({ items, tone }: { items: string[]; tone: "room" | "extra" }) {
 function TimeWorking({ estimate }: Pick<EstimateProps, "estimate">) {
   const { time } = estimate;
   return (
-    <details className="rounded-lg border border-dashed border-border bg-background px-3 py-2.5 text-[13.5px]">
+    <details className="rounded-lg border border-dashed border-border bg-background px-3 py-2.5 text-sm">
       <summary className="cursor-pointer list-none font-bold text-accent-foreground [&::-webkit-details-marker]:hidden">
         <Info className="mr-2 inline size-3.5 align-[-2px]" aria-hidden />
         How is the time worked out?
@@ -166,13 +166,13 @@ function Details({ estimate, details }: EstimateProps) {
 
       <section>
         <FieldGroupTitle>What you pay</FieldGroupTitle>
-        <dl className="text-[15px]">
+        <dl className="text-sm">
           {estimate.lines.map((line) => (
             <div key={line.key} className="flex justify-between gap-4 py-2">
               <dt>
                 {line.label}
                 {line.detail && (
-                  <small className="mt-0.5 block text-[12.5px] font-medium text-muted-foreground">
+                  <small className="mt-0.5 block text-xs font-medium text-muted-foreground">
                     {line.detail}
                     {line.key === "cleaning" &&
                       estimate.time.atMinimum &&
@@ -257,7 +257,7 @@ export function EstimateBar({
           onClick={() => detailsRef.current?.showModal()}
           className="min-w-0 flex-1 text-left"
         >
-          <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+          <span className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             Your estimate
             <Info aria-label="Show details" className="size-3.5 text-primary" />
           </span>

@@ -69,7 +69,7 @@ export function DaySection({
             disabled: !nextAvailable,
             label: (
               <>
-                <span className="text-[11px] font-bold uppercase tracking-wide opacity-80">
+                <span className="text-xs font-bold uppercase tracking-wide opacity-80">
                   Next available day
                 </span>
                 <span className="mt-0.5 text-base font-bold">
@@ -87,7 +87,7 @@ export function DaySection({
             value: "date",
             label: (
               <>
-                <span className="flex items-center justify-center gap-1 text-[11px] font-bold uppercase tracking-wide opacity-80">
+                <span className="flex items-center justify-center gap-1 text-xs font-bold uppercase tracking-wide opacity-80">
                   <CalendarDays className="size-3.5" aria-hidden />
                   Choose a date
                 </span>

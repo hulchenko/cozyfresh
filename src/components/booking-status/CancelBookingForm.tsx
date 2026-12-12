@@ -12,6 +12,7 @@ import {
   cancelBookingByToken,
   type CancelBookingState,
 } from "@/actions/cancel-booking";
+import { Text } from "@/components/ui/text";
 
 interface CancelBookingFormProps {
   token: string;
@@ -61,9 +62,9 @@ export function CancelBookingForm({
   return (
     <section className="min-h-screen bg-background flex items-center justify-center px-4 pt-24 pb-12">
       <div className="max-w-md w-full bg-card border border-border rounded-2xl p-8">
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground mb-1 text-center">
+        <Text role="subheading" as="h1" className="mb-1 text-center">
           Cancel this booking?
-        </h1>
+        </Text>
         <p className="text-sm text-muted-foreground text-center mb-6">
           {bookingDate} · {booking.address} ·{" "}
           {formatCents(booking.estimateCents)} + GST

@@ -45,13 +45,13 @@
 @utility floating-field {
   @apply relative;
   & label {
-    @apply pointer-events-none absolute inset-x-0 top-0 flex h-11 items-center px-3 text-[15px] font-normal text-muted-foreground;
+    @apply pointer-events-none absolute inset-x-0 top-0 flex h-11 items-center px-3 text-sm font-normal text-muted-foreground;
   }
   & :is(input, textarea):is(:focus, :not(:placeholder-shown)) + label {
-    @apply items-start pt-1 text-[11px] font-semibold text-primary;
+    @apply items-start pt-1 text-xs font-semibold text-primary;
   }
   &:has(select) label {
-    @apply items-start pt-1 text-[11px] font-semibold text-primary;
+    @apply items-start pt-1 text-xs font-semibold text-primary;
   }
 }
 
