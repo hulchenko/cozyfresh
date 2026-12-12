@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Minus, Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 interface CounterProps {
@@ -9,14 +10,7 @@ interface CounterProps {
   step?: number;
   format?: (value: number) => string;
   label?: string;
-  /** Accent on the booking form. Muted inside the extras dialog. */
-  tone?: "accent" | "muted";
 }
-
-const BUTTON = {
-  accent: "bg-accent text-accent-foreground hover:opacity-80",
-  muted: "border border-border bg-muted text-foreground hover:border-primary",
-};
 
 export function Counter({
   value,
@@ -25,7 +19,6 @@ export function Counter({
   step = 1,
   format,
   label,
-  tone = "muted",
 }: CounterProps) {
   const decrease = () => {
     if (value - step >= 0) onChange(value - step);
@@ -47,7 +40,6 @@ export function Counter({
       )}
       <div className="flex shrink-0 items-center gap-2">
         <StepButton
-          tone={tone}
           disabled={value - step < 0}
           onClick={decrease}
           label={label ? `Decrease ${label}` : "Decrease"}
@@ -64,7 +56,6 @@ export function Counter({
           {format ? format(value) : value}
         </output>
         <StepButton
-          tone={tone}
           disabled={value + step > max}
           onClick={increase}
           label={label ? `Increase ${label}` : "Increase"}
@@ -77,30 +68,23 @@ export function Counter({
 }
 
 function StepButton({
-  tone,
-  disabled,
-  onClick,
   label,
   children,
+  ...props
 }: {
-  tone: "accent" | "muted";
-  disabled: boolean;
-  onClick: () => void;
   label: string;
   children: ReactNode;
+  disabled: boolean;
+  onClick: () => void;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
+    <Button
+      variant="secondary"
       aria-label={label}
-      className={cn(
-        "flex size-11 items-center justify-center rounded-lg transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:opacity-50 [&_svg]:size-5",
-        BUTTON[tone]
-      )}
+      className="w-11 px-0"
+      {...props}
     >
       {children}
-    </button>
+    </Button>
   );
 }

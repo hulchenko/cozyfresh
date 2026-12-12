@@ -46,8 +46,7 @@ export function BlockedDays({ bookedDates, blocks }: BlockedDaysProps) {
               <ActionButton
                 action={removeManualBlockAction.bind(null, block.id)}
                 confirmMessage="Customers will be able to book this day again. Remove?"
-                variant="outline"
-                size="sm"
+                variant="secondary"
                 className="shrink-0 self-start sm:self-center"
               >
                 Remove

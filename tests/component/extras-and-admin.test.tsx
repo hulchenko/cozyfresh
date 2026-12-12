@@ -14,7 +14,6 @@ import userEvent from "@testing-library/user-event";
 import { freezeClock, unfreezeClock } from "../setup/clock";
 import { useBookingForm } from "@/hooks/useBookingForm";
 import { ExtrasDialog } from "@/components/booking-form/ExtrasDialog";
-import { ToggleTile } from "@/components/booking-form/ToggleTile";
 import { ErrorMessage } from "@/components/booking-form/ErrorMessage";
 import { BusyDayForm } from "@/components/admin/BusyDayForm";
 import { estimate } from "@/lib/estimate";
@@ -58,27 +57,6 @@ function ExtrasHarness({
     />
   );
 }
-
-describe("ToggleTile", () => {
-  it("reports the new checked state", async () => {
-    const onChange = vi.fn();
-    render(<ToggleTile label="Basement" checked={false} onChange={onChange} />);
-    await userEvent.click(screen.getByRole("checkbox", { name: "Basement" }));
-    expect(onChange).toHaveBeenCalledWith(true);
-  });
-
-  it("reports unchecking", async () => {
-    const onChange = vi.fn();
-    render(<ToggleTile label="Basement" checked onChange={onChange} />);
-    await userEvent.click(screen.getByRole("checkbox", { name: "Basement" }));
-    expect(onChange).toHaveBeenCalledWith(false);
-  });
-
-  it("shows the checked state", () => {
-    render(<ToggleTile label="Oven" checked onChange={() => {}} />);
-    expect(screen.getByRole("checkbox", { name: "Oven" })).toBeChecked();
-  });
-});
 
 describe("ErrorMessage", () => {
   it("renders nothing without a message", () => {

@@ -1,6 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   useEffect,
   useId,
@@ -77,14 +78,14 @@ export function ModalDialog({
             </p>
           )}
         </div>
-        <button
-          type="button"
+        <Button
+          variant="quiet"
           aria-label="Close"
           onClick={onClose}
-          className="flex size-9 shrink-0 items-center justify-center rounded-full bg-muted text-foreground hover:bg-border"
+          className="w-11 shrink-0 rounded-full bg-muted px-0"
         >
-          <X className="size-4" aria-hidden />
-        </button>
+          <X aria-hidden />
+        </Button>
       </div>
 
       {/* Only an open dialog renders its fields; the form keeps their values. */}
@@ -96,13 +97,9 @@ export function ModalDialog({
 
           <div className="flex items-center justify-between gap-3 border-t border-border bg-card px-5 py-3">
             <div className="text-sm text-muted-foreground">{footer}</div>
-            <button
-              type="button"
-              onClick={onDone}
-              className="rounded-lg bg-primary px-6 py-2.5 font-semibold text-primary-foreground hover:bg-primary/90"
-            >
+            <Button onClick={onDone} className="px-6">
               Done
-            </button>
+            </Button>
           </div>
         </>
       )}

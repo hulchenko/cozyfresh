@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { BookingFormData, FormErrors, ServiceType } from "@/types/booking";
-import { ChoiceGroup } from "@/components/booking-form/ChoiceGroup";
+import { ChoiceGroup } from "@/components/ui/choice";
 import { ErrorMessage } from "@/components/booking-form/ErrorMessage";
 import { MainFloorSection } from "@/components/booking-form/MainFloorSection";
 import { Counter } from "@/components/booking-form/Counter";
@@ -51,7 +51,7 @@ export function HomeSection({
           value={formData.serviceType}
           onChange={(value) => updateField("serviceType", value)}
           options={SERVICES}
-          layout="cards"
+          align="start"
           className="grid-cols-1 sm:grid-cols-2"
         />
         <p className="mt-1.5 px-0.5 text-sm text-muted-foreground">
@@ -85,14 +85,12 @@ export function HomeSection({
       >
         <div className="divide-y divide-border rounded-lg border border-border bg-card px-3">
           <Counter
-            tone="accent"
             label="Bedrooms"
             value={formData.bedrooms}
             onChange={(value) => updateField("bedrooms", value)}
             max={20}
           />
           <Counter
-            tone="accent"
             label="Bathrooms"
             value={formData.bathrooms}
             onChange={(value) => updateField("bathrooms", value)}

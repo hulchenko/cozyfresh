@@ -1,12 +1,11 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { addManualBlockAction } from "@/actions/admin";
 import { Calendar, getBookableRange } from "@/components/ui/calendar";
 import { toDateString } from "@/lib/business-calendar";
-import { Input } from "@/components/ui/input";
+import { Field } from "@/components/ui/field";
 
 interface BusyDayFormProps {
   /** YYYY-MM-DD dates that have an active website booking. */
@@ -111,13 +110,12 @@ export function BusyDayForm({ bookedDates, blockedDates }: BusyDayFormProps) {
         </div>
       </div>
 
-      <Input
-        type="text"
-        aria-label="Note (optional)"
-        placeholder="Note (optional) — e.g. Instagram, Phone"
+      <Field
+        id="busy-note"
+        label="Note (optional)"
+        hint="e.g. Instagram, Phone"
         value={note}
         onChange={(event) => setNote(event.target.value)}
-        className="h-11 bg-card border-border text-foreground text-sm md:text-sm"
       />
 
       {error && (
@@ -128,17 +126,11 @@ export function BusyDayForm({ bookedDates, blockedDates }: BusyDayFormProps) {
 
       <Button
         type="submit"
-        size="lg"
-        disabled={pending || !selected}
+        disabled={!selected}
+        loading={pending}
         className="w-full"
       >
-        {pending ? (
-          <Loader2 className="w-4 h-4 animate-spin" />
-        ) : label ? (
-          `Mark ${label} busy`
-        ) : (
-          "Select a day"
-        )}
+        {label ? `Mark ${label} busy` : "Select a day"}
       </Button>
     </form>
   );

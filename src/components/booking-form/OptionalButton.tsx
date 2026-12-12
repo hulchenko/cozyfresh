@@ -2,29 +2,24 @@
 
 import { ChevronRight, Plus } from "lucide-react";
 import { IconCircle } from "@/components/booking-form/IconCircle";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 export function OptionalButton({
   title,
   hint,
   count,
   onClick,
-  className,
 }: {
   title: string;
   hint: string;
   count: number;
   onClick: () => void;
-  className?: string;
 }) {
   return (
-    <button
-      type="button"
+    <Button
+      variant="secondary"
       onClick={onClick}
-      className={cn(
-        "flex w-full items-center justify-between gap-3 rounded-lg border border-dashed border-muted-foreground/40 bg-card px-3 py-2.5 text-left transition-colors hover:border-primary",
-        className
-      )}
+      className="h-auto w-full justify-between gap-3 rounded-lg border-dashed px-3 py-2.5 text-left font-normal hover:bg-card hover:text-foreground hover:border-primary"
     >
       <span>
         <span className="block text-base font-semibold text-foreground">
@@ -42,6 +37,6 @@ export function OptionalButton({
           {count > 0 ? <ChevronRight aria-hidden /> : <Plus aria-hidden />}
         </IconCircle>
       </span>
-    </button>
+    </Button>
   );
 }

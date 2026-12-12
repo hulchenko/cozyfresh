@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Counter } from "@/components/booking-form/Counter";
-import { ChoiceGroup } from "@/components/booking-form/ChoiceGroup";
+import { ChoiceGroup } from "@/components/ui/choice";
 import { OptionalButton } from "@/components/booking-form/OptionalButton";
 import { RepeatSection } from "@/components/booking-form/RepeatSection";
 import {

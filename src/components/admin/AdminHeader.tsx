@@ -54,12 +54,7 @@ export function AdminHeader({
             Admin Dashboard
           </Text>
           <form action={logoutAdmin}>
-            <Button
-              type="submit"
-              variant="outline"
-              size="lg"
-              className="flex items-center gap-2"
-            >
+            <Button type="submit" variant="secondary">
               <LogOut className="w-4 h-4" />
               Sign Out
             </Button>

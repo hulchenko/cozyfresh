@@ -12,6 +12,7 @@ import { useEmblaSelector } from "@/hooks/useEmblaSelector";
 import { StarRating } from "@/components/StarRating";
 import type { ReviewsSummary } from "@/types/reviews";
 import { getInitials, getReviewSourceLabel } from "@/lib/reviews";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 type CarouselApi = UseEmblaCarouselType[1];
@@ -60,14 +61,14 @@ function ReviewCard({ review }: { review: Review }) {
             “{review.text}”
           </blockquote>
           {canExpand && (
-            <button
-              type="button"
-              className="text-sm font-semibold text-primary"
+            <Button
+              variant="link"
+              className="self-start text-sm"
               aria-expanded={expanded}
               onClick={() => setExpanded((open) => !open)}
             >
               {toggleLabel}
-            </button>
+            </Button>
           )}
         </div>
         <div className="flex items-center gap-2.5">

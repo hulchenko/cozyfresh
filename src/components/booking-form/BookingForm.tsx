@@ -8,7 +8,8 @@ import {
   useState,
   useTransition,
 } from "react";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { submitBooking } from "@/actions/booking";
 import { useBookingForm } from "@/hooks/useBookingForm";
 import { ContactFallback } from "@/components/ui/status-card";
@@ -125,18 +126,14 @@ function BookingFormFields({
   const busy = submitting || redirecting;
 
   const sendButton = (
-    <button
-      type="button"
+    <Button
       onClick={handleSubmit}
-      disabled={busy}
+      loading={busy}
       aria-label="Send my booking request"
-      className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50 xl:flex-none xl:px-8"
+      className="flex-1 xl:flex-none xl:px-8"
     >
       {busy ? (
-        <>
-          <Loader2 className="size-5 animate-spin" />
-          Sending...
-        </>
+        "Sending..."
       ) : (
         <>
           <span className="min-[480px]:hidden">Send request</span>
@@ -146,7 +143,7 @@ function BookingFormFields({
           <ArrowRight className="hidden size-5 min-[480px]:block" />
         </>
       )}
-    </button>
+    </Button>
   );
 
   return (
