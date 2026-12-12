@@ -3,11 +3,11 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { CircleHelp, CircleSlash } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CancelBookingForm } from "@/components/booking/CancelBookingForm";
-import { ContactFallback, StatusCard } from "@/components/booking/StatusCard";
-import { getBookingByToken } from "@/lib/booking-service";
+import { CancelBookingForm } from "@/components/booking-status/CancelBookingForm";
+import { ContactFallback, StatusCard } from "@/components/ui/status-card";
+import { getBookingByToken } from "@/lib/booking-lifecycle";
 import { getCancelability } from "@/lib/cancellation";
-import { storedEstimate } from "@/lib/pricing-calculator";
+import { storedEstimate } from "@/lib/estimate";
 
 export const metadata: Metadata = {
   title: "Cancel booking",

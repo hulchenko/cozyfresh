@@ -5,7 +5,7 @@ import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { addManualBlockAction } from "@/actions/admin";
 import { Calendar, getBookableRange } from "@/components/ui/calendar";
-import { toDateString } from "@/lib/booking-utils";
+import { toDateString } from "@/lib/business-calendar";
 import { Input } from "@/components/ui/input";
 
 interface BusyDayFormProps {

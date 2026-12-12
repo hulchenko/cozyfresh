@@ -1,17 +1,15 @@
 import { Link, Text } from "@react-email/components";
-import * as React from "react";
 import { Booking } from "@/types/database";
-import { formatLongDate } from "@/lib/booking-utils";
+import { formatDate } from "@/lib/business-calendar";
 import { summarizeBooking } from "@/lib/booking-summary";
 import { dialable } from "@/lib/phone";
-import { BookingSummaryView, GroupTitle, Rows } from "./summary";
 import {
-  AdminActions,
-  DashboardButton,
-  EmailShell,
-  link,
-  signoff,
-} from "./layout";
+  EmailBookingSummary,
+  EmailGroupTitle,
+  Rows,
+} from "./email-booking-summary";
+import { AdminActions, DashboardButton, EmailShell } from "./email-shell";
+import { link, signoff } from "./email-styles";
 
 interface AdminBookingNotificationProps {
   booking: Booking;
@@ -22,10 +20,10 @@ export default function AdminBookingNotification({
 }: AdminBookingNotificationProps) {
   return (
     <EmailShell
-      preview={`New booking from ${booking.customer_name} for ${formatLongDate(booking.booking_date)}`}
+      preview={`New booking from ${booking.customer_name} for ${formatDate(booking.booking_date, "long")}`}
       heading={`New booking from ${booking.customer_name}`}
     >
-      <GroupTitle>Customer</GroupTitle>
+      <EmailGroupTitle>Customer</EmailGroupTitle>
       <Rows
         rows={[
           ["Name", booking.customer_name],
@@ -52,7 +50,7 @@ export default function AdminBookingNotification({
         ]}
       />
 
-      <BookingSummaryView
+      <EmailBookingSummary
         summary={summarizeBooking(booking)}
         groups={["visit", "cleaning", "instructions", "estimate"]}
       />

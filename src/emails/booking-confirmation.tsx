@@ -1,16 +1,10 @@
 import { Button, Section, Text } from "@react-email/components";
-import * as React from "react";
 import { Booking } from "@/types/database";
-import { formatLongDate } from "@/lib/booking-utils";
+import { formatDate } from "@/lib/business-calendar";
 import { summarizeBooking } from "@/lib/booking-summary";
-import { BookingSummaryView } from "./summary";
-import {
-  CustomerSignoff,
-  EmailShell,
-  blockButton,
-  firstName,
-  note,
-} from "./layout";
+import { EmailBookingSummary } from "./email-booking-summary";
+import { CustomerSignoff, EmailShell, firstName } from "./email-shell";
+import { blockButton, note } from "./email-styles";
 
 interface BookingConfirmationEmailProps {
   booking: Booking;
@@ -21,7 +15,7 @@ export default function BookingConfirmationEmail({
   booking,
   cancellationUrl,
 }: BookingConfirmationEmailProps) {
-  const bookingDate = formatLongDate(booking.booking_date);
+  const bookingDate = formatDate(booking.booking_date, "long");
 
   return (
     <EmailShell
@@ -29,7 +23,7 @@ export default function BookingConfirmationEmail({
       heading={`We got your request, ${firstName(booking.customer_name)}`}
       subheading="Thanks for choosing CozyFresh. Here is a summary of what you asked for."
     >
-      <BookingSummaryView
+      <EmailBookingSummary
         summary={summarizeBooking(booking)}
         groups={["visit", "cleaning", "instructions", "estimate"]}
       />

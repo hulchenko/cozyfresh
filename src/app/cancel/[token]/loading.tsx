@@ -1,3 +1,3 @@
-import { CancelBookingSkeleton } from "@/components/booking/CancelBookingSkeleton";
+import { CancelBookingSkeleton } from "@/components/booking-status/CancelBookingSkeleton";
 
 export default CancelBookingSkeleton;

@@ -4,9 +4,9 @@ import { useActionState } from "react";
 import Link from "next/link";
 import { CheckCircle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ContactFallback, StatusCard } from "@/components/booking/StatusCard";
-import { formatDateString } from "@/lib/booking-utils";
-import { formatCents } from "@/lib/pricing-calculator";
+import { ContactFallback, StatusCard } from "@/components/ui/status-card";
+import { formatDate } from "@/lib/business-calendar";
+import { formatCents } from "@/lib/estimate";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";
 import {
   cancelBookingByToken,
@@ -35,7 +35,7 @@ export function CancelBookingForm({
     INITIAL_STATE
   );
 
-  const bookingDate = formatDateString(booking.date);
+  const bookingDate = formatDate(booking.date, "full");
 
   if (state.status === "cancelled") {
     return (

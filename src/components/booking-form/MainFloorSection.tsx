@@ -1,9 +1,9 @@
 "use client";
 
-import { ChoiceGroup } from "@/components/booking/ChoiceGroup";
-import { ErrorMessage } from "@/components/booking/ErrorMessage";
-import { ToggleTile } from "@/components/booking/ToggleTile";
-import { MAIN_FLOOR_LABELS } from "@/lib/booking-utils";
+import { ChoiceGroup } from "@/components/booking-form/ChoiceGroup";
+import { ErrorMessage } from "@/components/booking-form/ErrorMessage";
+import { ToggleTile } from "@/components/booking-form/ToggleTile";
+import { MAIN_FLOOR_LABELS } from "@/lib/booking-wording";
 import {
   chooseMainFloor,
   toggleMainFloorArea,

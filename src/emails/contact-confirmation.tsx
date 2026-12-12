@@ -5,10 +5,9 @@ import {
   EmailShell,
   PhoneLink,
   Tip,
-  body,
   firstName,
-  link,
-} from "./layout";
+} from "./email-shell";
+import { body, link } from "./email-styles";
 
 interface ContactConfirmationEmailProps {
   name: string;

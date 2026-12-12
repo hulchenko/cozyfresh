@@ -5,8 +5,7 @@ import { cancelBookingByToken } from "@/actions/cancel-booking";
 import { sendContactMessage } from "@/actions/contact";
 import { cancelBookingAction, completeBookingAction } from "@/actions/admin";
 import { GET as reminders } from "@/app/api/cron/reminders/route";
-import { createBooking } from "@/lib/booking-creator";
-import { getUnavailableDates } from "@/lib/booking-service";
+import { book, getUnavailableDates } from "@/lib/booking-lifecycle";
 import { authConfig } from "@/lib/auth.config";
 import { getServerSupabaseClient } from "@/lib/supabase-client";
 import { freezeClock, unfreezeClock } from "../setup/clock";
@@ -66,8 +65,8 @@ describe("AB-02 oversized input is turned away before storage or email", () => {
     "email",
     "phone",
   ])("a 1 MB booking %s", async (field) => {
-    const result = await createBooking(sub({ [field]: MEGABYTE }) as never);
-    expect(result).toMatchObject({ success: false, status: 400 });
+    const result = await book(sub({ [field]: MEGABYTE }) as never);
+    expect(result).toMatchObject({ success: false, reason: "invalid_details" });
     expect(await bookings()).toHaveLength(0);
     expect(sentEmails).toHaveLength(0);
   });
@@ -108,7 +107,7 @@ describe("AB-02 oversized input is turned away before storage or email", () => {
 describe("AB-04 database metacharacters are just text", () => {
   it("are stored literally and the tables survive", async () => {
     const nasty = `Robert'); DROP TABLE bookings;--`;
-    const result = await createBooking(
+    const result = await book(
       sub({
         name: nasty,
         address: `1 ${nasty} Street`,

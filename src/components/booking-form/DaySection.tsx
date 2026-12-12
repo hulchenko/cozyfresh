@@ -2,15 +2,15 @@
 
 import { CalendarDays } from "lucide-react";
 import { START_HOURS } from "@/lib/constants";
-import { ChoiceGroup } from "@/components/booking/ChoiceGroup";
-import { ErrorMessage } from "@/components/booking/ErrorMessage";
+import { ChoiceGroup } from "@/components/booking-form/ChoiceGroup";
+import { ErrorMessage } from "@/components/booking-form/ErrorMessage";
 import { Calendar, getBookableRange } from "@/components/ui/calendar";
 import {
-  formatDayShort,
-  formatStartHour,
+  formatDate,
   isBookableDate,
   toDateString,
-} from "@/lib/booking-utils";
+} from "@/lib/business-calendar";
+import { formatStartHour } from "@/lib/booking-wording";
 
 export type DayMode = "next" | "date";
 
@@ -74,7 +74,7 @@ export function DaySection({
                 </span>
                 <span className="mt-0.5 text-base font-bold">
                   {nextAvailable
-                    ? formatDayShort(nextAvailable)
+                    ? formatDate(nextAvailable, "dayShort")
                     : "None online"}
                 </span>
                 <span className="mt-0.5 text-sm font-normal text-muted-foreground">
@@ -93,7 +93,7 @@ export function DaySection({
                 </span>
                 <span className="mt-0.5 text-base font-bold">
                   {selectedDate
-                    ? formatDayShort(toDateString(selectedDate))
+                    ? formatDate(toDateString(selectedDate), "dayShort")
                     : "Pick another day"}
                 </span>
                 <span className="mt-0.5 text-sm font-normal text-muted-foreground">

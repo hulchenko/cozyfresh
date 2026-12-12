@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { UseEmblaCarouselType } from "embla-carousel-react";
 import { Card, CardContent } from "@/components/ui/card";
 import {

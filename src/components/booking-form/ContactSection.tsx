@@ -13,7 +13,7 @@ import {
   travelFeeDollars,
 } from "@/lib/pricing-config";
 import { LIMITS, formatPhoneNumber } from "@/lib/validation";
-import type { UpdateField } from "@/hooks/useBookingForm";
+import type { UpdateField } from "@/types/booking";
 
 interface ContactSectionProps {
   formData: BookingFormData;

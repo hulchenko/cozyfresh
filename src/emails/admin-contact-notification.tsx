@@ -8,8 +8,8 @@ import {
   DetailRows,
   EmailShell,
   Tip,
-  link,
-} from "./layout";
+} from "./email-shell";
+import { link } from "./email-styles";
 
 interface AdminContactNotificationProps {
   name: string;

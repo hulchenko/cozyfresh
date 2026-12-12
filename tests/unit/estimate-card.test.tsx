@@ -3,17 +3,17 @@ import { renderToStaticMarkup } from "react-dom/server";
 import {
   EstimateBar,
   EstimateCard,
-} from "@/components/booking/RunningEstimate";
-import { buildEstimateView } from "@/lib/estimate-view";
+} from "@/components/booking-form/EstimateCard";
+import { estimate } from "@/lib/estimate";
 import { BIG, makeDetails } from "../helpers/fixtures";
 
-const estimate = buildEstimateView(makeDetails(BIG));
-const plain = buildEstimateView(makeDetails());
+const big = estimate(makeDetails(BIG));
+const plain = estimate(makeDetails());
 
 const surfaces = {
-  "the desktop card": (e: typeof estimate) =>
+  "the desktop card": (e: typeof big) =>
     renderToStaticMarkup(<EstimateCard estimate={e} />),
-  "the phone sheet": (e: typeof estimate) =>
+  "the phone sheet": (e: typeof big) =>
     renderToStaticMarkup(
       <EstimateBar estimate={e}>
         <button type="button">Continue</button>
@@ -30,7 +30,7 @@ const visible = (html: string) =>
     .replace(/<[^>]*>/g, " ");
 
 describe.each(Object.entries(surfaces))("%s", (_name, render) => {
-  const html = render(estimate);
+  const html = render(big);
 
   it("leads with the estimate, before GST, and one time figure", () => {
     expect(html).toContain("$1,630.00");

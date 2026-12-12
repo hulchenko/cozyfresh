@@ -4,7 +4,7 @@ import { NextRequest } from "next/server";
 import * as remindersRoute from "@/app/api/cron/reminders/route";
 import { GET as reminders } from "@/app/api/cron/reminders/route";
 import { GET as keepalive } from "@/app/api/cron/keepalive/route";
-import * as bookingService from "@/lib/booking-service";
+import * as bookingStore from "@/lib/booking-store";
 import { freezeClock, unfreezeClock } from "../setup/clock";
 import { getTestDb, truncateAll } from "../setup/db";
 import {
@@ -15,8 +15,8 @@ import {
 } from "../setup/fake-resend";
 import { insertBooking, type Row } from "../helpers/db-rows";
 
-vi.mock("@/lib/booking-service", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/lib/booking-service")>();
+vi.mock("@/lib/booking-store", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/booking-store")>();
   return { ...actual, getTomorrowBooking: vi.fn(actual.getTomorrowBooking) };
 });
 
@@ -203,7 +203,7 @@ describe("CR-08 'tomorrow' follows the Edmonton calendar", () => {
 
 describe("CR-10 storage trouble", () => {
   it("a database error is a 500 and sends nothing", async () => {
-    vi.mocked(bookingService.getTomorrowBooking).mockRejectedValueOnce(
+    vi.mocked(bookingStore.getTomorrowBooking).mockRejectedValueOnce(
       new Error("db down")
     );
     const res = await runReminders();

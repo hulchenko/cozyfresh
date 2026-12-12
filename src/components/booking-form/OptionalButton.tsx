@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronRight, Plus } from "lucide-react";
-import { IconCircle } from "@/components/booking/IconCircle";
+import { IconCircle } from "@/components/booking-form/IconCircle";
 import { cn } from "@/lib/utils";
 
 export function OptionalButton({

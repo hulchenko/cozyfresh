@@ -113,32 +113,13 @@ export type BookingFormData = BookingDetails & {
   mainFloorChoice: MainFloorChoice | null;
 };
 
+export type UpdateField = <K extends keyof BookingFormData>(
+  field: K,
+  value: BookingFormData[K]
+) => void;
+
 /** What the server receives: the date travels as YYYY-MM-DD, never as an instant. */
 export type BookingSubmission = BookingDetails & { selectedDate: string };
-
-export interface PriceLineItem {
-  description: string;
-  minutes?: number;
-  price: number;
-}
-
-export interface PriceBreakdown {
-  lineItems: PriceLineItem[];
-  totalMinutes: number;
-  billableHours: number;
-  baseLabor: number;
-  fixedFees: number;
-  /** Dollars, taxable: services, fixed fees and travel fee. */
-  subtotal: number;
-  gst: number;
-  travelFee: number;
-  total: number;
-  /** The same amounts in whole cents; this is what gets stored. */
-  subtotalCents: number;
-  gstCents: number;
-  travelFeeCents: number;
-  totalCents: number;
-}
 
 export interface FormErrors {
   [key: string]: string;

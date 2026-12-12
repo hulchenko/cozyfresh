@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-interface StepperProps {
+interface CounterProps {
   value: number;
   onChange: (value: number) => void;
   max?: number;
@@ -18,7 +18,7 @@ const BUTTON = {
   muted: "border border-border bg-muted text-foreground hover:border-primary",
 };
 
-export function Stepper({
+export function Counter({
   value,
   onChange,
   max = 99,
@@ -26,7 +26,7 @@ export function Stepper({
   format,
   label,
   tone = "muted",
-}: StepperProps) {
+}: CounterProps) {
   const decrease = () => {
     if (value - step >= 0) onChange(value - step);
   };
