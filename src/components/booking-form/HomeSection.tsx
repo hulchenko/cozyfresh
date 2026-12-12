@@ -1,16 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight, Plus } from "lucide-react";
 import { BookingFormData, FormErrors, ServiceType } from "@/types/booking";
-import { ChoiceGroup } from "@/components/booking/ChoiceGroup";
-import { IconCircle } from "@/components/booking/IconCircle";
-import { ErrorMessage } from "@/components/booking/ErrorMessage";
-import { MainFloorSection } from "@/components/booking/MainFloorSection";
-import { Stepper } from "@/components/booking/Stepper";
+import { ChoiceGroup } from "@/components/booking-form/ChoiceGroup";
+import { ErrorMessage } from "@/components/booking-form/ErrorMessage";
+import { MainFloorSection } from "@/components/booking-form/MainFloorSection";
+import { Counter } from "@/components/booking-form/Counter";
 import { HOME_SIZE_OPTIONS } from "@/lib/pricing-config";
-import { OptionalButton } from "@/components/booking/OptionalButton";
-import type { UpdateField } from "@/hooks/useBookingForm";
+import { OptionalButton } from "@/components/booking-form/OptionalButton";
+import type { UpdateField } from "@/types/booking";
 
 const SERVICES = [
   {
@@ -86,14 +84,14 @@ export function HomeSection({
         }
       >
         <div className="divide-y divide-border rounded-lg border border-border bg-card px-3">
-          <Stepper
+          <Counter
             tone="accent"
             label="Bedrooms"
             value={formData.bedrooms}
             onChange={(value) => updateField("bedrooms", value)}
             max={20}
           />
-          <Stepper
+          <Counter
             tone="accent"
             label="Bathrooms"
             value={formData.bathrooms}

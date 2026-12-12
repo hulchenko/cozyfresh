@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { cancelBookingAction, completeBookingAction } from "@/actions/admin";
 import { ActionButton } from "@/components/admin/ActionButton";
-import { BookingSummaryView } from "@/components/admin/BookingSummaryView";
+import { AdminBookingSummary } from "@/components/admin/AdminBookingSummary";
 import { businessDate, formatDate } from "@/lib/business-calendar";
 import { regularVisitValue } from "@/lib/booking-wording";
 import { summarizeBooking } from "@/lib/booking-summary";
@@ -127,7 +127,7 @@ export function BookingCard({ booking }: { booking: Booking }) {
         </summary>
 
         <div className="mt-3 text-[13px]">
-          <BookingSummaryView
+          <AdminBookingSummary
             summary={summary}
             groups={["cleaning", "instructions", "estimate"]}
           />

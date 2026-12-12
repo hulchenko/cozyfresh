@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import Link from "next/link";
 import { CheckCircle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ContactFallback, StatusCard } from "@/components/booking/StatusCard";
+import { ContactFallback, StatusCard } from "@/components/ui/status-card";
 import { formatDate } from "@/lib/business-calendar";
 import { formatCents } from "@/lib/estimate";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";

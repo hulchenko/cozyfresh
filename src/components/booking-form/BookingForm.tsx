@@ -11,18 +11,18 @@ import {
 import { ArrowRight, Loader2 } from "lucide-react";
 import { submitBooking } from "@/actions/booking";
 import { useBookingForm } from "@/hooks/useBookingForm";
-import { ContactFallback } from "@/components/booking/StatusCard";
-import { ContactSection } from "@/components/booking/ContactSection";
-import { DaySection, type DayMode } from "@/components/booking/DaySection";
-import { ExtrasDialog } from "@/components/booking/ExtrasDialog";
-import { HomeSection } from "@/components/booking/HomeSection";
-import { OptionalButton } from "@/components/booking/OptionalButton";
-import { RepeatSection } from "@/components/booking/RepeatSection";
-import { NotesDialog } from "@/components/booking/NotesDialog";
+import { ContactFallback } from "@/components/ui/status-card";
+import { ContactSection } from "@/components/booking-form/ContactSection";
+import { DaySection, type DayMode } from "@/components/booking-form/DaySection";
+import { ExtrasDialog } from "@/components/booking-form/ExtrasDialog";
+import { HomeSection } from "@/components/booking-form/HomeSection";
+import { OptionalButton } from "@/components/booking-form/OptionalButton";
+import { RepeatSection } from "@/components/booking-form/RepeatSection";
+import { NotesDialog } from "@/components/booking-form/NotesDialog";
 import {
   EstimateBar,
   EstimateCard,
-} from "@/components/booking/RunningEstimate";
+} from "@/components/booking-form/EstimateCard";
 import { fromDateString, toDateString } from "@/lib/business-calendar";
 import { countExtras, countNotes } from "@/lib/booking-form-summary";
 import { estimate } from "@/lib/estimate";

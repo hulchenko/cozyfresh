@@ -1,6 +1,7 @@
 import { useState, useCallback } from "react";
 import {
   BookingFormData,
+  UpdateField,
   ServiceType,
   CleaningFrequency,
   FridgeCondition,
@@ -56,11 +57,6 @@ const ROOM_FIELDS: readonly (keyof BookingFormData)[] = [
   "bathrooms",
   "mainFloor",
 ];
-
-export type UpdateField = <K extends keyof BookingFormData>(
-  field: K,
-  value: BookingFormData[K]
-) => void;
 
 export function useBookingForm() {
   const [formData, setFormData] = useState<BookingFormData>(INITIAL_FORM_DATA);

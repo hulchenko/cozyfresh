@@ -1,3 +1,3 @@
-import { ThankYouSkeleton } from "@/components/booking/ThankYouSkeleton";
+import { ThankYouSkeleton } from "@/components/booking-status/ThankYouSkeleton";
 
 export default ThankYouSkeleton;

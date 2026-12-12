@@ -3,7 +3,7 @@
 import "./globals.css";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { ContactFallback, StatusCard } from "@/components/booking/StatusCard";
+import { ContactFallback, StatusCard } from "@/components/ui/status-card";
 
 export default function GlobalError({
   error,

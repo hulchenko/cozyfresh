@@ -1,11 +1,10 @@
 import { Link, Text } from "@react-email/components";
-import * as React from "react";
 import { Booking } from "@/types/database";
 import { formatDate } from "@/lib/business-calendar";
 import { formatStartHour } from "@/lib/booking-wording";
 import { summarizeBooking } from "@/lib/booking-summary";
 import { dialable } from "@/lib/phone";
-import { BookingSummaryView } from "./summary";
+import { EmailBookingSummary } from "./email-booking-summary";
 import {
   AdminActions,
   Callout,
@@ -14,10 +13,8 @@ import {
   DetailRows,
   EmailShell,
   Tip,
-  link,
-  red,
-  signoff,
-} from "./layout";
+} from "./email-shell";
+import { link, red, signoff } from "./email-styles";
 
 interface AdminCancellationNotificationProps {
   booking: Booking;
@@ -74,7 +71,7 @@ export default function AdminCancellationNotification({
         ]}
       />
 
-      <BookingSummaryView
+      <EmailBookingSummary
         summary={summarizeBooking(booking)}
         groups={["cleaning", "instructions", "estimate"]}
       />

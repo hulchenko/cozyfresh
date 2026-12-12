@@ -1,15 +1,9 @@
 import { Button, Section } from "@react-email/components";
-import * as React from "react";
 import { Booking } from "@/types/database";
 import { summarizeBooking } from "@/lib/booking-summary";
-import { SummaryGroup } from "./summary";
-import {
-  CustomerSignoff,
-  EmailShell,
-  Tip,
-  blockButton,
-  firstName,
-} from "./layout";
+import { SummaryGroup } from "./email-booking-summary";
+import { CustomerSignoff, EmailShell, Tip, firstName } from "./email-shell";
+import { blockButton } from "./email-styles";
 
 interface ReminderEmailProps {
   booking: Booking;

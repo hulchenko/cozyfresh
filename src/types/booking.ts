@@ -113,6 +113,11 @@ export type BookingFormData = BookingDetails & {
   mainFloorChoice: MainFloorChoice | null;
 };
 
+export type UpdateField = <K extends keyof BookingFormData>(
+  field: K,
+  value: BookingFormData[K]
+) => void;
+
 /** What the server receives: the date travels as YYYY-MM-DD, never as an instant. */
 export type BookingSubmission = BookingDetails & { selectedDate: string };
 

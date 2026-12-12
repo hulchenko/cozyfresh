@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useEmblaSelector } from "@/hooks/useEmblaSelector";
 import useEmblaCarousel, {

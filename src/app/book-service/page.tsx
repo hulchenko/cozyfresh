@@ -1,5 +1,5 @@
 import { connection } from "next/server";
-import { BookingForm } from "@/components/booking/BookingForm";
+import { BookingForm } from "@/components/booking-form/BookingForm";
 import { getUnavailableDates } from "@/lib/booking-lifecycle";
 import { nextAvailableDate } from "@/lib/business-calendar";
 

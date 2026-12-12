@@ -1,18 +1,16 @@
-import type { BookingSummary } from "@/lib/booking-summary";
+import type { BookingSummary, SummaryGroupName } from "@/lib/booking-summary";
 import { cn } from "@/lib/utils";
-
-type GroupName = "visit" | "cleaning" | "instructions" | "estimate";
 
 const TITLE =
   "mb-0.5 mt-4 border-b-2 border-accent/50 pb-1 text-[11.5px] font-bold uppercase tracking-[0.12em] text-primary-dark first:mt-0";
 
 /** The booking's groups with one wording, the same as in the emails. */
-export function BookingSummaryView({
+export function AdminBookingSummary({
   summary,
   groups,
 }: {
   summary: BookingSummary;
-  groups: GroupName[];
+  groups: SummaryGroupName[];
 }) {
   return (
     <div>

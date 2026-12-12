@@ -4,8 +4,8 @@ import Image from "next/image";
 import { Info, X } from "lucide-react";
 import { useRef, type ReactNode } from "react";
 import { CheckIcon } from "@/components/icons";
-import { closeOnBackdropClick } from "@/components/booking/ModalDialog";
-import { GroupTitle } from "@/components/booking/GroupTitle";
+import { closeOnBackdropClick } from "@/components/booking-form/ModalDialog";
+import { FieldGroupTitle } from "@/components/booking-form/FieldGroupTitle";
 import { formatCents, formatDuration, type Estimate } from "@/lib/estimate";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";
 
@@ -161,7 +161,7 @@ function Details({ estimate }: EstimateProps) {
       </section>
 
       <section>
-        <GroupTitle>What you pay</GroupTitle>
+        <FieldGroupTitle>What you pay</FieldGroupTitle>
         <dl className="text-[15px]">
           {estimate.lines.map((line) => (
             <div key={line.key} className="flex justify-between gap-4 py-2">

@@ -3,7 +3,6 @@ import {
   FREQUENCY_LABELS,
   counted,
   formatStartHour,
-  fridgeLabel,
   getServiceTypeLabel,
   mainFloorValue,
   notesWithoutVisitLine,
@@ -40,6 +39,8 @@ export interface BookingSummary {
   instructions: SummaryGroup;
   estimate: { time: string; cells: EstimateCell[] };
 }
+
+export type SummaryGroupName = keyof BookingSummary;
 
 /**
  * What a booking says, in four groups with one wording. The emails, the admin

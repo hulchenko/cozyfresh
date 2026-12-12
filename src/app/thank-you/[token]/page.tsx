@@ -10,7 +10,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { CircleSlash } from "lucide-react";
-import { StatusCard } from "@/components/booking/StatusCard";
+import { StatusCard } from "@/components/ui/status-card";
 
 export default async function ThankYouPage({
   params,

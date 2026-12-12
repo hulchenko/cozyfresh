@@ -1,28 +1,27 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import {
   BookingFormData,
   FormErrors,
   FridgeCondition,
   PetHairLevel,
 } from "@/types/booking";
-import { ChoiceGroup } from "@/components/booking/ChoiceGroup";
+import { ChoiceGroup } from "@/components/booking-form/ChoiceGroup";
 import {
   FloatingField,
   FLOATING_INPUT_CLASS,
 } from "@/components/FloatingField";
 import { Input } from "@/components/ui/input";
 import { customServiceProblem, LIMITS } from "@/lib/validation";
-import type { UpdateField } from "@/hooks/useBookingForm";
-import { GroupTitle } from "@/components/booking/GroupTitle";
-import { ModalDialog } from "@/components/booking/ModalDialog";
-import { OptionalButton } from "@/components/booking/OptionalButton";
-import { ToggleTile } from "@/components/booking/ToggleTile";
-import { Stepper } from "@/components/booking/Stepper";
+import type { UpdateField } from "@/types/booking";
+import { FieldGroupTitle } from "@/components/booking-form/FieldGroupTitle";
+import { ModalDialog } from "@/components/booking-form/ModalDialog";
+import { OptionalButton } from "@/components/booking-form/OptionalButton";
+import { ToggleTile } from "@/components/booking-form/ToggleTile";
+import { Counter } from "@/components/booking-form/Counter";
 import { formatCents, formatDuration, type Estimate } from "@/lib/estimate";
 import { PRICING_CONFIG } from "@/lib/pricing-config";
-import { cn } from "@/lib/utils";
 
 interface ExtrasDialogProps {
   open: boolean;
@@ -124,7 +123,7 @@ export function ExtrasDialog({
       }
     >
       <section>
-        <GroupTitle>Pet hair</GroupTitle>
+        <FieldGroupTitle>Pet hair</FieldGroupTitle>
         <ChoiceGroup
           name="petHairLevel"
           legend="Pet hair"
@@ -136,7 +135,7 @@ export function ExtrasDialog({
       </section>
 
       <section>
-        <GroupTitle>Extra areas</GroupTitle>
+        <FieldGroupTitle>Extra areas</FieldGroupTitle>
         <div className="grid grid-cols-2 gap-2">
           <ToggleTile
             label="Basement"
@@ -166,7 +165,7 @@ export function ExtrasDialog({
         </div>
         {hasFridge && (
           <div className="mt-3">
-            <GroupTitle>How full is the fridge?</GroupTitle>
+            <FieldGroupTitle>How full is the fridge?</FieldGroupTitle>
             <ChoiceGroup
               name="fridge"
               legend="How full is the fridge?"
@@ -181,26 +180,26 @@ export function ExtrasDialog({
       </section>
 
       <section className="space-y-1">
-        <GroupTitle>Other services</GroupTitle>
-        <Stepper
+        <FieldGroupTitle>Other services</FieldGroupTitle>
+        <Counter
           label="Interior windows"
           value={formData.windows}
           onChange={(value) => updateField("windows", value)}
           max={50}
         />
-        <Stepper
+        <Counter
           label="Blinds/Curtains"
           value={formData.blindsWindows}
           onChange={(value) => updateField("blindsWindows", value)}
           max={50}
         />
-        <Stepper
+        <Counter
           label="Bedsheet Changes"
           value={formData.bedsheetChanges}
           onChange={(value) => updateField("bedsheetChanges", value)}
           max={20}
         />
-        <Stepper
+        <Counter
           label="Staircases"
           value={formData.staircases}
           onChange={(value) => updateField("staircases", value)}
@@ -209,9 +208,9 @@ export function ExtrasDialog({
       </section>
 
       <section className="space-y-1">
-        <GroupTitle>Upholstery cleaning</GroupTitle>
+        <FieldGroupTitle>Upholstery cleaning</FieldGroupTitle>
         {estimate.upholsteryPrices.map(({ key, label }) => (
-          <Stepper
+          <Counter
             key={key}
             label={label}
             value={furniture[key]}
@@ -256,7 +255,7 @@ export function ExtrasDialog({
                 }
               />
             </FloatingField>
-            <Stepper
+            <Counter
               label="Time needed"
               value={formData.customServiceMinutes}
               onChange={(value) => updateField("customServiceMinutes", value)}
