@@ -6,8 +6,6 @@
   --color-card: #ffffff;
   --color-primary: #15803d;
   --color-primary-foreground: #ffffff;
-  --color-secondary: #1f2937;
-  --color-secondary-foreground: #ffffff;
   --color-muted: #f1efe8;
   --color-muted-foreground: #57534e;
   --color-accent: #c9e2c3;
@@ -123,10 +121,6 @@
     margin-inline: auto;
   }
 
-  .rdp-month_caption {
-    color: var(--color-foreground);
-  }
-
   .rdp-weekday {
     color: var(--color-muted-foreground);
   }
@@ -177,11 +171,6 @@
   .rdp-nav button:hover {
     background-color: --alpha(var(--color-primary) / 10%);
   }
-
-  .rdp-nav button:hover svg {
-    color: var(--color-primary) !important;
-    fill: var(--color-primary) !important;
-  }
 }
 
 @layer base {
@@ -196,7 +185,7 @@
 /* Global Styles */
 html {
   height: 100%;
-  accent-color: var(--color-primary); /* native checkboxes, radios, ranges */
+  accent-color: var(--color-primary);
   scrollbar-gutter: stable; /* Prevent layout shift from scrollbar appearance */
 }
 

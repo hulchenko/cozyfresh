@@ -4,7 +4,7 @@
 
 **Role**: The job a token does, such as `primary` or `muted-foreground`. Code uses the role name. It never uses the raw value.
 
-**Design lint**: The lint rule that fails the build on a raw hex color, a raw Tailwind palette class or a pixel text size. See `docs/design-tokens.md`.
+**Design lint**: The lint rule that fails the build on a raw hex color, a raw Tailwind palette class or a pixel text size. See `docs/design/README.md`.
 
 **Surface**: A background that holds content, such as `background`, `card` or `muted`. Text on a surface uses a `foreground` role.
 
