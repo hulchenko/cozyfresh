@@ -9,7 +9,13 @@ import {
   it,
   vi,
 } from "vitest";
-import { render, renderHook, screen, within } from "@testing-library/react";
+import {
+  act,
+  render,
+  renderHook,
+  screen,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { freezeClock, unfreezeClock } from "../setup/clock";
 import { useBookingForm } from "@/hooks/useBookingForm";
@@ -119,11 +125,29 @@ describe("ContactSection", () => {
     render(<ContactHarness />);
     const city = screen.getByRole("combobox", { name: "City" });
     const lines = new Set<string>();
-    for (const option of within(city).getAllByRole("option")) {
-      await userEvent.selectOptions(city, (option as HTMLOptionElement).value);
+    // Base UI opens the list on the next animation frame.
+    const nextFrame = async () => {
+      await act(async () => {
+        await new Promise<void>((resolve) => {
+          requestAnimationFrame(() => resolve());
+        });
+      });
+    };
+    await userEvent.click(city);
+    await nextFrame();
+    const labels = screen
+      .getAllByRole("option")
+      .map((option) => (option.textContent ?? "").trim());
+    for (const label of labels) {
+      if (!screen.queryByRole("option", { name: label })) {
+        await userEvent.click(city);
+        await nextFrame();
+      }
+      await userEvent.click(screen.getByRole("option", { name: label }));
+      await nextFrame();
       lines.add(document.getElementById("city-fee")!.textContent!);
     }
-    expect([...lines].every((l) => /travel fee/.test(l))).toBe(true);
+    expect([...lines].every((line) => /travel fee/.test(line))).toBe(true);
     expect(lines.size).toBeGreaterThan(1);
   });
 
