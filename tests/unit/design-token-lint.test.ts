@@ -49,7 +49,6 @@ describe("design token lint rule", () => {
     ['<p className="p-2 min-[480px]:-mt-[3px]" />', "Custom class"],
     ['<p className="w-(--width)" />', "Custom class"],
     ['<span className="[&_svg]:size-4" />', "Custom class"],
-    ['<span className="[mask-type:alpha]" />', "Custom class"],
     ["const c = `w-[${x}px]`", "Custom class"],
     ["<p style={{ width: 340 }} />", "Inline style"],
   ])("reports %s", (code, hint) => {

@@ -10,13 +10,10 @@ export default function BookServicePage() {
 async function loadAvailability() {
   await connection();
 
-  const unavailableDates = await getUnavailableDates().catch((error) => {
+  const dates = await getUnavailableDates().catch((error) => {
     console.error("[Book Service] Failed to load unavailable dates:", error);
     return [];
   });
 
-  return {
-    unavailableDates,
-    nextAvailable: nextAvailableDate(unavailableDates),
-  };
+  return { unavailableDates: dates, nextAvailable: nextAvailableDate(dates) };
 }

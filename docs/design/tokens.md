@@ -42,7 +42,7 @@
 
 ## Spacing
 
-A size uses the spacing scale: one step is 4px, so `h-11` is 44px. The roles below are in `src/lib/styles.ts`.
+Defined in `src/lib/styles.ts`.
 
 | Role                   | Use                                                  |
 | ---------------------- | ---------------------------------------------------- |
@@ -55,7 +55,19 @@ A size uses the spacing scale: one step is 4px, so `h-11` is 44px. The roles bel
 | `HIGHLIGHT.wrapper`    | A highlighted word                                   |
 | `HIGHLIGHT.underline`  | The underline under a highlighted word               |
 
-## Breakpoints and utilities
+## Breakpoints
 
-- `xs` starts at 30rem (480px). `sm` to `xl` are the Tailwind defaults.
-- `object-y-25` moves the crop of a photo to 25% from the top. `pb-safe` keeps a bottom bar clear of the phone's home indicator.
+| Role                   | Use                                |
+| ---------------------- | ---------------------------------- |
+| `xs`                   | 480px and wider: large phones      |
+| `sm`, `md`, `lg`, `xl` | Tailwind defaults: 640px to 1280px |
+
+## Utilities
+
+Defined with `@utility` in `src/app/globals.css`.
+
+| Role             | Use                                                   |
+| ---------------- | ----------------------------------------------------- |
+| `floating-field` | A field with a label that moves up on focus or input  |
+| `object-y-*`     | Vertical crop of a photo, in percent (`object-y-25`)  |
+| `pb-safe`        | Bottom padding that clears the phone's home indicator |

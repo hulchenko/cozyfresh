@@ -15,8 +15,7 @@ type EmblaEventType = Parameters<EmblaCarouselType["on"]>[0];
 type Slide = {
   src: string;
   alt: string;
-  /** An object-y-* class. It keeps the subject in the square crop. */
-  position?: string;
+  position?: `object-y-${number}`;
 };
 
 const SLIDES: Slide[] = [

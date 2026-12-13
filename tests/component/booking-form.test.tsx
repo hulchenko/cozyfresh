@@ -23,7 +23,6 @@ const NEXT = "2026-12-14";
 
 const days = (props: Partial<DayAvailability> = {}) =>
   Promise.resolve({ unavailableDates: [], nextAvailable: NEXT, ...props });
-
 const view = (props?: Partial<DayAvailability>) =>
   act(async () => render(<BookingForm availability={days(props)} />));
 

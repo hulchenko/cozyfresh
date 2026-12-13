@@ -18,7 +18,6 @@ import { Text } from "@/components/ui/text";
 
 export type DayMode = "next" | "date";
 
-/** The customer's pick. Before a pick, the next open day if there is one. */
 export const dayModeFor = (picked: DayMode | null, next: string | null) =>
   picked ?? (next ? "next" : "date");
 

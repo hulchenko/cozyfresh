@@ -45,8 +45,7 @@ export const designTokenConfig = {
       ]),
       {
         selector: "JSXAttribute[name.name='style']",
-        message:
-          "Inline style. Use a class from the design system. See docs/design/README.md.",
+        message: "Inline style. Use a class. See docs/design/README.md.",
       },
     ],
   },
