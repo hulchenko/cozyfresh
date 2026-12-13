@@ -9,7 +9,7 @@ import {
   it,
   vi,
 } from "vitest";
-import { render, renderHook, screen } from "@testing-library/react";
+import { render, renderHook, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { freezeClock, unfreezeClock } from "../setup/clock";
 import { useBookingForm } from "@/hooks/useBookingForm";
@@ -340,7 +340,9 @@ describe("BusyDayForm", () => {
     await pickDay(21);
     await userEvent.click(screen.getByRole("button", { name: /^Mark/ }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Already busy");
-    expect(screen.getByRole("button", { name: /^Mark/ })).toBeEnabled();
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: /^Mark/ })).toBeEnabled();
+    });
   });
 
   it("shows a fallback message when the action throws", async () => {
