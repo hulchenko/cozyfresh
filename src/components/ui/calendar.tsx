@@ -16,18 +16,6 @@ import {
   ChevronDownIcon,
 } from "lucide-react";
 
-/** Bookable window shared by the booking form and the admin calendar. */
-function getBookableRange(now = new Date()) {
-  const from = new Date(now);
-  from.setDate(from.getDate() + 1);
-  from.setHours(0, 0, 0, 0);
-
-  const to = new Date(now);
-  to.setMonth(to.getMonth() + 3);
-
-  return { from, to };
-}
-
 function Calendar({
   className,
   classNames,
@@ -47,7 +35,7 @@ function Calendar({
     <DayPicker
       showOutsideDays={showOutsideDays}
       className={cn(
-        "group/calendar w-full bg-background p-2 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(11)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
+        "group/calendar bg-background p-2 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(7)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
         String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
         String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
         className
@@ -60,7 +48,7 @@ function Calendar({
         ...formatters,
       }}
       classNames={{
-        root: cn("w-full", defaultClassNames.root),
+        root: cn("w-fit", defaultClassNames.root),
         months: cn(
           "relative flex flex-col gap-4 md:flex-row",
           defaultClassNames.months
@@ -237,4 +225,4 @@ function CalendarDayButton({
   );
 }
 
-export { Calendar, CalendarDayButton, getBookableRange };
+export { Calendar, CalendarDayButton };
