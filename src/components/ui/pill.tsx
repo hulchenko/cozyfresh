@@ -60,19 +60,21 @@ const pillVariants = cva(
         selected: true,
         class: "border-foreground bg-card text-foreground",
       },
-      { tone: "primary", selected: false, class: quietOff },
+      {
+        tone: ["primary", "warning", "destructive"],
+        selected: false,
+        class: quietOff,
+      },
       {
         tone: "primary",
         selected: true,
         class: "bg-primary text-primary-foreground",
       },
-      { tone: "warning", selected: false, class: quietOff },
       {
         tone: "warning",
         selected: true,
         class: "bg-warning text-primary-foreground",
       },
-      { tone: "destructive", selected: false, class: quietOff },
       {
         tone: "destructive",
         selected: true,
@@ -90,7 +92,6 @@ function isButton(render: PillProps["render"]) {
   return !render || (isValidElement(render) && render.type === "button");
 }
 
-/** Pass `render={<Link href="…" />}` to get a link. It is a button by default. */
 function Pill({
   tone,
   size,

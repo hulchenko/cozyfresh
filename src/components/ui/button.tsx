@@ -20,15 +20,11 @@ const buttonVariants = cva(
         quiet: "hover:bg-accent hover:text-accent-foreground",
         destructive:
           "bg-destructive px-4 text-destructive-foreground shadow-xs hover:bg-destructive/90",
-        outline:
-          "border border-border bg-card px-4 shadow-xs hover:bg-accent hover:text-accent-foreground",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline underline-offset-4 hover:no-underline",
       },
       size: {
         default: "",
         icon: "min-w-11 px-0",
-        "icon-sm": "min-w-11 px-0",
         lg: `min-h-14 px-8 ${textRoles.controlLarge.classes} font-bold`,
       },
     },
@@ -47,7 +43,6 @@ function LinkButton({
   return useRender({ render, props: { className, ...props } });
 }
 
-/** Pass `render={<Link href="…" />}` to get a link that looks like a button. */
 function Button({
   className,
   variant,
