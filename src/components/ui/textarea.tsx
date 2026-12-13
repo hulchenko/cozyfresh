@@ -6,7 +6,7 @@ import { textRoles } from "@/components/ui/text";
 const fieldLayout = "block w-full min-w-0";
 const fieldSurface = "rounded-md border bg-card px-3 shadow-xs";
 const fieldState =
-  "disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive";
+  "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive";
 
 function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
   return (

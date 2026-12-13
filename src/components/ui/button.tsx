@@ -11,7 +11,8 @@ import { textRoles } from "@/components/ui/text";
 const buttonLayout =
   "inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap";
 const buttonLabel = `${textRoles.control.classes} font-semibold`;
-const buttonShape = "rounded-md transition-colors";
+const buttonShape =
+  "rounded-md transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
 const buttonDisabled = "disabled:pointer-events-none disabled:opacity-50";
 const buttonIcon =
   "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";

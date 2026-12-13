@@ -10,7 +10,7 @@ const tileLayout = "flex min-h-11 cursor-pointer flex-col justify-center";
 const tileSurface = "rounded-lg border bg-card px-3 py-2.5";
 const tileLabel = `${textRoles.control.classes} leading-tight text-foreground`;
 const tileState =
-  "transition-colors hover:border-primary data-disabled:cursor-not-allowed data-disabled:opacity-50";
+  "transition-colors hover:border-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring data-disabled:cursor-not-allowed data-disabled:opacity-50";
 const tileChecked =
   "data-checked:border-primary data-checked:bg-tint data-checked:font-semibold data-checked:text-primary";
 

@@ -13,7 +13,7 @@ const quietOff =
 const pillLayout = "inline-flex items-center justify-center";
 const pillLabel = "font-semibold transition-colors";
 const pillDisabled =
-  "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50";
+  "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50";
 
 const pillVariants = cva(`${pillLayout} ${pillLabel} ${pillDisabled}`, {
   variants: {

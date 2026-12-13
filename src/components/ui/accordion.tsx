@@ -7,7 +7,7 @@ const triggerLayout =
   "group/accordion-trigger flex min-h-11 flex-1 items-center justify-between text-left";
 const triggerLabel = `${textRoles.control.classes} font-medium`;
 const triggerState =
-  "transition-colors hover:text-primary aria-disabled:pointer-events-none aria-disabled:opacity-50";
+  "transition-colors hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring aria-disabled:pointer-events-none aria-disabled:opacity-50";
 
 function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
   return (
