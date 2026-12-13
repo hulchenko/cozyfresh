@@ -1,5 +1,7 @@
-import * as React from "react";
-import { Slot } from "@radix-ui/react-slot";
+"use client";
+
+import { Button as ButtonPrimitive } from "@base-ui/react/button";
+import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Loader2 } from "lucide-react";
 
@@ -18,10 +20,15 @@ const buttonVariants = cva(
         quiet: "hover:bg-accent hover:text-accent-foreground",
         destructive:
           "bg-destructive px-4 text-destructive-foreground shadow-xs hover:bg-destructive/90",
+        outline:
+          "border border-border bg-card px-4 shadow-xs hover:bg-accent hover:text-accent-foreground",
+        ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline underline-offset-4 hover:no-underline",
       },
       size: {
         default: "",
+        icon: "min-w-11 px-0",
+        "icon-sm": "min-w-11 px-0",
         lg: `min-h-14 px-8 ${textRoles.controlLarge.classes} font-bold`,
       },
     },
@@ -29,41 +36,56 @@ const buttonVariants = cva(
   }
 );
 
-type ButtonProps = React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
-    asChild?: boolean;
-    loading?: boolean;
-  };
+type ButtonProps = ButtonPrimitive.Props &
+  VariantProps<typeof buttonVariants> & { loading?: boolean };
 
+function LinkButton({
+  render,
+  className,
+  ...props
+}: { render: React.ReactElement } & React.ComponentProps<"a">) {
+  return useRender({ render, props: { className, ...props } });
+}
+
+/** Pass `render={<Link href="…" />}` to get a link that looks like a button. */
 function Button({
   className,
   variant,
   size,
-  asChild = false,
+  render,
   loading = false,
   disabled,
   children,
   ...props
 }: ButtonProps) {
-  const Comp = asChild ? Slot : "button";
+  const classes = cn(buttonVariants({ variant, size }), className);
+  const content = (
+    <>
+      {loading && <Loader2 aria-hidden className="animate-spin" />}
+      {children}
+    </>
+  );
+  if (render) {
+    return (
+      <LinkButton
+        render={render as React.ReactElement}
+        className={classes as string}
+        {...(props as React.ComponentProps<"a">)}
+      >
+        {content}
+      </LinkButton>
+    );
+  }
   return (
-    <Comp
-      type={asChild ? undefined : "button"}
-      className={cn(buttonVariants({ variant, size }), className)}
+    <ButtonPrimitive
+      className={classes}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       {...props}
     >
-      {asChild ? (
-        children
-      ) : (
-        <>
-          {loading && <Loader2 aria-hidden className="animate-spin" />}
-          {children}
-        </>
-      )}
-    </Comp>
+      {content}
+    </ButtonPrimitive>
   );
 }
 
-export { Button };
+export { Button, buttonVariants };

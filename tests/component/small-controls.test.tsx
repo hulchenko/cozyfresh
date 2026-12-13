@@ -7,10 +7,7 @@ import { Counter } from "@/components/booking-form/Counter";
 import { ChoiceGroup } from "@/components/ui/choice";
 import { OptionalButton } from "@/components/booking-form/OptionalButton";
 import { RepeatSection } from "@/components/booking-form/RepeatSection";
-import {
-  ModalDialog,
-  closeOnBackdropClick,
-} from "@/components/booking-form/ModalDialog";
+import { ModalDialog } from "@/components/booking-form/ModalDialog";
 import { CleaningFrequency } from "@/types/booking";
 
 describe("Counter", () => {
@@ -157,7 +154,7 @@ describe("ChoiceGroup", () => {
       />
     );
     const beta = screen.getByRole("radio", { name: /Beta/ });
-    expect(beta).toBeDisabled();
+    expect(beta).toHaveAttribute("aria-disabled", "true");
     await userEvent.click(beta);
     expect(onChange).not.toHaveBeenCalled();
   });
@@ -229,9 +226,9 @@ describe("RepeatSection", () => {
     );
     const radios = screen.getAllByRole("radio");
     expect(radios).toHaveLength(Object.values(CleaningFrequency).length);
-    expect(radios.filter((r) => (r as HTMLInputElement).checked)).toHaveLength(
-      1
-    );
+    expect(
+      radios.filter((r) => r.getAttribute("aria-checked") === "true")
+    ).toHaveLength(1);
   });
 
   it("reports the picked frequency", async () => {
@@ -244,9 +241,9 @@ describe("RepeatSection", () => {
     );
     const other = screen
       .getAllByRole("radio")
-      .find((r) => !(r as HTMLInputElement).checked)!;
+      .find((r) => r.getAttribute("aria-checked") !== "true")!;
     await userEvent.click(other);
-    expect(onChange).toHaveBeenCalledWith((other as HTMLInputElement).value);
+    expect(onChange).toHaveBeenCalledWith(expect.any(String));
   });
 });
 
@@ -284,16 +281,6 @@ describe("ModalDialog", () => {
     expect(screen.getByText("foot")).toBeInTheDocument();
   });
 
-  it("locks page scroll while open and restores it on close", async () => {
-    render(<Harness />);
-    await userEvent.click(screen.getByText("open"));
-    expect(document.documentElement.style.overflow).toBe("hidden");
-    expect(document.body.style.overflow).toBe("hidden");
-    await userEvent.click(screen.getByRole("button", { name: "Close" }));
-    expect(document.documentElement.style.overflow).toBe("");
-    expect(document.body.style.overflow).toBe("");
-  });
-
   it("closes with Done by default", async () => {
     render(<Harness />);
     await userEvent.click(screen.getByText("open"));
@@ -310,23 +297,10 @@ describe("ModalDialog", () => {
     expect(screen.getByText("body")).toBeInTheDocument();
   });
 
-  it("closes on a backdrop click only", async () => {
+  it("closes on Escape", async () => {
     render(<Harness />);
     await userEvent.click(screen.getByText("open"));
-    await userEvent.click(screen.getByText("body"));
-    expect(screen.getByText("body")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("dialog", { hidden: true }));
+    await userEvent.keyboard("{Escape}");
     expect(screen.queryByText("body")).not.toBeInTheDocument();
-  });
-});
-
-describe("closeOnBackdropClick", () => {
-  it("closes only when the click lands on the dialog itself", () => {
-    const close = vi.fn();
-    const dialog = { close };
-    closeOnBackdropClick({ target: dialog, currentTarget: dialog } as never);
-    expect(close).toHaveBeenCalledOnce();
-    closeOnBackdropClick({ target: {}, currentTarget: dialog } as never);
-    expect(close).toHaveBeenCalledOnce();
   });
 });

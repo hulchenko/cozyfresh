@@ -23,7 +23,9 @@ describe("Choice", () => {
 
   it("is at least 44px tall", () => {
     render(<Choice label="Oven" checked={false} onChange={() => {}} />);
-    expect(screen.getByText("Oven").closest("label")).toHaveClass("min-h-11");
+    expect(screen.getByRole("checkbox", { name: "Oven" })).toHaveClass(
+      "min-h-11"
+    );
   });
 });
 

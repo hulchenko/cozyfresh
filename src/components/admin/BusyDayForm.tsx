@@ -84,8 +84,6 @@ export function BusyDayForm({ bookedDates, blockedDates }: BusyDayFormProps) {
       <div>
         <div className="rounded-xl border border-border bg-card p-2 sm:p-4">
           <Calendar
-            wrapperClassName="w-full"
-            className="[--rdp-day_button-width:72px]!"
             mode="single"
             selected={selected}
             onSelect={setSelected}
@@ -97,8 +95,8 @@ export function BusyDayForm({ bookedDates, blockedDates }: BusyDayFormProps) {
             ]}
             modifiers={{ booked, blocked }}
             modifiersClassNames={{
-              booked: "rdp-booked",
-              blocked: "rdp-blocked",
+              booked: "[&_button]:bg-primary/20 [&_button]:font-semibold",
+              blocked: "[&_button]:bg-highlight/40 [&_button]:font-semibold",
             }}
             startMonth={today}
             endMonth={lastDay}

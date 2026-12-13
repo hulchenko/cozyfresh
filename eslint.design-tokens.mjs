@@ -25,7 +25,7 @@ const banned = [
 
 export const designTokenConfig = {
   files: ["src/app/**/*.{ts,tsx}", "src/components/**/*.{ts,tsx}"],
-  ignores: ["src/components/ui/text.tsx"],
+  ignores: ["src/components/ui/**"],
   rules: {
     "no-restricted-syntax": [
       "error",

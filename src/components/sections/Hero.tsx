@@ -78,11 +78,13 @@ export function Hero() {
 
             {/* CTA Buttons */}
             <div className="mx-auto flex w-full max-w-lg flex-col gap-3 lg:mx-0">
-              <Button size="lg" className="w-full shadow-lift" asChild>
-                <Link href="/book-service">
-                  Pick a day that works
-                  <ArrowRightIcon className="ml-2" />
-                </Link>
+              <Button
+                size="lg"
+                className="w-full shadow-lift"
+                render={<Link href="/book-service" />}
+              >
+                Pick a day that works
+                <ArrowRightIcon className="ml-2" />
               </Button>
               <div className="flex flex-col items-center gap-3 lg:flex-row lg:flex-wrap lg:items-baseline lg:gap-x-3 lg:gap-y-1">
                 <Text role="small" className="text-center lg:text-left">

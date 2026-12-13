@@ -26,9 +26,7 @@ export default async function ThankYouPage({
         icon={<CircleSlash className="w-12 h-12 text-muted-foreground" />}
         title="This booking was cancelled"
         actions={
-          <Button asChild>
-            <Link href="/book-service">Book again</Link>
-          </Button>
+          <Button render={<Link href="/book-service" />}>Book again</Button>
         }
       >
         Nothing more to do. Want to rebook?
@@ -104,8 +102,8 @@ export default async function ThankYouPage({
         </div>
 
         <div className="space-y-4">
-          <Button size="lg" asChild>
-            <Link href="/">Back to home</Link>
+          <Button size="lg" render={<Link href="/" />}>
+            Back to home
           </Button>
 
           <Text role="small">

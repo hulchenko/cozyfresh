@@ -128,8 +128,8 @@ export function DaySection({
             selected={selectedDate || undefined}
             onSelect={handleDateChange}
             disabled={disabledDates}
-            fromDate={minDate}
-            toDate={maxDate}
+            startMonth={minDate}
+            endMonth={maxDate}
           />
         </div>
       )}

@@ -10,7 +10,7 @@ Variants: `primary` (default), `secondary`, `quiet`, `destructive`, `link`.
 
 ```tsx
 <Button variant="secondary" size="lg" loading={pending}>Save</Button>
-<Button asChild><a href="/book">Book now</a></Button>
+<Button render={<a href="/book" />}>Book now</Button>
 ```
 
 `loading` disables the button and shows a spinner. Pass `type="submit"` to submit a form.

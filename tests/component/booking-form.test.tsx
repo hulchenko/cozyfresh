@@ -76,13 +76,17 @@ describe("BookingForm", () => {
 
   it("starts on the next available day", () => {
     view();
-    expect(screen.getByLabelText(/Next available day/)).toBeChecked();
+    expect(
+      screen.getByRole("radio", { name: /Next available day/ })
+    ).toBeChecked();
   });
 
   it("falls back to picking a date when no day is open", () => {
     view({ nextAvailable: null });
-    expect(screen.getByLabelText(/Choose a date/)).toBeChecked();
-    expect(screen.getByLabelText(/Next available day/)).toBeDisabled();
+    expect(screen.getByRole("radio", { name: /Choose a date/ })).toBeChecked();
+    expect(
+      screen.getByRole("radio", { name: /Next available day/ })
+    ).toHaveAttribute("aria-disabled", "true");
   });
 
   it("blocks an empty form, shows errors and does not call the server", async () => {
@@ -208,7 +212,7 @@ describe("BookingForm", () => {
     await user.click(
       screen.getByRole("button", { name: /Anything we should know\?|notes/i })
     );
-    const dialog = document.querySelector("dialog[open]") as HTMLElement;
+    const dialog = await screen.findByRole("dialog");
     expect(
       within(dialog).getByText("Anything we should know?")
     ).toBeInTheDocument();

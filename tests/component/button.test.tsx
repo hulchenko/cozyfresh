@@ -42,12 +42,8 @@ describe("Button", () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
-  it("renders as a link with asChild", () => {
-    render(
-      <Button asChild>
-        <a href="/book">Book now</a>
-      </Button>
-    );
+  it("renders as a link with render", () => {
+    render(<Button render={<a href="/book" />}>Book now</Button>);
     const link = screen.getByRole("link", { name: "Book now" });
     expect(link).toHaveAttribute("href", "/book");
     expect(link).toHaveClass("min-h-11");
