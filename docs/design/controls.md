@@ -37,4 +37,15 @@ Use `multiline` for a text area.
 
 `Choice` is a checkbox by default. Use `type="radio"` for one pick. `ChoiceGroup` wraps radio Choices.
 
+**Pill** (`src/components/ui/pill.tsx`)
+
+A chip that is on or off: nav links, tabs, status filters. Say what it is with `tone` (`nav`, `cta`, `tab`, `outline`, `primary`, `warning`, `destructive`, `link`) and `size` (`sm`, `md`, `lg`, `icon`, `bare`). Say if it is on with `selected`.
+
+```tsx
+<Pill render={<Link href="/faq" />} selected={isActive} aria-current={isActive ? "page" : undefined}>FAQ</Pill>
+<Pill tone="destructive" selected={status === "cancelled"} onClick={pick}>Cancelled</Pill>
+```
+
+It is a button by default. Pass `aria-current` yourself on links. `icon` and `bare` have no 44px minimum: they are the footer links, an existing exception.
+
 **Exceptions**: the carousel dots, the "Your estimate" opener, the CSS-only "Show more reviews" toggle and the hidden honeypot inputs stay raw. The Messenger button keeps its brand color.

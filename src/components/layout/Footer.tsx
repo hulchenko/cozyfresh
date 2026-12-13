@@ -14,6 +14,7 @@ import {
   COMPANY_SMS_HREF,
   SOCIAL_LINKS,
 } from "@/lib/constants";
+import { Pill } from "@/components/ui/pill";
 import { Text } from "@/components/ui/text";
 
 const SOCIALS = [
@@ -21,13 +22,6 @@ const SOCIALS = [
   { label: "Facebook", href: SOCIAL_LINKS.facebook, Icon: FacebookIcon },
   { label: "Google Reviews", href: SOCIAL_LINKS.google, Icon: GoogleIcon },
 ];
-
-// Below `sm` the phone/email links collapse to icon-only circles matching the socials.
-const ICON_PILL_CLASS =
-  "rounded-full bg-muted p-2 sm:bg-transparent sm:p-0 hover:bg-border sm:hover:bg-transparent";
-
-const LINK_CLASS =
-  "flex items-center text-muted-foreground hover:text-primary transition-colors";
 
 const copyRightYear = new Date().getFullYear();
 
@@ -65,33 +59,39 @@ export function Footer() {
                 </a>
               ))}
             </div>
-            <a
-              href={COMPANY_SMS_HREF}
+            <Pill
+              render={<a href={COMPANY_SMS_HREF} />}
+              tone="link"
+              size="icon"
               aria-label={`Text ${COMPANY_PHONE_DISPLAY}`}
-              className={`${LINK_CLASS} ${ICON_PILL_CLASS}`}
             >
               <PhoneIcon className="size-5 sm:mr-1.5 sm:size-3.5" />
               <span className="hidden sm:inline">{COMPANY_PHONE_DISPLAY}</span>
-            </a>
-            <a
-              href={`mailto:${COMPANY_EMAIL}`}
+            </Pill>
+            <Pill
+              render={<a href={`mailto:${COMPANY_EMAIL}`} />}
+              tone="link"
+              size="icon"
               aria-label={`Email ${COMPANY_EMAIL}`}
-              className={`${LINK_CLASS} ${ICON_PILL_CLASS}`}
             >
               <EmailIcon className="size-5 sm:mr-1.5 sm:size-3.5" />
               <span className="hidden sm:inline">{COMPANY_EMAIL}</span>
-            </a>
+            </Pill>
           </div>
           <div className="flex items-center gap-x-4 sm:gap-x-5">
-            <Link href="/terms" className={LINK_CLASS}>
+            <Pill render={<Link href="/terms" />} tone="link" size="bare">
               Terms
-            </Link>
-            <Link href="/privacy" className={LINK_CLASS}>
+            </Pill>
+            <Pill render={<Link href="/privacy" />} tone="link" size="bare">
               Privacy
-            </Link>
-            <Link href="/admin/dashboard" className={LINK_CLASS}>
+            </Pill>
+            <Pill
+              render={<Link href="/admin/dashboard" />}
+              tone="link"
+              size="bare"
+            >
               Admin
-            </Link>
+            </Pill>
           </div>
         </Text>
       </div>
