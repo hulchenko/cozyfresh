@@ -2,13 +2,11 @@
 
 import { useRouter } from "next/navigation";
 import {
-  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
   useState,
   useTransition,
-  type ReactNode,
 } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,11 +14,11 @@ import { submitBooking } from "@/actions/booking";
 import { useBookingForm } from "@/hooks/useBookingForm";
 import { ContactFallback } from "@/components/ui/status-card";
 import { ContactSection } from "@/components/booking-form/ContactSection";
-import { DaySection, type DayMode } from "@/components/booking-form/DaySection";
 import {
-  ClosedDaysContext,
-  type ClosedDays,
-} from "@/components/booking-form/closed-days";
+  DaySection,
+  type DayAvailability,
+  type DayMode,
+} from "@/components/booking-form/DaySection";
 import { ExtrasDialog } from "@/components/booking-form/ExtrasDialog";
 import { HomeSection } from "@/components/booking-form/HomeSection";
 import { OptionalButton } from "@/components/booking-form/OptionalButton";
@@ -39,8 +37,7 @@ import { Text } from "@/components/ui/text";
 type Dialog = "extras" | "notes" | null;
 
 interface BookingFormProps {
-  /** Streams into the next-available date line. */
-  closedDays: ReactNode;
+  availability: Promise<DayAvailability>;
 }
 
 /**
@@ -62,30 +59,15 @@ export function BookingForm(props: BookingFormProps) {
   return <BookingFormFields key={visit} {...props} />;
 }
 
-function BookingFormFields({ closedDays }: BookingFormProps) {
+function BookingFormFields({ availability }: BookingFormProps) {
   const { formData, errors, updateField, clearErrors, validate } =
     useBookingForm();
   const router = useRouter();
   const [submitting, startSubmit] = useTransition();
   const [submitError, setSubmitError] = useState<string>();
   const [redirecting, setRedirecting] = useState(false);
-  const [closed, setClosed] = useState<ClosedDays | null>(null);
-  const [dayMode, setDayMode] = useState<DayMode>("next");
+  const [dayMode, setDayMode] = useState<DayMode | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
-  const sawClosedDays = useRef(false);
-  const acceptClosedDays = useCallback((next: ClosedDays) => {
-    setClosed(next);
-    if (sawClosedDays.current) return;
-    sawClosedDays.current = true;
-    setDayMode(next.nextAvailable ? "next" : "date");
-  }, []);
-
-  // "Next available" is a real date, so it travels like a picked one.
-  const nextAvailable = closed?.nextAvailable ?? null;
-  const selectedDate =
-    dayMode === "next" && nextAvailable
-      ? fromDateString(nextAvailable)
-      : formData.selectedDate;
 
   const changeDayMode = (mode: DayMode) => {
     setDayMode(mode);
@@ -93,7 +75,13 @@ function BookingFormFields({ closedDays }: BookingFormProps) {
     clearErrors("selectedDate");
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
+    // "Next available" is a real date, so it travels like a picked one.
+    const { nextAvailable } = await availability;
+    const selectedDate =
+      dayMode !== "date" && nextAvailable
+        ? fromDateString(nextAvailable)
+        : formData.selectedDate;
     // Agreeing to the terms is the consent line under the button.
     const submission = { ...formData, selectedDate, termsAccepted: true };
     const found = validate(submission);
@@ -155,122 +143,113 @@ function BookingFormFields({ closedDays }: BookingFormProps) {
   );
 
   return (
-    <ClosedDaysContext.Provider value={acceptClosedDays}>
-      <div
-        data-booking-flow
-        className="min-h-dvh bg-muted px-4 pb-28 pt-24 xl:pb-12"
-      >
-        <div className="mx-auto max-w-2xl xl:max-w-6xl">
-          <h1 className="sr-only">Book your cleaning</h1>
+    <div
+      data-booking-flow
+      className="min-h-dvh bg-muted px-4 pb-28 pt-24 xl:pb-12"
+    >
+      <div className="mx-auto max-w-2xl xl:max-w-6xl">
+        <h1 className="sr-only">Book your cleaning</h1>
 
-          <div className="flex flex-col gap-8 xl:flex-row xl:items-start">
-            <div className="w-full min-w-0 space-y-3 xl:w-auto xl:flex-1">
-              <Text role="subheading" as="h2">
-                Tell us about your home
+        <div className="flex flex-col gap-8 xl:flex-row xl:items-start">
+          <div className="min-w-0 space-y-3 xl:flex-1">
+            <Text role="subheading" as="h2">
+              Tell us about your home
+            </Text>
+
+            <HomeSection
+              formData={formData}
+              errors={errors}
+              updateField={updateField}
+              extrasCount={countExtras(formData)}
+              onOpenExtras={() => setDialog("extras")}
+            />
+
+            <DaySection
+              mode={dayMode}
+              onModeChange={changeDayMode}
+              availability={availability}
+              selectedDate={formData.selectedDate}
+              onSelectDate={(date) => updateField("selectedDate", date)}
+              error={errors.selectedDate}
+              startHour={formData.startHour}
+              onStartHourChange={(hour) => updateField("startHour", hour)}
+            />
+
+            <RepeatSection
+              frequency={formData.frequency}
+              onChange={(value) => updateField("frequency", value)}
+            />
+
+            <hr className="border-border" />
+
+            <ContactSection
+              formData={formData}
+              errors={errors}
+              updateField={updateField}
+            />
+
+            <OptionalButton
+              title="Anything we should know?"
+              hint="Parking, access, allergies"
+              count={countNotes(formData)}
+              onClick={() => setDialog("notes")}
+            />
+
+            {submitError && (
+              <Text role="small" className="text-destructive" ariaRole="alert">
+                {submitError} <ContactFallback /> to book directly.
               </Text>
+            )}
 
-              <HomeSection
-                formData={formData}
-                errors={errors}
-                updateField={updateField}
-                extrasCount={countExtras(formData)}
-                onOpenExtras={() => setDialog("extras")}
-              />
+            <Text role="small" className="pt-1 text-center">
+              By sending, you agree to our{" "}
+              <a
+                href="/terms"
+                target="_blank"
+                className="text-primary underline underline-offset-2"
+              >
+                Terms of Service
+              </a>{" "}
+              and{" "}
+              <a
+                href="/privacy"
+                target="_blank"
+                className="text-primary underline underline-offset-2"
+              >
+                Privacy Policy
+              </a>
+              .
+            </Text>
 
-              <DaySection
-                mode={dayMode}
-                onModeChange={changeDayMode}
-                pending={closed === null}
-                dateLine={closedDays}
-                nextAvailable={nextAvailable}
-                unavailableDates={closed?.unavailableDates ?? []}
-                selectedDate={formData.selectedDate}
-                onSelectDate={(date) => updateField("selectedDate", date)}
-                error={errors.selectedDate}
-                startHour={formData.startHour}
-                onStartHourChange={(hour) => updateField("startHour", hour)}
-              />
-
-              <RepeatSection
-                frequency={formData.frequency}
-                onChange={(value) => updateField("frequency", value)}
-              />
-
-              <hr className="border-border" />
-
-              <ContactSection
-                formData={formData}
-                errors={errors}
-                updateField={updateField}
-              />
-
-              <OptionalButton
-                title="Anything we should know?"
-                hint="Parking, access, allergies"
-                count={countNotes(formData)}
-                onClick={() => setDialog("notes")}
-              />
-
-              {submitError && (
-                <Text
-                  role="small"
-                  className="text-destructive"
-                  ariaRole="alert"
-                >
-                  {submitError} <ContactFallback /> to book directly.
-                </Text>
-              )}
-
-              <Text role="small" className="pt-1 text-center">
-                By sending, you agree to our{" "}
-                <a
-                  href="/terms"
-                  target="_blank"
-                  className="text-primary underline underline-offset-2"
-                >
-                  Terms of Service
-                </a>{" "}
-                and{" "}
-                <a
-                  href="/privacy"
-                  target="_blank"
-                  className="text-primary underline underline-offset-2"
-                >
-                  Privacy Policy
-                </a>
-                .
-              </Text>
-
-              <div className="hidden justify-end border-t border-border pt-5 xl:flex">
-                {sendButton}
-              </div>
-            </div>
-
-            <div className="hidden xl:block xl:w-85 xl:shrink-0">
-              <EstimateCard estimate={currentEstimate} details={formData} />
+            <div className="hidden justify-end border-t border-border pt-5 xl:flex">
+              {sendButton}
             </div>
           </div>
+
+          <div className="hidden xl:block xl:w-85 xl:shrink-0">
+            <EstimateCard estimate={currentEstimate} details={formData} />
+          </div>
         </div>
-
-        <EstimateBar estimate={currentEstimate} details={formData}>
-          {sendButton}
-        </EstimateBar>
-
-        <ExtrasDialog
-          open={dialog === "extras"}
-          onClose={() => setDialog(null)}
-          formData={formData}
-          updateField={updateField}
-          errors={errors}
-          estimate={currentEstimate}
-        />
-        <NotesDialog
-          open={dialog === "notes"}
-          onClose={() => setDialog(null)}
-          formData={formData}
-          updateField={updateField}
-        />
       </div>
-    </ClosedDaysContext.Provider>
+
+      <EstimateBar estimate={currentEstimate} details={formData}>
+        {sendButton}
+      </EstimateBar>
+
+      <ExtrasDialog
+        open={dialog === "extras"}
+        onClose={() => setDialog(null)}
+        formData={formData}
+        updateField={updateField}
+        errors={errors}
+        estimate={currentEstimate}
+      />
+      <NotesDialog
+        open={dialog === "notes"}
+        onClose={() => setDialog(null)}
+        formData={formData}
+        updateField={updateField}
+      />
+    </div>
   );
 }

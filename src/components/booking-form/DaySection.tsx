@@ -1,11 +1,12 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { Suspense, use } from "react";
 import { CalendarDays } from "lucide-react";
 import { START_HOURS } from "@/lib/constants";
 import { ChoiceGroup } from "@/components/ui/choice";
 import { ErrorMessage } from "@/components/booking-form/ErrorMessage";
 import { Calendar } from "@/components/ui/calendar";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   formatDate,
   getBookableRange,
@@ -17,16 +18,17 @@ import { Text } from "@/components/ui/text";
 
 export type DayMode = "next" | "date";
 
-interface DaySectionProps {
-  mode: DayMode;
-  onModeChange: (mode: DayMode) => void;
+export interface DayAvailability {
   /** YYYY-MM-DD of the earliest open day, or null when nothing is open. */
   nextAvailable: string | null;
-  /** Closed days are still loading. Both day buttons stay disabled. */
-  pending?: boolean;
-  /** The next-available date line. A skeleton while closed days load. */
-  dateLine?: ReactNode;
   unavailableDates: string[];
+}
+
+interface DaySectionProps {
+  /** Null until the customer picks. Then the open days set the mode. */
+  mode: DayMode | null;
+  onModeChange: (mode: DayMode) => void;
+  availability: Promise<DayAvailability>;
   selectedDate: Date | null;
   onSelectDate: (date: Date | null) => void;
   startHour: number;
@@ -34,20 +36,16 @@ interface DaySectionProps {
   error?: string;
 }
 
-export function DaySection({
-  mode,
+function DayChoice({
+  mode: picked,
   onModeChange,
-  nextAvailable,
-  pending = false,
-  dateLine,
-  unavailableDates,
+  availability,
   selectedDate,
   onSelectDate,
-  startHour,
-  onStartHourChange,
-  error,
-}: DaySectionProps) {
-  const range = mode === "date" ? getBookableRange() : null;
+}: Omit<DaySectionProps, "startHour" | "onStartHourChange" | "error">) {
+  const { nextAvailable, unavailableDates } = use(availability);
+  const mode = picked ?? (nextAvailable ? "next" : "date");
+  const { from: minDate, to: maxDate } = getBookableRange();
 
   // The same rule the server enforces: notice cutoff, range and no Sundays.
   const disabledDates = (date: Date) => {
@@ -65,7 +63,7 @@ export function DaySection({
   };
 
   return (
-    <div data-invalid={error ? "true" : undefined}>
+    <>
       <ChoiceGroup
         name="dayMode"
         legend="Day"
@@ -75,7 +73,7 @@ export function DaySection({
         options={[
           {
             value: "next",
-            disabled: pending || !nextAvailable,
+            disabled: !nextAvailable,
             label: (
               <>
                 <Text
@@ -86,25 +84,21 @@ export function DaySection({
                 </Text>
                 <Text
                   role="body"
-                  as="div"
-                  className="mt-0.5 text-center font-bold text-inherit"
+                  as="span"
+                  className="mt-0.5 font-bold text-inherit"
                 >
-                  {dateLine ??
-                    (nextAvailable
-                      ? formatDate(nextAvailable, "dayShort")
-                      : "None online")}
+                  {nextAvailable
+                    ? formatDate(nextAvailable, "dayShort")
+                    : "None online"}
                 </Text>
                 <Text role="small" as="span" className="mt-0.5 font-normal">
-                  {pending || nextAvailable
-                    ? "Earliest we can come"
-                    : "Call or text us"}
+                  {nextAvailable ? "Earliest we can come" : "Call or text us"}
                 </Text>
               </>
             ),
           },
           {
             value: "date",
-            disabled: pending,
             label: (
               <>
                 <Text
@@ -132,19 +126,44 @@ export function DaySection({
         ]}
       />
 
-      {mode === "date" && range && (
+      {mode === "date" && (
         <Calendar
           mode="single"
           required
           selected={selectedDate || undefined}
           onSelect={handleDateChange}
           disabled={disabledDates}
-          startMonth={range.from}
-          endMonth={range.to}
+          startMonth={minDate}
+          endMonth={maxDate}
           showOutsideDays={false}
           className="mt-2 w-full rounded-lg border border-border bg-card p-2 sm:p-4"
         />
       )}
+    </>
+  );
+}
+
+export function DaySection({
+  startHour,
+  onStartHourChange,
+  error,
+  ...day
+}: DaySectionProps) {
+  return (
+    <div data-invalid={error ? "true" : undefined}>
+      <Suspense
+        fallback={
+          <div className="grid grid-cols-2 gap-2">
+            <p className="sr-only" role="status">
+              Loading available days
+            </p>
+            <Skeleton className="h-22 rounded-lg sm:h-23" />
+            <Skeleton className="h-22 rounded-lg sm:h-23" />
+          </div>
+        }
+      >
+        <DayChoice {...day} />
+      </Suspense>
 
       <ErrorMessage message={error} />
 

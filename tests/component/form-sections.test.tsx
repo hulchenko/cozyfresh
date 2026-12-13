@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { useState } from "react";
+import { useState, type ReactElement } from "react";
 import {
   afterEach,
   beforeAll,
@@ -362,6 +362,10 @@ function DayHarness({
   error?: string;
   initialMode?: DayMode;
 }) {
+  const [availability] = useState(async () => ({
+    nextAvailable,
+    unavailableDates,
+  }));
   const [mode, setMode] = useState<DayMode>(initialMode);
   const [date, setDate] = useState<Date | null>(null);
   const [hour, setHour] = useState(9);
@@ -370,8 +374,7 @@ function DayHarness({
       <DaySection
         mode={mode}
         onModeChange={setMode}
-        nextAvailable={nextAvailable}
-        unavailableDates={unavailableDates}
+        availability={availability}
         selectedDate={date}
         onSelectDate={setDate}
         startHour={hour}
@@ -382,14 +385,15 @@ function DayHarness({
     </>
   );
 }
+const renderDays = (ui: ReactElement) => act(async () => render(ui));
 const day = () => JSON.parse(screen.getByTestId("day").textContent!);
 
 describe("DaySection", () => {
   beforeEach(() => freezeClock("2026-12-11T15:00:00Z"));
   afterEach(unfreezeClock);
 
-  it("shows the next available day", () => {
-    render(<DayHarness />);
+  it("shows the next available day", async () => {
+    await renderDays(<DayHarness />);
     expect(
       screen.getByRole("radio", { name: /Next available day/ })
     ).toBeChecked();
@@ -398,16 +402,16 @@ describe("DaySection", () => {
     ).toHaveTextContent("Earliest we can come");
   });
 
-  it("disables next-day when nothing is open", () => {
-    render(<DayHarness nextAvailable={null as never} />);
+  it("disables next-day when nothing is open", async () => {
+    await renderDays(<DayHarness nextAvailable={null as never} />);
     const next = screen.getByRole("radio", { name: /Next available day/ });
     expect(next).toHaveAttribute("aria-disabled", "true");
-    expect(next).toHaveAccessibleName(/None online/);
-    expect(next).toHaveAccessibleName(/Call or text us/);
+    expect(next).toHaveTextContent("None online");
+    expect(next).toHaveTextContent("Call or text us");
   });
 
   it("hides the calendar until Choose a date", async () => {
-    render(<DayHarness />);
+    await renderDays(<DayHarness />);
     expect(screen.queryByRole("grid")).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("radio", { name: /Choose a date/ }));
     expect(day().mode).toBe("date");
@@ -415,7 +419,7 @@ describe("DaySection", () => {
   });
 
   it("picks a date from the calendar", async () => {
-    render(<DayHarness initialMode="date" />);
+    await renderDays(<DayHarness initialMode="date" />);
     const grid = screen.getByRole("grid");
     const enabled = within(grid)
       .getAllByRole("gridcell")
@@ -430,7 +434,9 @@ describe("DaySection", () => {
   });
 
   it("blocks Sundays and unavailable days", async () => {
-    render(<DayHarness initialMode="date" unavailableDates={["2026-12-15"]} />);
+    await renderDays(
+      <DayHarness initialMode="date" unavailableDates={["2026-12-15"]} />
+    );
     const buttons = within(screen.getByRole("grid")).getAllByRole("button");
     const sunday = buttons.find((b) =>
       /Sunday/.test(b.getAttribute("aria-label") ?? "")
@@ -442,14 +448,16 @@ describe("DaySection", () => {
     if (blocked) expect(blocked).toBeDisabled();
   });
 
-  it("shows the error and flags the section", () => {
-    const { container } = render(<DayHarness error="Please select a date" />);
+  it("shows the error and flags the section", async () => {
+    const { container } = await renderDays(
+      <DayHarness error="Please select a date" />
+    );
     expect(screen.getByText("Please select a date")).toBeInTheDocument();
     expect(container.querySelector("[data-invalid='true']")).not.toBeNull();
   });
 
   it("changes the start time", async () => {
-    render(<DayHarness />);
+    await renderDays(<DayHarness />);
     await userEvent.click(screen.getByRole("radio", { name: "11:00 AM" }));
     expect(day().hour).toBe(11);
   });
