@@ -5,7 +5,7 @@ import {
   getReviewSourceLabel,
   reviews as reviewsData,
 } from "@/lib/reviews";
-import { Text } from "@/components/ui/text";
+import { Text, textRoles } from "@/components/ui/text";
 import { SECTION, HIGHLIGHT } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
@@ -62,13 +62,20 @@ export function TestimonialsSection() {
                   {review.text}
                 </Text>
                 <figcaption className="flex items-center gap-3">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
+                  <Text
+                    role="badge"
+                    className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground"
+                  >
                     {getInitials(review.author)}
-                  </span>
+                  </Text>
                   <span>
-                    <span className="block text-sm font-semibold text-foreground">
+                    <Text
+                      role="small"
+                      as="span"
+                      className="block font-semibold text-foreground"
+                    >
                       {review.author}
-                    </span>
+                    </Text>
                     <Text role="small" as="span" className="block">
                       {getReviewSourceLabel(review.source)}
                     </Text>
@@ -87,7 +94,7 @@ export function TestimonialsSection() {
             >
               <label
                 htmlFor="reviews-expanded"
-                className="inline-flex h-11 cursor-pointer items-center rounded-md border border-border bg-background px-6 text-sm font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground group-has-focus-visible/reviews:ring-2 group-has-focus-visible/reviews:ring-ring"
+                className={`inline-flex h-11 cursor-pointer items-center rounded-md border border-border bg-background px-6 ${textRoles.controlSmall.classes} font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground group-has-focus-visible/reviews:ring-2 group-has-focus-visible/reviews:ring-ring`}
               >
                 <span className="group-has-checked/reviews:hidden">
                   Show more reviews

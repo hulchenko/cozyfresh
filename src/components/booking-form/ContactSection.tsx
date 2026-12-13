@@ -10,6 +10,7 @@ import {
 } from "@/lib/pricing-config";
 import { LIMITS, formatPhoneNumber } from "@/lib/validation";
 import type { UpdateField } from "@/types/booking";
+import { Text } from "@/components/ui/text";
 
 interface ContactSectionProps {
   formData: BookingFormData;
@@ -87,20 +88,18 @@ export function ContactSection({
             </option>
           ))}
         </Select>
-        <p
-          id="city-fee"
-          className="mt-1.5 px-0.5 text-sm text-muted-foreground"
-        >
+        <Text role="small" id="city-fee" className="mt-1.5 px-0.5">
           {cityFee}
-        </p>
+        </Text>
         {errors.city && (
-          <p
+          <Text
+            role="small"
             id="city-error"
-            role="alert"
-            className="mt-1 text-sm text-destructive"
+            ariaRole="alert"
+            className="mt-1 text-destructive"
           >
             {errors.city}
-          </p>
+          </Text>
         )}
       </div>
 

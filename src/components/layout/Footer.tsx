@@ -38,9 +38,9 @@ export function Footer() {
         <div className="hidden items-center gap-3 lg:flex">
           <BrandLogo className="w-8 h-8" />
           <div className="flex flex-col">
-            <div className="text-base font-bold text-foreground">
+            <Text role="body" as="div" className="font-bold text-foreground">
               {COMPANY_NAME}
-            </div>
+            </Text>
             <Text role="small">© {copyRightYear} All rights reserved.</Text>
           </div>
         </div>

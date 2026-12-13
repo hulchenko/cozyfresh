@@ -201,12 +201,12 @@ function BookingFormFields({
             />
 
             {submitError && (
-              <p className="text-sm text-destructive" role="alert">
+              <Text role="small" className="text-destructive" ariaRole="alert">
                 {submitError} <ContactFallback /> to book directly.
-              </p>
+              </Text>
             )}
 
-            <p className="pt-1 text-center text-sm text-muted-foreground">
+            <Text role="small" className="pt-1 text-center">
               By sending, you agree to our{" "}
               <a
                 href="/terms"
@@ -224,7 +224,7 @@ function BookingFormFields({
                 Privacy Policy
               </a>
               .
-            </p>
+            </Text>
 
             <div className="hidden justify-end border-t border-border pt-5 xl:flex">
               {sendButton}

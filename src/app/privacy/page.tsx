@@ -476,11 +476,11 @@ export default function PrivacyPage() {
                     </a>
                   </li>
                 </ul>
-                <p className="mt-4 text-sm">
+                <Text role="small" className="mt-4 text-inherit">
                   We will respond to your privacy inquiries within 30 days.
-                </p>
+                </Text>
               </div>
-              <p className="mt-4 text-sm">
+              <Text role="small" className="mt-4 text-inherit">
                 <strong className="text-foreground">
                   Office of the Privacy Commissioner of Canada:
                 </strong>
@@ -497,7 +497,7 @@ export default function PrivacyPage() {
                   www.priv.gc.ca
                 </a>{" "}
                 | 1-800-282-1376
-              </p>
+              </Text>
             </div>
           </LegalSection>
 

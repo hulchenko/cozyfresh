@@ -41,6 +41,9 @@ describe("design token lint rule", () => {
     ],
     ["const c = `p-2 text-blue-500 ${x}`", "Raw Tailwind color"],
     ['<p className="sm:text-[13px]" />', "Text component"],
+    ['<p className="text-sm text-muted-foreground" />', "Named text size"],
+    ['cn("p-2", on && "lg:text-xl")', "Named text size"],
+    ["const c = `font-bold text-9xl ${x}`", "Named text size"],
   ])("reports %s", (code, hint) => {
     const found = messages(code);
     expect(found).toHaveLength(1);
@@ -51,6 +54,12 @@ describe("design token lint rule", () => {
     const code =
       '// eslint-disable-next-line no-restricted-syntax -- partner brand color\nconst s = { color: "#0078ff" }';
     expect(messages(code)).toEqual([]);
+  });
+
+  it("allows named sizes in the Text component", () => {
+    expect(
+      messages('const s = "text-sm"', "src/components/ui/text.tsx")
+    ).toEqual([]);
   });
 
   it("skips emails and the token module", () => {

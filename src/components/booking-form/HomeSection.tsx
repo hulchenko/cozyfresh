@@ -9,6 +9,7 @@ import { Counter } from "@/components/booking-form/Counter";
 import { HOME_SIZE_OPTIONS } from "@/lib/pricing-config";
 import { OptionalButton } from "@/components/booking-form/OptionalButton";
 import type { UpdateField } from "@/types/booking";
+import { Text } from "@/components/ui/text";
 
 const SERVICES = [
   {
@@ -54,7 +55,7 @@ export function HomeSection({
           align="start"
           className="grid-cols-1 sm:grid-cols-2"
         />
-        <p className="mt-1.5 px-0.5 text-sm text-muted-foreground">
+        <Text role="small" className="mt-1.5 px-0.5">
           Office or post-construction?{" "}
           <Link
             href="/#contact"
@@ -62,7 +63,7 @@ export function HomeSection({
           >
             Get a quote &rarr;
           </Link>
-        </p>
+        </Text>
       </div>
 
       <ChoiceGroup

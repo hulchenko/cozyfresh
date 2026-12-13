@@ -71,33 +71,35 @@ export default async function ThankYouPage({
           </span>
         </Text>
 
-        <p className="text-base text-muted-foreground mb-8">
+        <Text role="body" className="mb-8">
           {firstName ? `Thanks, ${firstName}. ` : "Thanks! "}
           We&apos;ll confirm your time within 24 hours.
-        </p>
+        </Text>
 
         <div className="bg-card border border-border rounded-2xl p-5 mb-8 text-left">
           <dl className="divide-y divide-border">
             {summary.map(({ label, value }) => (
-              <div
+              <Text
+                role="small"
+                as="div"
                 key={label}
-                className="flex justify-between gap-4 py-2.5 text-sm"
+                className="flex justify-between gap-4 py-2.5 text-inherit"
               >
                 <dt className="shrink-0 text-muted-foreground">{label}</dt>
                 <dd className="min-w-0 wrap-break-word font-semibold text-foreground text-right">
                   {value}
                 </dd>
-              </div>
+              </Text>
             ))}
           </dl>
-          <p className="mt-3 text-xs text-muted-foreground">
+          <Text role="small" className="mt-3">
             Price and time are estimates and may change based on actual
             conditions.
-          </p>
+          </Text>
           {!booking.confirmation_sent_at && (
-            <p className="mt-2 text-xs text-muted-foreground">
+            <Text role="small" className="mt-2">
               We&apos;ll be in touch shortly by phone or text.
-            </p>
+            </Text>
           )}
         </div>
 

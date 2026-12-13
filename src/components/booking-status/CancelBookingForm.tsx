@@ -65,29 +65,30 @@ export function CancelBookingForm({
         <Text role="subheading" as="h1" className="mb-1 text-center">
           Cancel this booking?
         </Text>
-        <p className="text-sm text-muted-foreground text-center mb-6">
+        <Text role="small" className="text-center mb-6">
           {bookingDate} · {booking.address} ·{" "}
           {formatCents(booking.estimateCents)} + GST
-        </p>
+        </Text>
 
-        <p className="bg-muted rounded-lg p-3 text-sm text-muted-foreground mb-6">
+        <Text role="small" className="bg-muted rounded-lg p-3 mb-6">
           Need a different day instead? <ContactFallback /> and we&apos;ll move
           it. Cancelling can&apos;t be undone.
-        </p>
+        </Text>
 
         {late && (
-          <p
-            className="bg-muted rounded-lg p-3 text-sm text-foreground mb-6"
-            role="note"
+          <Text
+            role="small"
+            className="bg-muted rounded-lg p-3 text-foreground mb-6"
+            ariaRole="note"
           >
             Your cleaning is less than 24 hours away, so cancelling now may
             incur the {PRICING_DISPLAY.minimumHours}-hour minimum charge (
             {PRICING_DISPLAY.minimumCharge}).
-          </p>
+          </Text>
         )}
 
         {!pending && state.status === "error" && (
-          <p className="text-sm text-destructive mb-4" role="alert">
+          <Text role="small" className="text-destructive mb-4" ariaRole="alert">
             {state.reason === "too_late" ? (
               <>
                 It&apos;s too late to cancel online. <ContactFallback />.
@@ -97,7 +98,7 @@ export function CancelBookingForm({
                 Couldn&apos;t cancel. Please try again, or <ContactFallback />.
               </>
             )}
-          </p>
+          </Text>
         )}
 
         <div className="flex flex-col gap-3">

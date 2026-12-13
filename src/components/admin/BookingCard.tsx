@@ -17,6 +17,7 @@ import { businessDate, formatDate } from "@/lib/business-calendar";
 import { describeBooking } from "@/lib/booking-presentation";
 import { CITY_LABELS } from "@/lib/pricing-config";
 import type { Booking } from "@/types/database";
+import { Text } from "@/components/ui/text";
 
 export function BookingCard({ booking }: { booking: Booking }) {
   const { visit, price, groups } = describeBooking(booking);
@@ -39,28 +40,30 @@ export function BookingCard({ booking }: { booking: Booking }) {
               {formatDate(booking.booking_date, "full")}
             </span>
           </div>
-          <div className="space-y-0.5 text-sm text-muted-foreground">
+          <Text role="small" as="div" className="space-y-0.5">
             <p>
               Booked on{" "}
               {formatDate(businessDate(new Date(booking.created_at)), "full")}
             </p>
-          </div>
+          </Text>
         </div>
       </div>
 
       {warnings.length > 0 && (
-        <ul
-          className="space-y-1 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive"
-          role="status"
+        <Text
+          role="small"
+          as="ul"
+          className="space-y-1 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-destructive"
+          ariaRole="status"
         >
           {warnings.map((warning) => (
             <li key={String(warning)}>{warning}</li>
           ))}
-        </ul>
+        </Text>
       )}
 
       {/* Customer Info */}
-      <div className="space-y-2 text-sm">
+      <Text role="small" as="div" className="space-y-2 text-inherit">
         <div className="flex items-start gap-2">
           <User className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
           <span className="text-foreground truncate">
@@ -111,23 +114,23 @@ export function BookingCard({ booking }: { booking: Booking }) {
             {price.lines[0].value} + GST
           </span>
         </div>
-      </div>
+      </Text>
 
       {/* Service Details - Expandable */}
       <details className="group pt-3 border-t border-border">
         <summary className="flex cursor-pointer list-none items-center justify-between hover:text-primary transition-colors [&::-webkit-details-marker]:hidden">
-          <p className="text-sm text-muted-foreground font-medium">
+          <Text role="small" className="font-medium">
             Full Service Details
-          </p>
+          </Text>
           <ChevronDown className="w-4 h-4 text-muted-foreground transition-transform group-open:rotate-180" />
         </summary>
 
-        <div className="mt-3 text-sm">
+        <Text role="small" as="div" className="mt-3 text-inherit">
           <AdminBookingSummary
             groups={[groups.cleaning, groups.instructions]}
             price={price}
           />
-        </div>
+        </Text>
       </details>
 
       {/* Actions */}

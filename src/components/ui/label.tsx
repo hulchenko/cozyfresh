@@ -8,7 +8,7 @@ import { textRoles } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
 
 const labelVariants = cva(
-  `${textRoles.label[1]} peer-disabled:cursor-not-allowed peer-disabled:opacity-70`
+  `${textRoles.label.classes} peer-disabled:cursor-not-allowed peer-disabled:opacity-70`
 );
 
 const Label = React.forwardRef<

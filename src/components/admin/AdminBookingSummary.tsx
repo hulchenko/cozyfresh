@@ -1,8 +1,9 @@
 import type { PriceBreakdown, SummaryGroup } from "@/lib/booking-presentation";
 import { cn } from "@/lib/utils";
+import { Text, textRoles } from "@/components/ui/text";
 
 const TITLE =
-  "mb-0.5 mt-4 border-b-2 border-accent/50 pb-1 text-xs font-bold uppercase tracking-[0.12em] text-accent-foreground first:mt-0";
+  "mb-0.5 mt-4 border-b-2 border-accent/50 pb-1 font-bold uppercase tracking-[0.12em] text-accent-foreground first:mt-0";
 
 /** The booking's groups with one wording, the same as in the emails. */
 export function AdminBookingSummary({
@@ -18,14 +19,18 @@ export function AdminBookingSummary({
         ({ title, rows }) =>
           rows.length > 0 && (
             <section key={title}>
-              <h4 className={TITLE}>{title}</h4>
+              <Text role="badge" as="h4" className={TITLE}>
+                {title}
+              </Text>
               <dl>
                 {rows.map(({ label, lines, emphasis }) => (
                   <div
                     key={label}
                     className="grid grid-cols-[88px_1fr] gap-2 border-b border-border py-1.5 last:border-b-0"
                   >
-                    <dt className="text-xs text-muted-foreground">{label}</dt>
+                    <Text role="small" as="dt">
+                      {label}
+                    </Text>
                     <dd
                       className={cn(
                         "min-w-0 wrap-break-word text-foreground",
@@ -52,12 +57,15 @@ export function AdminBookingSummary({
 function Price({ price }: { price: PriceBreakdown }) {
   return (
     <section>
-      <h4 className={TITLE}>
+      <Text role="badge" as="h4" className={TITLE}>
         Estimate{" "}
-        <span className="text-xs font-semibold normal-case tracking-normal text-muted-foreground">
+        <Text
+          role="badge"
+          className="font-semibold normal-case tracking-normal text-muted-foreground"
+        >
           · {price.time}
-        </span>
-      </h4>
+        </Text>
+      </Text>
       <dl
         className="mt-1.5 grid gap-1.5"
         style={{ gridTemplateColumns: `repeat(${price.lines.length}, 1fr)` }}
@@ -70,10 +78,13 @@ function Price({ price }: { price: PriceBreakdown }) {
               total ? "bg-accent/40" : "bg-card"
             )}
           >
-            <dt className="text-xs text-muted-foreground">{label}</dt>
+            <Text role="small" as="dt">
+              {label}
+            </Text>
             <dd
               className={cn(
-                "text-sm font-bold text-foreground",
+                textRoles.small.classes,
+                "font-bold text-foreground",
                 total && "text-accent-foreground"
               )}
             >

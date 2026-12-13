@@ -17,10 +17,15 @@ const banned = [
     `${classBoundary}text-\\[[0-9.]+px\\]`,
     "Pixel text size. Use the Text component and pick a role (body, small, label).",
   ],
+  [
+    `${classBoundary}text-(xs|sm|base|lg|[2-9]?xl)(?![\\w-])`,
+    "Named text size. Use the Text component and pick a role (body, small, label).",
+  ],
 ];
 
 export const designTokenConfig = {
   files: ["src/app/**/*.{ts,tsx}", "src/components/**/*.{ts,tsx}"],
+  ignores: ["src/components/ui/text.tsx"],
   rules: {
     "no-restricted-syntax": [
       "error",

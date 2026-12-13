@@ -169,10 +169,14 @@ export function FAQSection() {
                   name={`faq-${group.id}`}
                   className="group border border-primary/20 rounded-2xl px-6 bg-linear-to-br from-muted to-card overflow-hidden"
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between py-6 text-left text-base font-medium text-foreground transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
+                  <Text
+                    role="body"
+                    as="summary"
+                    className="flex cursor-pointer list-none items-center justify-between py-6 text-left font-medium text-foreground transition-colors hover:text-primary [&::-webkit-details-marker]:hidden"
+                  >
                     {faq.q}
                     <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" />
-                  </summary>
+                  </Text>
                   <Text
                     role="small"
                     as="div"

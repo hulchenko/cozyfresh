@@ -9,6 +9,7 @@ import {
   type MainFloorState,
 } from "@/lib/main-floor";
 import { MainFloorArea, MainFloorChoice } from "@/types/booking";
+import { Text } from "@/components/ui/text";
 
 const AREAS = Object.values(MainFloorArea).map((value) => ({
   value,
@@ -52,13 +53,16 @@ export function MainFloorSection({
     <div>
       <div className="space-y-2 rounded-lg border border-border bg-card p-3">
         <div className="flex items-center justify-between gap-2">
-          <p aria-hidden className="text-sm font-semibold text-foreground">
+          <Text role="label" as="p" aria-hidden className="font-semibold">
             Main floor
-          </p>
+          </Text>
           {choice === null && (
-            <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-accent-foreground">
+            <Text
+              role="badge"
+              className="rounded-full bg-accent px-2 py-0.5 font-semibold text-accent-foreground"
+            >
               Required
-            </span>
+            </Text>
           )}
         </div>
         <ChoiceGroup

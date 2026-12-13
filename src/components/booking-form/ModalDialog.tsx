@@ -9,6 +9,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
+import { Text } from "@/components/ui/text";
 
 interface ModalDialogProps {
   open: boolean;
@@ -69,13 +70,18 @@ export function ModalDialog({
     >
       <div className="flex items-start justify-between gap-3 border-b border-border px-5 py-4">
         <div>
-          <h2 id={titleId} className="text-lg font-bold">
+          <Text
+            role="subheading"
+            as="h2"
+            id={titleId}
+            className="font-bold text-inherit"
+          >
             {title}
-          </h2>
+          </Text>
           {description && (
-            <p className="mt-0.5 text-sm text-muted-foreground">
+            <Text role="small" className="mt-0.5">
               {description}
-            </p>
+            </Text>
           )}
         </div>
         <Button
@@ -96,7 +102,9 @@ export function ModalDialog({
           </div>
 
           <div className="flex items-center justify-between gap-3 border-t border-border bg-card px-5 py-3">
-            <div className="text-sm text-muted-foreground">{footer}</div>
+            <Text role="small" as="div">
+              {footer}
+            </Text>
             <Button onClick={onDone} className="px-6">
               Done
             </Button>

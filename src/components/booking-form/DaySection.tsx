@@ -11,6 +11,7 @@ import {
   toDateString,
 } from "@/lib/business-calendar";
 import { formatStartHour } from "@/lib/booking-wording";
+import { Text } from "@/components/ui/text";
 
 export type DayMode = "next" | "date";
 
@@ -69,17 +70,24 @@ export function DaySection({
             disabled: !nextAvailable,
             label: (
               <>
-                <span className="text-xs font-bold uppercase tracking-wide opacity-80">
+                <Text
+                  role="badge"
+                  className="font-bold uppercase tracking-wide opacity-80"
+                >
                   Next available day
-                </span>
-                <span className="mt-0.5 text-base font-bold">
+                </Text>
+                <Text
+                  role="body"
+                  as="span"
+                  className="mt-0.5 font-bold text-inherit"
+                >
                   {nextAvailable
                     ? formatDate(nextAvailable, "dayShort")
                     : "None online"}
-                </span>
-                <span className="mt-0.5 text-sm font-normal text-muted-foreground">
+                </Text>
+                <Text role="small" as="span" className="mt-0.5 font-normal">
                   {nextAvailable ? "Earliest we can come" : "Call or text us"}
-                </span>
+                </Text>
               </>
             ),
           },
@@ -87,18 +95,25 @@ export function DaySection({
             value: "date",
             label: (
               <>
-                <span className="flex items-center justify-center gap-1 text-xs font-bold uppercase tracking-wide opacity-80">
+                <Text
+                  role="badge"
+                  className="flex items-center justify-center gap-1 font-bold uppercase tracking-wide opacity-80"
+                >
                   <CalendarDays className="size-3.5" aria-hidden />
                   Choose a date
-                </span>
-                <span className="mt-0.5 text-base font-bold">
+                </Text>
+                <Text
+                  role="body"
+                  as="span"
+                  className="mt-0.5 font-bold text-inherit"
+                >
                   {selectedDate
                     ? formatDate(toDateString(selectedDate), "dayShort")
                     : "Pick another day"}
-                </span>
-                <span className="mt-0.5 text-sm font-normal text-muted-foreground">
+                </Text>
+                <Text role="small" as="span" className="mt-0.5 font-normal">
                   Mon to Sat
-                </span>
+                </Text>
               </>
             ),
           },
