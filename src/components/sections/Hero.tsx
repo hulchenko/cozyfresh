@@ -11,6 +11,7 @@ import { reviews } from "@/lib/reviews";
 import { HIGHLIGHT } from "@/lib/styles";
 import { Text, textRoles } from "@/components/ui/text";
 import { GOOGLE_BUSINESS_URL } from "@/lib/constants";
+import { Container } from "@/components/ui/container";
 
 export function Hero() {
   const rating = reviews.averageRating;
@@ -19,7 +20,7 @@ export function Hero() {
       {/* Background Pattern */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,color-mix(in_srgb,var(--color-primary)_12%,transparent),transparent_70%)]"></div>
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <Container className="relative z-10">
         <div className="grid lg:grid-cols-2 gap-5 lg:gap-8 items-center lg:min-h-screen pt-20 pb-8 sm:py-24 lg:py-12">
           {/* Content Side */}
           <div className="space-y-4 sm:space-y-6 lg:max-w-none max-w-4xl mx-auto lg:mx-0 text-center lg:text-left">
@@ -143,7 +144,7 @@ export function Hero() {
             </div>
           </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

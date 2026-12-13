@@ -17,3 +17,7 @@
 **Field**: A text box or text area with its label, help text and error text built in, from `src/components/ui/field.tsx`.
 
 **Choice**: A tappable tile that picks an option (checkbox or radio), from `src/components/ui/choice.tsx`. A `ChoiceGroup` is a set of Choices where one is picked.
+
+**Container**: The one wrapper that centers content, sets a maximum width and adds side padding, from `src/components/ui/container.tsx`. Its width is `page` or `prose`.
+
+**Section**: A page block with standard vertical padding, from `src/components/ui/section.tsx`. It can keep an in-page anchor clear of the fixed header.

@@ -9,7 +9,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { SECTION, HIGHLIGHT } from "@/lib/styles";
+import { HIGHLIGHT } from "@/lib/styles";
+import { Container } from "@/components/ui/container";
+import { Section, SectionSubtitle } from "@/components/ui/section";
 
 type FAQItem = {
   q: string;
@@ -145,10 +147,10 @@ const faqGroups: FAQGroup[] = [
 
 export function FAQSection() {
   return (
-    <section className={SECTION.paddingFAQ} aria-labelledby="faq-heading">
-      <div className={`${SECTION.container} max-w-4xl`}>
+    <Section spacing="belowHeader" aria-labelledby="faq-heading">
+      <Container width="prose">
         {/* Header */}
-        <div className={SECTION.header}>
+        <div className="text-center mb-8 sm:mb-16">
           <Text role="heading" as="h1" id="faq-heading">
             Frequently asked{" "}
             <span className={HIGHLIGHT.wrapper}>
@@ -156,9 +158,9 @@ export function FAQSection() {
               <UnderlineDecoration className={HIGHLIGHT.underline} />
             </span>
           </Text>
-          <Text role="body" className={SECTION.subtitle}>
+          <SectionSubtitle>
             Answers to common questions about our cleaning services in Calgary
-          </Text>
+          </SectionSubtitle>
         </div>
 
         {faqGroups.map((group) => (
@@ -217,8 +219,8 @@ export function FAQSection() {
             Contact us
           </Link>
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }
 

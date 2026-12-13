@@ -15,6 +15,7 @@ import {
   SOCIAL_LINKS,
 } from "@/lib/constants";
 import { Text } from "@/components/ui/text";
+import { Container } from "@/components/ui/container";
 
 const SOCIALS = [
   { label: "Instagram", href: SOCIAL_LINKS.instagram, Icon: InstagramIcon },
@@ -34,7 +35,7 @@ const copyRightYear = new Date().getFullYear();
 export function Footer() {
   return (
     <footer className="bg-card border-t border-border mt-auto">
-      <div className="container mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-3 px-4 py-3 sm:px-6 lg:justify-between lg:px-8 lg:py-4">
+      <Container className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 py-3 lg:justify-between lg:py-4">
         <div className="hidden items-center gap-3 lg:flex">
           <BrandLogo className="w-8 h-8" />
           <div className="flex flex-col">
@@ -94,7 +95,7 @@ export function Footer() {
             </Link>
           </div>
         </Text>
-      </div>
+      </Container>
     </footer>
   );
 }

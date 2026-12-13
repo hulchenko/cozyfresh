@@ -1,18 +1,16 @@
 import { UnderlineDecoration } from "@/components/icons";
 import { services } from "@/lib/constants";
 import { Text } from "@/components/ui/text";
-import { SECTION, HIGHLIGHT } from "@/lib/styles";
+import { HIGHLIGHT } from "@/lib/styles";
+import { Container } from "@/components/ui/container";
+import { Section, SectionSubtitle } from "@/components/ui/section";
 
 export function ServicesSection() {
   return (
-    <section
-      id="services"
-      className={`${SECTION.padding} ${SECTION.anchorOffset}`}
-      aria-labelledby="services-heading"
-    >
-      <div className={SECTION.container}>
+    <Section id="services" anchor aria-labelledby="services-heading">
+      <Container>
         {/* Header */}
-        <div className={SECTION.header}>
+        <div className="text-center mb-8 sm:mb-16">
           <Text role="heading" id="services-heading">
             Our{" "}
             <span className={HIGHLIGHT.wrapper}>
@@ -20,9 +18,9 @@ export function ServicesSection() {
               <UnderlineDecoration className={HIGHLIGHT.underline} />
             </span>
           </Text>
-          <Text role="body" className={SECTION.subtitle}>
+          <SectionSubtitle>
             Weekly upkeep and move-out cleaning, done properly
-          </Text>
+          </SectionSubtitle>
         </div>
 
         {/* Services */}
@@ -52,7 +50,7 @@ export function ServicesSection() {
             </li>
           ))}
         </ul>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

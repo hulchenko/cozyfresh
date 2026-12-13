@@ -6,8 +6,10 @@ import {
   reviews as reviewsData,
 } from "@/lib/reviews";
 import { Text, textRoles } from "@/components/ui/text";
-import { SECTION, HIGHLIGHT } from "@/lib/styles";
+import { HIGHLIGHT } from "@/lib/styles";
 import { cn } from "@/lib/utils";
+import { Container } from "@/components/ui/container";
+import { SectionSubtitle } from "@/components/ui/section";
 
 const MOBILE_PREVIEW_COUNT = 2;
 const DESKTOP_PREVIEW_COUNT = 6;
@@ -19,7 +21,7 @@ export function TestimonialsSection() {
 
   return (
     <section className="py-8 sm:py-12" aria-labelledby="testimonials-heading">
-      <div className={SECTION.container}>
+      <Container>
         <div className="mb-6 text-center sm:mb-10">
           <Text role="heading" id="testimonials-heading">
             Kind{" "}
@@ -28,9 +30,9 @@ export function TestimonialsSection() {
               <UnderlineDecoration className={HIGHLIGHT.underline} />
             </span>
           </Text>
-          <Text role="body" className={SECTION.subtitle}>
+          <SectionSubtitle>
             Every review here is from someone whose home we cleaned.
-          </Text>
+          </SectionSubtitle>
         </div>
 
         {/* "Show more" is a CSS-only checkbox toggle, so this stays a server component. */}
@@ -106,7 +108,7 @@ export function TestimonialsSection() {
             </div>
           )}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import { navItems, COMPANY_NAME } from "@/lib/constants";
 import { Text, textRoles } from "@/components/ui/text";
+import { Container } from "@/components/ui/container";
 
 export function Header() {
   const pathname = usePathname();
@@ -14,7 +15,7 @@ export function Header() {
 
   return (
     <header className="fixed left-0 right-0 z-50 bg-card/95 backdrop-blur-xl border-b border-border shadow-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <Container>
         <div className="flex items-center justify-between h-[72px] lg:h-20">
           <Link href="/" className="flex items-center gap-3 group">
             <BrandLogo className="w-11 h-11 lg:w-[52px] lg:h-[52px]" priority />
@@ -66,7 +67,7 @@ export function Header() {
             })}
           </nav>
         </div>
-      </div>
+      </Container>
     </header>
   );
 }
