@@ -1,5 +1,6 @@
 "use client";
 
+import { isValidElement } from "react";
 import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 
@@ -10,7 +11,7 @@ const quietOff =
   "bg-card text-muted-foreground hover:bg-background hover:text-foreground";
 
 const pillVariants = cva(
-  "inline-flex items-center justify-center font-semibold transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+  "inline-flex items-center justify-center font-semibold transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
   {
     variants: {
       tone: {
@@ -27,10 +28,9 @@ const pillVariants = cva(
       selected: { true: "", false: "" },
       size: {
         sm: `min-h-11 px-4 py-2.5 ${textRoles.controlSmall.classes}`,
-        md: `min-h-11 px-3.5 py-2.5 sm:px-5 ${textRoles.controlLarge.classes}`,
         lg: `min-h-11 px-4 py-2.5 sm:px-5 ${textRoles.controlLarge.classes}`,
-        icon: "rounded-full bg-muted p-2 hover:bg-border sm:bg-transparent sm:p-0 sm:hover:bg-transparent",
-        bare: "",
+        icon: "min-h-11 min-w-11 rounded-full bg-muted p-2 hover:bg-border sm:bg-transparent sm:p-0 sm:hover:bg-transparent",
+        bare: "min-h-11",
       },
     },
     compoundVariants: [
@@ -86,6 +86,10 @@ const pillVariants = cva(
 type PillProps = Omit<useRender.ComponentProps<"button">, "ref"> &
   Omit<VariantProps<typeof pillVariants>, "selected"> & { selected?: boolean };
 
+function isButton(render: PillProps["render"]) {
+  return !render || (isValidElement(render) && render.type === "button");
+}
+
 /** Pass `render={<Link href="…" />}` to get a link. It is a button by default. */
 function Pill({
   tone,
@@ -99,7 +103,7 @@ function Pill({
     defaultTagName: "button",
     render,
     props: {
-      type: render ? undefined : "button",
+      type: isButton(render) ? "button" : undefined,
       ...props,
       className: cn(pillVariants({ tone, size, selected }), className),
     },

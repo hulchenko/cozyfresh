@@ -53,7 +53,7 @@ export function Header() {
                 <Pill
                   key={item.href}
                   render={<Link href={item.href} />}
-                  size="md"
+                  size="lg"
                   selected={isActive}
                   aria-current={isActive ? "page" : undefined}
                 >

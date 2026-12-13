@@ -47,16 +47,17 @@ export function Footer() {
           <div className="flex items-center gap-1.5 sm:gap-5">
             <div className="flex items-center gap-1.5 md:gap-3">
               {SOCIALS.map(({ label, href, Icon }) => (
-                <a
+                <Pill
                   key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  render={
+                    <a href={href} target="_blank" rel="noopener noreferrer" />
+                  }
+                  tone="link"
+                  size="icon"
                   aria-label={label}
-                  className="rounded-full bg-muted p-2 text-muted-foreground transition-colors hover:bg-border hover:text-primary md:bg-transparent md:p-0 md:hover:bg-transparent"
                 >
-                  <Icon className="size-5 md:size-4" />
-                </a>
+                  <Icon className="size-5 sm:size-4" />
+                </Pill>
               ))}
             </div>
             <Pill
