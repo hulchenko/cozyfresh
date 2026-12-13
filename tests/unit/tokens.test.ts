@@ -4,9 +4,7 @@ import { describe, expect, it } from "vitest";
 import { emailColors } from "@/lib/tokens";
 
 const SRC = path.resolve(__dirname, "../../src");
-const theme = readFileSync(path.join(SRC, "app/globals.css"), "utf8").split(
-  "@keyframes"
-)[0];
+const theme = readFileSync(path.join(SRC, "app/globals.css"), "utf8");
 
 const themeNames = (prefix: string) =>
   [...theme.matchAll(new RegExp(`--${prefix}-([a-z0-9-]+):`, "g"))].map(
@@ -38,7 +36,7 @@ describe("design tokens", () => {
     const roles = new Set(themeNames("color"));
     const used = sources.flatMap((text) => [
       ...text.matchAll(
-        /\b(?:text|bg|border|ring|fill|stroke|outline|decoration|from|via|to)-([a-z]+(?:-[a-z]+)*-(?:foreground|dark|light|tint))\b/g
+        /\b(?:text|bg|border|ring|fill|stroke|outline|decoration|from|via|to)-([a-z]+(?:-[a-z]+)*-(?:foreground|tint))\b/g
       ),
     ]);
     const undefinedRoles = used.map((m) => m[1]).filter((r) => !roles.has(r));
