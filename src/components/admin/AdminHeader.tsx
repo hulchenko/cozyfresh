@@ -3,7 +3,7 @@ import { LogOut } from "lucide-react";
 import { logoutAdmin } from "@/actions/admin";
 import { Button } from "@/components/ui/button";
 import type { BookingStatus } from "@/types/database";
-import { Text } from "@/components/ui/text";
+import { Text, textRoles } from "@/components/ui/text";
 
 export type AdminSection = "bookings" | "calendar";
 
@@ -37,7 +37,7 @@ const INACTIVE =
   "bg-card text-muted-foreground hover:bg-background hover:text-foreground";
 
 function sectionTab(isActive: boolean) {
-  return `flex-1 sm:flex-none sm:min-w-[140px] py-2.5 px-4 rounded-md font-semibold text-sm text-center transition-colors ${
+  return `flex-1 sm:flex-none sm:min-w-[140px] py-2.5 px-4 rounded-md font-semibold ${textRoles.controlSmall.classes} text-center transition-colors ${
     isActive
       ? "border border-foreground bg-card text-foreground"
       : `border border-transparent ${INACTIVE}`
@@ -83,9 +83,12 @@ export function AdminHeader({
           >
             Calendar
             {blockedCount > 0 && (
-              <span className="ml-2 px-2 py-0.5 rounded-full text-xs font-semibold bg-muted">
+              <Text
+                role="badge"
+                className="ml-2 px-2 py-0.5 rounded-full font-semibold bg-muted"
+              >
                 {blockedCount}
-              </span>
+              </Text>
             )}
           </Link>
         </nav>
@@ -102,15 +105,18 @@ export function AdminHeader({
                   key={tab.status}
                   href={`/admin/dashboard?section=bookings&status=${tab.status}`}
                   aria-current={isActive ? "page" : undefined}
-                  className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium text-sm text-center transition-colors ${
+                  className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium ${textRoles.controlSmall.classes} text-center transition-colors ${
                     isActive ? tab.active : INACTIVE
                   }`}
                 >
                   {tab.label}
                   {counts[tab.status] > 0 && (
-                    <span className="ml-2 px-2 py-0.5 rounded-full text-xs font-semibold bg-primary-foreground/20">
+                    <Text
+                      role="badge"
+                      className="ml-2 px-2 py-0.5 rounded-full font-semibold bg-primary-foreground/20"
+                    >
                       {counts[tab.status]}
-                    </span>
+                    </Text>
                   )}
                 </Link>
               );

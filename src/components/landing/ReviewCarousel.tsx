@@ -14,6 +14,7 @@ import type { ReviewsSummary } from "@/types/reviews";
 import { getInitials, getReviewSourceLabel } from "@/lib/reviews";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { Text, textRoles } from "@/components/ui/text";
 
 type CarouselApi = UseEmblaCarouselType[1];
 type Review = ReviewsSummary["reviews"][number];
@@ -54,7 +55,8 @@ function ReviewCard({ review }: { review: Review }) {
             ref={quoteRef}
             data-expanded={expandedState}
             className={cn(
-              "text-sm leading-normal",
+              textRoles.small.classes,
+              "text-foreground",
               isCollapsed && COLLAPSED_LINES
             )}
           >
@@ -63,7 +65,7 @@ function ReviewCard({ review }: { review: Review }) {
           {canExpand && (
             <Button
               variant="link"
-              className="self-start text-sm"
+              className={cn("self-start", textRoles.controlSmall.classes)}
               aria-expanded={expanded}
               onClick={() => setExpanded((open) => !open)}
             >
@@ -72,15 +74,22 @@ function ReviewCard({ review }: { review: Review }) {
           )}
         </div>
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+          <Text
+            role="badge"
+            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground"
+          >
             {getInitials(review.author)}
-          </span>
-          <p className="text-sm leading-tight text-muted-foreground">
-            <span className="block text-sm font-semibold text-foreground">
+          </Text>
+          <Text role="small" className="leading-tight">
+            <Text
+              role="small"
+              as="span"
+              className="block font-semibold text-foreground"
+            >
               {review.author}
-            </span>
+            </Text>
             <span className="block">{getReviewSourceLabel(review.source)}</span>
-          </p>
+          </Text>
         </div>
       </CardContent>
     </Card>
@@ -98,9 +107,14 @@ export function ReviewCarousel({ reviews }: { reviews: Review[] }) {
 
   return (
     <section className="min-h-56" aria-labelledby="reviews-heading">
-      <h2 id="reviews-heading" className="mb-3 text-base font-bold">
+      <Text
+        role="body"
+        as="h2"
+        id="reviews-heading"
+        className="mb-3 font-bold text-inherit"
+      >
         What clients say
-      </h2>
+      </Text>
 
       <Carousel
         opts={{ align: "start" }}

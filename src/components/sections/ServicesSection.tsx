@@ -38,9 +38,12 @@ export function ServicesSection() {
               >
                 {service.title}
                 {service.popular && (
-                  <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
+                  <Text
+                    role="badge"
+                    className="rounded-full bg-primary/10 px-2.5 py-0.5 font-semibold text-primary"
+                  >
                     Most popular
-                  </span>
+                  </Text>
                 )}
               </Text>
               <p className="leading-relaxed text-muted-foreground">

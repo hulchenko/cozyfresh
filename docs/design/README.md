@@ -12,13 +12,14 @@ To change a value, edit `@theme` (and the same role in `tokens.ts` if emails use
 
 ## Enforcement / lint
 
-`pnpm lint` fails on raw design values in `src/app` and `src/components`. The rule is in `eslint.design-tokens.mjs`. It reads every string, so it also catches `cn()` classes and inline styles. Tests, emails and `src/lib/tokens.ts` are not checked.
+`pnpm lint` fails on raw design values in `src/app` and `src/components`. The rule is in `eslint.design-tokens.mjs`. It reads every string, so it also catches `cn()` classes and inline styles. Tests, emails, `src/lib/tokens.ts` and `src/components/ui/text.tsx` are not checked.
 
 | Banned                                        | Use instead                                   |
 | --------------------------------------------- | --------------------------------------------- |
 | Hex color (`#15803d`)                         | A color role (`text-primary`)                 |
 | Palette class (`bg-gray-100`, `text-red-600`) | A color role (`bg-muted`, `text-destructive`) |
 | Pixel text size (`text-[13px]`)               | `Text` and a role                             |
+| Named text size (`text-sm`, `lg:text-xl`)     | `Text` and a role                             |
 
 The error names the replacement. Find the role in the files above.
 

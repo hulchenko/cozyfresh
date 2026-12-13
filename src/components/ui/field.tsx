@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 
 import { Label } from "@/components/ui/label";
+import { Text, textRoles } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
 
 type FieldProps = Omit<ComponentProps<"input">, "placeholder"> & {
@@ -37,7 +38,8 @@ export function Field({
           aria-invalid={!!error}
           aria-describedby={describedBy}
           className={cn(
-            "block w-full rounded-md border border-border bg-card px-3 pb-1 pt-[18px] text-base shadow-xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 aria-invalid:border-destructive md:text-sm",
+            "block w-full rounded-md border border-border bg-card px-3 pb-1 pt-[18px] shadow-xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 aria-invalid:border-destructive",
+            textRoles.control.classes,
             multiline ? "min-h-20 pt-6" : "min-h-11",
             className
           )}
@@ -45,21 +47,19 @@ export function Field({
         <Label htmlFor={id}>{label}</Label>
       </div>
       {hint && (
-        <p
-          id={`${id}-hint`}
-          className="mt-1 px-0.5 text-sm text-muted-foreground"
-        >
+        <Text id={`${id}-hint`} role="small" className="mt-1 px-0.5">
           {hint}
-        </p>
+        </Text>
       )}
       {error && (
-        <p
+        <Text
           id={`${id}-error`}
-          className="mt-1 text-sm text-destructive"
-          role="alert"
+          role="small"
+          className="mt-1 text-destructive"
+          ariaRole="alert"
         >
           {error}
-        </p>
+        </Text>
       )}
     </div>
   );

@@ -59,9 +59,12 @@ export function AboutSection() {
               <figcaption className="pt-3 sm:pt-5">
                 <Text role="subheading" className="flex items-baseline gap-3">
                   {name}
-                  <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                  <Text
+                    role="badge"
+                    className="font-semibold uppercase tracking-widest text-muted-foreground"
+                  >
                     Co-founder
-                  </span>
+                  </Text>
                 </Text>
                 <Text role="body" className="mt-2">
                   {bio}

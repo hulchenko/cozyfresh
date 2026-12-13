@@ -6,6 +6,7 @@ import { addManualBlockAction } from "@/actions/admin";
 import { Calendar, getBookableRange } from "@/components/ui/calendar";
 import { toDateString } from "@/lib/business-calendar";
 import { Field } from "@/components/ui/field";
+import { Text } from "@/components/ui/text";
 
 interface BusyDayFormProps {
   /** YYYY-MM-DD dates that have an active website booking. */
@@ -103,11 +104,15 @@ export function BusyDayForm({ bookedDates, blockedDates }: BusyDayFormProps) {
             endMonth={lastDay}
           />
         </div>
-        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+        <Text
+          role="small"
+          as="div"
+          className="mt-2 flex flex-wrap gap-x-4 gap-y-1"
+        >
           <Legend className="bg-primary/25" label="Has a booking" />
           <Legend className="bg-highlight" label="Marked busy" />
           <Legend className="border-2 border-primary" label="Selected" />
-        </div>
+        </Text>
       </div>
 
       <Field
@@ -119,9 +124,9 @@ export function BusyDayForm({ bookedDates, blockedDates }: BusyDayFormProps) {
       />
 
       {error && (
-        <p className="text-sm text-destructive" role="alert">
+        <Text role="small" className="text-destructive" ariaRole="alert">
           {error}
-        </p>
+        </Text>
       )}
 
       <Button

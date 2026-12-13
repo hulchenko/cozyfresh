@@ -2,6 +2,7 @@
 
 import { useState, useTransition, type ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
+import { Text } from "@/components/ui/text";
 
 interface ActionButtonProps extends Pick<
   ComponentProps<typeof Button>,
@@ -43,7 +44,9 @@ export function ActionButton({
     <div className={className}>
       {confirming ? (
         <div className="flex items-center gap-2" role="alert">
-          <span className="text-sm text-foreground">{confirmMessage}</span>
+          <Text role="small" as="span" className="text-foreground">
+            {confirmMessage}
+          </Text>
           <Button variant={variant} onClick={run}>
             Yes
           </Button>
@@ -62,9 +65,9 @@ export function ActionButton({
         </Button>
       )}
       {error && (
-        <p className="mt-1 text-sm text-destructive" role="alert">
+        <Text role="small" className="mt-1 text-destructive" ariaRole="alert">
           {error}
-        </p>
+        </Text>
       )}
     </div>
   );

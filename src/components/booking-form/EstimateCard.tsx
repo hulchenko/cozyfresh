@@ -11,6 +11,7 @@ import { estimateChips } from "@/lib/booking-presentation";
 import { formatCents, formatDuration, type Estimate } from "@/lib/estimate";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";
 import type { BookingDetails } from "@/types/booking";
+import { Text, textRoles } from "@/components/ui/text";
 
 const TRUST_POINTS = [
   "No deposit, pay after the clean",
@@ -32,24 +33,33 @@ function Heading({
   return (
     <div className="flex items-start justify-between gap-3">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <Text
+          role="badge"
+          as="p"
+          className="font-semibold uppercase tracking-wide text-muted-foreground"
+        >
           Your estimate
-        </p>
-        <p
+        </Text>
+        <Text
+          role="price"
           aria-live="polite"
-          className="text-4xl font-extrabold tracking-tight text-primary"
+          className="font-extrabold tracking-tight text-primary"
         >
           {formatCents(estimate.subtotalCents)}
-          <small className="ml-1 text-sm font-semibold tracking-normal text-muted-foreground">
+          <Text
+            role="small"
+            as="small"
+            className="ml-1 font-semibold tracking-normal"
+          >
             + GST
-          </small>
-        </p>
-        <p className="mt-1 text-sm text-muted-foreground">
+          </Text>
+        </Text>
+        <Text role="small" className="mt-1">
           <strong className="font-semibold text-foreground">
             About {formatDuration(estimate.time.billableMinutes)}
           </strong>{" "}
           with {estimate.time.cleaners} cleaners
-        </p>
+        </Text>
       </div>
       {onClose && (
         <Button
@@ -73,8 +83,8 @@ function Chips({ items, tone }: { items: string[]; tone: "room" | "extra" }) {
           key={item}
           className={
             tone === "extra"
-              ? "rounded-full bg-accent px-3 py-1 text-sm font-semibold text-accent-foreground"
-              : "rounded-full bg-muted px-3 py-1 text-sm font-semibold text-foreground"
+              ? `rounded-full bg-accent px-3 py-1 ${textRoles.controlSmall.classes} font-semibold text-accent-foreground`
+              : `rounded-full bg-muted px-3 py-1 ${textRoles.controlSmall.classes} font-semibold text-foreground`
           }
         >
           {item}
@@ -87,7 +97,11 @@ function Chips({ items, tone }: { items: string[]; tone: "room" | "extra" }) {
 function TimeWorking({ estimate }: Pick<EstimateProps, "estimate">) {
   const { time } = estimate;
   return (
-    <details className="rounded-lg border border-dashed border-border bg-background px-3 py-2.5 text-sm">
+    <Text
+      role="small"
+      as="details"
+      className="rounded-lg border border-dashed border-border bg-background px-3 py-2.5 text-inherit"
+    >
       <summary className="cursor-pointer list-none font-bold text-accent-foreground [&::-webkit-details-marker]:hidden">
         <Info className="mr-2 inline size-3.5 align-[-2px]" aria-hidden />
         How is the time worked out?
@@ -133,17 +147,17 @@ function TimeWorking({ estimate }: Pick<EstimateProps, "estimate">) {
           .
         </li>
       </ol>
-    </details>
+    </Text>
   );
 }
 
 function FinePrint() {
   return (
-    <p className="text-xs leading-relaxed text-muted-foreground">
+    <Text role="small" className="leading-relaxed">
       GST extra. {PRICING_DISPLAY.travelFee} travel fee outside Calgary
       (Airdrie, Chestermere, Cochrane, Okotoks, Strathmore). Final price depends
       on the actual time, billed in 15-minute steps.
-    </p>
+    </Text>
   );
 }
 
@@ -153,12 +167,14 @@ function Details({ estimate, details }: EstimateProps) {
   return (
     <>
       <section aria-labelledby="clean-heading">
-        <h3
+        <Text
+          role="badge"
+          as="h3"
           id="clean-heading"
-          className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground"
+          className="mb-2 font-bold uppercase tracking-wide text-muted-foreground"
         >
           What we&apos;ll clean
-        </h3>
+        </Text>
         <ul className="flex flex-wrap gap-1.5">
           <Chips items={rooms} tone="room" />
           <Chips items={extras} tone="extra" />
@@ -167,18 +183,22 @@ function Details({ estimate, details }: EstimateProps) {
 
       <section>
         <FieldGroupTitle>What you pay</FieldGroupTitle>
-        <dl className="text-sm">
+        <Text role="small" as="dl" className="text-inherit">
           {estimate.lines.map((line) => (
             <div key={line.key} className="flex justify-between gap-4 py-2">
               <dt>
                 {line.label}
                 {line.detail && (
-                  <small className="mt-0.5 block text-xs font-medium text-muted-foreground">
+                  <Text
+                    role="small"
+                    as="small"
+                    className="mt-0.5 block font-medium"
+                  >
                     {line.detail}
                     {line.key === "cleaning" &&
                       estimate.time.atMinimum &&
                       " (minimum)"}
-                  </small>
+                  </Text>
                 )}
               </dt>
               <dd className="whitespace-nowrap font-semibold tabular-nums">
@@ -186,13 +206,17 @@ function Details({ estimate, details }: EstimateProps) {
               </dd>
             </div>
           ))}
-          <div className="mt-2 flex justify-between gap-4 border-t border-border pt-3 text-base font-extrabold">
+          <Text
+            role="body"
+            as="div"
+            className="mt-2 flex justify-between gap-4 border-t border-border pt-3 font-extrabold text-inherit"
+          >
             <dt>Estimate</dt>
             <dd className="tabular-nums">
               {formatCents(estimate.subtotalCents)}
             </dd>
-          </div>
-        </dl>
+          </Text>
+        </Text>
       </section>
 
       <TimeWorking estimate={estimate} />
@@ -210,14 +234,14 @@ export function EstimateCard({ estimate, details }: EstimateProps) {
       <Details estimate={estimate} details={details} />
       <FinePrint />
 
-      <ul className="space-y-1.5 text-sm text-muted-foreground">
+      <Text role="small" as="ul" className="space-y-1.5">
         {TRUST_POINTS.map((point) => (
           <li key={point} className="flex items-center gap-2">
             <CheckIcon className="size-4 shrink-0 text-primary" />
             {point}
           </li>
         ))}
-      </ul>
+      </Text>
 
       <div className="flex items-center gap-3 border-t border-border pt-4">
         <div className="flex -space-x-3">
@@ -232,12 +256,12 @@ export function EstimateCard({ estimate, details }: EstimateProps) {
             />
           ))}
         </div>
-        <p className="text-sm leading-snug text-muted-foreground">
+        <Text role="small" className="leading-snug">
           <span className="block font-semibold text-foreground">
             Natalia &amp; Olena
           </span>
           will be the ones cleaning your home
-        </p>
+        </Text>
       </div>
     </aside>
   );
@@ -258,20 +282,31 @@ export function EstimateBar({
           onClick={() => detailsRef.current?.showModal()}
           className="min-w-0 flex-1 text-left"
         >
-          <span className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <Text
+            role="badge"
+            className="flex items-center gap-1 font-semibold uppercase tracking-wide text-muted-foreground"
+          >
             Your estimate
             <Info aria-label="Show details" className="size-3.5 text-primary" />
-          </span>
+          </Text>
           <span
             aria-live="polite"
             className="flex flex-wrap items-baseline gap-x-1.5"
           >
-            <span className="text-xl min-[380px]:text-2xl font-extrabold tracking-tight text-foreground">
+            <Text
+              role="stat"
+              as="span"
+              className="font-extrabold tracking-tight"
+            >
               {formatCents(estimate.subtotalCents)}
-            </span>
-            <span className="text-sm min-[380px]:text-base font-semibold text-foreground">
+            </Text>
+            <Text
+              role="small"
+              as="span"
+              className="font-semibold text-foreground"
+            >
               for {formatDuration(estimate.time.billableMinutes, "compact")}
-            </span>
+            </Text>
           </span>
         </button>
 
@@ -288,10 +323,13 @@ export function EstimateBar({
               onClose={() => detailsRef.current?.close()}
             />
             <Details estimate={estimate} details={details} />
-            <p className="flex items-center gap-2 rounded-lg bg-accent px-3 py-2.5 text-sm font-bold text-accent-foreground">
+            <Text
+              role="small"
+              className="flex items-center gap-2 rounded-lg bg-accent px-3 py-2.5 font-bold text-accent-foreground"
+            >
               <CheckIcon className="size-4 shrink-0" /> No deposit. You pay
               after the clean.
-            </p>
+            </Text>
             <FinePrint />
           </div>
         </dialog>

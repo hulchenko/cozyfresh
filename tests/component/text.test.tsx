@@ -13,10 +13,9 @@ describe("Text", () => {
         </Text>
       );
       const el = screen.getByText("Hello");
-      expect(el.tagName.toLowerCase()).toBe(textRoles[role][0]);
-      expect(el).toHaveAttribute("data-text", role);
+      expect(el.tagName.toLowerCase()).toBe(textRoles[role].tag);
       expect(el).toHaveClass("mt-4");
-      expect(textRoles[role][1]).not.toMatch(/text-\[|text-[23]xs/);
+      expect(textRoles[role].classes).not.toMatch(/text-\[|text-[23]xs/);
     }
   );
 
@@ -27,6 +26,6 @@ describe("Text", () => {
       </Text>
     );
     const el = screen.getByRole("heading", { level: 1, name: "Page" });
-    expect(el).toHaveAttribute("data-text", "heading");
+    expect(el).toHaveClass(...textRoles.heading.classes.split(" "));
   });
 });

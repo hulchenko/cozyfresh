@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { Text, textRoles } from "@/components/ui/text";
 
 interface CounterProps {
   value: number;
@@ -34,9 +35,13 @@ export function Counter({
       className="flex items-center justify-between gap-3 py-2"
     >
       {label && (
-        <span className="min-w-0 text-base font-medium leading-tight text-foreground">
+        <Text
+          role="body"
+          as="span"
+          className="min-w-0 font-medium leading-tight text-foreground"
+        >
           {label}
-        </span>
+        </Text>
       )}
       <div className="flex shrink-0 items-center gap-2">
         <StepButton
@@ -49,7 +54,8 @@ export function Counter({
         <output
           aria-label={label ? `${label} count` : undefined}
           className={cn(
-            "text-center text-lg font-semibold text-foreground",
+            textRoles.controlLarge.classes,
+            "text-center font-semibold text-foreground",
             format ? "min-w-24" : "min-w-7"
           )}
         >

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { trackContact } from "@/lib/meta-pixel";
 import { LIMITS } from "@/lib/validation";
+import { Text } from "@/components/ui/text";
 
 const INITIAL_STATE: ContactFormState = { status: "idle" };
 
@@ -104,15 +105,23 @@ export function ContactForm() {
       {/* Status messages with aria-live for screen readers */}
       <div aria-live="polite" aria-atomic="true">
         {!pending && state.status === "success" && (
-          <p className="text-sm text-primary font-medium" role="status">
+          <Text
+            role="small"
+            className="text-primary font-medium"
+            ariaRole="status"
+          >
             Thanks! Your message was sent.
-          </p>
+          </Text>
         )}
         {!pending && state.status === "error" && !state.errors && (
-          <p className="text-sm text-destructive font-medium" role="alert">
+          <Text
+            role="small"
+            className="text-destructive font-medium"
+            ariaRole="alert"
+          >
             {state.formError ??
               "Something went wrong. Please try again or call us."}
-          </p>
+          </Text>
         )}
       </div>
     </form>

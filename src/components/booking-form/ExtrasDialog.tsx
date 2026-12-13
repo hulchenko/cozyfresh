@@ -18,6 +18,7 @@ import { OptionalButton } from "@/components/booking-form/OptionalButton";
 import { Counter } from "@/components/booking-form/Counter";
 import { formatCents, formatDuration, type Estimate } from "@/lib/estimate";
 import { PRICING_CONFIG } from "@/lib/pricing-config";
+import { Text } from "@/components/ui/text";
 
 interface ExtrasDialogProps {
   open: boolean;
@@ -219,9 +220,9 @@ export function ExtrasDialog({
         {showCard ? (
           <div className="space-y-3 rounded-lg border border-border bg-card p-3">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm font-semibold text-foreground">
+              <Text role="label" as="h3" className="font-semibold">
                 Custom service
-              </h3>
+              </Text>
               <Button
                 variant="link"
                 onClick={removeCustomService}
@@ -253,13 +254,14 @@ export function ExtrasDialog({
               format={formatDuration}
             />
             {problem?.field === "customServiceMinutes" && (
-              <p
-                className="text-sm text-destructive"
-                role="alert"
+              <Text
+                role="small"
+                className="text-destructive"
+                ariaRole="alert"
                 data-invalid="true"
               >
                 {problem.message}
-              </p>
+              </Text>
             )}
           </div>
         ) : (

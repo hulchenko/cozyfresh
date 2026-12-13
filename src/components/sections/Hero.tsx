@@ -9,7 +9,7 @@ import {
 import { HeroCarousel } from "@/components/sections/HeroCarousel";
 import { reviews } from "@/lib/reviews";
 import { HIGHLIGHT } from "@/lib/styles";
-import { Text } from "@/components/ui/text";
+import { Text, textRoles } from "@/components/ui/text";
 import { GOOGLE_BUSINESS_URL } from "@/lib/constants";
 
 export function Hero() {
@@ -85,12 +85,12 @@ export function Hero() {
                 </Link>
               </Button>
               <div className="flex flex-col items-center gap-3 lg:flex-row lg:flex-wrap lg:items-baseline lg:gap-x-3 lg:gap-y-1">
-                <p className="text-center text-sm text-muted-foreground lg:text-left">
+                <Text role="small" className="text-center lg:text-left">
                   See your price before you book.
-                </p>
+                </Text>
                 <Link
                   href="/#contact"
-                  className="inline-flex items-center gap-1 text-base font-medium text-primary hover:underline lg:text-sm"
+                  className={`inline-flex items-center gap-1 ${textRoles.controlSmall.classes} font-medium text-primary hover:underline`}
                 >
                   Questions? Ask us below
                   <ChevronDown className="size-4" aria-hidden />
