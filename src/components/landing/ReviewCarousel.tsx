@@ -50,7 +50,7 @@ function ReviewCard({ review }: { review: Review }) {
     <Card className="shadow-none">
       <CardContent className="flex flex-col gap-3 p-4">
         <div className="space-y-1">
-          <StarRating rating={review.rating} className="[&_svg]:size-4" />
+          <StarRating rating={review.rating} />
           <blockquote
             ref={quoteRef}
             data-expanded={expandedState}
@@ -125,7 +125,7 @@ export function ReviewCarousel({ reviews }: { reviews: Review[] }) {
           {reviews.map((review, index) => (
             <CarouselItem
               key={`${review.author}-${index}`}
-              className="basis-[76%] pl-2.5"
+              className="basis-3/4 pl-2.5"
             >
               <ReviewCard review={review} />
             </CarouselItem>

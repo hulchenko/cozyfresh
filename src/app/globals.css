@@ -34,6 +34,8 @@
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
   --radius-2xl: 1rem;
+
+  --breakpoint-xs: 30rem;
 }
 
 /* Floating label: sits centered in the (44px) field until it is focused or filled.
@@ -53,16 +55,12 @@
   }
 }
 
-@layer utilities {
-  /* Remove number input arrows */
-  input[type="number"]::-webkit-inner-spin-button,
-  input[type="number"]::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-  input[type="number"] {
-    -moz-appearance: textfield;
-  }
+@utility object-y-* {
+  object-position: center calc(--value(integer) * 1%);
+}
+
+@utility pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
 }
 
 @layer base {
@@ -71,6 +69,9 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 

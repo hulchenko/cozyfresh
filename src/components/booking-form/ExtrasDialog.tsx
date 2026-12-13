@@ -127,7 +127,7 @@ export function ExtrasDialog({
           value={formData.petHairLevel}
           onChange={(value) => updateField("petHairLevel", value)}
           options={PET_OPTIONS}
-          className="grid-cols-2 min-[480px]:grid-cols-4"
+          className="grid-cols-2 xs:grid-cols-4"
         />
       </section>
 
@@ -170,7 +170,7 @@ export function ExtrasDialog({
               onChange={(value) => updateField("fridge", value)}
               options={FRIDGE_OPTIONS}
               align="start"
-              className="grid-cols-1 min-[480px]:grid-cols-2"
+              className="grid-cols-1 xs:grid-cols-2"
             />
           </div>
         )}

@@ -93,10 +93,6 @@ export function BusyDayForm({ bookedDates, blockedDates }: BusyDayFormProps) {
             ...blocked,
           ]}
           modifiers={{ booked, blocked }}
-          modifiersClassNames={{
-            booked: "[&_button]:bg-primary/20 [&_button]:font-semibold",
-            blocked: "[&_button]:bg-highlight/40 [&_button]:font-semibold",
-          }}
           startMonth={today}
           endMonth={lastDay}
           className="mx-auto rounded-xl border"

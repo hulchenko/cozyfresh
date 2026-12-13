@@ -54,3 +54,20 @@ Defined in `src/lib/styles.ts`.
 | `LANDING.column`       | Narrow single column of the ad landing page          |
 | `HIGHLIGHT.wrapper`    | A highlighted word                                   |
 | `HIGHLIGHT.underline`  | The underline under a highlighted word               |
+
+## Breakpoints
+
+| Role                   | Use                                |
+| ---------------------- | ---------------------------------- |
+| `xs`                   | 480px and wider: large phones      |
+| `sm`, `md`, `lg`, `xl` | Tailwind defaults: 640px to 1280px |
+
+## Utilities
+
+Defined with `@utility` in `src/app/globals.css`.
+
+| Role             | Use                                                   |
+| ---------------- | ----------------------------------------------------- |
+| `floating-field` | A field with a label that moves up on focus or input  |
+| `object-y-*`     | Vertical crop of a photo, in percent (`object-y-25`)  |
+| `pb-safe`        | Bottom padding that clears the phone's home indicator |

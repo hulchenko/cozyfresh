@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { XIcon } from "lucide-react";
 
 const popupPosition =
-  "fixed top-1/2 left-1/2 z-50 w-[calc(100%-1rem)] -translate-x-1/2 -translate-y-1/2 outline-none";
+  "fixed top-1/2 left-1/2 z-50 max-h-9/10 w-[calc(100%-1rem)] -translate-x-1/2 -translate-y-1/2 outline-none";
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />;

@@ -14,7 +14,7 @@ export function TeamIntro() {
             alt=""
             width={44}
             height={44}
-            className="size-11 rounded-full border-2 border-background object-cover object-[center_25%]"
+            className="size-11 rounded-full border-2 border-background object-cover object-y-25"
           />
         ))}
       </div>

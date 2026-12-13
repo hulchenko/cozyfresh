@@ -120,6 +120,8 @@ function CalendarDayButton({
       className={cn(
         "size-[42px] min-h-0 min-w-0 rounded-full border-2 border-transparent bg-transparent p-0 leading-none font-normal text-foreground shadow-none hover:bg-transparent hover:text-foreground focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-100",
         struck && "line-through",
+        modifiers.booked && "bg-primary/20 font-semibold",
+        modifiers.blocked && "bg-highlight/40 font-semibold",
         // Prod day-picker paints today with the CSS color keyword `blue`.
         modifiers.today && "text-[blue] hover:text-[blue]",
         modifiers.selected &&

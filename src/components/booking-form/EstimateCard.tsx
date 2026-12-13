@@ -102,8 +102,8 @@ function TimeWorking({ estimate }: Pick<EstimateProps, "estimate">) {
       as="details"
       className="rounded-lg border border-dashed border-border bg-background px-3 py-2.5 text-inherit"
     >
-      <summary className="cursor-pointer list-none font-bold text-accent-foreground [&::-webkit-details-marker]:hidden">
-        <Info className="mr-2 inline size-3.5 align-[-2px]" aria-hidden />
+      <summary className="cursor-pointer list-none font-bold text-accent-foreground">
+        <Info className="mr-2 inline size-3.5 align-middle" aria-hidden />
         How is the time worked out?
       </summary>
       <ol className="mt-2.5 list-decimal space-y-1 pl-5 text-muted-foreground">
@@ -252,7 +252,7 @@ export function EstimateCard({ estimate, details }: EstimateProps) {
               alt=""
               width={36}
               height={36}
-              className="size-9 rounded-full border-2 border-card object-cover object-[center_25%]"
+              className="size-9 rounded-full border-2 border-card object-cover object-y-25"
             />
           ))}
         </div>
@@ -275,8 +275,8 @@ export function EstimateBar({
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-bar xl:hidden">
-      <div className="mx-auto flex max-w-xl items-center gap-2 min-[380px]:gap-3">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card px-4 pt-3 pb-safe shadow-bar xl:hidden">
+      <div className="mx-auto flex max-w-xl items-center gap-3">
         <button
           type="button"
           onClick={() => setOpen(true)}
@@ -313,7 +313,7 @@ export function EstimateBar({
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogContent
             showCloseButton={false}
-            className="max-h-[90vh] max-w-md gap-0 overflow-y-auto rounded-2xl border border-border bg-card p-0 text-foreground sm:max-w-md"
+            className="max-w-md gap-0 overflow-y-auto rounded-2xl border border-border bg-card p-0 text-foreground sm:max-w-md"
           >
             <DialogTitle className="sr-only">Your estimate</DialogTitle>
             <div className="space-y-5 p-5">

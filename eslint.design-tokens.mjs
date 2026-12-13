@@ -14,12 +14,16 @@ const banned = [
     "Raw Tailwind color. Use a color role (for example text-destructive, bg-muted, border-border).",
   ],
   [
-    `${classBoundary}text-\\[[0-9.]+px\\]`,
-    "Pixel text size. Use the Text component and pick a role (body, small, label).",
+    `${classBoundary}text-\\[[0-9.]+[a-z]*\\]`,
+    "Custom text size. Use the Text component and pick a role (body, small, label).",
   ],
   [
     `${classBoundary}text-(xs|sm|base|lg|[2-9]?xl)(?![\\w-])`,
     "Named text size. Use the Text component and pick a role (body, small, label).",
+  ],
+  [
+    `${classBoundary}((?:[a-z][\\w-]*:)*-?(?!text-\\[[0-9.])[a-z][\\w-]*-[[(]|\\[[^\\s"'\`\\]]*[&@:])`,
+    "Custom class. Use a role from the design system (for example h-11, rounded-lg, bg-muted).",
   ],
 ];
 
@@ -39,6 +43,10 @@ export const designTokenConfig = {
           message: `${message} See docs/design/README.md.`,
         },
       ]),
+      {
+        selector: "JSXAttribute[name.name='style']",
+        message: "Inline style. Use a class. See docs/design/README.md.",
+      },
     ],
   },
 };

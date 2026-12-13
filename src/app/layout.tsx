@@ -96,7 +96,7 @@ export default function RootLayout({
         </a>
         <Suspense
           fallback={
-            <header className="fixed left-0 right-0 z-50 h-[72px] border-b border-border bg-card/95 lg:h-20" />
+            <header className="fixed left-0 right-0 z-50 h-18 border-b border-border bg-card/95 lg:h-20" />
           }
         >
           <Header />

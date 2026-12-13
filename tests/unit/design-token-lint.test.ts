@@ -19,8 +19,9 @@ function messages(code: string, file = "src/components/Thing.tsx") {
 
 describe("design token lint rule", () => {
   it.each([
-    '<p className="text-primary bg-card text-[0.8rem]" />',
+    '<p className="h-11 w-1/2 rounded-lg text-primary bg-card" />',
     '<a href="#faq" title="&#39;" />',
+    'document.querySelector("[data-booking-flow]")',
     'cn("hover:bg-muted", on && "border-border")',
   ])("allows %s", (code) => {
     expect(messages(code)).toEqual([]);
@@ -44,6 +45,12 @@ describe("design token lint rule", () => {
     ['<p className="text-sm text-muted-foreground" />', "Named text size"],
     ['cn("p-2", on && "lg:text-xl")', "Named text size"],
     ["const c = `font-bold text-9xl ${x}`", "Named text size"],
+    ['<p className="text-[0.8rem]" />', "Text component"],
+    ['<p className="p-2 min-[480px]:-mt-[3px]" />', "Custom class"],
+    ['<p className="w-(--width)" />', "Custom class"],
+    ['<span className="[&_svg]:size-4" />', "Custom class"],
+    ["const c = `w-[${x}px]`", "Custom class"],
+    ["<p style={{ width: 340 }} />", "Inline style"],
   ])("reports %s", (code, hint) => {
     const found = messages(code);
     expect(found).toHaveLength(1);
