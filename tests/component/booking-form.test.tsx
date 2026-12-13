@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { Activity } from "react";
+import { Activity, Suspense, use, act } from "react";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -17,20 +17,38 @@ vi.mock("@/actions/booking", () => ({ submitBooking }));
 vi.mock("@/lib/meta-pixel", () => ({ trackLead, trackContact: vi.fn() }));
 
 import { BookingForm } from "@/components/booking-form/BookingForm";
+import {
+  ClosedDaysReady,
+  NextAvailableDateSkeleton,
+  type ClosedDays,
+} from "@/components/booking-form/closed-days";
 
 const NEXT = "2026-12-14";
+
+function closedDays(nextAvailable: string | null, unavailableDates: string[]) {
+  return (
+    <ClosedDaysReady
+      unavailableDates={unavailableDates}
+      nextAvailable={nextAvailable}
+    />
+  );
+}
 
 function view(
   props: { unavailableDates?: string[]; nextAvailable?: string | null } = {}
 ) {
+  const nextAvailable =
+    props.nextAvailable === undefined ? NEXT : props.nextAvailable;
   return render(
     <BookingForm
-      unavailableDates={props.unavailableDates ?? []}
-      nextAvailable={
-        props.nextAvailable === undefined ? NEXT : props.nextAvailable
-      }
+      closedDays={closedDays(nextAvailable, props.unavailableDates ?? [])}
     />
   );
+}
+
+function PendingClosedDays({ promise }: { promise: Promise<ClosedDays> }) {
+  const days = use(promise);
+  return <ClosedDaysReady {...days} />;
 }
 
 async function fillContact(user: ReturnType<typeof userEvent.setup>) {
@@ -60,6 +78,51 @@ describe("BookingForm", () => {
     trackLead.mockReset();
   });
   afterEach(unfreezeClock);
+
+  it("keeps the day buttons disabled while closed days load", async () => {
+    let resolveDays: (days: ClosedDays) => void = () => {};
+    const promise = new Promise<ClosedDays>((resolve) => {
+      resolveDays = resolve;
+    });
+    render(
+      <BookingForm
+        closedDays={
+          <Suspense fallback={<NextAvailableDateSkeleton />}>
+            <PendingClosedDays promise={promise} />
+          </Suspense>
+        }
+      />
+    );
+
+    const next = screen.getByRole("radio", { name: /Next available day/ });
+    const choose = screen.getByRole("radio", { name: /Choose a date/ });
+    expect(next).toHaveAttribute("aria-disabled", "true");
+    expect(choose).toHaveAttribute("aria-disabled", "true");
+    expect(next).toHaveAccessibleName(/Loading available days/);
+    expect(next).toHaveAccessibleName(/Earliest we can come/);
+    expect(next).not.toHaveAccessibleName(/Call or text us/);
+    expect(screen.queryByRole("grid")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Tell us about your home" })
+    ).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "9:00 AM" })).toBeEnabled();
+    expect(sendButtons()[0]).toBeEnabled();
+
+    await act(async () => {
+      resolveDays({ unavailableDates: [], nextAvailable: NEXT });
+      await promise;
+    });
+
+    await waitFor(() => {
+      expect(next).not.toHaveAttribute("aria-disabled", "true");
+    });
+    expect(choose).not.toHaveAttribute("aria-disabled", "true");
+    expect(next).toHaveAccessibleName(/Mon, Dec 14/);
+    expect(
+      screen.queryByText("Loading available days")
+    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("grid")).not.toBeInTheDocument();
+  });
 
   it("shows the page headings and every section", () => {
     view();
@@ -221,7 +284,7 @@ describe("BookingForm", () => {
   it("starts a fresh form and refreshes the days when the customer comes back", async () => {
     const form = (mode: "visible" | "hidden") => (
       <Activity mode={mode}>
-        <BookingForm unavailableDates={[]} nextAvailable="2026-12-14" />
+        <BookingForm closedDays={closedDays("2026-12-14", [])} />
       </Activity>
     );
     const { rerender } = render(form("visible"));

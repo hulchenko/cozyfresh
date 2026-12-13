@@ -402,8 +402,8 @@ describe("DaySection", () => {
     render(<DayHarness nextAvailable={null as never} />);
     const next = screen.getByRole("radio", { name: /Next available day/ });
     expect(next).toHaveAttribute("aria-disabled", "true");
-    expect(next).toHaveTextContent("None online");
-    expect(next).toHaveTextContent("Call or text us");
+    expect(next).toHaveAccessibleName(/None online/);
+    expect(next).toHaveAccessibleName(/Call or text us/);
   });
 
   it("hides the calendar until Choose a date", async () => {

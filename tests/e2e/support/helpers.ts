@@ -101,12 +101,13 @@ async function setRooms(page: Page, label: string, target: number) {
   throw new Error(`Could not set ${label} to ${target}`);
 }
 
-/** The form streams in behind a skeleton; wait for it to be hydrated before interacting. */
+/** The form is on screen at once. Wait until the next available day has loaded. */
 export async function openBookingForm(page: Page) {
   // Vercel's analytics scripts do not exist off Vercel
   await page.route("**/_vercel/**", (route) => route.abort());
   await page.goto("/book-service", { waitUntil: "networkidle" });
   await expect(page.locator("[data-booking-flow]")).toBeVisible();
+  await expect(page.getByText("Loading available days")).toHaveCount(0);
 }
 
 export async function openExtras(page: Page) {
