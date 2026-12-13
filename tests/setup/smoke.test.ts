@@ -27,7 +27,7 @@ describe("test infrastructure", () => {
     ).toThrow(/non-local/);
     expect(() =>
       assertSafeTestEnv({
-        NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:54321",
+        NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:24321",
         RESEND_API_KEY: "re_live",
       })
     ).toThrow(/re_test_/);

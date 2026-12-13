@@ -27,10 +27,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      # The Supabase ports are in the Linux ephemeral range. Reserve them before
-      # any network step, so an outgoing connection cannot hold one.
-      - name: Reserve the Supabase ports
-        run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
       - name: Start the local database (applies every migration to an empty database)
@@ -58,8 +54,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Reserve the Supabase ports
-        run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
       - name: Start the local database
