@@ -1,7 +1,11 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Section, SectionSubtitle } from "@/components/ui/section";
+import {
+  Section,
+  SectionHeader,
+  SectionSubtitle,
+} from "@/components/ui/section";
 
 describe("Section", () => {
   it("renders a section with the default spacing", () => {
@@ -52,5 +56,19 @@ describe("SectionSubtitle", () => {
     const el = screen.getByText("Sub");
     expect(el.tagName).toBe("P");
     expect(el).toHaveClass("mx-auto", "max-w-2xl", "mb-4");
+  });
+});
+
+describe("SectionHeader", () => {
+  it("renders the heading with its id and the subtitle", () => {
+    render(
+      <SectionHeader as="h2" id="x-heading" subtitle="Sub line">
+        Title
+      </SectionHeader>
+    );
+    const heading = screen.getByRole("heading", { name: "Title" });
+    expect(heading.tagName).toBe("H2");
+    expect(heading).toHaveAttribute("id", "x-heading");
+    expect(screen.getByText("Sub line").tagName).toBe("P");
   });
 });

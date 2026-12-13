@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { Text } from "@/components/ui/text";
@@ -42,5 +42,26 @@ export function SectionSubtitle({
       role="body"
       className={cn("mx-auto mt-2 max-w-2xl sm:mt-4", className)}
     />
+  );
+}
+
+export function SectionHeader({
+  id,
+  as,
+  subtitle,
+  children,
+}: {
+  id: string;
+  as?: "h1" | "h2";
+  subtitle: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <div className="mb-8 text-center sm:mb-16">
+      <Text role="heading" as={as} id={id}>
+        {children}
+      </Text>
+      <SectionSubtitle>{subtitle}</SectionSubtitle>
+    </div>
   );
 }

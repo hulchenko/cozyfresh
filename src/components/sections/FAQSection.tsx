@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/accordion";
 import { HIGHLIGHT } from "@/lib/styles";
 import { Container } from "@/components/ui/container";
-import { Section, SectionSubtitle } from "@/components/ui/section";
+import { Section, SectionHeader } from "@/components/ui/section";
 
 type FAQItem = {
   q: string;
@@ -149,19 +149,17 @@ export function FAQSection() {
   return (
     <Section spacing="belowHeader" aria-labelledby="faq-heading">
       <Container width="prose">
-        {/* Header */}
-        <div className="text-center mb-8 sm:mb-16">
-          <Text role="heading" as="h1" id="faq-heading">
-            Frequently asked{" "}
-            <span className={HIGHLIGHT.wrapper}>
-              questions
-              <UnderlineDecoration className={HIGHLIGHT.underline} />
-            </span>
-          </Text>
-          <SectionSubtitle>
-            Answers to common questions about our cleaning services in Calgary
-          </SectionSubtitle>
-        </div>
+        <SectionHeader
+          as="h1"
+          id="faq-heading"
+          subtitle="Answers to common questions about our cleaning services in Calgary"
+        >
+          Frequently asked{" "}
+          <span className={HIGHLIGHT.wrapper}>
+            questions
+            <UnderlineDecoration className={HIGHLIGHT.underline} />
+          </span>
+        </SectionHeader>
 
         {faqGroups.map((group) => (
           <div key={group.id} className="mb-12">

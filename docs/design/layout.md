@@ -32,7 +32,7 @@ A `<section>` with vertical padding. It passes `id` and `aria-*` through.
 | `spacing="belowHeader"` | Extra space on top, for a page whose first section sits under the header  |
 | `anchor`                | Keeps the heading clear of the fixed header when a link jumps to the `id` |
 
-`SectionSubtitle` is the centered line of body text under a section heading.
+`SectionSubtitle` is the centered line of body text under a section heading. `SectionHeader` is the centered heading plus that line, with the standard gap below. Use it when a section starts with both.
 
 ```tsx
 <Section id="about" anchor aria-labelledby="about-heading">
