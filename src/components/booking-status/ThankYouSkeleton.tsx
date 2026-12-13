@@ -1,3 +1,4 @@
+import { Container } from "@/components/ui/container";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export function ThankYouSkeleton() {
@@ -9,9 +10,9 @@ export function ThankYouSkeleton() {
       <p className="sr-only" role="status">
         Loading your request
       </p>
-      <div className="mx-auto flex max-w-2xl flex-col items-center px-4 sm:px-6 lg:px-8">
+      <Container className="flex max-w-2xl flex-col items-center">
         <Skeleton className="mb-6 size-16 rounded-full" />
-        <Skeleton className="mb-2 h-[2.4rem] w-56 sm:mb-4 sm:h-12" />
+        <Skeleton className="mb-2 h-10 w-56 sm:mb-4 sm:h-12" />
         <Skeleton className="mb-3 h-5 w-72 max-w-full sm:mb-8 sm:h-6" />
         <Skeleton className="mb-7 h-5 w-40 sm:hidden" />
 
@@ -19,8 +20,8 @@ export function ThankYouSkeleton() {
           <div className="divide-y divide-border">
             {[0, 1, 2, 3].map((row) => (
               <div key={row} className="flex justify-between gap-4 py-2.5">
-                <Skeleton className="h-[1.4rem] w-16" />
-                <Skeleton className="h-[1.4rem] w-40" />
+                <Skeleton className="h-6 w-16" />
+                <Skeleton className="h-6 w-40" />
               </div>
             ))}
           </div>
@@ -30,19 +31,19 @@ export function ThankYouSkeleton() {
         <div className="mb-8 w-full">
           <Skeleton className="mb-4 h-6 w-40" />
           <div className="space-y-3">
-            <Skeleton className="h-[2.8rem] w-full sm:h-6" />
-            <Skeleton className="h-[2.8rem] w-full sm:h-6" />
+            <Skeleton className="h-11 w-full sm:h-6" />
+            <Skeleton className="h-11 w-full sm:h-6" />
           </div>
         </div>
 
         <div className="w-full space-y-4">
           <div className="flex justify-center">
-            <Skeleton className="h-10 w-[11.2rem]" />
+            <Skeleton className="h-10 w-45" />
           </div>
-          <Skeleton className="mx-auto h-[2.8rem] w-64 max-w-full" />
+          <Skeleton className="mx-auto h-11 w-64 max-w-full" />
         </div>
-        <Skeleton className="mt-8 h-[2.8rem] w-32" />
-      </div>
+        <Skeleton className="mt-8 h-11 w-32" />
+      </Container>
     </section>
   );
 }

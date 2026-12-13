@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
-import { CheckCircle, Loader2 } from "lucide-react";
+import { CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ContactFallback, StatusCard } from "@/components/ui/status-card";
 import { formatDate } from "@/lib/business-calendar";
@@ -12,6 +12,7 @@ import {
   cancelBookingByToken,
   type CancelBookingState,
 } from "@/actions/cancel-booking";
+import { Text } from "@/components/ui/text";
 
 interface CancelBookingFormProps {
   token: string;
@@ -44,11 +45,9 @@ export function CancelBookingForm({
         title="Booking cancelled"
         actions={
           <>
-            <Button asChild>
-              <Link href="/book-service">Book again</Link>
-            </Button>
-            <Button variant="outline" asChild>
-              <Link href="/">Back to Home</Link>
+            <Button render={<Link href="/book-service" />}>Book again</Button>
+            <Button variant="secondary" render={<Link href="/" />}>
+              Back to Home
             </Button>
           </>
         }
@@ -61,32 +60,33 @@ export function CancelBookingForm({
   return (
     <section className="min-h-screen bg-background flex items-center justify-center px-4 pt-24 pb-12">
       <div className="max-w-md w-full bg-card border border-border rounded-2xl p-8">
-        <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground mb-1 text-center">
+        <Text role="subheading" as="h1" className="mb-1 text-center">
           Cancel this booking?
-        </h1>
-        <p className="text-sm text-muted-foreground text-center mb-6">
+        </Text>
+        <Text role="small" className="text-center mb-6">
           {bookingDate} · {booking.address} ·{" "}
           {formatCents(booking.estimateCents)} + GST
-        </p>
+        </Text>
 
-        <p className="bg-muted rounded-lg p-3 text-sm text-muted-foreground mb-6">
+        <Text role="small" className="bg-muted rounded-lg p-3 mb-6">
           Need a different day instead? <ContactFallback /> and we&apos;ll move
           it. Cancelling can&apos;t be undone.
-        </p>
+        </Text>
 
         {late && (
-          <p
-            className="bg-muted rounded-lg p-3 text-sm text-foreground mb-6"
-            role="note"
+          <Text
+            role="small"
+            className="bg-muted rounded-lg p-3 text-foreground mb-6"
+            ariaRole="note"
           >
             Your cleaning is less than 24 hours away, so cancelling now may
             incur the {PRICING_DISPLAY.minimumHours}-hour minimum charge (
             {PRICING_DISPLAY.minimumCharge}).
-          </p>
+          </Text>
         )}
 
         {!pending && state.status === "error" && (
-          <p className="text-sm text-error mb-4" role="alert">
+          <Text role="small" className="text-destructive mb-4" ariaRole="alert">
             {state.reason === "too_late" ? (
               <>
                 It&apos;s too late to cancel online. <ContactFallback />.
@@ -96,28 +96,24 @@ export function CancelBookingForm({
                 Couldn&apos;t cancel. Please try again, or <ContactFallback />.
               </>
             )}
-          </p>
+          </Text>
         )}
 
         <div className="flex flex-col gap-3">
-          <Button asChild className="w-full">
-            <Link href={`/thank-you/${token}`}>Keep my booking</Link>
+          <Button
+            className="w-full"
+            render={<Link href={`/thank-you/${token}`} />}
+          >
+            Keep my booking
           </Button>
           <form action={cancelAction}>
             <Button
               type="submit"
-              disabled={pending}
-              variant="outline"
-              className="w-full text-destructive border-destructive hover:bg-destructive hover:text-destructive-foreground"
+              loading={pending}
+              variant="destructive"
+              className="w-full"
             >
-              {pending ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  Cancelling...
-                </>
-              ) : (
-                "Cancel booking"
-              )}
+              {pending ? "Cancelling..." : "Cancel booking"}
             </Button>
           </form>
         </div>

@@ -1,25 +1,36 @@
 "use client";
 
+import { Suspense, use } from "react";
 import { CalendarDays } from "lucide-react";
 import { START_HOURS } from "@/lib/constants";
-import { ChoiceGroup } from "@/components/booking-form/ChoiceGroup";
+import { ChoiceGroup } from "@/components/ui/choice";
 import { ErrorMessage } from "@/components/booking-form/ErrorMessage";
-import { Calendar, getBookableRange } from "@/components/ui/calendar";
+import { Calendar } from "@/components/ui/calendar";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   formatDate,
+  getBookableRange,
   isBookableDate,
   toDateString,
 } from "@/lib/business-calendar";
 import { formatStartHour } from "@/lib/booking-wording";
+import { Text } from "@/components/ui/text";
 
 export type DayMode = "next" | "date";
 
-interface DaySectionProps {
-  mode: DayMode;
-  onModeChange: (mode: DayMode) => void;
+export const dayModeFor = (picked: DayMode | null, next: string | null) =>
+  picked ?? (next ? "next" : "date");
+
+export interface DayAvailability {
   /** YYYY-MM-DD of the earliest open day, or null when nothing is open. */
   nextAvailable: string | null;
   unavailableDates: string[];
+}
+
+interface DaySectionProps {
+  mode: DayMode | null;
+  onModeChange: (mode: DayMode) => void;
+  availability: Promise<DayAvailability>;
   selectedDate: Date | null;
   onSelectDate: (date: Date | null) => void;
   startHour: number;
@@ -27,17 +38,15 @@ interface DaySectionProps {
   error?: string;
 }
 
-export function DaySection({
-  mode,
+function DayChoice({
+  mode: picked,
   onModeChange,
-  nextAvailable,
-  unavailableDates,
+  availability,
   selectedDate,
   onSelectDate,
-  startHour,
-  onStartHourChange,
-  error,
-}: DaySectionProps) {
+}: Omit<DaySectionProps, "startHour" | "onStartHourChange" | "error">) {
+  const { nextAvailable, unavailableDates } = use(availability);
+  const mode = dayModeFor(picked, nextAvailable);
   const { from: minDate, to: maxDate } = getBookableRange();
 
   // The same rule the server enforces: notice cutoff, range and no Sundays.
@@ -56,7 +65,7 @@ export function DaySection({
   };
 
   return (
-    <div data-invalid={error ? "true" : undefined}>
+    <>
       <ChoiceGroup
         name="dayMode"
         legend="Day"
@@ -69,17 +78,24 @@ export function DaySection({
             disabled: !nextAvailable,
             label: (
               <>
-                <span className="text-[11px] font-bold uppercase tracking-wide opacity-80">
+                <Text
+                  role="badge"
+                  className="font-bold uppercase tracking-wide opacity-80"
+                >
                   Next available day
-                </span>
-                <span className="mt-0.5 text-base font-bold">
+                </Text>
+                <Text
+                  role="body"
+                  as="span"
+                  className="mt-0.5 font-bold text-inherit"
+                >
                   {nextAvailable
                     ? formatDate(nextAvailable, "dayShort")
                     : "None online"}
-                </span>
-                <span className="mt-0.5 text-sm font-normal text-muted-foreground">
+                </Text>
+                <Text role="small" as="span" className="mt-0.5 font-normal">
                   {nextAvailable ? "Earliest we can come" : "Call or text us"}
-                </span>
+                </Text>
               </>
             ),
           },
@@ -87,18 +103,25 @@ export function DaySection({
             value: "date",
             label: (
               <>
-                <span className="flex items-center justify-center gap-1 text-[11px] font-bold uppercase tracking-wide opacity-80">
+                <Text
+                  role="badge"
+                  className="flex items-center justify-center gap-1 font-bold uppercase tracking-wide opacity-80"
+                >
                   <CalendarDays className="size-3.5" aria-hidden />
                   Choose a date
-                </span>
-                <span className="mt-0.5 text-base font-bold">
+                </Text>
+                <Text
+                  role="body"
+                  as="span"
+                  className="mt-0.5 font-bold text-inherit"
+                >
                   {selectedDate
                     ? formatDate(toDateString(selectedDate), "dayShort")
                     : "Pick another day"}
-                </span>
-                <span className="mt-0.5 text-sm font-normal text-muted-foreground">
+                </Text>
+                <Text role="small" as="span" className="mt-0.5 font-normal">
                   Mon to Sat
-                </span>
+                </Text>
               </>
             ),
           },
@@ -106,18 +129,43 @@ export function DaySection({
       />
 
       {mode === "date" && (
-        <div className="mt-2 rounded-lg border border-border bg-card p-2 sm:p-4">
-          <Calendar
-            mode="single"
-            required
-            selected={selectedDate || undefined}
-            onSelect={handleDateChange}
-            disabled={disabledDates}
-            fromDate={minDate}
-            toDate={maxDate}
-          />
-        </div>
+        <Calendar
+          mode="single"
+          required
+          selected={selectedDate || undefined}
+          onSelect={handleDateChange}
+          disabled={disabledDates}
+          startMonth={minDate}
+          endMonth={maxDate}
+          showOutsideDays={false}
+          className="mt-2 w-full rounded-lg border border-border bg-card p-2 sm:p-4"
+        />
       )}
+    </>
+  );
+}
+
+export function DaySection({
+  startHour,
+  onStartHourChange,
+  error,
+  ...day
+}: DaySectionProps) {
+  return (
+    <div data-invalid={error ? "true" : undefined}>
+      <Suspense
+        fallback={
+          <div className="grid grid-cols-2 gap-2">
+            <p className="sr-only" role="status">
+              Loading available days
+            </p>
+            <Skeleton className="h-22 rounded-lg sm:h-23" />
+            <Skeleton className="h-22 rounded-lg sm:h-23" />
+          </div>
+        }
+      >
+        <DayChoice {...day} />
+      </Suspense>
 
       <ErrorMessage message={error} />
 

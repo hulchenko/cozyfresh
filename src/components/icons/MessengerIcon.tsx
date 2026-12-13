@@ -1,6 +1,6 @@
 import type { IconProps } from "./Icon";
 
-export const MessengerIcon = ({ className = "w-7 h-7" }: IconProps) => (
+export const MessengerIcon = ({ className = "size-7" }: IconProps) => (
   <svg
     className={className}
     viewBox="0 0 24 24"

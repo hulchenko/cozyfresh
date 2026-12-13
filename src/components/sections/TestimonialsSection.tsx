@@ -5,8 +5,12 @@ import {
   getReviewSourceLabel,
   reviews as reviewsData,
 } from "@/lib/reviews";
-import { SECTION, TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
+import { Pill } from "@/components/ui/pill";
+import { Text, textRoles } from "@/components/ui/text";
+import { HIGHLIGHT } from "@/lib/styles";
 import { cn } from "@/lib/utils";
+import { Container } from "@/components/ui/container";
+import { Section, SectionSubtitle } from "@/components/ui/section";
 
 const MOBILE_PREVIEW_COUNT = 2;
 const DESKTOP_PREVIEW_COUNT = 6;
@@ -17,19 +21,19 @@ export function TestimonialsSection() {
   const hasMoreOnDesktop = reviews.length > DESKTOP_PREVIEW_COUNT;
 
   return (
-    <section className="py-8 sm:py-12" aria-labelledby="testimonials-heading">
-      <div className={SECTION.container}>
+    <Section spacing="compact" aria-labelledby="testimonials-heading">
+      <Container>
         <div className="mb-6 text-center sm:mb-10">
-          <h2 id="testimonials-heading" className={TYPOGRAPHY.h2}>
+          <Text role="heading" id="testimonials-heading">
             Kind{" "}
             <span className={HIGHLIGHT.wrapper}>
               words
               <UnderlineDecoration className={HIGHLIGHT.underline} />
             </span>
-          </h2>
-          <p className={TYPOGRAPHY.subtitle}>
+          </Text>
+          <SectionSubtitle>
             Every review here is from someone whose home we cleaned.
-          </p>
+          </SectionSubtitle>
         </div>
 
         {/* "Show more" is a CSS-only checkbox toggle, so this stays a server component. */}
@@ -52,21 +56,32 @@ export function TestimonialsSection() {
                     "md:hidden md:group-has-checked/reviews:block"
                 )}
               >
-                <StarRating rating={review.rating} className="[&_svg]:size-4" />
-                <blockquote className="my-3 text-sm sm:text-[15px] leading-relaxed text-foreground">
+                <StarRating rating={review.rating} />
+                <Text
+                  role="small"
+                  as="blockquote"
+                  className="my-3 leading-relaxed text-foreground"
+                >
                   {review.text}
-                </blockquote>
+                </Text>
                 <figcaption className="flex items-center gap-3">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
+                  <Text
+                    role="badge"
+                    className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground"
+                  >
                     {getInitials(review.author)}
-                  </span>
+                  </Text>
                   <span>
-                    <span className="block text-sm font-semibold text-foreground">
+                    <Text
+                      role="small"
+                      as="span"
+                      className="block font-semibold text-foreground"
+                    >
                       {review.author}
-                    </span>
-                    <span className="block text-[13px] text-muted-foreground">
+                    </Text>
+                    <Text role="small" as="span" className="block">
                       {getReviewSourceLabel(review.source)}
-                    </span>
+                    </Text>
                   </span>
                 </figcaption>
               </figure>
@@ -80,9 +95,10 @@ export function TestimonialsSection() {
                 !hasMoreOnDesktop && "md:hidden"
               )}
             >
-              <label
-                htmlFor="reviews-expanded"
-                className="inline-flex h-11 cursor-pointer items-center rounded-md border border-input bg-background px-6 text-[15px] font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground group-has-focus-visible/reviews:ring-2 group-has-focus-visible/reviews:ring-ring"
+              <Pill
+                render={<label htmlFor="reviews-expanded" />}
+                tone="outline"
+                className="cursor-pointer px-6 group-has-focus-visible/reviews:ring-2 group-has-focus-visible/reviews:ring-ring"
               >
                 <span className="group-has-checked/reviews:hidden">
                   Show more reviews
@@ -90,11 +106,11 @@ export function TestimonialsSection() {
                 <span className="hidden group-has-checked/reviews:inline">
                   Show fewer reviews
                 </span>
-              </label>
+              </Pill>
             </div>
           )}
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

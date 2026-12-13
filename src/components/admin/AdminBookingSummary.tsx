@@ -1,37 +1,40 @@
-import type { BookingSummary, SummaryGroupName } from "@/lib/booking-summary";
+import type { PriceBreakdown, SummaryGroup } from "@/lib/booking-presentation";
 import { cn } from "@/lib/utils";
+import { Text, textRoles } from "@/components/ui/text";
 
 const TITLE =
-  "mb-0.5 mt-4 border-b-2 border-accent/50 pb-1 text-[11.5px] font-bold uppercase tracking-[0.12em] text-primary-dark first:mt-0";
+  "mb-0.5 mt-4 border-b-2 border-accent/50 pb-1 font-bold uppercase tracking-widest text-accent-foreground first:mt-0";
 
 /** The booking's groups with one wording, the same as in the emails. */
 export function AdminBookingSummary({
-  summary,
   groups,
+  price,
 }: {
-  summary: BookingSummary;
-  groups: SummaryGroupName[];
+  groups: SummaryGroup[];
+  price: PriceBreakdown;
 }) {
   return (
     <div>
-      {groups.map((name) =>
-        name === "estimate" ? (
-          <Estimate key={name} estimate={summary.estimate} />
-        ) : (
-          summary[name].rows.length > 0 && (
-            <section key={name}>
-              <h4 className={TITLE}>{summary[name].title}</h4>
+      {groups.map(
+        ({ title, rows }) =>
+          rows.length > 0 && (
+            <section key={title}>
+              <Text role="badge" as="h4" className={TITLE}>
+                {title}
+              </Text>
               <dl>
-                {summary[name].rows.map(({ label, lines, emphasis }) => (
+                {rows.map(({ label, lines, emphasis }) => (
                   <div
                     key={label}
-                    className="grid grid-cols-[88px_1fr] gap-2 border-b border-border py-1.5 last:border-b-0"
+                    className="flex gap-2 border-b border-border py-1.5 last:border-b-0"
                   >
-                    <dt className="text-xs text-muted-foreground">{label}</dt>
+                    <Text role="small" as="dt" className="w-22 shrink-0">
+                      {label}
+                    </Text>
                     <dd
                       className={cn(
-                        "min-w-0 wrap-break-word text-foreground",
-                        emphasis && "font-bold text-primary-dark"
+                        "min-w-0 flex-1 wrap-break-word text-foreground",
+                        emphasis && "font-bold text-accent-foreground"
                       )}
                     >
                       {lines.map((line, i) => (
@@ -45,38 +48,41 @@ export function AdminBookingSummary({
               </dl>
             </section>
           )
-        )
       )}
+      <Price price={price} />
     </div>
   );
 }
 
-function Estimate({ estimate }: { estimate: BookingSummary["estimate"] }) {
+function Price({ price }: { price: PriceBreakdown }) {
   return (
     <section>
-      <h4 className={TITLE}>
+      <Text role="badge" as="h4" className={TITLE}>
         Estimate{" "}
-        <span className="text-xs font-semibold normal-case tracking-normal text-muted-foreground">
-          · {estimate.time}
-        </span>
-      </h4>
-      <dl
-        className="mt-1.5 grid gap-1.5"
-        style={{ gridTemplateColumns: `repeat(${estimate.cells.length}, 1fr)` }}
-      >
-        {estimate.cells.map(({ label, value, total }) => (
+        <Text
+          role="badge"
+          className="font-semibold normal-case tracking-normal text-muted-foreground"
+        >
+          · {price.time}
+        </Text>
+      </Text>
+      <dl className="mt-1.5 flex gap-1.5">
+        {price.lines.map(({ label, value, total }) => (
           <div
             key={label}
             className={cn(
-              "rounded-lg px-2 py-1.5",
+              "flex-1 rounded-lg px-2 py-1.5",
               total ? "bg-accent/40" : "bg-card"
             )}
           >
-            <dt className="text-[11px] text-muted-foreground">{label}</dt>
+            <Text role="small" as="dt">
+              {label}
+            </Text>
             <dd
               className={cn(
-                "text-sm font-bold text-foreground",
-                total && "text-primary-dark"
+                textRoles.small.classes,
+                "font-bold text-foreground",
+                total && "text-accent-foreground"
               )}
             >
               {value}

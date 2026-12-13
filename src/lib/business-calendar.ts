@@ -134,3 +134,15 @@ export function businessDayStart(date: string): Date {
     utcMidnight.getTime() - businessOffsetMinutes(first) * 60_000
   );
 }
+
+/** The window a customer can book in: tomorrow through three months out. */
+export function getBookableRange(now = new Date()) {
+  const from = new Date(now);
+  from.setDate(from.getDate() + 1);
+  from.setHours(0, 0, 0, 0);
+
+  const to = new Date(now);
+  to.setMonth(to.getMonth() + 3);
+
+  return { from, to };
+}

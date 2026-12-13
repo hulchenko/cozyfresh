@@ -1,11 +1,12 @@
 import { CheckIcon, UnderlineDecoration } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/business-calendar";
-import { summarizeBooking } from "@/lib/booking-summary";
+import { describeBooking } from "@/lib/booking-presentation";
 import { getBookingByToken } from "@/lib/booking-lifecycle";
 import { COMPANY_SMS_HREF } from "@/lib/constants";
-import { HIGHLIGHT, TYPOGRAPHY } from "@/lib/styles";
-import { CleaningFrequency } from "@/types/booking";
+import { HIGHLIGHT } from "@/lib/styles";
+import { Container } from "@/components/ui/container";
+import { Text } from "@/components/ui/text";
 import Link from "next/link";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
@@ -26,9 +27,7 @@ export default async function ThankYouPage({
         icon={<CircleSlash className="w-12 h-12 text-muted-foreground" />}
         title="This booking was cancelled"
         actions={
-          <Button asChild>
-            <Link href="/book-service">Book again</Link>
-          </Button>
+          <Button render={<Link href="/book-service" />}>Book again</Button>
         }
       >
         Nothing more to do. Want to rebook?
@@ -39,19 +38,15 @@ export default async function ThankYouPage({
   const firstName = booking.customer_name.trim().split(/\s+/)[0];
   const canCancel = booking.status === "active";
 
-  const { visit, estimate } = summarizeBooking(booking);
-  const visitValue = (label: string) =>
-    visit.rows.find((row) => row.label === label)?.lines.join(", ") ?? "";
+  const { visit, price } = describeBooking(booking);
   const summary = [
-    { label: "Date", value: formatDate(booking.booking_date, "full") },
-    { label: "Start time", value: visitValue("Start time") },
-    { label: "Address", value: visitValue("Address") },
-    ...(booking.frequency !== CleaningFrequency.ONE_TIME
-      ? [{ label: "Repeat", value: visitValue("Repeat") }]
-      : []),
-    { label: "Estimate", value: `${estimate.cells[0].value} + GST` },
+    { label: "Date", value: formatDate(visit.date, "full") },
+    { label: "Start time", value: visit.startTime },
+    { label: "Address", value: visit.address },
+    ...(visit.repeat ? [{ label: "Repeat", value: visit.repeat }] : []),
+    { label: "Estimate", value: `${price.lines[0].value} + GST` },
     ...(booking.billable_hours > 0
-      ? [{ label: "Time", value: estimate.time }]
+      ? [{ label: "Time", value: price.time }]
       : []),
     ...(booking.confirmation_sent_at
       ? [{ label: "Confirmation sent to", value: booking.customer_email }]
@@ -60,57 +55,59 @@ export default async function ThankYouPage({
 
   return (
     <section className="relative bg-linear-to-b from-background via-card to-background min-h-screen pt-28 pb-16">
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <Container className="max-w-2xl text-center">
         <div className="mb-6 flex justify-center">
           <div className="w-16 h-16 rounded-full bg-primary/10 border-2 border-primary flex items-center justify-center">
             <CheckIcon className="w-8 h-8 text-primary" />
           </div>
         </div>
 
-        <h1 className={TYPOGRAPHY.h2}>
+        <Text role="heading" as="h1">
           Request{" "}
           <span className={HIGHLIGHT.wrapper}>
             received
             <UnderlineDecoration className={HIGHLIGHT.underline} />
           </span>
-        </h1>
+        </Text>
 
-        <p className="text-base text-muted-foreground mb-8">
+        <Text role="body" className="mb-8">
           {firstName ? `Thanks, ${firstName}. ` : "Thanks! "}
           We&apos;ll confirm your time within 24 hours.
-        </p>
+        </Text>
 
         <div className="bg-card border border-border rounded-2xl p-5 mb-8 text-left">
           <dl className="divide-y divide-border">
             {summary.map(({ label, value }) => (
-              <div
+              <Text
+                role="small"
+                as="div"
                 key={label}
-                className="flex justify-between gap-4 py-2.5 text-[15px]"
+                className="flex justify-between gap-4 py-2.5 text-inherit"
               >
                 <dt className="shrink-0 text-muted-foreground">{label}</dt>
                 <dd className="min-w-0 wrap-break-word font-semibold text-foreground text-right">
                   {value}
                 </dd>
-              </div>
+              </Text>
             ))}
           </dl>
-          <p className="mt-3 text-xs text-muted-foreground">
+          <Text role="small" className="mt-3">
             Price and time are estimates and may change based on actual
             conditions.
-          </p>
+          </Text>
           {!booking.confirmation_sent_at && (
-            <p className="mt-2 text-xs text-muted-foreground">
+            <Text role="small" className="mt-2">
               We&apos;ll be in touch shortly by phone or text.
-            </p>
+            </Text>
           )}
         </div>
 
         <div className="space-y-4">
-          <Button size="lg" className="text-lg px-8" asChild>
-            <Link href="/">Back to home</Link>
+          <Button size="lg" render={<Link href="/" />}>
+            Back to home
           </Button>
 
-          <p className="text-[15px] text-muted-foreground">
+          <Text role="small">
             Questions?{" "}
             <Link href="/faq" className="text-primary font-semibold">
               View FAQ
@@ -131,15 +128,15 @@ export default async function ThankYouPage({
                 </Link>
               </>
             )}
-          </p>
+          </Text>
         </div>
 
-        <p className="mt-8 text-[15px] text-muted-foreground">
+        <Text role="small" className="mt-8">
           See you soon,
           <br />
           Natalia &amp; Olena
-        </p>
-      </div>
+        </Text>
+      </Container>
     </section>
   );
 }

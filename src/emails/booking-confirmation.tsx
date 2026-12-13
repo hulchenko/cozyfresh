@@ -1,7 +1,7 @@
 import { Button, Section, Text } from "@react-email/components";
 import { Booking } from "@/types/database";
 import { formatDate } from "@/lib/business-calendar";
-import { summarizeBooking } from "@/lib/booking-summary";
+import { describeBooking } from "@/lib/booking-presentation";
 import { EmailBookingSummary } from "./email-booking-summary";
 import { CustomerSignoff, EmailShell, firstName } from "./email-shell";
 import { blockButton, note } from "./email-styles";
@@ -16,6 +16,7 @@ export default function BookingConfirmationEmail({
   cancellationUrl,
 }: BookingConfirmationEmailProps) {
   const bookingDate = formatDate(booking.booking_date, "long");
+  const { groups, price } = describeBooking(booking);
 
   return (
     <EmailShell
@@ -24,8 +25,8 @@ export default function BookingConfirmationEmail({
       subheading="Thanks for choosing CozyFresh. Here is a summary of what you asked for."
     >
       <EmailBookingSummary
-        summary={summarizeBooking(booking)}
-        groups={["visit", "cleaning", "instructions", "estimate"]}
+        groups={[groups.visit, groups.cleaning, groups.instructions]}
+        price={price}
       />
       <Text style={note}>
         These are estimates. The final price and time can shift a little

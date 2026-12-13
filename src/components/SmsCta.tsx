@@ -10,12 +10,10 @@ export function SmsCta({ className }: { className?: string }) {
     <Button
       size="lg"
       variant="secondary"
-      className={cn("h-14 w-full text-lg px-8", className)}
-      asChild
+      className={cn("w-full", className)}
+      render={<a href={COMPANY_SMS_HREF} onClick={() => trackContact("sms")} />}
     >
-      <a href={COMPANY_SMS_HREF} onClick={() => trackContact("sms")}>
-        Text Us
-      </a>
+      Text Us
     </Button>
   );
 }

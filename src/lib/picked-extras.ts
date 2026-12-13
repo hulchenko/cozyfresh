@@ -1,6 +1,5 @@
 import { counted, fridgeLabel } from "@/lib/booking-wording";
 import type { BookingDetails } from "@/types/booking";
-import type { Booking } from "@/types/database";
 
 export type ExtrasInput = Pick<
   BookingDetails,
@@ -73,16 +72,3 @@ export function pickedExtras(details: ExtrasInput, view: ExtrasView): string[] {
     .map((key) => LABELS[key](details, view))
     .filter((label): label is string => !!label);
 }
-
-export const extrasOfBooking = (booking: Booking): ExtrasInput => ({
-  petHairLevel: booking.pet_hair_level,
-  hasBasement: booking.has_basement,
-  hasLaundryRoom: booking.has_laundry_room,
-  windows: booking.windows,
-  staircases: booking.staircases,
-  blindsWindows: booking.blinds_windows,
-  bedsheetChanges: booking.bedsheet_changes,
-  fridge: booking.fridge,
-  cleanOven: booking.clean_oven,
-  customServiceMinutes: booking.custom_service_minutes,
-});

@@ -1,12 +1,12 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { addManualBlockAction } from "@/actions/admin";
-import { Calendar, getBookableRange } from "@/components/ui/calendar";
-import { toDateString } from "@/lib/business-calendar";
-import { Input } from "@/components/ui/input";
+import { Calendar } from "@/components/ui/calendar";
+import { getBookableRange, toDateString } from "@/lib/business-calendar";
+import { Field } from "@/components/ui/field";
+import { Text } from "@/components/ui/text";
 
 interface BusyDayFormProps {
   /** YYYY-MM-DD dates that have an active website booking. */
@@ -82,63 +82,53 @@ export function BusyDayForm({ bookedDates, blockedDates }: BusyDayFormProps) {
       }}
     >
       <div>
-        <div className="rounded-xl border border-border bg-card p-2 sm:p-4">
-          <Calendar
-            wrapperClassName="w-full"
-            className="[--rdp-day_button-width:72px]!"
-            mode="single"
-            selected={selected}
-            onSelect={setSelected}
-            disabled={[
-              { before: today },
-              { after: lastDay },
-              ...booked,
-              ...blocked,
-            ]}
-            modifiers={{ booked, blocked }}
-            modifiersClassNames={{
-              booked: "rdp-booked",
-              blocked: "rdp-blocked",
-            }}
-            startMonth={today}
-            endMonth={lastDay}
-          />
-        </div>
-        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted-foreground">
+        <Calendar
+          mode="single"
+          selected={selected}
+          onSelect={setSelected}
+          disabled={[
+            { before: today },
+            { after: lastDay },
+            ...booked,
+            ...blocked,
+          ]}
+          modifiers={{ booked, blocked }}
+          startMonth={today}
+          endMonth={lastDay}
+          className="mx-auto rounded-xl border"
+        />
+        <Text
+          role="small"
+          as="div"
+          className="mt-2 flex flex-wrap gap-x-4 gap-y-1"
+        >
           <Legend className="bg-primary/25" label="Has a booking" />
-          <Legend className="bg-amber-400" label="Marked busy" />
+          <Legend className="bg-highlight" label="Marked busy" />
           <Legend className="border-2 border-primary" label="Selected" />
-        </div>
+        </Text>
       </div>
 
-      <Input
-        type="text"
-        aria-label="Note (optional)"
-        placeholder="Note (optional) — e.g. Instagram, Phone"
+      <Field
+        id="busy-note"
+        label="Note (optional)"
+        hint="e.g. Instagram, Phone"
         value={note}
         onChange={(event) => setNote(event.target.value)}
-        className="h-11 bg-card border-border text-foreground text-sm md:text-sm"
       />
 
       {error && (
-        <p className="text-sm text-red-600" role="alert">
+        <Text role="small" className="text-destructive" ariaRole="alert">
           {error}
-        </p>
+        </Text>
       )}
 
       <Button
         type="submit"
-        size="lg"
-        disabled={pending || !selected}
+        disabled={!selected}
+        loading={pending}
         className="w-full"
       >
-        {pending ? (
-          <Loader2 className="w-4 h-4 animate-spin" />
-        ) : label ? (
-          `Mark ${label} busy`
-        ) : (
-          "Select a day"
-        )}
+        {label ? `Mark ${label} busy` : "Select a day"}
       </Button>
     </form>
   );

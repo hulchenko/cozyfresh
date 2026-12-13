@@ -18,18 +18,18 @@ export function MessengerCta({ className }: { className?: string }) {
     <Button
       size="lg"
       className={cn(
-        "h-14 w-full text-lg px-8 border-0 text-white shadow-md shadow-[#0078FF]/15 bg-[linear-gradient(135deg,#00C6FF_0%,#0078FF_100%)] hover:text-white hover:brightness-110 [&_svg]:size-7",
+        "w-full border-0 bg-messenger text-primary-foreground shadow-lift hover:bg-messenger hover:text-primary-foreground hover:brightness-110",
         className
       )}
-      asChild
+      render={
+        <a
+          href={messengerHref(userAgent)}
+          onClick={() => trackContact("messenger")}
+        />
+      }
     >
-      <a
-        href={messengerHref(userAgent)}
-        onClick={() => trackContact("messenger")}
-      >
-        <MessengerIcon />
-        Message Us
-      </a>
+      <MessengerIcon />
+      Message Us
     </Button>
   );
 }

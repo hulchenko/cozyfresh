@@ -2,13 +2,8 @@
 
 import { BookingFormData } from "@/types/booking";
 import { ModalDialog } from "@/components/booking-form/ModalDialog";
-import {
-  FloatingField,
-  FLOATING_INPUT_CLASS,
-} from "@/components/FloatingField";
-import { Textarea } from "@/components/ui/textarea";
+import { Field } from "@/components/ui/field";
 import { LIMITS } from "@/lib/validation";
-import { cn } from "@/lib/utils";
 import type { UpdateField } from "@/types/booking";
 
 const NOTES = [
@@ -44,17 +39,16 @@ export function NotesDialog({
       description="All optional. Skip it if there's nothing to add."
     >
       {NOTES.map(({ field, label }) => (
-        <FloatingField key={field} id={field} label={label}>
-          <Textarea
-            className={cn(FLOATING_INPUT_CLASS, "h-auto pt-6")}
-            id={field}
-            maxLength={LIMITS.note}
-            rows={2}
-            placeholder=" "
-            value={formData[field]}
-            onChange={(e) => updateField(field, e.target.value)}
-          />
-        </FloatingField>
+        <Field
+          key={field}
+          id={field}
+          label={label}
+          multiline
+          rows={2}
+          maxLength={LIMITS.note}
+          value={formData[field]}
+          onChange={(e) => updateField(field, e.target.value)}
+        />
       ))}
     </ModalDialog>
   );

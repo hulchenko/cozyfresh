@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { Activity } from "react";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { freezeClock, unfreezeClock } from "../setup/clock";
@@ -17,21 +17,14 @@ vi.mock("@/actions/booking", () => ({ submitBooking }));
 vi.mock("@/lib/meta-pixel", () => ({ trackLead, trackContact: vi.fn() }));
 
 import { BookingForm } from "@/components/booking-form/BookingForm";
+import type { DayAvailability } from "@/components/booking-form/DaySection";
 
 const NEXT = "2026-12-14";
 
-function view(
-  props: { unavailableDates?: string[]; nextAvailable?: string | null } = {}
-) {
-  return render(
-    <BookingForm
-      unavailableDates={props.unavailableDates ?? []}
-      nextAvailable={
-        props.nextAvailable === undefined ? NEXT : props.nextAvailable
-      }
-    />
-  );
-}
+const days = (props: Partial<DayAvailability> = {}) =>
+  Promise.resolve({ unavailableDates: [], nextAvailable: NEXT, ...props });
+const view = (props?: Partial<DayAvailability>) =>
+  act(async () => render(<BookingForm availability={days(props)} />));
 
 async function fillContact(user: ReturnType<typeof userEvent.setup>) {
   await user.type(screen.getByLabelText("Your name *"), "Anna Smith");
@@ -61,8 +54,9 @@ describe("BookingForm", () => {
   });
   afterEach(unfreezeClock);
 
-  it("shows the page headings and every section", () => {
-    view();
+  it("shows every section at once, while the days load", () => {
+    render(<BookingForm availability={new Promise(() => {})} />);
+    expect(screen.getByText("Loading available days")).toHaveRole("status");
     expect(
       screen.getByRole("heading", { name: "Book your cleaning" })
     ).toBeInTheDocument();
@@ -74,20 +68,24 @@ describe("BookingForm", () => {
     expect(screen.getByText("Start time")).toBeInTheDocument();
   });
 
-  it("starts on the next available day", () => {
-    view();
-    expect(screen.getByLabelText(/Next available day/)).toBeChecked();
+  it("starts on the next available day", async () => {
+    await view();
+    expect(
+      screen.getByRole("radio", { name: /Next available day/ })
+    ).toBeChecked();
   });
 
-  it("falls back to picking a date when no day is open", () => {
-    view({ nextAvailable: null });
-    expect(screen.getByLabelText(/Choose a date/)).toBeChecked();
-    expect(screen.getByLabelText(/Next available day/)).toBeDisabled();
+  it("falls back to picking a date when no day is open", async () => {
+    await view({ nextAvailable: null });
+    expect(screen.getByRole("radio", { name: /Choose a date/ })).toBeChecked();
+    expect(
+      screen.getByRole("radio", { name: /Next available day/ })
+    ).toHaveAttribute("aria-disabled", "true");
   });
 
   it("blocks an empty form, shows errors and does not call the server", async () => {
     const user = userEvent.setup();
-    view();
+    await view();
     await user.click(sendButtons()[0]);
     expect(submitBooking).not.toHaveBeenCalled();
     expect(await screen.findAllByRole("alert")).not.toHaveLength(0);
@@ -99,7 +97,7 @@ describe("BookingForm", () => {
 
   it("clears a field's error once the customer types in it", async () => {
     const user = userEvent.setup();
-    view();
+    await view();
     await user.click(sendButtons()[0]);
     const name = screen.getByLabelText("Your name *");
     expect(name).toHaveAttribute("aria-invalid", "true");
@@ -107,16 +105,21 @@ describe("BookingForm", () => {
     expect(name).not.toHaveAttribute("aria-invalid", "true");
   });
 
-  it("sends a complete booking, tracks the lead and goes to the thank-you page", async () => {
+  it("sends a booking made before the days load, tracks the lead and goes to the thank-you page", async () => {
     submitBooking.mockResolvedValue({ token: "tok-9" });
+    const pending = Promise.withResolvers<DayAvailability>();
     const user = userEvent.setup();
-    view();
+    render(<BookingForm availability={pending.promise} />);
     await fillContact(user);
     await pickWholeMainFloor(user);
     await user.click(sendButtons()[0]);
+    await user.click(sendButtons()[0]);
+    expect(submitBooking).not.toHaveBeenCalled();
+    pending.resolve({ unavailableDates: [], nextAvailable: NEXT });
 
     await waitFor(() => expect(push).toHaveBeenCalledWith("/thank-you/tok-9"));
     expect(trackLead).toHaveBeenCalledWith("tok-9");
+    expect(submitBooking).toHaveBeenCalledTimes(1);
     const sent = submitBooking.mock.calls[0][0];
     expect(sent).toMatchObject({
       name: "Anna Smith",
@@ -133,7 +136,7 @@ describe("BookingForm", () => {
   it("shows the server's message and stays on the page", async () => {
     submitBooking.mockResolvedValue({ error: "This date is fully booked." });
     const user = userEvent.setup();
-    view();
+    await view();
     await fillContact(user);
     await pickWholeMainFloor(user);
     await user.click(sendButtons()[0]);
@@ -148,7 +151,7 @@ describe("BookingForm", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     submitBooking.mockRejectedValue(new Error("network"));
     const user = userEvent.setup();
-    view();
+    await view();
     await fillContact(user);
     await pickWholeMainFloor(user);
     await user.click(sendButtons()[0]);
@@ -162,7 +165,7 @@ describe("BookingForm", () => {
     let finish: (v: { token: string }) => void = () => {};
     submitBooking.mockReturnValue(new Promise((r) => (finish = r)));
     const user = userEvent.setup();
-    view();
+    await view();
     await fillContact(user);
     await pickWholeMainFloor(user);
     await user.click(sendButtons()[0]);
@@ -181,7 +184,7 @@ describe("BookingForm", () => {
 
   it("changes the estimate when the home gets bigger", async () => {
     const user = userEvent.setup();
-    view();
+    await view();
     const before = screen.getAllByText(/\$\d/)[0].textContent;
     for (let i = 0; i < 3; i++) {
       await user.click(
@@ -193,7 +196,7 @@ describe("BookingForm", () => {
 
   it("opens the extras dialog and the notes dialog", async () => {
     const user = userEvent.setup();
-    view();
+    await view();
     await user.click(screen.getByRole("button", { name: /Anything extra\?/ }));
     expect(
       await screen.findByRole("button", { name: "Close" })
@@ -208,16 +211,17 @@ describe("BookingForm", () => {
     await user.click(
       screen.getByRole("button", { name: /Anything we should know\?|notes/i })
     );
-    const dialog = document.querySelector("dialog[open]") as HTMLElement;
+    const dialog = await screen.findByRole("dialog");
     expect(
       within(dialog).getByText("Anything we should know?")
     ).toBeInTheDocument();
   });
 
   it("starts a fresh form and refreshes the days when the customer comes back", async () => {
+    const availability = days();
     const form = (mode: "visible" | "hidden") => (
       <Activity mode={mode}>
-        <BookingForm unavailableDates={[]} nextAvailable="2026-12-14" />
+        <BookingForm availability={availability} />
       </Activity>
     );
     const { rerender } = render(form("visible"));

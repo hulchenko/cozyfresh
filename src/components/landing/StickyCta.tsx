@@ -9,13 +9,11 @@ export function StickyCta() {
       <div className={LANDING.column}>
         <Button
           size="lg"
-          className="h-14 w-full text-lg font-bold shadow-lg"
-          asChild
+          className="w-full shadow-lift"
+          render={<Link href="/book-service" />}
         >
-          <Link href="/book-service">
-            Get my price
-            <ArrowRightIcon className="ml-2" />
-          </Link>
+          Get my price
+          <ArrowRightIcon className="ml-2" />
         </Button>
       </div>
     </div>

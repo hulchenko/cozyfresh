@@ -15,8 +15,7 @@ type EmblaEventType = Parameters<EmblaCarouselType["on"]>[0];
 type Slide = {
   src: string;
   alt: string;
-  /** CSS object-position, keeps the subject in frame when a photo is cropped to a square. */
-  position?: string;
+  position?: `object-y-${number}`;
 };
 
 const SLIDES: Slide[] = [
@@ -39,7 +38,7 @@ const SLIDES: Slide[] = [
   {
     src: "/images/cozyfresh-9.webp",
     alt: "Spotless bathroom sink with neatly folded towels",
-    position: "center 45%",
+    position: "object-y-45",
   },
   {
     src: "/images/cozyfresh-3.webp",
@@ -52,12 +51,12 @@ const SLIDES: Slide[] = [
   {
     src: "/images/cozyfresh-4.webp",
     alt: "Gleaming black cooktop and built-in oven",
-    position: "center 55%",
+    position: "object-y-55",
   },
   {
     src: "/images/cozyfresh-10.webp",
     alt: "Neatly organized walk-in closet with shoes and clothing",
-    position: "center 40%",
+    position: "object-y-40",
   },
   {
     src: "/images/cozyfresh-8.webp",
@@ -66,7 +65,7 @@ const SLIDES: Slide[] = [
   {
     src: "/images/cozyfresh-11.webp",
     alt: "Stainless steel stove with spotless backsplash",
-    position: "center 62%",
+    position: "object-y-62",
   },
 ];
 
@@ -202,13 +201,13 @@ export function HeroCarousel() {
     >
       <div
         ref={emblaRef}
-        className="overflow-hidden pt-2 pb-4 sm:pt-4 sm:pb-10 sm:mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+        className="overflow-hidden pt-2 pb-4 sm:pt-4 sm:pb-10 sm:mask-x-from-92%"
       >
         <div className="flex touch-pan-y">
           {SLIDES.map((slide, index) => (
             <div
               key={slide.src}
-              className="min-w-0 flex-[0_0_88%] px-1 sm:flex-[0_0_68%] sm:px-2"
+              className="min-w-0 shrink-0 basis-7/8 px-1 sm:basis-2/3 sm:px-2"
               role="group"
               aria-roledescription="slide"
               aria-label={`${index + 1} of ${SLIDES.length}`}
@@ -218,14 +217,13 @@ export function HeroCarousel() {
             >
               <div
                 data-tween
-                className="relative aspect-4/3 sm:aspect-square overflow-hidden rounded-3xl shadow-md sm:shadow-xl ring-1 ring-border will-change-transform"
+                className="relative aspect-4/3 sm:aspect-square overflow-hidden rounded-2xl shadow-lift ring-1 ring-border will-change-transform"
               >
                 <Image
                   src={slide.src}
                   alt={slide.alt}
                   fill
-                  className="object-cover"
-                  style={{ objectPosition: slide.position }}
+                  className={cn("object-cover", slide.position)}
                   // Only the first slide is the LCP candidate; the rest load lazily.
                   preload={index === 0}
                   loading={index === 0 ? "eager" : "lazy"}

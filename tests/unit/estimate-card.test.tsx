@@ -1,5 +1,7 @@
+// @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
+import { fireEvent, render, screen } from "@testing-library/react";
 import {
   EstimateBar,
   EstimateCard,
@@ -7,18 +9,25 @@ import {
 import { estimate } from "@/lib/estimate";
 import { BIG, makeDetails } from "../helpers/fixtures";
 
-const big = estimate(makeDetails(BIG));
-const plain = estimate(makeDetails());
+const bigDetails = makeDetails(BIG);
+const plainDetails = makeDetails();
+const big = { estimate: estimate(bigDetails), details: bigDetails };
+const plain = { estimate: estimate(plainDetails), details: plainDetails };
 
 const surfaces = {
-  "the desktop card": (e: typeof big) =>
-    renderToStaticMarkup(<EstimateCard estimate={e} />),
-  "the phone sheet": (e: typeof big) =>
-    renderToStaticMarkup(
-      <EstimateBar estimate={e}>
+  "the desktop card": (p: typeof big) =>
+    renderToStaticMarkup(<EstimateCard {...p} />),
+  "the phone sheet": (p: typeof big) => {
+    const view = render(
+      <EstimateBar {...p}>
         <button type="button">Continue</button>
       </EstimateBar>
-    ),
+    );
+    fireEvent.click(screen.getByRole("button", { name: /your estimate/i }));
+    const html = document.body.innerHTML;
+    view.unmount();
+    return html;
+  },
 };
 
 /** The text a customer sees by default: the folded-away explanation and the time figures are set aside. */
@@ -29,8 +38,8 @@ const visible = (html: string) =>
     .replace(/for \d+h[^<]*/g, "")
     .replace(/<[^>]*>/g, " ");
 
-describe.each(Object.entries(surfaces))("%s", (_name, render) => {
-  const html = render(big);
+describe.each(Object.entries(surfaces))("%s", (_name, show) => {
+  const html = show(big);
 
   it("leads with the estimate, before GST, and one time figure", () => {
     expect(html).toContain("$1,630.00");
@@ -98,8 +107,8 @@ describe.each(Object.entries(surfaces))("%s", (_name, render) => {
 describe("a plain clean", () => {
   it.each(Object.entries(surfaces))(
     "%s shows one price line and no empty groups",
-    (_name, render) => {
-      const html = render(plain);
+    (_name, show) => {
+      const html = show(plain);
       expect(html).toContain("$180.00");
       expect(html).toContain("(minimum)");
       expect(html).not.toContain("Upholstery");

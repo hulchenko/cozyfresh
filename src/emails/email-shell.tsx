@@ -12,6 +12,7 @@ import {
   Section,
   Text,
 } from "@react-email/components";
+import { emailColors } from "@/lib/tokens";
 import * as React from "react";
 import {
   COMPANY_NAME,
@@ -122,7 +123,7 @@ export function Callout({
   return (
     <Section
       style={{
-        backgroundColor: "#faf8f3",
+        backgroundColor: emailColors.background,
         borderLeft: `4px solid ${accent}`,
         padding: "4px 16px",
         margin: "0 0 20px",

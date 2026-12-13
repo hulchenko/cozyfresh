@@ -1,8 +1,7 @@
 "use client";
 
-import { ChoiceGroup } from "@/components/booking-form/ChoiceGroup";
+import { Choice, ChoiceGroup } from "@/components/ui/choice";
 import { ErrorMessage } from "@/components/booking-form/ErrorMessage";
-import { ToggleTile } from "@/components/booking-form/ToggleTile";
 import { MAIN_FLOOR_LABELS } from "@/lib/booking-wording";
 import {
   chooseMainFloor,
@@ -10,6 +9,7 @@ import {
   type MainFloorState,
 } from "@/lib/main-floor";
 import { MainFloorArea, MainFloorChoice } from "@/types/booking";
+import { Text } from "@/components/ui/text";
 
 const AREAS = Object.values(MainFloorArea).map((value) => ({
   value,
@@ -53,13 +53,16 @@ export function MainFloorSection({
     <div>
       <div className="space-y-2 rounded-lg border border-border bg-card p-3">
         <div className="flex items-center justify-between gap-2">
-          <p aria-hidden className="text-sm font-semibold text-foreground">
+          <Text role="label" as="p" aria-hidden className="font-semibold">
             Main floor
-          </p>
+          </Text>
           {choice === null && (
-            <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-accent-foreground">
+            <Text
+              role="badge"
+              className="rounded-full bg-accent px-2 py-0.5 font-semibold text-accent-foreground"
+            >
               Required
-            </span>
+            </Text>
           )}
         </div>
         <ChoiceGroup
@@ -68,14 +71,14 @@ export function MainFloorSection({
           value={choice}
           onChange={(next) => onChange(chooseMainFloor(next))}
           options={CHOICES}
-          layout="cards"
+          align="start"
           className="grid-cols-2 sm:grid-cols-3"
         />
         {choice === MainFloorChoice.PICK && (
           <fieldset className="grid grid-cols-2 gap-2">
             <legend className="sr-only">Main floor areas</legend>
             {AREAS.map(({ value, label }) => (
-              <ToggleTile
+              <Choice
                 key={value}
                 label={label}
                 checked={areas.includes(value)}

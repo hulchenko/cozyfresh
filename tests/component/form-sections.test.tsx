@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { useState } from "react";
+import { useState, type ReactElement } from "react";
 import {
   afterEach,
   beforeAll,
@@ -9,7 +9,13 @@ import {
   it,
   vi,
 } from "vitest";
-import { render, renderHook, screen, within } from "@testing-library/react";
+import {
+  act,
+  render,
+  renderHook,
+  screen,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { freezeClock, unfreezeClock } from "../setup/clock";
 import { useBookingForm } from "@/hooks/useBookingForm";
@@ -119,11 +125,29 @@ describe("ContactSection", () => {
     render(<ContactHarness />);
     const city = screen.getByRole("combobox", { name: "City" });
     const lines = new Set<string>();
-    for (const option of within(city).getAllByRole("option")) {
-      await userEvent.selectOptions(city, (option as HTMLOptionElement).value);
+    // Base UI opens the list on the next animation frame.
+    const nextFrame = async () => {
+      await act(async () => {
+        await new Promise<void>((resolve) => {
+          requestAnimationFrame(() => resolve());
+        });
+      });
+    };
+    await userEvent.click(city);
+    await nextFrame();
+    const labels = screen
+      .getAllByRole("option")
+      .map((option) => (option.textContent ?? "").trim());
+    for (const label of labels) {
+      if (!screen.queryByRole("option", { name: label })) {
+        await userEvent.click(city);
+        await nextFrame();
+      }
+      await userEvent.click(screen.getByRole("option", { name: label }));
+      await nextFrame();
       lines.add(document.getElementById("city-fee")!.textContent!);
     }
-    expect([...lines].every((l) => /travel fee/.test(l))).toBe(true);
+    expect([...lines].every((line) => /travel fee/.test(line))).toBe(true);
     expect(lines.size).toBeGreaterThan(1);
   });
 
@@ -186,7 +210,7 @@ describe("HomeSection", () => {
     const before = state().sq;
     const other = screen
       .getAllByRole("radio", { name: /sq/i })
-      .find((r) => !(r as HTMLInputElement).checked)!;
+      .find((r) => r.getAttribute("aria-checked") !== "true")!;
     await userEvent.click(other);
     expect(state().sq).not.toBe(before);
   });
@@ -338,6 +362,7 @@ function DayHarness({
   error?: string;
   initialMode?: DayMode;
 }) {
+  const [days] = useState(async () => ({ nextAvailable, unavailableDates }));
   const [mode, setMode] = useState<DayMode>(initialMode);
   const [date, setDate] = useState<Date | null>(null);
   const [hour, setHour] = useState(9);
@@ -346,8 +371,7 @@ function DayHarness({
       <DaySection
         mode={mode}
         onModeChange={setMode}
-        nextAvailable={nextAvailable}
-        unavailableDates={unavailableDates}
+        availability={days}
         selectedDate={date}
         onSelectDate={setDate}
         startHour={hour}
@@ -358,32 +382,33 @@ function DayHarness({
     </>
   );
 }
+const renderDays = (ui: ReactElement) => act(async () => render(ui));
 const day = () => JSON.parse(screen.getByTestId("day").textContent!);
 
 describe("DaySection", () => {
   beforeEach(() => freezeClock("2026-12-11T15:00:00Z"));
   afterEach(unfreezeClock);
 
-  it("shows the next available day", () => {
-    render(<DayHarness />);
+  it("shows the next available day", async () => {
+    await renderDays(<DayHarness />);
     expect(
       screen.getByRole("radio", { name: /Next available day/ })
     ).toBeChecked();
     expect(
-      screen.getByRole("radio", { name: /Next available day/ }).closest("label")
+      screen.getByRole("radio", { name: /Next available day/ })
     ).toHaveTextContent("Earliest we can come");
   });
 
-  it("disables next-day when nothing is open", () => {
-    render(<DayHarness nextAvailable={null as never} />);
+  it("disables next-day when nothing is open", async () => {
+    await renderDays(<DayHarness nextAvailable={null as never} />);
     const next = screen.getByRole("radio", { name: /Next available day/ });
-    expect(next).toBeDisabled();
-    expect(next.closest("label")).toHaveTextContent("None online");
-    expect(next.closest("label")).toHaveTextContent("Call or text us");
+    expect(next).toHaveAttribute("aria-disabled", "true");
+    expect(next).toHaveTextContent("None online");
+    expect(next).toHaveTextContent("Call or text us");
   });
 
   it("hides the calendar until Choose a date", async () => {
-    render(<DayHarness />);
+    await renderDays(<DayHarness />);
     expect(screen.queryByRole("grid")).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("radio", { name: /Choose a date/ }));
     expect(day().mode).toBe("date");
@@ -391,7 +416,7 @@ describe("DaySection", () => {
   });
 
   it("picks a date from the calendar", async () => {
-    render(<DayHarness initialMode="date" />);
+    await renderDays(<DayHarness initialMode="date" />);
     const grid = screen.getByRole("grid");
     const enabled = within(grid)
       .getAllByRole("gridcell")
@@ -406,7 +431,9 @@ describe("DaySection", () => {
   });
 
   it("blocks Sundays and unavailable days", async () => {
-    render(<DayHarness initialMode="date" unavailableDates={["2026-12-15"]} />);
+    await renderDays(
+      <DayHarness initialMode="date" unavailableDates={["2026-12-15"]} />
+    );
     const buttons = within(screen.getByRole("grid")).getAllByRole("button");
     const sunday = buttons.find((b) =>
       /Sunday/.test(b.getAttribute("aria-label") ?? "")
@@ -418,14 +445,16 @@ describe("DaySection", () => {
     if (blocked) expect(blocked).toBeDisabled();
   });
 
-  it("shows the error and flags the section", () => {
-    const { container } = render(<DayHarness error="Please select a date" />);
+  it("shows the error and flags the section", async () => {
+    const { container } = await renderDays(
+      <DayHarness error="Please select a date" />
+    );
     expect(screen.getByText("Please select a date")).toBeInTheDocument();
     expect(container.querySelector("[data-invalid='true']")).not.toBeNull();
   });
 
   it("changes the start time", async () => {
-    render(<DayHarness />);
+    await renderDays(<DayHarness />);
     await userEvent.click(screen.getByRole("radio", { name: "11:00 AM" }));
     expect(day().hour).toBe(11);
   });

@@ -3,6 +3,9 @@ import { LogOut } from "lucide-react";
 import { logoutAdmin } from "@/actions/admin";
 import { Button } from "@/components/ui/button";
 import type { BookingStatus } from "@/types/database";
+import { Pill } from "@/components/ui/pill";
+import { Text, textRoles } from "@/components/ui/text";
+import { Container } from "@/components/ui/container";
 
 export type AdminSection = "bookings" | "calendar";
 
@@ -13,31 +16,18 @@ interface AdminHeaderProps {
   blockedCount: number;
 }
 
-const STATUS_TABS: { status: BookingStatus; label: string; active: string }[] =
-  [
-    { status: "active", label: "Active", active: "bg-green-600 text-white" },
-    {
-      status: "completed",
-      label: "Completed",
-      active: "bg-yellow-600 text-white",
-    },
-    {
-      status: "cancelled",
-      label: "Cancelled",
-      active: "bg-red-600 text-white",
-    },
-  ];
+const STATUS_TABS: {
+  status: BookingStatus;
+  label: string;
+  tone: "primary" | "warning" | "destructive";
+}[] = [
+  { status: "active", label: "Active", tone: "primary" },
+  { status: "completed", label: "Completed", tone: "warning" },
+  { status: "cancelled", label: "Cancelled", tone: "destructive" },
+];
 
-const INACTIVE =
-  "bg-card text-muted-foreground hover:bg-background hover:text-foreground";
-
-function sectionTab(isActive: boolean) {
-  return `flex-1 sm:flex-none sm:min-w-[140px] py-2.5 px-4 rounded-md font-semibold text-[15px] text-center transition-colors ${
-    isActive
-      ? "border border-foreground bg-card text-foreground"
-      : `border border-transparent ${INACTIVE}`
-  }`;
-}
+const SECTION_TAB_CLASS = "flex-1 sm:min-w-35 sm:flex-none";
+const STATUS_TAB_CLASS = "flex-1 sm:min-w-30 sm:flex-none";
 
 export function AdminHeader({
   section,
@@ -47,16 +37,13 @@ export function AdminHeader({
 }: AdminHeaderProps) {
   return (
     <div className="sticky top-0 z-40 bg-muted border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Container>
         <div className="flex items-center justify-between py-4 border-b border-border">
-          <h1 className="text-xl font-bold text-foreground">Admin Dashboard</h1>
+          <Text role="subheading" as="h1">
+            Admin Dashboard
+          </Text>
           <form action={logoutAdmin}>
-            <Button
-              type="submit"
-              variant="outline"
-              size="lg"
-              className="flex items-center gap-2"
-            >
+            <Button type="submit" variant="secondary">
               <LogOut className="w-4 h-4" />
               Sign Out
             </Button>
@@ -67,25 +54,32 @@ export function AdminHeader({
           aria-label="Admin sections"
           className="flex flex-wrap gap-2 py-3 border-b border-border"
         >
-          <Link
-            href="/admin/dashboard?section=bookings"
+          <Pill
+            render={<Link href="/admin/dashboard?section=bookings" />}
+            tone="tab"
+            selected={section === "bookings"}
             aria-current={section === "bookings" ? "page" : undefined}
-            className={sectionTab(section === "bookings")}
+            className={SECTION_TAB_CLASS}
           >
             Bookings
-          </Link>
-          <Link
-            href="/admin/dashboard?section=calendar"
+          </Pill>
+          <Pill
+            render={<Link href="/admin/dashboard?section=calendar" />}
+            tone="tab"
+            selected={section === "calendar"}
             aria-current={section === "calendar" ? "page" : undefined}
-            className={sectionTab(section === "calendar")}
+            className={SECTION_TAB_CLASS}
           >
             Calendar
             {blockedCount > 0 && (
-              <span className="ml-2 px-2 py-0.5 rounded-full text-xs font-semibold bg-muted">
+              <Text
+                role="badge"
+                className="ml-2 px-2 py-0.5 rounded-full font-semibold bg-muted"
+              >
                 {blockedCount}
-              </span>
+              </Text>
             )}
-          </Link>
+          </Pill>
         </nav>
 
         {section === "bookings" && (
@@ -96,26 +90,33 @@ export function AdminHeader({
             {STATUS_TABS.map((tab) => {
               const isActive = tab.status === status;
               return (
-                <Link
+                <Pill
                   key={tab.status}
-                  href={`/admin/dashboard?section=bookings&status=${tab.status}`}
+                  render={
+                    <Link
+                      href={`/admin/dashboard?section=bookings&status=${tab.status}`}
+                    />
+                  }
+                  tone={tab.tone}
+                  selected={isActive}
                   aria-current={isActive ? "page" : undefined}
-                  className={`flex-1 sm:flex-none sm:min-w-[120px] py-2.5 px-4 rounded-md font-medium text-[15px] text-center transition-colors ${
-                    isActive ? tab.active : INACTIVE
-                  }`}
+                  className={STATUS_TAB_CLASS}
                 >
                   {tab.label}
                   {counts[tab.status] > 0 && (
-                    <span className="ml-2 px-2 py-0.5 rounded-full text-xs font-semibold bg-white/20">
+                    <Text
+                      role="badge"
+                      className="ml-2 px-2 py-0.5 rounded-full font-semibold bg-primary-foreground/20"
+                    >
                       {counts[tab.status]}
-                    </span>
+                    </Text>
                   )}
-                </Link>
+                </Pill>
               );
             })}
           </nav>
         )}
-      </div>
+      </Container>
     </div>
   );
 }

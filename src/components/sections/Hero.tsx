@@ -8,31 +8,35 @@ import {
 } from "@/components/icons";
 import { HeroCarousel } from "@/components/sections/HeroCarousel";
 import { reviews } from "@/lib/reviews";
-import { TYPOGRAPHY, HIGHLIGHT } from "@/lib/styles";
+import { HIGHLIGHT } from "@/lib/styles";
+import { Text, textRoles } from "@/components/ui/text";
 import { GOOGLE_BUSINESS_URL } from "@/lib/constants";
+import { Container } from "@/components/ui/container";
 
 export function Hero() {
   const rating = reviews.averageRating;
   return (
     <section className="relative lg:min-h-screen bg-linear-to-br from-background via-card to-muted overflow-hidden">
       {/* Background Pattern */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary)/0.12),transparent_70%)]"></div>
+      <div className="absolute inset-0 bg-radial from-primary/12 to-transparent to-70%"></div>
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <Container className="relative z-10">
         <div className="grid lg:grid-cols-2 gap-5 lg:gap-8 items-center lg:min-h-screen pt-20 pb-8 sm:py-24 lg:py-12">
           {/* Content Side */}
           <div className="space-y-4 sm:space-y-6 lg:max-w-none max-w-4xl mx-auto lg:mx-0 text-center lg:text-left">
             {/* Badge */}
-            <div
-              className={`hidden sm:inline-flex items-center px-4 py-2 bg-primary/10 border border-primary/30 rounded-full text-primary ${TYPOGRAPHY.badge}`}
+            <Text
+              role="badge"
+              as="div"
+              className="hidden sm:inline-flex items-center px-4 py-2 bg-primary/10 border border-primary/30 rounded-full text-primary"
             >
               <CheckIcon className="w-4 h-4 mr-2" />
               Calgary&apos;s trusted cleaning service
-            </div>
+            </Text>
 
             {/* Main Heading */}
             <div className="space-y-3">
-              <h1 className={`${TYPOGRAPHY.h1} text-foreground`}>
+              <Text role="title">
                 Your home, in
                 <br />
                 <span className={`${HIGHLIGHT.wrapper} text-primary`}>
@@ -40,27 +44,26 @@ export function Hero() {
                   <UnderlineDecoration className={HIGHLIGHT.underline} />
                 </span>{" "}
                 hands.
-              </h1>
-              <p
-                className={`${TYPOGRAPHY.bodyLarge} max-w-lg lg:max-w-lg mx-auto lg:mx-0`}
+              </Text>
+              <Text
+                role="body"
+                className="max-w-lg lg:max-w-lg mx-auto lg:mx-0"
               >
                 We show up on time, bring our own supplies, and listen to how
                 you like things done.
-              </p>
+              </Text>
             </div>
 
             {/* Stats */}
             <div className="flex items-center justify-center lg:justify-start space-x-6 py-0 sm:py-3">
               <div className="text-center">
-                <div className={TYPOGRAPHY.stat}>2</div>
-                <div className={TYPOGRAPHY.bodySmall}>
-                  Cleaners at every visit
-                </div>
+                <Text role="stat">2</Text>
+                <Text role="small">Cleaners at every visit</Text>
               </div>
               <div className="w-px h-12 bg-border"></div>
               <div className="text-center">
-                <div className={TYPOGRAPHY.stat}>500+</div>
-                <div className={TYPOGRAPHY.bodySmall}>Homes cleaned</div>
+                <Text role="stat">500+</Text>
+                <Text role="small">Homes cleaned</Text>
               </div>
               <div className="w-px h-12 bg-border"></div>
               <a
@@ -69,8 +72,8 @@ export function Hero() {
                 rel="noopener noreferrer"
                 className="text-center hover:opacity-80 transition-opacity"
               >
-                <div className={TYPOGRAPHY.stat}>{rating}★</div>
-                <div className={TYPOGRAPHY.bodySmall}>Google reviews</div>
+                <Text role="stat">{rating}★</Text>
+                <Text role="small">Google reviews</Text>
               </a>
             </div>
 
@@ -78,21 +81,19 @@ export function Hero() {
             <div className="mx-auto flex w-full max-w-lg flex-col gap-3 lg:mx-0">
               <Button
                 size="lg"
-                className="h-auto w-full rounded-xl px-4 py-4 text-lg font-bold shadow-lg sm:py-5 sm:text-xl"
-                asChild
+                className="w-full shadow-lift"
+                render={<Link href="/book-service" />}
               >
-                <Link href="/book-service">
-                  Pick a day that works
-                  <ArrowRightIcon className="ml-2" />
-                </Link>
+                Pick a day that works
+                <ArrowRightIcon className="ml-2" />
               </Button>
               <div className="flex flex-col items-center gap-3 lg:flex-row lg:flex-wrap lg:items-baseline lg:gap-x-3 lg:gap-y-1">
-                <p className="text-center text-sm text-muted-foreground lg:text-left">
+                <Text role="small" className="text-center lg:text-left">
                   See your price before you book.
-                </p>
+                </Text>
                 <Link
                   href="/#contact"
-                  className="inline-flex items-center gap-1 text-base font-medium text-primary hover:underline lg:text-sm"
+                  className={`inline-flex items-center gap-1 ${textRoles.controlSmall.classes} font-medium text-primary hover:underline`}
                 >
                   Questions? Ask us below
                   <ChevronDown className="size-4" aria-hidden />
@@ -102,20 +103,20 @@ export function Hero() {
 
             {/* Trust Indicators */}
             <div className="flex items-center justify-center lg:justify-start gap-2 sm:gap-0 sm:space-x-4 pt-0 sm:pt-2">
-              <div className="flex items-center text-sm sm:text-[15px] text-muted-foreground">
+              <Text role="small" className="flex items-center">
                 <CheckIcon className="hidden sm:block w-4 h-4 mr-2 text-primary" />
                 Insured and bonded
-              </div>
+              </Text>
               <span
                 aria-hidden="true"
                 className="sm:hidden text-muted-foreground/60"
               >
                 ·
               </span>
-              <div className="flex items-center text-sm sm:text-[15px] text-muted-foreground">
+              <Text role="small" className="flex items-center">
                 <CheckIcon className="hidden sm:block w-4 h-4 mr-2 text-primary" />
                 Professional equipment
-              </div>
+              </Text>
             </div>
           </div>
 
@@ -128,7 +129,7 @@ export function Hero() {
             <div className="absolute bottom-24 -left-2 w-12 h-12 bg-primary/20 rounded-full blur-lg animate-pulse delay-1000"></div>
 
             {/* Quality Badge */}
-            <div className="hidden lg:block absolute bottom-8 -right-4 bg-muted rounded-2xl p-4 shadow-2xl border border-border">
+            <div className="hidden lg:block absolute bottom-8 -right-4 bg-muted rounded-2xl p-4 shadow-lift border border-border">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-accent rounded-full flex items-center justify-center">
                   <CheckIcon className="w-6 h-6 text-accent-foreground" />
@@ -137,15 +138,13 @@ export function Hero() {
                   <div className="font-semibold text-foreground">
                     Quality guaranteed
                   </div>
-                  <div className="text-[15px] text-muted-foreground">
-                    100% satisfaction
-                  </div>
+                  <Text role="small">100% satisfaction</Text>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

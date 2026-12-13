@@ -3,6 +3,7 @@ import {
   COMPANY_PHONE_DISPLAY,
   COMPANY_SMS_HREF,
 } from "@/lib/constants";
+import { Text } from "@/components/ui/text";
 
 interface StatusCardProps {
   icon?: React.ReactNode;
@@ -21,9 +22,9 @@ export function StatusCard({
     <section className="min-h-screen bg-background flex items-center justify-center px-4 pt-24 pb-12">
       <div className="max-w-md w-full bg-card border border-border rounded-2xl p-8 text-center">
         {icon && <div className="mb-4 flex justify-center">{icon}</div>}
-        <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground mb-2">
+        <Text role="subheading" as="h1" className="mb-2">
           {title}
-        </h1>
+        </Text>
         {children && (
           <div className="text-muted-foreground mb-6">{children}</div>
         )}

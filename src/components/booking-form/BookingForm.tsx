@@ -8,12 +8,18 @@ import {
   useState,
   useTransition,
 } from "react";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { submitBooking } from "@/actions/booking";
 import { useBookingForm } from "@/hooks/useBookingForm";
 import { ContactFallback } from "@/components/ui/status-card";
 import { ContactSection } from "@/components/booking-form/ContactSection";
-import { DaySection, type DayMode } from "@/components/booking-form/DaySection";
+import {
+  DaySection,
+  dayModeFor,
+  type DayAvailability,
+  type DayMode,
+} from "@/components/booking-form/DaySection";
 import { ExtrasDialog } from "@/components/booking-form/ExtrasDialog";
 import { HomeSection } from "@/components/booking-form/HomeSection";
 import { OptionalButton } from "@/components/booking-form/OptionalButton";
@@ -27,12 +33,12 @@ import { fromDateString, toDateString } from "@/lib/business-calendar";
 import { countExtras, countNotes } from "@/lib/booking-form-summary";
 import { estimate } from "@/lib/estimate";
 import { trackLead } from "@/lib/meta-pixel";
+import { Text } from "@/components/ui/text";
 
 type Dialog = "extras" | "notes" | null;
 
 interface BookingFormProps {
-  unavailableDates: string[];
-  nextAvailable: string | null;
+  availability: Promise<DayAvailability>;
 }
 
 /**
@@ -54,26 +60,15 @@ export function BookingForm(props: BookingFormProps) {
   return <BookingFormFields key={visit} {...props} />;
 }
 
-function BookingFormFields({
-  unavailableDates,
-  nextAvailable,
-}: BookingFormProps) {
+function BookingFormFields({ availability }: BookingFormProps) {
   const { formData, errors, updateField, clearErrors, validate } =
     useBookingForm();
   const router = useRouter();
   const [submitting, startSubmit] = useTransition();
   const [submitError, setSubmitError] = useState<string>();
   const [redirecting, setRedirecting] = useState(false);
-  const [dayMode, setDayMode] = useState<DayMode>(
-    nextAvailable ? "next" : "date"
-  );
+  const [dayMode, setDayMode] = useState<DayMode | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
-
-  // "Next available" is a real date, so it travels like a picked one.
-  const selectedDate =
-    dayMode === "next" && nextAvailable
-      ? fromDateString(nextAvailable)
-      : formData.selectedDate;
 
   const changeDayMode = (mode: DayMode) => {
     setDayMode(mode);
@@ -81,26 +76,33 @@ function BookingFormFields({
     clearErrors("selectedDate");
   };
 
-  const handleSubmit = () => {
-    // Agreeing to the terms is the consent line under the button.
-    const submission = { ...formData, selectedDate, termsAccepted: true };
-    const found = validate(submission);
-    if (found.customServiceDescription || found.customServiceMinutes) {
-      setDialog("extras");
-    }
-    if (Object.keys(found).length > 0) {
-      requestAnimationFrame(() =>
-        document
-          .querySelector('[aria-invalid="true"], [data-invalid="true"]')
-          ?.scrollIntoView({ block: "center", behavior: "smooth" })
-      );
-      return;
-    }
-    const date = submission.selectedDate;
-    if (!date) return;
-
-    setSubmitError(undefined);
+  // The days may still load. Sending waits for them and stays busy.
+  const handleSubmit = () =>
     startSubmit(async () => {
+      // "Next available" is a real date, so it travels like a picked one.
+      const { nextAvailable } = await availability;
+      const selectedDate =
+        dayModeFor(dayMode, nextAvailable) === "next" && nextAvailable
+          ? fromDateString(nextAvailable)
+          : formData.selectedDate;
+      // Agreeing to the terms is the consent line under the button.
+      const submission = { ...formData, selectedDate, termsAccepted: true };
+      const found = validate(submission);
+      if (found.customServiceDescription || found.customServiceMinutes) {
+        setDialog("extras");
+      }
+      if (Object.keys(found).length > 0) {
+        requestAnimationFrame(() =>
+          document
+            .querySelector('[aria-invalid="true"], [data-invalid="true"]')
+            ?.scrollIntoView({ block: "center", behavior: "smooth" })
+        );
+        return;
+      }
+      const date = submission.selectedDate;
+      if (!date) return;
+
+      setSubmitError(undefined);
       try {
         const result = await submitBooking({
           ...submission,
@@ -118,34 +120,27 @@ function BookingFormFields({
         setSubmitError("We could not send your booking. Please try again.");
       }
     });
-  };
 
   const currentEstimate = estimate(formData);
   const busy = submitting || redirecting;
 
   const sendButton = (
-    <button
-      type="button"
+    <Button
       onClick={handleSubmit}
-      disabled={busy}
+      loading={busy}
       aria-label="Send my booking request"
-      className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50 xl:flex-none xl:px-8"
+      className="flex-1 xl:flex-none xl:px-8"
     >
       {busy ? (
-        <>
-          <Loader2 className="size-5 animate-spin" />
-          Sending...
-        </>
+        "Sending..."
       ) : (
         <>
-          <span className="min-[480px]:hidden">Send request</span>
-          <span className="hidden min-[480px]:inline">
-            Send my booking request
-          </span>
-          <ArrowRight className="hidden size-5 min-[480px]:block" />
+          <span className="xs:hidden">Send request</span>
+          <span className="hidden xs:inline">Send my booking request</span>
+          <ArrowRight className="hidden size-5 xs:block" />
         </>
       )}
-    </button>
+    </Button>
   );
 
   return (
@@ -156,11 +151,11 @@ function BookingFormFields({
       <div className="mx-auto max-w-2xl xl:max-w-6xl">
         <h1 className="sr-only">Book your cleaning</h1>
 
-        <div className="grid grid-cols-1 items-start gap-8 xl:grid-cols-[minmax(0,1fr)_340px]">
-          <div className="space-y-3">
-            <h2 className="text-2xl font-bold leading-tight text-foreground">
+        <div className="flex flex-col gap-8 xl:flex-row xl:items-start">
+          <div className="min-w-0 space-y-3 xl:flex-1">
+            <Text role="subheading" as="h2">
               Tell us about your home
-            </h2>
+            </Text>
 
             <HomeSection
               formData={formData}
@@ -173,8 +168,7 @@ function BookingFormFields({
             <DaySection
               mode={dayMode}
               onModeChange={changeDayMode}
-              nextAvailable={nextAvailable}
-              unavailableDates={unavailableDates}
+              availability={availability}
               selectedDate={formData.selectedDate}
               onSelectDate={(date) => updateField("selectedDate", date)}
               error={errors.selectedDate}
@@ -203,12 +197,12 @@ function BookingFormFields({
             />
 
             {submitError && (
-              <p className="text-sm text-error" role="alert">
+              <Text role="small" className="text-destructive" ariaRole="alert">
                 {submitError} <ContactFallback /> to book directly.
-              </p>
+              </Text>
             )}
 
-            <p className="pt-1 text-center text-sm text-muted-foreground">
+            <Text role="small" className="pt-1 text-center">
               By sending, you agree to our{" "}
               <a
                 href="/terms"
@@ -226,20 +220,22 @@ function BookingFormFields({
                 Privacy Policy
               </a>
               .
-            </p>
+            </Text>
 
             <div className="hidden justify-end border-t border-border pt-5 xl:flex">
               {sendButton}
             </div>
           </div>
 
-          <div className="hidden xl:block">
-            <EstimateCard estimate={currentEstimate} />
+          <div className="hidden xl:block xl:w-85 xl:shrink-0">
+            <EstimateCard estimate={currentEstimate} details={formData} />
           </div>
         </div>
       </div>
 
-      <EstimateBar estimate={currentEstimate}>{sendButton}</EstimateBar>
+      <EstimateBar estimate={currentEstimate} details={formData}>
+        {sendButton}
+      </EstimateBar>
 
       <ExtrasDialog
         open={dialog === "extras"}

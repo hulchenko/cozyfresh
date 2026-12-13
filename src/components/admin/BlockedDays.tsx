@@ -4,6 +4,7 @@ import { ActionButton } from "@/components/admin/ActionButton";
 import { BusyDayForm } from "@/components/admin/BusyDayForm";
 import { formatDate } from "@/lib/business-calendar";
 import type { ManualDayBlock } from "@/types/database";
+import { Text } from "@/components/ui/text";
 
 interface BlockedDaysProps {
   /** YYYY-MM-DD dates with an active website booking. */
@@ -15,8 +16,10 @@ export function BlockedDays({ bookedDates, blocks }: BlockedDaysProps) {
   return (
     <div className="bg-muted border border-border rounded-lg p-4 sm:p-6 space-y-6">
       <div className="flex items-center gap-2 text-foreground">
-        <Ban className="w-5 h-5 text-amber-500 shrink-0" />
-        <h2 className="text-lg font-semibold">Blocked days</h2>
+        <Ban className="w-5 h-5 text-highlight shrink-0" />
+        <Text role="subheading" as="h2" className="text-inherit">
+          Blocked days
+        </Text>
       </div>
 
       <BusyDayForm
@@ -25,7 +28,7 @@ export function BlockedDays({ bookedDates, blocks }: BlockedDaysProps) {
       />
 
       {blocks.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No days marked busy.</p>
+        <Text role="small">No days marked busy.</Text>
       ) : (
         <ul className="divide-y divide-border border border-border rounded-md overflow-hidden">
           {blocks.map((block) => (
@@ -38,16 +41,15 @@ export function BlockedDays({ bookedDates, blocks }: BlockedDaysProps) {
                   {formatDate(block.booking_date, "full")}
                 </p>
                 {block.note && (
-                  <p className="text-sm text-muted-foreground truncate">
+                  <Text role="small" className="truncate">
                     {block.note}
-                  </p>
+                  </Text>
                 )}
               </div>
               <ActionButton
                 action={removeManualBlockAction.bind(null, block.id)}
                 confirmMessage="Customers will be able to book this day again. Remove?"
-                variant="outline"
-                size="sm"
+                variant="secondary"
                 className="shrink-0 self-start sm:self-center"
               >
                 Remove

@@ -11,6 +11,7 @@ import {
 } from "@/lib/booking-lifecycle";
 import { parseDashboardParams } from "./params";
 import { Calendar } from "lucide-react";
+import { Container } from "@/components/ui/container";
 
 export const metadata: Metadata = {
   title: "Admin Dashboard",
@@ -49,7 +50,7 @@ export default async function AdminDashboardPage({
       />
 
       <div className="pt-4 pb-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-2">
+        <Container className="mt-2">
           {section === "calendar" ? (
             <BlockedDays
               bookedDates={active.map((booking) => booking.booking_date)}
@@ -69,7 +70,7 @@ export default async function AdminDashboardPage({
               ))}
             </div>
           )}
-        </div>
+        </Container>
       </div>
     </div>
   );

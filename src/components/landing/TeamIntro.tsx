@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Text } from "@/components/ui/text";
 
 const TEAM_PHOTOS = ["/images/staff-1.webp", "/images/staff-2.webp"];
 
@@ -13,16 +14,16 @@ export function TeamIntro() {
             alt=""
             width={44}
             height={44}
-            className="size-11 rounded-full border-2 border-background object-cover object-[center_25%]"
+            className="size-11 rounded-full border-2 border-background object-cover object-y-25"
           />
         ))}
       </div>
-      <p className="text-[15px] leading-snug text-muted-foreground">
-        <span className="block text-base font-bold text-foreground">
+      <Text role="small" className="leading-snug">
+        <Text role="body" as="span" className="block font-bold text-foreground">
           Hi, we&apos;re Olena and Natalia!
-        </span>
+        </Text>
         <span className="block">We&apos;ve cleaned 500+ Calgary homes</span>
-      </p>
+      </Text>
     </div>
   );
 }

@@ -9,12 +9,11 @@ import {
   it,
   vi,
 } from "vitest";
-import { render, renderHook, screen } from "@testing-library/react";
+import { render, renderHook, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { freezeClock, unfreezeClock } from "../setup/clock";
 import { useBookingForm } from "@/hooks/useBookingForm";
 import { ExtrasDialog } from "@/components/booking-form/ExtrasDialog";
-import { ToggleTile } from "@/components/booking-form/ToggleTile";
 import { ErrorMessage } from "@/components/booking-form/ErrorMessage";
 import { BusyDayForm } from "@/components/admin/BusyDayForm";
 import { estimate } from "@/lib/estimate";
@@ -58,27 +57,6 @@ function ExtrasHarness({
     />
   );
 }
-
-describe("ToggleTile", () => {
-  it("reports the new checked state", async () => {
-    const onChange = vi.fn();
-    render(<ToggleTile label="Basement" checked={false} onChange={onChange} />);
-    await userEvent.click(screen.getByRole("checkbox", { name: "Basement" }));
-    expect(onChange).toHaveBeenCalledWith(true);
-  });
-
-  it("reports unchecking", async () => {
-    const onChange = vi.fn();
-    render(<ToggleTile label="Basement" checked onChange={onChange} />);
-    await userEvent.click(screen.getByRole("checkbox", { name: "Basement" }));
-    expect(onChange).toHaveBeenCalledWith(false);
-  });
-
-  it("shows the checked state", () => {
-    render(<ToggleTile label="Oven" checked onChange={() => {}} />);
-    expect(screen.getByRole("checkbox", { name: "Oven" })).toBeChecked();
-  });
-});
 
 describe("ErrorMessage", () => {
   it("renders nothing without a message", () => {
@@ -362,7 +340,9 @@ describe("BusyDayForm", () => {
     await pickDay(21);
     await userEvent.click(screen.getByRole("button", { name: /^Mark/ }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Already busy");
-    expect(screen.getByRole("button", { name: /^Mark/ })).toBeEnabled();
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: /^Mark/ })).toBeEnabled();
+    });
   });
 
   it("shows a fallback message when the action throws", async () => {

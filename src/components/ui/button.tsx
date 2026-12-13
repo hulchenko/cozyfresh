@@ -1,59 +1,99 @@
-import * as React from "react";
-import { Slot } from "@radix-ui/react-slot";
+"use client";
+
+import { Button as ButtonPrimitive } from "@base-ui/react/button";
+import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
+import { Loader2 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { textRoles } from "@/components/ui/text";
+
+const buttonLayout =
+  "inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap";
+const buttonLabel = `${textRoles.control.classes} font-semibold`;
+const buttonShape =
+  "rounded-md transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
+const buttonDisabled = "disabled:pointer-events-none disabled:opacity-50";
+const buttonIcon =
+  "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-[15px] font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  `${buttonLayout} ${buttonLabel} ${buttonShape} ${buttonDisabled} ${buttonIcon}`,
   {
     variants: {
       variant: {
-        default:
-          "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 transition-colors",
-        destructive:
-          "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90",
-        outline:
-          "border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground",
-        datePicker: "border border-input hover:text-primary",
+        primary:
+          "rounded-lg bg-primary px-4 py-3 text-primary-foreground hover:bg-primary/90",
         secondary:
-          "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+          "border border-border bg-card px-4 shadow-xs hover:bg-accent hover:text-accent-foreground",
+        quiet: "hover:bg-accent hover:text-accent-foreground",
+        destructive:
+          "bg-destructive px-4 text-destructive-foreground shadow-xs hover:bg-destructive/90",
+        link: "text-primary underline underline-offset-4 hover:no-underline",
       },
       size: {
-        default: "h-9 px-4 py-2",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-10 rounded-md px-8",
-        icon: "h-9 w-9",
+        default: "",
+        icon: "min-w-11 px-0",
+        lg: `min-h-14 rounded-md px-8 py-0 ${textRoles.controlLarge.classes} font-bold`,
       },
     },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
+    defaultVariants: { variant: "primary", size: "default" },
   }
 );
 
-interface ButtonProps
-  extends
-    React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
-  asChild?: boolean;
+type ButtonProps = ButtonPrimitive.Props &
+  VariantProps<typeof buttonVariants> & { loading?: boolean };
+
+function LinkButton({
+  render,
+  className,
+  ...props
+}: { render: React.ReactElement } & React.ComponentProps<"a">) {
+  return useRender({ render, props: { className, ...props } });
 }
 
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : "button";
+function Button({
+  className,
+  variant,
+  size,
+  render,
+  loading = false,
+  disabled,
+  children,
+  ...props
+}: ButtonProps) {
+  const classes = cn(buttonVariants({ variant, size }), className);
+  const content = (
+    <>
+      {loading && <Loader2 aria-hidden className="animate-spin" />}
+      {children}
+    </>
+  );
+  if (render) {
+    const inactive = disabled || loading;
     return (
-      <Comp
-        className={cn(buttonVariants({ variant, size, className }))}
-        ref={ref}
-        {...props}
-      />
+      <LinkButton
+        render={render as React.ReactElement}
+        className={cn(classes, inactive && "pointer-events-none opacity-50")}
+        aria-disabled={inactive || undefined}
+        aria-busy={loading || undefined}
+        tabIndex={inactive ? -1 : undefined}
+        {...(props as React.ComponentProps<"a">)}
+      >
+        {content}
+      </LinkButton>
     );
   }
-);
-Button.displayName = "Button";
+  return (
+    <ButtonPrimitive
+      className={classes}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      {...props}
+    >
+      {content}
+    </ButtonPrimitive>
+  );
+}
 
-export { Button };
+export { Button, buttonVariants };
