@@ -1,6 +1,6 @@
 # Controls
 
-Use the shared controls. Do not write a raw `<button>`, `<input>` or `<textarea>`. Every control is at least 44px tall on phones (`min-h-11`). There are two sizes only: default and `lg`.
+Use the shared controls. Do not write a raw `<button>`, `<input>` or `<textarea>`. Every control is at least 44px tall on phones (`min-h-11`). Button, Field and Choice have two sizes only: default and `lg`. Pill has its own sizes, listed below.
 
 Hover styles use Tailwind `hover:`. It only applies on devices that can hover, so touch screens never get stuck on a hover look.
 
@@ -46,6 +46,6 @@ A chip that is on or off: nav links, tabs, status filters. Say what it is with `
 <Pill tone="destructive" selected={status === "cancelled"} onClick={pick}>Cancelled</Pill>
 ```
 
-It is a button by default. Pass `aria-current` yourself on links. `icon` and `bare` have no 44px minimum: they are the footer links, an existing exception.
+It is a button by default. Pass `aria-current` yourself on links. Pill text sizes come from the `controlSmall` and `controlLarge` Text roles. `icon` and `bare` have no 44px minimum: they are the footer links, an existing exception. `selected` only changes the look, so set `aria-current` or `aria-pressed` yourself.
 
-**Exceptions**: the carousel dots, the "Your estimate" opener, the CSS-only "Show more reviews" toggle and the hidden honeypot inputs stay raw. The Messenger button keeps its brand color.
+**Exceptions**: the carousel dots, the "Your estimate" opener and the hidden honeypot inputs stay raw. The Messenger button keeps its brand color.

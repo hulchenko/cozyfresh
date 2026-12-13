@@ -3,6 +3,7 @@
 import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 
+import { textRoles } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
 
 const quietOff =
@@ -18,16 +19,16 @@ const pillVariants = cva(
         tab: "rounded-md border text-center",
         outline:
           "rounded-md border border-border bg-background font-medium shadow-xs hover:bg-accent hover:text-accent-foreground",
-        primary: `rounded-md text-center`,
-        warning: `rounded-md text-center`,
-        destructive: `rounded-md text-center`,
+        primary: "rounded-md text-center",
+        warning: "rounded-md text-center",
+        destructive: "rounded-md text-center",
         link: "text-muted-foreground hover:text-primary",
       },
       selected: { true: "", false: "" },
       size: {
-        sm: "min-h-11 px-4 py-2.5 text-sm",
-        md: "min-h-11 px-3.5 py-2.5 text-lg sm:px-5 lg:text-xl",
-        lg: "min-h-11 px-4 py-2.5 text-lg sm:px-5 lg:text-xl",
+        sm: `min-h-11 px-4 py-2.5 ${textRoles.controlSmall.classes}`,
+        md: `min-h-11 px-3.5 py-2.5 sm:px-5 ${textRoles.controlLarge.classes}`,
+        lg: `min-h-11 px-4 py-2.5 sm:px-5 ${textRoles.controlLarge.classes}`,
         icon: "rounded-full bg-muted p-2 hover:bg-border sm:bg-transparent sm:p-0 sm:hover:bg-transparent",
         bare: "",
       },
@@ -105,4 +106,4 @@ function Pill({
   });
 }
 
-export { Pill, pillVariants };
+export { Pill };
