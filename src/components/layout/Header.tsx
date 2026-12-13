@@ -2,9 +2,10 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { Pill } from "@/components/ui/pill";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import { navItems, COMPANY_NAME } from "@/lib/constants";
-import { Text, textRoles } from "@/components/ui/text";
+import { Text } from "@/components/ui/text";
 
 export function Header() {
   const pathname = usePathname();
@@ -34,34 +35,30 @@ export function Header() {
 
               if (isBookCTA) {
                 return (
-                  <Link
+                  <Pill
                     key={item.href}
-                    href={item.href}
+                    render={<Link href={item.href} />}
+                    tone="cta"
+                    size="lg"
+                    selected={isActive}
                     aria-current={isActive ? "page" : undefined}
-                    className={`ml-1 sm:ml-2 px-4 sm:px-5 py-2.5 ${textRoles.controlLarge.classes} font-bold rounded-full border transition-colors ${
-                      isActive
-                        ? "border-transparent bg-accent text-accent-foreground"
-                        : "border-primary text-primary hover:bg-primary/10"
-                    }`}
+                    className="ml-1 sm:ml-2"
                   >
                     {item.label}
-                  </Link>
+                  </Pill>
                 );
               }
 
               return (
-                <Link
+                <Pill
                   key={item.href}
-                  href={item.href}
+                  render={<Link href={item.href} />}
+                  size="lg"
+                  selected={isActive}
                   aria-current={isActive ? "page" : undefined}
-                  className={`px-3.5 sm:px-5 py-2.5 ${textRoles.controlLarge.classes} font-semibold rounded-full transition-colors duration-300 ${
-                    isActive
-                      ? "text-accent-foreground bg-accent"
-                      : "text-foreground hover:text-primary hover:bg-muted"
-                  }`}
                 >
                   {item.label}
-                </Link>
+                </Pill>
               );
             })}
           </nav>

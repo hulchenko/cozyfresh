@@ -17,3 +17,5 @@
 **Field**: A text box or text area with its label, help text and error text built in, from `src/components/ui/field.tsx`.
 
 **Choice**: A tappable tile that picks an option (checkbox or radio), from `src/components/ui/choice.tsx`. A `ChoiceGroup` is a set of Choices where one is picked.
+
+**Pill**: A chip that is either on or off, such as a nav link, a tab or a status filter, from `src/components/ui/pill.tsx`. It has a tone, a size and a `selected` state. It can render as a link.

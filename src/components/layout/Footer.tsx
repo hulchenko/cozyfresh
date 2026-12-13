@@ -14,6 +14,7 @@ import {
   COMPANY_SMS_HREF,
   SOCIAL_LINKS,
 } from "@/lib/constants";
+import { Pill } from "@/components/ui/pill";
 import { Text } from "@/components/ui/text";
 
 const SOCIALS = [
@@ -21,13 +22,6 @@ const SOCIALS = [
   { label: "Facebook", href: SOCIAL_LINKS.facebook, Icon: FacebookIcon },
   { label: "Google Reviews", href: SOCIAL_LINKS.google, Icon: GoogleIcon },
 ];
-
-// Below `sm` the phone/email links collapse to icon-only circles matching the socials.
-const ICON_PILL_CLASS =
-  "rounded-full bg-muted p-2 sm:bg-transparent sm:p-0 hover:bg-border sm:hover:bg-transparent";
-
-const LINK_CLASS =
-  "flex items-center text-muted-foreground hover:text-primary transition-colors";
 
 const copyRightYear = new Date().getFullYear();
 
@@ -53,45 +47,52 @@ export function Footer() {
           <div className="flex items-center gap-1.5 sm:gap-5">
             <div className="flex items-center gap-1.5 md:gap-3">
               {SOCIALS.map(({ label, href, Icon }) => (
-                <a
+                <Pill
                   key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  render={
+                    <a href={href} target="_blank" rel="noopener noreferrer" />
+                  }
+                  tone="link"
+                  size="icon"
                   aria-label={label}
-                  className="rounded-full bg-muted p-2 text-muted-foreground transition-colors hover:bg-border hover:text-primary md:bg-transparent md:p-0 md:hover:bg-transparent"
                 >
-                  <Icon className="size-5 md:size-4" />
-                </a>
+                  <Icon className="size-5 sm:size-4" />
+                </Pill>
               ))}
             </div>
-            <a
-              href={COMPANY_SMS_HREF}
+            <Pill
+              render={<a href={COMPANY_SMS_HREF} />}
+              tone="link"
+              size="icon"
               aria-label={`Text ${COMPANY_PHONE_DISPLAY}`}
-              className={`${LINK_CLASS} ${ICON_PILL_CLASS}`}
             >
               <PhoneIcon className="size-5 sm:mr-1.5 sm:size-3.5" />
               <span className="hidden sm:inline">{COMPANY_PHONE_DISPLAY}</span>
-            </a>
-            <a
-              href={`mailto:${COMPANY_EMAIL}`}
+            </Pill>
+            <Pill
+              render={<a href={`mailto:${COMPANY_EMAIL}`} />}
+              tone="link"
+              size="icon"
               aria-label={`Email ${COMPANY_EMAIL}`}
-              className={`${LINK_CLASS} ${ICON_PILL_CLASS}`}
             >
               <EmailIcon className="size-5 sm:mr-1.5 sm:size-3.5" />
               <span className="hidden sm:inline">{COMPANY_EMAIL}</span>
-            </a>
+            </Pill>
           </div>
           <div className="flex items-center gap-x-4 sm:gap-x-5">
-            <Link href="/terms" className={LINK_CLASS}>
+            <Pill render={<Link href="/terms" />} tone="link" size="bare">
               Terms
-            </Link>
-            <Link href="/privacy" className={LINK_CLASS}>
+            </Pill>
+            <Pill render={<Link href="/privacy" />} tone="link" size="bare">
               Privacy
-            </Link>
-            <Link href="/admin/dashboard" className={LINK_CLASS}>
+            </Pill>
+            <Pill
+              render={<Link href="/admin/dashboard" />}
+              tone="link"
+              size="bare"
+            >
               Admin
-            </Link>
+            </Pill>
           </div>
         </Text>
       </div>
