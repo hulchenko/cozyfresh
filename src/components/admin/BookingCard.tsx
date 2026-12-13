@@ -1,7 +1,6 @@
 import {
   Calendar,
   CheckCircle,
-  ChevronDown,
   DollarSign,
   Mail,
   MapPin,
@@ -18,6 +17,12 @@ import { describeBooking } from "@/lib/booking-presentation";
 import { CITY_LABELS } from "@/lib/pricing-config";
 import type { Booking } from "@/types/database";
 import { Text } from "@/components/ui/text";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 export function BookingCard({ booking }: { booking: Booking }) {
   const { visit, price, groups } = describeBooking(booking);
@@ -116,22 +121,23 @@ export function BookingCard({ booking }: { booking: Booking }) {
         </div>
       </Text>
 
-      {/* Service Details - Expandable */}
-      <details className="group pt-3 border-t border-border">
-        <summary className="flex cursor-pointer list-none items-center justify-between hover:text-primary transition-colors [&::-webkit-details-marker]:hidden">
-          <Text role="small" className="font-medium">
-            Full Service Details
-          </Text>
-          <ChevronDown className="w-4 h-4 text-muted-foreground transition-transform group-open:rotate-180" />
-        </summary>
-
-        <Text role="small" as="div" className="mt-3 text-inherit">
-          <AdminBookingSummary
-            groups={[groups.cleaning, groups.instructions]}
-            price={price}
-          />
-        </Text>
-      </details>
+      <Accordion className="border-t border-border">
+        <AccordionItem value="details">
+          <AccordionTrigger className="pt-3">
+            <Text role="small" className="font-medium">
+              Full Service Details
+            </Text>
+          </AccordionTrigger>
+          <AccordionContent>
+            <Text role="small" as="div" className="mt-3 text-inherit">
+              <AdminBookingSummary
+                groups={[groups.cleaning, groups.instructions]}
+                price={price}
+              />
+            </Text>
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
 
       {/* Actions */}
       {booking.status === "active" && (

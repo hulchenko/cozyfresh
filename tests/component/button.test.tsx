@@ -48,4 +48,16 @@ describe("Button", () => {
     expect(link).toHaveAttribute("href", "/book");
     expect(link).toHaveClass("min-h-11");
   });
+
+  it("marks a link as disabled and busy", () => {
+    render(
+      <Button render={<a href="/book" />} disabled loading>
+        Book now
+      </Button>
+    );
+    const link = screen.getByRole("link", { name: "Book now" });
+    expect(link).toHaveAttribute("aria-disabled", "true");
+    expect(link).toHaveAttribute("aria-busy", "true");
+    expect(link).toHaveAttribute("tabindex", "-1");
+  });
 });

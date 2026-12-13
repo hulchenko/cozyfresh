@@ -66,10 +66,14 @@ function Button({
     </>
   );
   if (render) {
+    const inactive = disabled || loading;
     return (
       <LinkButton
         render={render as React.ReactElement}
-        className={classes as string}
+        className={cn(classes, inactive && "pointer-events-none opacity-50")}
+        aria-disabled={inactive || undefined}
+        aria-busy={loading || undefined}
+        tabIndex={inactive ? -1 : undefined}
         {...(props as React.ComponentProps<"a">)}
       >
         {content}
