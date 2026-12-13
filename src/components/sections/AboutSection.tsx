@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { UnderlineDecoration } from "@/components/icons";
 import { Text } from "@/components/ui/text";
-import { SECTION, HIGHLIGHT } from "@/lib/styles";
+import { HIGHLIGHT } from "@/lib/styles";
+import { Container } from "@/components/ui/container";
+import { Section, SectionSubtitle } from "@/components/ui/section";
 
 const FOUNDERS = [
   {
@@ -18,12 +20,8 @@ const FOUNDERS = [
 
 export function AboutSection() {
   return (
-    <section
-      id="about"
-      className={`${SECTION.padding} ${SECTION.anchorOffset}`}
-      aria-labelledby="about-heading"
-    >
-      <div className={SECTION.container}>
+    <Section id="about" anchor aria-labelledby="about-heading">
+      <Container>
         {/* Header */}
         <div className="text-center mb-4 sm:mb-8">
           <Text role="heading" id="about-heading">
@@ -36,10 +34,10 @@ export function AboutSection() {
               />
             </span>
           </Text>
-          <Text role="body" className={SECTION.subtitle}>
+          <SectionSubtitle>
             We started CozyFresh to clean homes the way we&apos;d want ours
             cleaned
-          </Text>
+          </SectionSubtitle>
         </div>
 
         {/* Founders */}
@@ -73,7 +71,7 @@ export function AboutSection() {
             </figure>
           ))}
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

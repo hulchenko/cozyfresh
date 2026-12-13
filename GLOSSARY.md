@@ -19,3 +19,7 @@
 **Choice**: A tappable tile that picks an option (checkbox or radio), from `src/components/ui/choice.tsx`. A `ChoiceGroup` is a set of Choices where one is picked.
 
 **Pill**: A chip that is either on or off, such as a nav link, a tab or a status filter, from `src/components/ui/pill.tsx`. It has a tone, a size and a `selected` state. It can render as a link.
+
+**Container**: The one wrapper that centers content, sets a maximum width and adds side padding, from `src/components/ui/container.tsx`. Its width is `page` or `prose`. The email templates in `src/emails/` have their own `Container` and `Section` from React Email. They are a different thing.
+
+**Section**: A page block with standard vertical padding, from `src/components/ui/section.tsx`. It can keep an in-page anchor clear of the fixed header. `SectionHeader` is the centred heading and subtitle at the top of one.

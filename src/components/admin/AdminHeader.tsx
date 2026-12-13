@@ -4,7 +4,8 @@ import { logoutAdmin } from "@/actions/admin";
 import { Button } from "@/components/ui/button";
 import type { BookingStatus } from "@/types/database";
 import { Pill } from "@/components/ui/pill";
-import { Text } from "@/components/ui/text";
+import { Text, textRoles } from "@/components/ui/text";
+import { Container } from "@/components/ui/container";
 
 export type AdminSection = "bookings" | "calendar";
 
@@ -36,7 +37,7 @@ export function AdminHeader({
 }: AdminHeaderProps) {
   return (
     <div className="sticky top-0 z-40 bg-muted border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Container>
         <div className="flex items-center justify-between py-4 border-b border-border">
           <Text role="subheading" as="h1">
             Admin Dashboard
@@ -115,7 +116,7 @@ export function AdminHeader({
             })}
           </nav>
         )}
-      </div>
+      </Container>
     </div>
   );
 }

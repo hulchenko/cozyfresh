@@ -9,7 +9,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { SECTION, HIGHLIGHT } from "@/lib/styles";
+import { HIGHLIGHT } from "@/lib/styles";
+import { Container } from "@/components/ui/container";
+import { Section, SectionHeader } from "@/components/ui/section";
 
 type FAQItem = {
   q: string;
@@ -145,21 +147,19 @@ const faqGroups: FAQGroup[] = [
 
 export function FAQSection() {
   return (
-    <section className={SECTION.paddingFAQ} aria-labelledby="faq-heading">
-      <div className={`${SECTION.container} max-w-4xl`}>
-        {/* Header */}
-        <div className={SECTION.header}>
-          <Text role="heading" as="h1" id="faq-heading">
-            Frequently asked{" "}
-            <span className={HIGHLIGHT.wrapper}>
-              questions
-              <UnderlineDecoration className={HIGHLIGHT.underline} />
-            </span>
-          </Text>
-          <Text role="body" className={SECTION.subtitle}>
-            Answers to common questions about our cleaning services in Calgary
-          </Text>
-        </div>
+    <Section spacing="belowHeader" aria-labelledby="faq-heading">
+      <Container width="prose">
+        <SectionHeader
+          as="h1"
+          id="faq-heading"
+          subtitle="Answers to common questions about our cleaning services in Calgary"
+        >
+          Frequently asked{" "}
+          <span className={HIGHLIGHT.wrapper}>
+            questions
+            <UnderlineDecoration className={HIGHLIGHT.underline} />
+          </span>
+        </SectionHeader>
 
         {faqGroups.map((group) => (
           <div key={group.id} className="mb-12">
@@ -217,8 +217,8 @@ export function FAQSection() {
             Contact us
           </Link>
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }
 
