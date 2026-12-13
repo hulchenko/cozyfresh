@@ -9,7 +9,7 @@ import { textRoles } from "@/components/ui/text";
 function Select<Value, Multiple extends boolean | undefined = false>({
   ...props
 }: SelectPrimitive.Root.Props<Value, Multiple>) {
-  return <SelectPrimitive.Root data-slot="select" modal={false} {...props} />;
+  return <SelectPrimitive.Root data-slot="select" {...props} />;
 }
 
 function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
@@ -53,12 +53,11 @@ function SelectContent({
   sideOffset = 4,
   align = "start",
   alignOffset = 0,
-  alignItemWithTrigger = false,
   ...props
 }: SelectPrimitive.Popup.Props &
   Pick<
     SelectPrimitive.Positioner.Props,
-    "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"
+    "align" | "alignOffset" | "side" | "sideOffset"
   >) {
   return (
     <SelectPrimitive.Portal>
@@ -67,13 +66,12 @@ function SelectContent({
         sideOffset={sideOffset}
         align={align}
         alignOffset={alignOffset}
-        alignItemWithTrigger={alignItemWithTrigger}
         className="isolate z-50"
       >
         <SelectPrimitive.Popup
           data-slot="select-content"
           className={cn(
-            `max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg border border-border bg-card p-1 text-foreground shadow-soft outline-hidden`,
+            `max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg border border-border bg-card p-1 text-foreground shadow-lift outline-hidden`,
             className
           )}
           {...props}
