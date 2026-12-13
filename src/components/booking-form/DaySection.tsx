@@ -29,7 +29,6 @@ export interface DayAvailability {
 }
 
 interface DaySectionProps {
-  /** Null until the customer picks. See dayModeFor. */
   mode: DayMode | null;
   onModeChange: (mode: DayMode) => void;
   availability: Promise<DayAvailability>;

@@ -362,10 +362,7 @@ function DayHarness({
   error?: string;
   initialMode?: DayMode;
 }) {
-  const [availability] = useState(async () => ({
-    nextAvailable,
-    unavailableDates,
-  }));
+  const [days] = useState(async () => ({ nextAvailable, unavailableDates }));
   const [mode, setMode] = useState<DayMode>(initialMode);
   const [date, setDate] = useState<Date | null>(null);
   const [hour, setHour] = useState(9);
@@ -374,7 +371,7 @@ function DayHarness({
       <DaySection
         mode={mode}
         onModeChange={setMode}
-        availability={availability}
+        availability={days}
         selectedDate={date}
         onSelectDate={setDate}
         startHour={hour}
