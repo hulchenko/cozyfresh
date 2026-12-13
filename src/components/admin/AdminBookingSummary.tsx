@@ -66,15 +66,12 @@ function Price({ price }: { price: PriceBreakdown }) {
           · {price.time}
         </Text>
       </Text>
-      <dl
-        className="mt-1.5 grid gap-1.5"
-        style={{ gridTemplateColumns: `repeat(${price.lines.length}, 1fr)` }}
-      >
+      <dl className="mt-1.5 flex gap-1.5">
         {price.lines.map(({ label, value, total }) => (
           <div
             key={label}
             className={cn(
-              "rounded-lg px-2 py-1.5",
+              "flex-1 rounded-lg px-2 py-1.5",
               total ? "bg-accent/40" : "bg-card"
             )}
           >

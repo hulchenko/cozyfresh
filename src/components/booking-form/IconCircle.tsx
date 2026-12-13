@@ -13,7 +13,7 @@ export function IconCircle({
     <span
       aria-hidden
       className={cn(
-        "flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground",
+        "flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground *:size-4",
         className
       )}
     >

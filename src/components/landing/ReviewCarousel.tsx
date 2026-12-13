@@ -125,8 +125,7 @@ export function ReviewCarousel({ reviews }: { reviews: Review[] }) {
           {reviews.map((review, index) => (
             <CarouselItem
               key={`${review.author}-${index}`}
-              // eslint-disable-next-line no-restricted-syntax -- card width in the review carousel
-              className="basis-[76%] pl-2.5"
+              className="basis-3/4 pl-2.5"
             >
               <ReviewCard review={review} />
             </CarouselItem>

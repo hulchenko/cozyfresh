@@ -89,8 +89,7 @@ export function ContactForm() {
       />
 
       {/* Honeypot: invisible to people and screen readers, bots fill it in. */}
-      {/* eslint-disable-next-line no-restricted-syntax -- the field sits off screen so a bot can still fill it */}
-      <div aria-hidden="true" className="absolute left-[-9999px]">
+      <div aria-hidden="true" className="sr-only">
         <label htmlFor="website">Website</label>
         <input
           id="website"

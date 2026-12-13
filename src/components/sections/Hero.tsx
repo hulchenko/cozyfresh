@@ -18,8 +18,7 @@ export function Hero() {
   return (
     <section className="relative lg:min-h-screen bg-linear-to-br from-background via-card to-muted overflow-hidden">
       {/* Background Pattern */}
-      {/* eslint-disable-next-line no-restricted-syntax -- soft brand glow behind the hero */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,color-mix(in_srgb,var(--color-primary)_12%,transparent),transparent_70%)]"></div>
+      <div className="absolute inset-0 bg-radial from-primary/12 to-transparent to-70%"></div>
 
       <Container className="relative z-10">
         <div className="grid lg:grid-cols-2 gap-5 lg:gap-8 items-center lg:min-h-screen pt-20 pb-8 sm:py-24 lg:py-12">

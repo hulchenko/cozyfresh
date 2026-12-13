@@ -42,9 +42,7 @@
 
 ## Spacing
 
-A size uses the spacing scale. One step is 4px. `h-11` is 44px. `w-24` is 96px.
-
-Page layout roles live in `src/lib/styles.ts`.
+A size uses the spacing scale: one step is 4px, so `h-11` is 44px. The roles below are in `src/lib/styles.ts`.
 
 | Role                   | Use                                                  |
 | ---------------------- | ---------------------------------------------------- |
@@ -57,6 +55,7 @@ Page layout roles live in `src/lib/styles.ts`.
 | `HIGHLIGHT.wrapper`    | A highlighted word                                   |
 | `HIGHLIGHT.underline`  | The underline under a highlighted word               |
 
-## Breakpoints
+## Breakpoints and utilities
 
-`xs` starts at 30rem (480px). Use it when a short label becomes the full label. `sm`, `md`, `lg` and `xl` are the Tailwind defaults.
+- `xs` starts at 30rem (480px). `sm` to `xl` are the Tailwind defaults.
+- `object-y-25` moves the crop of a photo to 25% from the top. `pb-safe` keeps a bottom bar clear of the phone's home indicator.

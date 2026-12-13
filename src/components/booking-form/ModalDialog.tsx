@@ -35,8 +35,7 @@ export function ModalDialog({
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
       <DialogContent
         showCloseButton={false}
-        // eslint-disable-next-line no-restricted-syntax -- keeps the dialog inside the screen
-        className="flex max-h-[95dvh] max-w-md flex-col gap-0 overflow-hidden rounded-2xl border border-border bg-background p-0 sm:max-w-md"
+        className="flex max-w-md flex-col gap-0 overflow-hidden rounded-2xl border border-border bg-background p-0 sm:max-w-md"
       >
         <div className="flex items-start justify-between gap-3 border-b border-border px-5 py-4">
           <div>
