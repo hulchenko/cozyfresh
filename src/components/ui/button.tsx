@@ -8,13 +8,22 @@ import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { textRoles } from "@/components/ui/text";
 
+const buttonLayout =
+  "inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap";
+const buttonLabel = `${textRoles.control.classes} font-semibold`;
+const buttonShape =
+  "rounded-md transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
+const buttonDisabled = "disabled:pointer-events-none disabled:opacity-50";
+const buttonIcon =
+  "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
+
 const buttonVariants = cva(
-  `inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md ${textRoles.control.classes} font-semibold transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0`,
+  `${buttonLayout} ${buttonLabel} ${buttonShape} ${buttonDisabled} ${buttonIcon}`,
   {
     variants: {
       variant: {
         primary:
-          "bg-primary px-4 text-primary-foreground shadow-xs hover:bg-primary/90",
+          "rounded-lg bg-primary px-4 py-3 text-primary-foreground hover:bg-primary/90",
         secondary:
           "border border-border bg-card px-4 shadow-xs hover:bg-accent hover:text-accent-foreground",
         quiet: "hover:bg-accent hover:text-accent-foreground",
@@ -25,7 +34,7 @@ const buttonVariants = cva(
       size: {
         default: "",
         icon: "min-w-11 px-0",
-        lg: `min-h-14 px-8 ${textRoles.controlLarge.classes} font-bold`,
+        lg: `min-h-14 rounded-md px-8 py-0 ${textRoles.controlLarge.classes} font-bold`,
       },
     },
     defaultVariants: { variant: "primary", size: "default" },
