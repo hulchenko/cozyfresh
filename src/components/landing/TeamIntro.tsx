@@ -14,6 +14,7 @@ export function TeamIntro() {
             alt=""
             width={44}
             height={44}
+            // eslint-disable-next-line no-restricted-syntax -- staff photo crop
             className="size-11 rounded-full border-2 border-background object-cover object-[center_25%]"
           />
         ))}

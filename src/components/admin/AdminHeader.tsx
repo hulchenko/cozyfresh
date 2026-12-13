@@ -26,8 +26,8 @@ const STATUS_TABS: {
   { status: "cancelled", label: "Cancelled", tone: "destructive" },
 ];
 
-const SECTION_TAB_CLASS = "flex-1 sm:min-w-[140px] sm:flex-none";
-const STATUS_TAB_CLASS = "flex-1 sm:min-w-[120px] sm:flex-none";
+const SECTION_TAB_CLASS = "flex-1 sm:min-w-35 sm:flex-none";
+const STATUS_TAB_CLASS = "flex-1 sm:min-w-30 sm:flex-none";
 
 export function AdminHeader({
   section,

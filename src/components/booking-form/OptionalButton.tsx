@@ -44,7 +44,11 @@ export function OptionalButton({
           </Text>
         )}
         <IconCircle>
-          {count > 0 ? <ChevronRight aria-hidden /> : <Plus aria-hidden />}
+          {count > 0 ? (
+            <ChevronRight className="size-4" aria-hidden />
+          ) : (
+            <Plus className="size-4" aria-hidden />
+          )}
         </IconCircle>
       </span>
     </Button>

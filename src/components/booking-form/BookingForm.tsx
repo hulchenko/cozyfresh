@@ -146,11 +146,9 @@ function BookingFormFields({ closedDays }: BookingFormProps) {
         "Sending..."
       ) : (
         <>
-          <span className="min-[480px]:hidden">Send request</span>
-          <span className="hidden min-[480px]:inline">
-            Send my booking request
-          </span>
-          <ArrowRight className="hidden size-5 min-[480px]:block" />
+          <span className="xs:hidden">Send request</span>
+          <span className="hidden xs:inline">Send my booking request</span>
+          <ArrowRight className="hidden size-5 xs:block" />
         </>
       )}
     </Button>
@@ -165,8 +163,8 @@ function BookingFormFields({ closedDays }: BookingFormProps) {
         <div className="mx-auto max-w-2xl xl:max-w-6xl">
           <h1 className="sr-only">Book your cleaning</h1>
 
-          <div className="grid grid-cols-1 items-start gap-8 xl:grid-cols-[minmax(0,1fr)_340px]">
-            <div className="space-y-3">
+          <div className="flex flex-col gap-8 xl:flex-row xl:items-start">
+            <div className="w-full min-w-0 space-y-3 xl:w-auto xl:flex-1">
               <Text role="subheading" as="h2">
                 Tell us about your home
               </Text>
@@ -248,7 +246,7 @@ function BookingFormFields({ closedDays }: BookingFormProps) {
               </div>
             </div>
 
-            <div className="hidden xl:block">
+            <div className="hidden xl:block xl:w-85 xl:shrink-0">
               <EstimateCard estimate={currentEstimate} details={formData} />
             </div>
           </div>

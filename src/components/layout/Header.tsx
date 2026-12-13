@@ -17,9 +17,9 @@ export function Header() {
   return (
     <header className="fixed left-0 right-0 z-50 bg-card/95 backdrop-blur-xl border-b border-border shadow-xs">
       <Container>
-        <div className="flex items-center justify-between h-[72px] lg:h-20">
+        <div className="flex items-center justify-between h-18 lg:h-20">
           <Link href="/" className="flex items-center gap-3 group">
-            <BrandLogo className="w-11 h-11 lg:w-[52px] lg:h-[52px]" priority />
+            <BrandLogo className="w-11 h-11 lg:size-13" priority />
             <Text
               role="subheading"
               as="div"

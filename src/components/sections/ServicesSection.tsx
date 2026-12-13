@@ -25,11 +25,11 @@ export function ServicesSection() {
           {services.map((service) => (
             <li
               key={service.title}
-              className="grid gap-1 py-4 sm:grid-cols-[1fr_2fr] sm:items-baseline sm:gap-8 sm:py-6"
+              className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-8 sm:py-6"
             >
               <Text
                 role="subheading"
-                className="flex flex-wrap items-center gap-x-3 gap-y-1"
+                className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:w-1/3"
               >
                 {service.title}
                 {service.popular && (
@@ -41,7 +41,7 @@ export function ServicesSection() {
                   </Text>
                 )}
               </Text>
-              <p className="leading-relaxed text-muted-foreground">
+              <p className="leading-relaxed text-muted-foreground sm:w-2/3">
                 {service.description}
               </p>
             </li>

@@ -94,7 +94,9 @@ export function BusyDayForm({ bookedDates, blockedDates }: BusyDayFormProps) {
           ]}
           modifiers={{ booked, blocked }}
           modifiersClassNames={{
+            // eslint-disable-next-line no-restricted-syntax -- colors the day button inside the calendar cell
             booked: "[&_button]:bg-primary/20 [&_button]:font-semibold",
+            // eslint-disable-next-line no-restricted-syntax -- colors the day button inside the calendar cell
             blocked: "[&_button]:bg-highlight/40 [&_button]:font-semibold",
           }}
           startMonth={today}

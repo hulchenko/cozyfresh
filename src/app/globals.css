@@ -34,6 +34,8 @@
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
   --radius-2xl: 1rem;
+
+  --breakpoint-xs: 30rem;
 }
 
 /* Floating label: sits centered in the (44px) field until it is focused or filled.

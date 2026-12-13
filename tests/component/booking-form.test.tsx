@@ -99,6 +99,8 @@ describe("BookingForm", () => {
     expect(next).toHaveAttribute("aria-disabled", "true");
     expect(choose).toHaveAttribute("aria-disabled", "true");
     expect(next).toHaveAccessibleName(/Loading available days/);
+    expect(screen.queryByText("Wed, Dec 30")).not.toBeInTheDocument();
+    expect(document.querySelector("[data-slot=skeleton]")).toBeInTheDocument();
     expect(next).toHaveAccessibleName(/Earliest we can come/);
     expect(next).not.toHaveAccessibleName(/Call or text us/);
     expect(screen.queryByRole("grid")).not.toBeInTheDocument();

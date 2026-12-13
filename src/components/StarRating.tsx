@@ -14,7 +14,7 @@ export function StarRating({ rating, className }: StarRatingProps) {
       aria-label={`${rating} out of 5 stars`}
     >
       {Array.from({ length: rating }, (_, i) => (
-        <StarIcon key={i} />
+        <StarIcon key={i} className="size-4" />
       ))}
     </div>
   );

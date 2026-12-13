@@ -202,12 +202,14 @@ export function HeroCarousel() {
     >
       <div
         ref={emblaRef}
+        // eslint-disable-next-line no-restricted-syntax -- fades the carousel edges
         className="overflow-hidden pt-2 pb-4 sm:pt-4 sm:pb-10 sm:mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
       >
         <div className="flex touch-pan-y">
           {SLIDES.map((slide, index) => (
             <div
               key={slide.src}
+              // eslint-disable-next-line no-restricted-syntax -- slide width in the photo carousel
               className="min-w-0 flex-[0_0_88%] px-1 sm:flex-[0_0_68%] sm:px-2"
               role="group"
               aria-roledescription="slide"

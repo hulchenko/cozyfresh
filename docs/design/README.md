@@ -21,6 +21,7 @@ To change a value, edit `@theme` (and the same role in `tokens.ts` if emails use
 | Palette class (`bg-gray-100`, `text-red-600`) | A color role (`bg-muted`, `text-destructive`) |
 | Pixel text size (`text-[13px]`)               | `Text` and a role                             |
 | Named text size (`text-sm`, `lg:text-xl`)     | `Text` and a role                             |
+| Custom class (`h-[26px]`, `min-[480px]:flex`) | A spacing step or a role (`h-11`, `bg-muted`) |
 
 The error names the replacement. Find the role in the files above.
 

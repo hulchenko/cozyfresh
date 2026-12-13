@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useLayoutEffect } from "react";
+import { Skeleton } from "@/components/ui/skeleton";
 import { formatDate } from "@/lib/business-calendar";
 
 export type ClosedDays = {
@@ -25,18 +26,14 @@ export function ClosedDaysReady({
   return nextAvailable ? formatDate(nextAvailable, "dayShort") : "None online";
 }
 
-/** Same line box as the date text, so the button does not move when the date arrives. */
+/** Date line while closed days load. h-6 and w-24 are spacing steps. */
 export function NextAvailableDateSkeleton() {
   return (
     <>
       <span className="sr-only" role="status">
         Loading available days
       </span>
-      <span
-        data-slot="skeleton"
-        aria-hidden
-        className="absolute inset-0 animate-pulse rounded-md bg-muted"
-      />
+      <Skeleton aria-hidden className="mx-auto h-6 w-24" />
     </>
   );
 }

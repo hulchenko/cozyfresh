@@ -86,27 +86,13 @@ export function DaySection({
                 </Text>
                 <Text
                   role="body"
-                  as="span"
-                  className="mt-0.5 inline-grid font-bold text-inherit"
+                  as="div"
+                  className="mt-0.5 text-center font-bold text-inherit"
                 >
-                  <span
-                    className="invisible col-start-1 row-start-1"
-                    aria-hidden
-                  >
-                    Wed, Dec 30
-                  </span>
-                  <span
-                    className="invisible col-start-1 row-start-1"
-                    aria-hidden
-                  >
-                    None online
-                  </span>
-                  <span className="relative col-start-1 row-start-1 text-center">
-                    {dateLine ??
-                      (nextAvailable
-                        ? formatDate(nextAvailable, "dayShort")
-                        : "None online")}
-                  </span>
+                  {dateLine ??
+                    (nextAvailable
+                      ? formatDate(nextAvailable, "dayShort")
+                      : "None online")}
                 </Text>
                 <Text role="small" as="span" className="mt-0.5 font-normal">
                   {pending || nextAvailable

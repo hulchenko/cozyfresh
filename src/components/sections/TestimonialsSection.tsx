@@ -56,7 +56,7 @@ export function TestimonialsSection() {
                     "md:hidden md:group-has-checked/reviews:block"
                 )}
               >
-                <StarRating rating={review.rating} className="[&_svg]:size-4" />
+                <StarRating rating={review.rating} />
                 <Text
                   role="small"
                   as="blockquote"

@@ -21,6 +21,14 @@ const banned = [
     `${classBoundary}text-(xs|sm|base|lg|[2-9]?xl)(?![\\w-])`,
     "Named text size. Use the Text component and pick a role (body, small, label).",
   ],
+  [
+    `${classBoundary}(?:[a-z][\\w-]*:)*(?!text-\\[[0-9.]+px\\])[a-z][\\w-]*-\\[[^\\s"'\`\\]]+\\]`,
+    "Custom class. Use a role from the design system (for example h-11, rounded-lg, bg-muted).",
+  ],
+  [
+    `${classBoundary}\\[[^\\s"'\`\\]]+\\]:`,
+    "Custom class. Use a role from the design system (for example h-11, rounded-lg, bg-muted).",
+  ],
 ];
 
 export const designTokenConfig = {

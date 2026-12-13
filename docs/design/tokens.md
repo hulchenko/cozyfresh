@@ -42,7 +42,9 @@
 
 ## Spacing
 
-Defined in `src/lib/styles.ts`.
+A size uses the spacing scale. One step is 4px. `h-11` is 44px. `w-24` is 96px.
+
+Page layout roles live in `src/lib/styles.ts`.
 
 | Role                   | Use                                                  |
 | ---------------------- | ---------------------------------------------------- |
@@ -54,3 +56,7 @@ Defined in `src/lib/styles.ts`.
 | `LANDING.column`       | Narrow single column of the ad landing page          |
 | `HIGHLIGHT.wrapper`    | A highlighted word                                   |
 | `HIGHLIGHT.underline`  | The underline under a highlighted word               |
+
+## Breakpoints
+
+`xs` starts at 30rem (480px). Use it when a short label becomes the full label. `sm`, `md`, `lg` and `xl` are the Tailwind defaults.

@@ -18,6 +18,7 @@ export function Hero() {
   return (
     <section className="relative lg:min-h-screen bg-linear-to-br from-background via-card to-muted overflow-hidden">
       {/* Background Pattern */}
+      {/* eslint-disable-next-line no-restricted-syntax -- soft brand glow behind the hero */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,color-mix(in_srgb,var(--color-primary)_12%,transparent),transparent_70%)]"></div>
 
       <Container className="relative z-10">
