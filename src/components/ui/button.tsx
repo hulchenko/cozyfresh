@@ -29,7 +29,7 @@ const buttonVariants = cva(
         quiet: "hover:bg-accent hover:text-accent-foreground",
         destructive:
           "bg-destructive px-4 text-destructive-foreground shadow-xs hover:bg-destructive/90",
-        link: "text-primary underline-offset-4 hover:underline",
+        link: "text-primary underline underline-offset-4 hover:no-underline",
       },
       size: {
         default: "",
