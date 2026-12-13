@@ -9,7 +9,7 @@ import { Text, textRoles } from "@/components/ui/text";
 import { HIGHLIGHT } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/container";
-import { SectionSubtitle } from "@/components/ui/section";
+import { Section, SectionSubtitle } from "@/components/ui/section";
 
 const MOBILE_PREVIEW_COUNT = 2;
 const DESKTOP_PREVIEW_COUNT = 6;
@@ -20,7 +20,7 @@ export function TestimonialsSection() {
   const hasMoreOnDesktop = reviews.length > DESKTOP_PREVIEW_COUNT;
 
   return (
-    <section className="py-8 sm:py-12" aria-labelledby="testimonials-heading">
+    <Section spacing="compact" aria-labelledby="testimonials-heading">
       <Container>
         <div className="mb-6 text-center sm:mb-10">
           <Text role="heading" id="testimonials-heading">
@@ -109,6 +109,6 @@ export function TestimonialsSection() {
           )}
         </div>
       </Container>
-    </section>
+    </Section>
   );
 }

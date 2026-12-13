@@ -17,6 +17,8 @@ Centers its content, sets a maximum width and adds side padding. The side paddin
 <Container as="header" className="py-4">...</Container>
 ```
 
+`page` stops at `7xl` (1280px) on every screen, and the gutter is the same in the header and the page below it. Wider screens do not get a wider page.
+
 Use `className` for layout on top (grid, flex, vertical padding, margin). It can override the width.
 
 **Section** (`src/components/ui/section.tsx`)
