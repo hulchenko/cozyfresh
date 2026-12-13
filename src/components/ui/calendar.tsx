@@ -9,7 +9,7 @@ import {
   type Locale,
 } from "react-day-picker";
 
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
 function Calendar({
@@ -21,65 +21,54 @@ function Calendar({
   ...props
 }: React.ComponentProps<typeof DayPicker>) {
   const defaultClassNames = getDefaultClassNames();
-  const navButton = cn(
-    buttonVariants({ variant: "quiet" }),
-    "size-(--cell-size) p-0 select-none aria-disabled:opacity-50"
-  );
+  const navButton =
+    "inline-flex size-9 items-center justify-center rounded-md text-primary hover:bg-primary/10 aria-disabled:opacity-50";
 
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
       className={cn(
-        "group/calendar bg-background p-2 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(7)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
+        "p-2",
         String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
         String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
         className
       )}
       locale={locale}
       classNames={{
-        root: cn("w-full", defaultClassNames.root),
+        root: cn(defaultClassNames.root),
         months: cn(
-          "relative flex flex-col gap-4 md:flex-row",
+          "relative mx-auto w-full max-w-sm",
           defaultClassNames.months
         ),
-        month: cn("flex w-full flex-col gap-4", defaultClassNames.month),
+        month: cn("flex w-full flex-col", defaultClassNames.month),
         nav: cn(
-          "absolute inset-x-0 top-0 flex w-full items-center justify-between gap-1",
+          "absolute top-0 right-0 flex h-11 items-center",
           defaultClassNames.nav
         ),
         button_previous: cn(navButton, defaultClassNames.button_previous),
         button_next: cn(navButton, defaultClassNames.button_next),
         month_caption: cn(
-          "flex h-(--cell-size) w-full items-center justify-center px-(--cell-size)",
+          "flex h-11 items-center pr-20",
           defaultClassNames.month_caption
         ),
         caption_label: cn(
-          "text-sm font-medium select-none",
+          "text-lg font-bold text-foreground select-none",
           defaultClassNames.caption_label
         ),
-        month_grid: cn("w-full border-collapse", defaultClassNames.month_grid),
-        weekdays: cn("flex", defaultClassNames.weekdays),
+        month_grid: cn(
+          "w-full table-fixed border-collapse",
+          defaultClassNames.month_grid
+        ),
+        weekdays: cn(defaultClassNames.weekdays),
         weekday: cn(
-          "flex-1 rounded-(--cell-radius) text-[0.8rem] font-normal text-muted-foreground select-none",
+          "py-2 text-center text-[length:smaller] leading-5 font-medium text-muted-foreground opacity-75 select-none",
           defaultClassNames.weekday
         ),
-        week: cn("mt-2 flex w-full", defaultClassNames.week),
-        day: cn(
-          "group/day relative aspect-square h-full w-full rounded-(--cell-radius) p-0 text-center select-none [&:first-child[data-selected=true]_button]:rounded-l-(--cell-radius) [&:last-child[data-selected=true]_button]:rounded-r-(--cell-radius)",
-          defaultClassNames.day
-        ),
-        today: cn(
-          "rounded-(--cell-radius) bg-muted text-foreground data-[selected=true]:rounded-none",
-          defaultClassNames.today
-        ),
-        outside: cn(
-          "text-muted-foreground aria-selected:text-muted-foreground",
-          defaultClassNames.outside
-        ),
-        disabled: cn(
-          "text-muted-foreground opacity-50",
-          defaultClassNames.disabled
-        ),
+        week: cn("h-11", defaultClassNames.week),
+        day: cn("h-11 p-0 align-middle select-none", defaultClassNames.day),
+        today: cn("bg-transparent", defaultClassNames.today),
+        outside: cn(defaultClassNames.outside),
+        disabled: cn("opacity-50", defaultClassNames.disabled),
         hidden: cn("invisible", defaultClassNames.hidden),
         ...classNames,
       }}
@@ -115,25 +104,30 @@ function CalendarDayButton({
   locale,
   ...props
 }: React.ComponentProps<typeof DayButton> & { locale?: Partial<Locale> }) {
-  const defaultClassNames = getDefaultClassNames();
-
   const ref = React.useRef<HTMLButtonElement>(null);
   React.useEffect(() => {
     if (modifiers.focused) ref.current?.focus();
   }, [modifiers.focused]);
+
+  // Busy-day marks stay filled. Only closed booking days are struck through.
+  const struck = modifiers.disabled && !modifiers.booked && !modifiers.blocked;
 
   return (
     <Button
       variant="quiet"
       size="icon"
       data-day={day.date.toLocaleDateString(locale?.code)}
-      data-selected-single={modifiers.selected}
       className={cn(
-        "relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-ring/50 data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground dark:hover:text-foreground [&>span]:text-xs [&>span]:opacity-70",
-        defaultClassNames.day,
+        "size-[42px] min-h-0 min-w-0 rounded-full border-2 border-transparent bg-transparent p-0 leading-none font-normal text-foreground shadow-none hover:bg-transparent hover:text-foreground focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-100",
+        struck && "line-through",
+        // Prod day-picker paints today with the CSS color keyword `blue`.
+        modifiers.today && "text-[blue] hover:text-[blue]",
+        modifiers.selected &&
+          "border-primary bg-primary/20 font-bold text-primary hover:bg-primary/20 hover:text-primary",
         className
       )}
       {...props}
+      ref={ref}
     />
   );
 }
