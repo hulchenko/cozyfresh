@@ -3,6 +3,12 @@ import { cn } from "@/lib/utils";
 import { textRoles } from "@/components/ui/text";
 import { ChevronDownIcon } from "lucide-react";
 
+const triggerLayout =
+  "group/accordion-trigger flex min-h-11 flex-1 items-center justify-between text-left";
+const triggerLabel = `${textRoles.control.classes} font-medium`;
+const triggerState =
+  "transition-colors hover:text-primary aria-disabled:pointer-events-none aria-disabled:opacity-50";
+
 function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
   return (
     <AccordionPrimitive.Root
@@ -32,16 +38,13 @@ function AccordionTrigger({
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
-        className={cn(
-          `group/accordion-trigger relative flex flex-1 justify-between min-h-11 items-center rounded-lg py-2.5 text-left ${textRoles.control.classes} font-medium transition-colors outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground`,
-          className
-        )}
+        className={cn(triggerLayout, triggerLabel, triggerState, className)}
         {...props}
       >
         {children}
         <ChevronDownIcon
           data-slot="accordion-trigger-icon"
-          className="pointer-events-none shrink-0 transition-transform duration-200 group-aria-expanded/accordion-trigger:rotate-180"
+          className="pointer-events-none size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-aria-expanded/accordion-trigger:rotate-180"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>

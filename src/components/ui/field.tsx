@@ -39,11 +39,7 @@ export function Field({
           aria-required={required || undefined}
           aria-invalid={!!error}
           aria-describedby={describedBy}
-          className={cn(
-            "pb-1 pt-[18px]",
-            multiline && "min-h-20 pt-6",
-            className
-          )}
+          className={cn("pb-1 pt-[18px]", multiline && "pt-6", className)}
         />
         <Label htmlFor={id}>{label}</Label>
       </div>

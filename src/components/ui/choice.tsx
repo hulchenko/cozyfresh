@@ -6,10 +6,21 @@ import { RadioGroup } from "@base-ui/react/radio-group";
 import { cn } from "@/lib/utils";
 import { Text, textRoles } from "@/components/ui/text";
 
+const tileLayout = "flex min-h-11 cursor-pointer flex-col justify-center";
+const tileSurface = "rounded-lg border bg-card px-3 py-2.5";
+const tileLabel = `${textRoles.control.classes} leading-tight text-foreground`;
+const tileState =
+  "transition-colors hover:border-primary data-disabled:cursor-not-allowed data-disabled:opacity-50";
+const tileChecked =
+  "data-checked:border-primary data-checked:bg-tint data-checked:font-semibold data-checked:text-primary";
+
 const tileClasses = (align: "center" | "start") =>
   cn(
-    `flex min-h-11 cursor-pointer flex-col justify-center rounded-lg border px-3 py-2.5 ${textRoles.control.classes} leading-tight transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring data-disabled:cursor-not-allowed data-disabled:opacity-50`,
-    "border-border bg-card text-foreground hover:border-primary data-checked:border-primary data-checked:bg-tint data-checked:font-semibold data-checked:text-primary",
+    tileLayout,
+    tileSurface,
+    tileLabel,
+    tileState,
+    tileChecked,
     align === "start" ? "items-start text-left" : "text-center"
   );
 
@@ -24,7 +35,7 @@ function TileContent({
     <>
       {label}
       {description && (
-        <Text role="small" as="span" className="mt-0.5 font-normal">
+        <Text role="small" as="span" className="mt-0.5 font-normal leading-5">
           {description}
         </Text>
       )}
