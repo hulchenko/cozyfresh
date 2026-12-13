@@ -9,6 +9,7 @@ To change a value, edit `@theme` (and the same role in `tokens.ts` if emails use
 - [Tokens](tokens.md): color roles, font, radius, shadow, spacing
 - [Text](text.md)
 - [Controls](controls.md)
+- [Layout](layout.md)
 
 ## Enforcement / lint
 

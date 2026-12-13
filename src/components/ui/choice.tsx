@@ -1,49 +1,66 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { ReactNode } from "react";
+import { Checkbox } from "@base-ui/react/checkbox";
+import { Radio } from "@base-ui/react/radio";
+import { RadioGroup } from "@base-ui/react/radio-group";
 
 import { cn } from "@/lib/utils";
 import { Text, textRoles } from "@/components/ui/text";
 
-type ChoiceProps = Omit<ComponentProps<"input">, "onChange" | "type"> & {
-  type?: "radio" | "checkbox";
-  label: ReactNode;
-  description?: string;
-  align?: "center" | "start";
-  onChange: (checked: boolean) => void;
-};
+const tileClasses = (align: "center" | "start") =>
+  cn(
+    `flex min-h-11 cursor-pointer flex-col justify-center rounded-lg border px-3 py-2.5 ${textRoles.control.classes} leading-tight transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring data-disabled:cursor-not-allowed data-disabled:opacity-50`,
+    "border-border bg-card text-foreground hover:border-primary data-checked:border-primary data-checked:bg-tint data-checked:font-semibold data-checked:text-primary",
+    align === "start" ? "items-start text-left" : "text-center"
+  );
 
-export function Choice({
-  type = "checkbox",
+function TileContent({
   label,
   description,
-  align = "center",
-  onChange,
-  className,
-  ...props
-}: ChoiceProps) {
+}: {
+  label: ReactNode;
+  description?: string;
+}) {
   return (
-    <label
-      className={cn(
-        `flex min-h-11 cursor-pointer flex-col justify-center rounded-lg border px-3 py-2.5 ${textRoles.control.classes} leading-tight transition-colors has-disabled:cursor-not-allowed has-disabled:opacity-50 has-focus-visible:ring-2 has-focus-visible:ring-ring`,
-        align === "start" ? "items-start text-left" : "text-center",
-        props.checked
-          ? "border-primary bg-tint font-semibold text-primary"
-          : "border-border bg-card text-foreground hover:border-primary",
-        className
-      )}
-    >
-      <input
-        {...props}
-        type={type}
-        onChange={(e) => onChange(e.target.checked)}
-        className="sr-only"
-      />
+    <>
       {label}
       {description && (
         <Text role="small" as="span" className="mt-0.5 font-normal">
           {description}
         </Text>
       )}
-    </label>
+    </>
+  );
+}
+
+export function Choice({
+  label,
+  description,
+  align = "center",
+  checked,
+  disabled,
+  name,
+  onChange,
+  className,
+}: {
+  label: ReactNode;
+  description?: string;
+  align?: "center" | "start";
+  checked: boolean;
+  disabled?: boolean;
+  name?: string;
+  onChange: (checked: boolean) => void;
+  className?: string;
+}) {
+  return (
+    <Checkbox.Root
+      checked={checked}
+      disabled={disabled}
+      name={name}
+      onCheckedChange={(next) => onChange(next)}
+      className={cn(tileClasses(align), className)}
+    >
+      <TileContent label={label} description={description} />
+    </Checkbox.Root>
   );
 }
 
@@ -61,7 +78,7 @@ export function ChoiceGroup<T extends string | number>({
   value,
   onChange,
   options,
-  align,
+  align = "center",
   className,
 }: {
   name: string;
@@ -73,20 +90,27 @@ export function ChoiceGroup<T extends string | number>({
   className?: string;
 }) {
   return (
-    <fieldset className={cn("grid min-w-0 gap-2", className)}>
+    <fieldset className="min-w-0">
       <legend className="sr-only">{legend}</legend>
-      {options.map(({ value: optionValue, ...option }) => (
-        <Choice
-          key={optionValue}
-          {...option}
-          type="radio"
-          name={name}
-          value={optionValue}
-          align={align}
-          checked={optionValue === value}
-          onChange={() => onChange(optionValue)}
-        />
-      ))}
+      <RadioGroup
+        name={name}
+        value={value}
+        onValueChange={(next) => onChange(next as T)}
+        className={cn("grid min-w-0 gap-2", className)}
+      >
+        {options.map(
+          ({ value: optionValue, label, description, disabled, className }) => (
+            <Radio.Root
+              key={optionValue}
+              value={optionValue}
+              disabled={disabled}
+              className={cn(tileClasses(align), className)}
+            >
+              <TileContent label={label} description={description} />
+            </Radio.Root>
+          )
+        )}
+      </RadioGroup>
     </fieldset>
   );
 }

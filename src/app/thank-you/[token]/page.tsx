@@ -5,6 +5,7 @@ import { describeBooking } from "@/lib/booking-presentation";
 import { getBookingByToken } from "@/lib/booking-lifecycle";
 import { COMPANY_SMS_HREF } from "@/lib/constants";
 import { HIGHLIGHT } from "@/lib/styles";
+import { Container } from "@/components/ui/container";
 import { Text } from "@/components/ui/text";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -26,9 +27,7 @@ export default async function ThankYouPage({
         icon={<CircleSlash className="w-12 h-12 text-muted-foreground" />}
         title="This booking was cancelled"
         actions={
-          <Button asChild>
-            <Link href="/book-service">Book again</Link>
-          </Button>
+          <Button render={<Link href="/book-service" />}>Book again</Button>
         }
       >
         Nothing more to do. Want to rebook?
@@ -56,7 +55,7 @@ export default async function ThankYouPage({
 
   return (
     <section className="relative bg-linear-to-b from-background via-card to-background min-h-screen pt-28 pb-16">
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <Container className="max-w-2xl text-center">
         <div className="mb-6 flex justify-center">
           <div className="w-16 h-16 rounded-full bg-primary/10 border-2 border-primary flex items-center justify-center">
             <CheckIcon className="w-8 h-8 text-primary" />
@@ -104,8 +103,8 @@ export default async function ThankYouPage({
         </div>
 
         <div className="space-y-4">
-          <Button size="lg" asChild>
-            <Link href="/">Back to home</Link>
+          <Button size="lg" render={<Link href="/" />}>
+            Back to home
           </Button>
 
           <Text role="small">
@@ -137,7 +136,7 @@ export default async function ThankYouPage({
           <br />
           Natalia &amp; Olena
         </Text>
-      </div>
+      </Container>
     </section>
   );
 }

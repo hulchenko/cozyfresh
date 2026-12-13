@@ -45,11 +45,9 @@ export function CancelBookingForm({
         title="Booking cancelled"
         actions={
           <>
-            <Button asChild>
-              <Link href="/book-service">Book again</Link>
-            </Button>
-            <Button variant="secondary" asChild>
-              <Link href="/">Back to Home</Link>
+            <Button render={<Link href="/book-service" />}>Book again</Button>
+            <Button variant="secondary" render={<Link href="/" />}>
+              Back to Home
             </Button>
           </>
         }
@@ -102,8 +100,11 @@ export function CancelBookingForm({
         )}
 
         <div className="flex flex-col gap-3">
-          <Button asChild className="w-full">
-            <Link href={`/thank-you/${token}`}>Keep my booking</Link>
+          <Button
+            className="w-full"
+            render={<Link href={`/thank-you/${token}`} />}
+          >
+            Keep my booking
           </Button>
           <form action={cancelAction}>
             <Button

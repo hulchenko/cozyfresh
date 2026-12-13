@@ -186,7 +186,7 @@ describe("HomeSection", () => {
     const before = state().sq;
     const other = screen
       .getAllByRole("radio", { name: /sq/i })
-      .find((r) => !(r as HTMLInputElement).checked)!;
+      .find((r) => r.getAttribute("aria-checked") !== "true")!;
     await userEvent.click(other);
     expect(state().sq).not.toBe(before);
   });
@@ -370,16 +370,16 @@ describe("DaySection", () => {
       screen.getByRole("radio", { name: /Next available day/ })
     ).toBeChecked();
     expect(
-      screen.getByRole("radio", { name: /Next available day/ }).closest("label")
+      screen.getByRole("radio", { name: /Next available day/ })
     ).toHaveTextContent("Earliest we can come");
   });
 
   it("disables next-day when nothing is open", () => {
     render(<DayHarness nextAvailable={null as never} />);
     const next = screen.getByRole("radio", { name: /Next available day/ });
-    expect(next).toBeDisabled();
-    expect(next.closest("label")).toHaveTextContent("None online");
-    expect(next.closest("label")).toHaveTextContent("Call or text us");
+    expect(next).toHaveAttribute("aria-disabled", "true");
+    expect(next).toHaveTextContent("None online");
+    expect(next).toHaveTextContent("Call or text us");
   });
 
   it("hides the calendar until Choose a date", async () => {

@@ -4,9 +4,10 @@ import { CalendarDays } from "lucide-react";
 import { START_HOURS } from "@/lib/constants";
 import { ChoiceGroup } from "@/components/ui/choice";
 import { ErrorMessage } from "@/components/booking-form/ErrorMessage";
-import { Calendar, getBookableRange } from "@/components/ui/calendar";
+import { Calendar } from "@/components/ui/calendar";
 import {
   formatDate,
+  getBookableRange,
   isBookableDate,
   toDateString,
 } from "@/lib/business-calendar";
@@ -121,17 +122,16 @@ export function DaySection({
       />
 
       {mode === "date" && (
-        <div className="mt-2 rounded-lg border border-border bg-card p-2 sm:p-4">
-          <Calendar
-            mode="single"
-            required
-            selected={selectedDate || undefined}
-            onSelect={handleDateChange}
-            disabled={disabledDates}
-            fromDate={minDate}
-            toDate={maxDate}
-          />
-        </div>
+        <Calendar
+          mode="single"
+          required
+          selected={selectedDate || undefined}
+          onSelect={handleDateChange}
+          disabled={disabledDates}
+          startMonth={minDate}
+          endMonth={maxDate}
+          className="mt-2 w-full rounded-lg border"
+        />
       )}
 
       <ErrorMessage message={error} />

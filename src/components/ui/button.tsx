@@ -1,5 +1,7 @@
-import * as React from "react";
-import { Slot } from "@radix-ui/react-slot";
+"use client";
+
+import { Button as ButtonPrimitive } from "@base-ui/react/button";
+import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Loader2 } from "lucide-react";
 
@@ -22,6 +24,7 @@ const buttonVariants = cva(
       },
       size: {
         default: "",
+        icon: "min-w-11 px-0",
         lg: `min-h-14 px-8 ${textRoles.controlLarge.classes} font-bold`,
       },
     },
@@ -29,41 +32,59 @@ const buttonVariants = cva(
   }
 );
 
-type ButtonProps = React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
-    asChild?: boolean;
-    loading?: boolean;
-  };
+type ButtonProps = ButtonPrimitive.Props &
+  VariantProps<typeof buttonVariants> & { loading?: boolean };
+
+function LinkButton({
+  render,
+  className,
+  ...props
+}: { render: React.ReactElement } & React.ComponentProps<"a">) {
+  return useRender({ render, props: { className, ...props } });
+}
 
 function Button({
   className,
   variant,
   size,
-  asChild = false,
+  render,
   loading = false,
   disabled,
   children,
   ...props
 }: ButtonProps) {
-  const Comp = asChild ? Slot : "button";
+  const classes = cn(buttonVariants({ variant, size }), className);
+  const content = (
+    <>
+      {loading && <Loader2 aria-hidden className="animate-spin" />}
+      {children}
+    </>
+  );
+  if (render) {
+    const inactive = disabled || loading;
+    return (
+      <LinkButton
+        render={render as React.ReactElement}
+        className={cn(classes, inactive && "pointer-events-none opacity-50")}
+        aria-disabled={inactive || undefined}
+        aria-busy={loading || undefined}
+        tabIndex={inactive ? -1 : undefined}
+        {...(props as React.ComponentProps<"a">)}
+      >
+        {content}
+      </LinkButton>
+    );
+  }
   return (
-    <Comp
-      type={asChild ? undefined : "button"}
-      className={cn(buttonVariants({ variant, size }), className)}
+    <ButtonPrimitive
+      className={classes}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       {...props}
     >
-      {asChild ? (
-        children
-      ) : (
-        <>
-          {loading && <Loader2 aria-hidden className="animate-spin" />}
-          {children}
-        </>
-      )}
-    </Comp>
+      {content}
+    </ButtonPrimitive>
   );
 }
 
-export { Button };
+export { Button, buttonVariants };

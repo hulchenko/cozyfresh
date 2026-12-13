@@ -3,9 +3,9 @@
 import Image from "next/image";
 import { Info, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useRef, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { CheckIcon } from "@/components/icons";
-import { closeOnBackdropClick } from "@/components/booking-form/ModalDialog";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { FieldGroupTitle } from "@/components/booking-form/FieldGroupTitle";
 import { estimateChips } from "@/lib/booking-presentation";
 import { formatCents, formatDuration, type Estimate } from "@/lib/estimate";
@@ -272,14 +272,14 @@ export function EstimateBar({
   details,
   children,
 }: EstimateProps & { children: ReactNode }) {
-  const detailsRef = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-bar xl:hidden">
       <div className="mx-auto flex max-w-xl items-center gap-2 min-[380px]:gap-3">
         <button
           type="button"
-          onClick={() => detailsRef.current?.showModal()}
+          onClick={() => setOpen(true)}
           className="min-w-0 flex-1 text-left"
         >
           <Text
@@ -310,29 +310,26 @@ export function EstimateBar({
           </span>
         </button>
 
-        {/* Native modal: centred, dimmed backdrop, closes on Escape. */}
-        <dialog
-          ref={detailsRef}
-          aria-label="Your estimate"
-          onClick={closeOnBackdropClick}
-          className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border border-border bg-card p-0 text-foreground backdrop:bg-foreground/50"
-        >
-          <div className="space-y-5 p-5">
-            <Heading
-              estimate={estimate}
-              onClose={() => detailsRef.current?.close()}
-            />
-            <Details estimate={estimate} details={details} />
-            <Text
-              role="small"
-              className="flex items-center gap-2 rounded-lg bg-accent px-3 py-2.5 font-bold text-accent-foreground"
-            >
-              <CheckIcon className="size-4 shrink-0" /> No deposit. You pay
-              after the clean.
-            </Text>
-            <FinePrint />
-          </div>
-        </dialog>
+        <Dialog open={open} onOpenChange={setOpen}>
+          <DialogContent
+            showCloseButton={false}
+            className="max-h-[90vh] max-w-md gap-0 overflow-y-auto rounded-2xl border border-border bg-card p-0 text-foreground sm:max-w-md"
+          >
+            <DialogTitle className="sr-only">Your estimate</DialogTitle>
+            <div className="space-y-5 p-5">
+              <Heading estimate={estimate} onClose={() => setOpen(false)} />
+              <Details estimate={estimate} details={details} />
+              <Text
+                role="small"
+                className="flex items-center gap-2 rounded-lg bg-accent px-3 py-2.5 font-bold text-accent-foreground"
+              >
+                <CheckIcon className="size-4 shrink-0" /> No deposit. You pay
+                after the clean.
+              </Text>
+              <FinePrint />
+            </div>
+          </DialogContent>
+        </Dialog>
         {children}
       </div>
     </div>

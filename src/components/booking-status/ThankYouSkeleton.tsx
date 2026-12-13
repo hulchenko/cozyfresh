@@ -1,3 +1,4 @@
+import { Container } from "@/components/ui/container";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export function ThankYouSkeleton() {
@@ -9,7 +10,7 @@ export function ThankYouSkeleton() {
       <p className="sr-only" role="status">
         Loading your request
       </p>
-      <div className="mx-auto flex max-w-2xl flex-col items-center px-4 sm:px-6 lg:px-8">
+      <Container className="flex max-w-2xl flex-col items-center">
         <Skeleton className="mb-6 size-16 rounded-full" />
         <Skeleton className="mb-2 h-[2.4rem] w-56 sm:mb-4 sm:h-12" />
         <Skeleton className="mb-3 h-5 w-72 max-w-full sm:mb-8 sm:h-6" />
@@ -42,7 +43,7 @@ export function ThankYouSkeleton() {
           <Skeleton className="mx-auto h-[2.8rem] w-64 max-w-full" />
         </div>
         <Skeleton className="mt-8 h-[2.8rem] w-32" />
-      </div>
+      </Container>
     </section>
   );
 }

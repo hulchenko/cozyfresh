@@ -8,7 +8,8 @@ import {
 } from "@/lib/constants";
 import { LegalSection } from "@/components/LegalSection";
 import { Text } from "@/components/ui/text";
-import { SECTION } from "@/lib/styles";
+import { Container } from "@/components/ui/container";
+import { Section } from "@/components/ui/section";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
@@ -17,8 +18,8 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <section className={SECTION.padding}>
-      <div className={`${SECTION.container} max-w-4xl`}>
+    <Section>
+      <Container width="prose">
         {/* Header */}
         <div className="mb-12">
           <Text role="heading" as="h1">
@@ -511,7 +512,7 @@ export default function PrivacyPage() {
             </Link>
           </div>
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

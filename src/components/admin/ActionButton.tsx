@@ -6,8 +6,9 @@ import { Text } from "@/components/ui/text";
 
 interface ActionButtonProps extends Pick<
   ComponentProps<typeof Button>,
-  "variant" | "className"
+  "variant"
 > {
+  className?: string;
   /** A Server Action, usually bound to an id. */
   action: () => Promise<{ error?: string }>;
   /** When set, the first click asks this question and needs a second click. */

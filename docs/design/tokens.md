@@ -46,7 +46,6 @@ Defined in `src/lib/styles.ts`.
 
 | Role                   | Use                                                  |
 | ---------------------- | ---------------------------------------------------- |
-| `SECTION.padding`      | Vertical padding of a page section                   |
 | `SECTION.paddingFAQ`   | Extra top padding for the FAQ section (fixed header) |
 | `SECTION.anchorOffset` | Keeps an anchored heading clear of the fixed header  |
 | `SECTION.header`       | Wrapper of a section heading                         |

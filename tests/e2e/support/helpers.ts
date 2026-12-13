@@ -81,7 +81,7 @@ export async function choose(
 ) {
   await scope
     .getByRole("group", { name: group, exact: true })
-    .locator("label")
+    .getByRole("radio")
     .filter({ hasText: option })
     .click();
 }

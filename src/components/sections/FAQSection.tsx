@@ -1,10 +1,17 @@
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
 import { COMPANY_EMAIL, COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 import { PRICING_DISPLAY } from "@/lib/pricing-config";
 import { UnderlineDecoration } from "@/components/icons";
 import { Text } from "@/components/ui/text";
-import { SECTION, HIGHLIGHT } from "@/lib/styles";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { HIGHLIGHT } from "@/lib/styles";
+import { Container } from "@/components/ui/container";
+import { Section, SectionHeader } from "@/components/ui/section";
 
 type FAQItem = {
   q: string;
@@ -140,64 +147,58 @@ const faqGroups: FAQGroup[] = [
 
 export function FAQSection() {
   return (
-    <section className={SECTION.paddingFAQ} aria-labelledby="faq-heading">
-      <div className={`${SECTION.container} max-w-4xl`}>
-        {/* Header */}
-        <div className={SECTION.header}>
-          <Text role="heading" as="h1" id="faq-heading">
-            Frequently asked{" "}
-            <span className={HIGHLIGHT.wrapper}>
-              questions
-              <UnderlineDecoration className={HIGHLIGHT.underline} />
-            </span>
-          </Text>
-          <Text role="body" className={SECTION.subtitle}>
-            Answers to common questions about our cleaning services in Calgary
-          </Text>
-        </div>
+    <Section spacing="belowHeader" aria-labelledby="faq-heading">
+      <Container width="prose">
+        <SectionHeader
+          as="h1"
+          id="faq-heading"
+          subtitle="Answers to common questions about our cleaning services in Calgary"
+        >
+          Frequently asked{" "}
+          <span className={HIGHLIGHT.wrapper}>
+            questions
+            <UnderlineDecoration className={HIGHLIGHT.underline} />
+          </span>
+        </SectionHeader>
 
         {faqGroups.map((group) => (
           <div key={group.id} className="mb-12">
             <Text role="subheading" as="h2" className="mb-6">
               {group.title}
             </Text>
-            {/* Native disclosure widgets; a shared name keeps one open per group. */}
-            <div className="space-y-4">
+            <Accordion className="space-y-4">
               {group.items.map((faq) => (
-                <details
+                <AccordionItem
                   key={faq.q}
-                  name={`faq-${group.id}`}
-                  className="group border border-primary/20 rounded-2xl px-6 bg-linear-to-br from-muted to-card overflow-hidden"
+                  value={faq.q}
+                  className="border border-primary/20 rounded-2xl px-6 bg-linear-to-br from-muted to-card overflow-hidden"
                 >
-                  <Text
-                    role="body"
-                    as="summary"
-                    className="flex cursor-pointer list-none items-center justify-between py-6 text-left font-medium text-foreground transition-colors hover:text-primary [&::-webkit-details-marker]:hidden"
-                  >
+                  <AccordionTrigger className="py-6 text-foreground">
                     {faq.q}
-                    <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" />
-                  </Text>
-                  <Text
-                    role="small"
-                    as="div"
-                    className="pb-6 pt-2 whitespace-pre-line"
-                  >
-                    {faq.a}
-                    {faq.link && (
-                      <>
-                        &nbsp;
-                        <Link
-                          href={faq.link.href}
-                          className="inline-block mt-4 text-primary hover:text-primary/80 underline"
-                        >
-                          {faq.link.label}
-                        </Link>
-                      </>
-                    )}
-                  </Text>
-                </details>
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <Text
+                      role="small"
+                      as="div"
+                      className="pb-6 pt-2 whitespace-pre-line"
+                    >
+                      {faq.a}
+                      {faq.link && (
+                        <>
+                          &nbsp;
+                          <Link
+                            href={faq.link.href}
+                            className="inline-block mt-4 text-primary hover:text-primary/80 underline"
+                          >
+                            {faq.link.label}
+                          </Link>
+                        </>
+                      )}
+                    </Text>
+                  </AccordionContent>
+                </AccordionItem>
               ))}
-            </div>
+            </Accordion>
           </div>
         ))}
 
@@ -216,8 +217,8 @@ export function FAQSection() {
             Contact us
           </Link>
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }
 

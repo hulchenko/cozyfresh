@@ -31,8 +31,8 @@ export default async function CancelBookingPage({
         icon={<CircleHelp className={neutralIcon} />}
         title="We can't find that booking"
         actions={
-          <Button variant="secondary" asChild>
-            <Link href="/">Back to home</Link>
+          <Button variant="secondary" render={<Link href="/" />}>
+            Back to home
           </Button>
         }
       >
@@ -48,9 +48,7 @@ export default async function CancelBookingPage({
         icon={<CircleSlash className={neutralIcon} />}
         title="Already cancelled"
         actions={
-          <Button asChild>
-            <Link href="/book-service">Book again</Link>
-          </Button>
+          <Button render={<Link href="/book-service" />}>Book again</Button>
         }
       >
         Nothing more to do. Want to rebook?
@@ -64,8 +62,8 @@ export default async function CancelBookingPage({
         icon={<CircleSlash className={neutralIcon} />}
         title="This booking is complete"
         actions={
-          <Button variant="secondary" asChild>
-            <Link href="/">Back to home</Link>
+          <Button variant="secondary" render={<Link href="/" />}>
+            Back to home
           </Button>
         }
       >
@@ -81,8 +79,8 @@ export default async function CancelBookingPage({
         icon={<CircleSlash className={neutralIcon} />}
         title="Too late to cancel online"
         actions={
-          <Button variant="secondary" asChild>
-            <Link href="/">Back to home</Link>
+          <Button variant="secondary" render={<Link href="/" />}>
+            Back to home
           </Button>
         }
       >

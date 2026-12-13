@@ -3,8 +3,8 @@
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { addManualBlockAction } from "@/actions/admin";
-import { Calendar, getBookableRange } from "@/components/ui/calendar";
-import { toDateString } from "@/lib/business-calendar";
+import { Calendar } from "@/components/ui/calendar";
+import { getBookableRange, toDateString } from "@/lib/business-calendar";
 import { Field } from "@/components/ui/field";
 import { Text } from "@/components/ui/text";
 
@@ -82,28 +82,25 @@ export function BusyDayForm({ bookedDates, blockedDates }: BusyDayFormProps) {
       }}
     >
       <div>
-        <div className="rounded-xl border border-border bg-card p-2 sm:p-4">
-          <Calendar
-            wrapperClassName="w-full"
-            className="[--rdp-day_button-width:72px]!"
-            mode="single"
-            selected={selected}
-            onSelect={setSelected}
-            disabled={[
-              { before: today },
-              { after: lastDay },
-              ...booked,
-              ...blocked,
-            ]}
-            modifiers={{ booked, blocked }}
-            modifiersClassNames={{
-              booked: "rdp-booked",
-              blocked: "rdp-blocked",
-            }}
-            startMonth={today}
-            endMonth={lastDay}
-          />
-        </div>
+        <Calendar
+          mode="single"
+          selected={selected}
+          onSelect={setSelected}
+          disabled={[
+            { before: today },
+            { after: lastDay },
+            ...booked,
+            ...blocked,
+          ]}
+          modifiers={{ booked, blocked }}
+          modifiersClassNames={{
+            booked: "[&_button]:bg-primary/20 [&_button]:font-semibold",
+            blocked: "[&_button]:bg-highlight/40 [&_button]:font-semibold",
+          }}
+          startMonth={today}
+          endMonth={lastDay}
+          className="mx-auto rounded-xl border"
+        />
         <Text
           role="small"
           as="div"

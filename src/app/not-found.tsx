@@ -25,11 +25,15 @@ export default function NotFound() {
           The page you&apos;re looking for doesn&apos;t exist or has moved.
         </p>
         <div className="flex flex-col justify-center gap-3 sm:flex-row">
-          <Button size="lg" asChild>
-            <Link href="/">Back to home</Link>
+          <Button size="lg" render={<Link href="/" />}>
+            Back to home
           </Button>
-          <Button size="lg" variant="secondary" asChild>
-            <Link href="/book-service">Book a cleaning</Link>
+          <Button
+            size="lg"
+            variant="secondary"
+            render={<Link href="/book-service" />}
+          >
+            Book a cleaning
           </Button>
         </div>
       </div>
