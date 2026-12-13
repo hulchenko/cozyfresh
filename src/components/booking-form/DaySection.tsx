@@ -130,7 +130,7 @@ export function DaySection({
           disabled={disabledDates}
           startMonth={minDate}
           endMonth={maxDate}
-          className="mx-auto mt-2 rounded-lg border"
+          className="mt-2 w-full rounded-lg border"
         />
       )}
 
