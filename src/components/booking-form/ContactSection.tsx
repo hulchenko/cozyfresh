@@ -1,8 +1,14 @@
 "use client";
 
-import { BookingFormData, CITIES, City, FormErrors } from "@/types/booking";
+import { BookingFormData, CITIES, FormErrors } from "@/types/booking";
 import { Field } from "@/components/ui/field";
-import { Select } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import {
   CITY_LABELS,
   PRICING_DISPLAY,
@@ -75,18 +81,27 @@ export function ContactSection({
 
       <div>
         <Select
-          id="city"
-          aria-label="City"
-          aria-describedby={errors.city ? "city-fee city-error" : "city-fee"}
-          aria-invalid={errors.city ? true : undefined}
+          items={CITY_LABELS}
           value={formData.city}
-          onChange={(e) => updateField("city", e.target.value as City)}
+          onValueChange={(city) => {
+            if (city) updateField("city", city);
+          }}
         >
-          {CITIES.map((city) => (
-            <option key={city} value={city}>
-              {CITY_LABELS[city]}
-            </option>
-          ))}
+          <SelectTrigger
+            id="city"
+            aria-label="City"
+            aria-describedby={errors.city ? "city-fee city-error" : "city-fee"}
+            aria-invalid={errors.city ? true : undefined}
+          >
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {CITIES.map((city) => (
+              <SelectItem key={city} value={city}>
+                {CITY_LABELS[city]}
+              </SelectItem>
+            ))}
+          </SelectContent>
         </Select>
         <Text role="small" id="city-fee" className="mt-1.5 px-0.5">
           {cityFee}
