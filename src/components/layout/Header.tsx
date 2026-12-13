@@ -19,7 +19,7 @@ export function Header() {
       <Container>
         <div className="flex items-center justify-between h-18 lg:h-20">
           <Link href="/" className="flex items-center gap-3 group">
-            <BrandLogo className="w-11 h-11 lg:size-13" priority />
+            <BrandLogo className="size-11 lg:size-13" priority />
             <Text
               role="subheading"
               as="div"

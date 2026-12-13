@@ -108,17 +108,19 @@ describe("BookingForm", () => {
 
   it("sends a booking made before the days load, tracks the lead and goes to the thank-you page", async () => {
     submitBooking.mockResolvedValue({ token: "tok-9" });
-    const days = Promise.withResolvers<DayAvailability>();
+    const pending = Promise.withResolvers<DayAvailability>();
     const user = userEvent.setup();
-    render(<BookingForm availability={days.promise} />);
+    render(<BookingForm availability={pending.promise} />);
     await fillContact(user);
     await pickWholeMainFloor(user);
     await user.click(sendButtons()[0]);
+    await user.click(sendButtons()[0]);
     expect(submitBooking).not.toHaveBeenCalled();
-    days.resolve({ unavailableDates: [], nextAvailable: NEXT });
+    pending.resolve({ unavailableDates: [], nextAvailable: NEXT });
 
     await waitFor(() => expect(push).toHaveBeenCalledWith("/thank-you/tok-9"));
     expect(trackLead).toHaveBeenCalledWith("tok-9");
+    expect(submitBooking).toHaveBeenCalledTimes(1);
     const sent = submitBooking.mock.calls[0][0];
     expect(sent).toMatchObject({
       name: "Anna Smith",

@@ -4,7 +4,7 @@ All colors, the font, radii and shadows are defined once, in the `@theme` block 
 
 Emails cannot read CSS. They read the same colors as hex from `src/lib/tokens.ts`. A unit test fails if the two drift apart.
 
-To change a value, edit `@theme` (and the same role in `tokens.ts` if emails use it).
+To change a value, edit `@theme` or a `@utility` block (and the same role in `tokens.ts` if emails use it).
 
 - [Tokens](tokens.md): color roles, font, radius, shadow, spacing, breakpoints, utilities
 - [Text](text.md)

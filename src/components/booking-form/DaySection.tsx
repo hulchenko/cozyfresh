@@ -18,6 +18,10 @@ import { Text } from "@/components/ui/text";
 
 export type DayMode = "next" | "date";
 
+/** The customer's pick. Before a pick, the next open day if there is one. */
+export const dayModeFor = (picked: DayMode | null, next: string | null) =>
+  picked ?? (next ? "next" : "date");
+
 export interface DayAvailability {
   /** YYYY-MM-DD of the earliest open day, or null when nothing is open. */
   nextAvailable: string | null;
@@ -25,7 +29,7 @@ export interface DayAvailability {
 }
 
 interface DaySectionProps {
-  /** Null until the customer picks. Then the open days set the mode. */
+  /** Null until the customer picks. See dayModeFor. */
   mode: DayMode | null;
   onModeChange: (mode: DayMode) => void;
   availability: Promise<DayAvailability>;
@@ -44,7 +48,7 @@ function DayChoice({
   onSelectDate,
 }: Omit<DaySectionProps, "startHour" | "onStartHourChange" | "error">) {
   const { nextAvailable, unavailableDates } = use(availability);
-  const mode = picked ?? (nextAvailable ? "next" : "date");
+  const mode = dayModeFor(picked, nextAvailable);
   const { from: minDate, to: maxDate } = getBookableRange();
 
   // The same rule the server enforces: notice cutoff, range and no Sundays.

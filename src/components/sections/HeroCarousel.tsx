@@ -15,7 +15,7 @@ type EmblaEventType = Parameters<EmblaCarouselType["on"]>[0];
 type Slide = {
   src: string;
   alt: string;
-  /** An object-y-* class, keeps the subject in frame when a photo is cropped to a square. */
+  /** An object-y-* class. It keeps the subject in the square crop. */
   position?: string;
 };
 

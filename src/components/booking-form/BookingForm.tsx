@@ -16,6 +16,7 @@ import { ContactFallback } from "@/components/ui/status-card";
 import { ContactSection } from "@/components/booking-form/ContactSection";
 import {
   DaySection,
+  dayModeFor,
   type DayAvailability,
   type DayMode,
 } from "@/components/booking-form/DaySection";
@@ -75,32 +76,33 @@ function BookingFormFields({ availability }: BookingFormProps) {
     clearErrors("selectedDate");
   };
 
-  const handleSubmit = async () => {
-    // "Next available" is a real date, so it travels like a picked one.
-    const { nextAvailable } = await availability;
-    const selectedDate =
-      dayMode !== "date" && nextAvailable
-        ? fromDateString(nextAvailable)
-        : formData.selectedDate;
-    // Agreeing to the terms is the consent line under the button.
-    const submission = { ...formData, selectedDate, termsAccepted: true };
-    const found = validate(submission);
-    if (found.customServiceDescription || found.customServiceMinutes) {
-      setDialog("extras");
-    }
-    if (Object.keys(found).length > 0) {
-      requestAnimationFrame(() =>
-        document
-          .querySelector('[aria-invalid="true"], [data-invalid="true"]')
-          ?.scrollIntoView({ block: "center", behavior: "smooth" })
-      );
-      return;
-    }
-    const date = submission.selectedDate;
-    if (!date) return;
-
-    setSubmitError(undefined);
+  // The days may still load. Sending waits for them and stays busy.
+  const handleSubmit = () =>
     startSubmit(async () => {
+      // "Next available" is a real date, so it travels like a picked one.
+      const { nextAvailable } = await availability;
+      const selectedDate =
+        dayModeFor(dayMode, nextAvailable) === "next" && nextAvailable
+          ? fromDateString(nextAvailable)
+          : formData.selectedDate;
+      // Agreeing to the terms is the consent line under the button.
+      const submission = { ...formData, selectedDate, termsAccepted: true };
+      const found = validate(submission);
+      if (found.customServiceDescription || found.customServiceMinutes) {
+        setDialog("extras");
+      }
+      if (Object.keys(found).length > 0) {
+        requestAnimationFrame(() =>
+          document
+            .querySelector('[aria-invalid="true"], [data-invalid="true"]')
+            ?.scrollIntoView({ block: "center", behavior: "smooth" })
+        );
+        return;
+      }
+      const date = submission.selectedDate;
+      if (!date) return;
+
+      setSubmitError(undefined);
       try {
         const result = await submitBooking({
           ...submission,
@@ -118,7 +120,6 @@ function BookingFormFields({ availability }: BookingFormProps) {
         setSubmitError("We could not send your booking. Please try again.");
       }
     });
-  };
 
   const currentEstimate = estimate(formData);
   const busy = submitting || redirecting;
